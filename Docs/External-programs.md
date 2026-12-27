@@ -40,7 +40,7 @@ The changes and the build script for the macOS programs are in the folder [Build
 
 ## Programs you add yourself
 
-These programs belong to Sony or need your own files. They are not part of PS Multi Tools. The pages ask for them.
+These files belong to Sony or contain keys. They are not part of PS Multi Tools. The pages ask for them. If you have the complete version 16.2, you find most of them in its folder `Tools`.
 
 | Program or file | Used for | Place |
 | --- | --- | --- |
@@ -48,14 +48,28 @@ These programs belong to Sony or need your own files. They are not part of PS Mu
 | `prospero-pub-cmd.exe` | Optional: building PS5 packages with the publishing tools | Any folder, or `Tools/PS5` |
 | `orbis-pub-cmd.exe` | Optional: building PS Classics packages with the publishing tools | Any folder |
 | Emulators for PS Classics | PS Classics packages | `Tools/PS4/emus` |
+| `lua_include` | PS Classics packages whose Lua script loads other scripts | `Tools/PS4/lua_include` |
 | `KRYPTO.KHN`, `KRYPTO(CEX).KHN`, `KRYPTO(All).KHN` | KELF wrapper, projects for the PSX | `Tools` |
+| `POPSTARTER.KELF` | Projects with PS1 games for the PSX | `Tools` |
 | `dkeydb.html` | Finding disc keys of PS3 images | `Tools` |
+| `NPXS40169`, `NPXS20102` | Web browser installer for the PS5 | `Tools` |
 
 On Linux and macOS the Windows programs run with Wine.
 
 ## Files of the complete release
 
-The complete release contains more data files than an update, for example lists with game titles (`ps1ids.txt`, `ps2ids.txt`), settings for PS2 Classics (`PS4/ps2-configs`) and FreeMcBoot (`PS2/FMCB`). Without such a file only the function that needs it is not available. Its page names the file and the folder.
+The complete release contains more files than an update. An update keeps the files you already have. Without such a file only the function that needs it is not available. Its page names the file and the folder.
+
+| File in `Tools` | Used for | Project |
+| --- | --- | --- |
+| `ps1ids.txt`, `ps2ids.txt` | Titles of PS1 and PS2 games | Taken over from version 16 |
+| `libcrypt.txt` | PS Classics packages with European PS1 games | Taken over from version 16 |
+| `OPL-Launcher.elf` | Projects with PS2 games for the PSX | [OPL-Launcher](https://github.com/ps2homebrew/OPL-Launcher) |
+| `PS2/FMCB` | Installing FreeMcBoot on a memory card | [FreeMcBoot](https://github.com/israpps/FreeMcBoot-Installer) |
+| `PS4/ps2-configs` | Settings for PS2 games in PS Classics packages | Taken over from version 16 |
+| `PS4/stage1`, `PS4/stage2` | PPPwn for the PS4 | [TheOfficialFloW](https://github.com/TheOfficialFloW/PPPwn), [SiSTR0](https://github.com/SiSTR0/PPPwn), MIT |
+| `PS4/goldhen.bin` | GoldHEN for the USB drive after PPPwn | [GoldHEN](https://github.com/GoldHEN/GoldHEN) |
+| `PS5/spoof.elf` | Installing discs that ask for newer firmware | [ps5Spoofer](https://github.com/MagicStuffCL/ps5Spoofer) |
 
 ## Programs of the system
 
