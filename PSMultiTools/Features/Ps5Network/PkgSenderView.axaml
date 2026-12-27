@@ -1,0 +1,51 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Ps5Network.PkgSenderView" x:DataType="n:PkgSenderTool">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <ListBox Classes="tabs" SelectedIndex="{Binding Page}" Margin="2,-8,0,0">
+        <ListBoxItem Content="{lang:T 'File on this computer'}" /><ListBoxItem Content="{lang:T 'Internet address'}" />
+      </ListBox>
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18" IsEnabled="{Binding IsIdle}">
+          <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+          <StackPanel Grid.Column="1" Spacing="6">
+            <TextBlock Classes="label" Text="{Binding Version.Label}" />
+            <ComboBox ItemsSource="{Binding Version.Choices}" SelectedItem="{Binding Version.Selected}" MinWidth="230" />
+            <TextBlock Classes="muted" Text="{Binding Version.Help}" TextWrapping="Wrap" MaxWidth="230" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <f:FormSections Sections="{Binding FileSections}" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsFilePage}" />
+      <f:FormSections Sections="{Binding AddressSections}" IsEnabled="{Binding IsIdle}" IsVisible="{Binding !IsFilePage}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsIdle}">
+        <Button Classes="primary" MinWidth="110" Content="{lang:T 'Install'}" Command="{Binding InstallCommand}" HotKey="{x:Static c:Shortcuts.Start}" />
+      </StackPanel>
+
+      <Border Classes="card" IsVisible="{Binding IsFilePage}">
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <StackPanel VerticalAlignment="Center" Spacing="2"><TextBlock Classes="h2" Text="{lang:T 'Web server'}" /><TextBlock Classes="dim" Text="{Binding ServerState}" TextWrapping="Wrap" /></StackPanel>
+            <Button Grid.Column="1" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Firewall'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <StackPanel Width="330" Spacing="10">
+                    <TextBlock Text="{lang:T 'If the console does not download the package, the firewall of this computer may be blocking it. Allow the program when the system asks, or here.'}" TextWrapping="Wrap" />
+                    <StackPanel Orientation="Horizontal" Spacing="8"><Button Content="{lang:T 'Allow'}" Command="{Binding AllowInFirewallCommand}" /><Button Content="{lang:T 'Remove permission'}" Command="{Binding RemoveFromFirewallCommand}" /></StackPanel>
+                  </StackPanel>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            <Button Grid.Column="2" Content="{Binding ServerLabel}" Command="{Binding ToggleServerCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <ProgressBar Value="{Binding Loaded}" IsVisible="{Binding IsServerRunning}" />
+          <ListBox Classes="boxed" ItemsSource="{Binding Requests}" MaxHeight="180" IsVisible="{Binding HasRequests}">
+            <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,3" /></Style></ListBox.Styles>
+            <ListBox.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Classes="code" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding}" /></DataTemplate></ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

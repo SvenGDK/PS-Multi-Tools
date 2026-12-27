@@ -1,0 +1,20 @@
+---
+import Page from '../../layouts/Page.astro';
+import { inAllLanguages, textsOf } from '../../lib/site';
+
+export const getStaticPaths = inAllLanguages;
+
+const { code } = Astro.props;
+const p = textsOf(code).privacy;
+---
+
+<Page code={code} page="privacy" title={p.title} description={p.description}>
+  <article class="wide text">
+    <h1>{p.heading}</h1>
+    <h2>{p.site}</h2>
+    {p.siteText.map((x) => <p>{x}</p>)}
+    <p><a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">{p.siteLink}</a></p>
+    <h2>{p.program}</h2>
+    {p.programText.map((x) => <p>{x}</p>)}
+  </article>
+</Page>

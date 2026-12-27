@@ -1,0 +1,50 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:lib="using:PSMultiTools.Core.Library"
+             x:Class="PSMultiTools.Features.Ps5Network.StatusView" x:DataType="n:StatusTool">
+  <UserControl.Resources>
+    <DataTemplate x:Key="Row" x:DataType="lib:DetailRow">
+      <Grid ColumnDefinitions="210,*" ColumnSpacing="10" Margin="0,3"><TextBlock Classes="dim" Text="{Binding Label}" TextWrapping="Wrap" /><SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" /></Grid>
+    </DataTemplate>
+  </UserControl.Resources>
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card"><ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" IsEnabled="{Binding IsIdle}" /></Border>
+      <Border Classes="card">
+        <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="2"><TextBlock Classes="h2" Text="{lang:T 'Console'}" /><TextBlock Classes="dim" Text="{lang:T 'Model, serial number, system software, temperatures and AuthID. Needs the shsrv payload.'}" TextWrapping="Wrap" /></StackPanel>
+            <Button Grid.Column="1" Content="{lang:T 'Read'}" MinWidth="76" Command="{Binding ReadConsoleCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Console}" ItemTemplate="{StaticResource Row}" IsVisible="{Binding HasConsole}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <StackPanel Spacing="2"><TextBlock Classes="h2" Text="{lang:T 'Disc in the drive'}" /><TextBlock Classes="dim" Text="{lang:T 'Version and required system software of the inserted PS5 disc. Needs an FTP server on the console.'}" TextWrapping="Wrap" /></StackPanel>
+            <Button Grid.Column="1" Content="{lang:T 'Read'}" MinWidth="76" Command="{Binding ReadDiscCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Disc}" ItemTemplate="{StaticResource Row}" IsVisible="{Binding HasDisc}" />
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="4" IsEnabled="{Binding IsIdle}">
+          <TextBlock Classes="h2" Text="{lang:T 'Quick actions'}" Margin="0,0,0,6" />
+          <ItemsControl ItemsSource="{Binding Actions}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="n:QuickAction">
+                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,10">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+                    <c:Icon Key="{Binding Icon}" Size="18" Foreground="{DynamicResource Accent.Text}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="2"><TextBlock Text="{Binding Title}" FontWeight="Medium" /><TextBlock Classes="muted" Text="{Binding Text}" TextWrapping="Wrap" /></StackPanel>
+                    <Button Grid.Column="2" Content="{Binding Button}" MinWidth="76" Command="{Binding Command}" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

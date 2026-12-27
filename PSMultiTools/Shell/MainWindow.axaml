@@ -1,0 +1,120 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+        xmlns:s="using:PSMultiTools.Shell" xmlns:sv="using:PSMultiTools.Services" xmlns:d="using:PSMultiTools.Dialogs" xmlns:l="using:PSMultiTools"
+        x:Class="PSMultiTools.Shell.MainWindow" x:DataType="s:ShellViewModel"
+        Title="PS Multi Tools" Icon="/Assets/icon.png" Width="1280" Height="820" MinWidth="940" MinHeight="600"
+        DragDrop.AllowDrop="True">
+  <Window.KeyBindings>
+    <KeyBinding Gesture="{x:Static c:Shortcuts.Search}" Command="{Binding OpenSearchCommand}" />
+    <KeyBinding Gesture="{x:Static c:Shortcuts.Back}" Command="{Binding Navigator.BackCommand}" />
+  </Window.KeyBindings>
+  <Window.Resources>
+    <DataTemplate x:Key="NavigationEntry" x:DataType="s:NavigationItem">
+      <Button Classes="nav" Classes.selected="{Binding IsSelected}" Command="{Binding OpenCommand}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+          <Panel>
+            <c:Icon Key="{Binding Icon}" Size="18" IsVisible="{Binding HasIcon}" />
+            <Border Width="38" Height="28" CornerRadius="6" Background="{DynamicResource Plate}" IsVisible="{Binding HasPicture}">
+              <Image Source="{Binding Picture}" Width="30" Height="22" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            </Border>
+          </Panel>
+          <TextBlock Grid.Column="1" Text="{Binding Label}" VerticalAlignment="Center" />
+          <Border Grid.Column="2" IsVisible="{Binding HasBadge}" Background="{DynamicResource Accent}" CornerRadius="9" Padding="7,1" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Badge}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource Fg.OnAccent}" />
+          </Border>
+        </Grid>
+      </Button>
+    </DataTemplate>
+  </Window.Resources>
+
+  <Panel>
+    <Grid ColumnDefinitions="222,*" Background="{DynamicResource Bg.App}">
+      <Border Background="{DynamicResource Bg.Side}" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,1,0">
+        <DockPanel Margin="12,16,12,12">
+          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="9" Margin="9,0,0,16">
+            <Path FlowDirection="LeftToRight" Data="{DynamicResource Logo}" Fill="{DynamicResource Logo.Brush}" Stretch="Uniform" Width="38" Height="24" />
+            <TextBlock Text="PS Multi Tools" FontWeight="SemiBold" FontSize="14.5" VerticalAlignment="Center" />
+          </StackPanel>
+          <ItemsControl DockPanel.Dock="Bottom" ItemsSource="{Binding BottomItems}" ItemTemplate="{StaticResource NavigationEntry}" />
+          <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding MainItems}" ItemTemplate="{StaticResource NavigationEntry}" />
+          <TextBlock DockPanel.Dock="Top" Classes="muted" FontWeight="Medium" Text="{Binding ConsolesTitle}" Margin="11,16,0,6" />
+          <ScrollViewer><ItemsControl ItemsSource="{Binding ConsoleItems}" ItemTemplate="{StaticResource NavigationEntry}" /></ScrollViewer>
+        </DockPanel>
+      </Border>
+      <ContentControl Grid.Column="1" Content="{Binding Navigator.Current}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+    </Grid>
+
+    <!-- Shown while files are dragged over the window -->
+    <Border x:Name="DropHint" IsVisible="False" IsHitTestVisible="False" Background="{DynamicResource Bg.Scrim}">
+      <Border Background="{DynamicResource Bg.Popup}" BorderBrush="{DynamicResource Accent}" BorderThickness="2" CornerRadius="14" Padding="34,26" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Spacing="8"><c:Icon Data="{DynamicResource Icon.FileInput}" Size="34" Foreground="{DynamicResource Accent.Text}" HorizontalAlignment="Center" /><TextBlock Classes="h2" Text="{Binding DropHint}" HorizontalAlignment="Center" /></StackPanel>
+      </Border>
+    </Border>
+
+    <!-- Search -->
+    <Border x:Name="SearchLayer" IsVisible="{Binding Search.IsOpen}" Background="{DynamicResource Bg.Scrim}">
+      <Border Background="{DynamicResource Bg.Popup}" BorderBrush="{DynamicResource Line.Strong}" BorderThickness="1" CornerRadius="12" Width="620" MaxHeight="520" VerticalAlignment="Top" Margin="0,84,0,40" ClipToBounds="True">
+        <DockPanel x:DataType="s:SearchViewModel" DataContext="{Binding Search}">
+          <TextBox x:Name="SearchBox" DockPanel.Dock="Top" Text="{Binding Text}" PlaceholderText="{Binding $parent[s:MainWindow].((s:ShellViewModel)DataContext).SearchHint}" FontSize="15" Margin="12" MinHeight="42">
+            <TextBox.InnerLeftContent><c:Icon Data="{DynamicResource Icon.Search}" Size="17" Margin="12,0,0,0" Foreground="{DynamicResource Fg.Muted}" /></TextBox.InnerLeftContent>
+          </TextBox>
+          <TextBlock DockPanel.Dock="Top" Classes="dim" Text="{Binding $parent[s:MainWindow].((s:ShellViewModel)DataContext).NothingFound}" Margin="24,4,24,20" IsVisible="{Binding HasNoHits}" />
+          <ListBox x:Name="SearchList" ItemsSource="{Binding Hits}" SelectedItem="{Binding Selected}" Padding="8,0,8,10">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="s:SearchHit">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Background="Transparent">
+                  <c:Icon Key="{Binding Icon}" Size="18" Foreground="{DynamicResource Accent.Text}" />
+                  <StackPanel Grid.Column="1"><TextBlock Text="{Binding Title}" FontWeight="Medium" /><TextBlock Classes="muted" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" /></StackPanel>
+                  <TextBlock Grid.Column="2" Classes="muted" Text="{Binding Kind}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+      </Border>
+    </Border>
+
+    <!-- Dialogs -->
+    <Border IsVisible="{Binding Dialogs.IsOpen}" Background="{DynamicResource Bg.Scrim}">
+      <ContentControl Content="{Binding Dialogs.Current}" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24">
+        <ContentControl.DataTemplates>
+          <DataTemplate x:DataType="d:DialogViewModel">
+            <Border Width="{Binding Width}" Background="{DynamicResource Bg.Popup}" BorderBrush="{DynamicResource Line.Strong}" BorderThickness="1" CornerRadius="12" Padding="24,20">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Top" Classes="h2" FontSize="16.5" Text="{Binding Title}" TextWrapping="Wrap" Margin="0,0,0,10" />
+                <ContentControl Content="{Binding}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                  <ContentControl.DataTemplates><l:ViewLocator /></ContentControl.DataTemplates>
+                </ContentControl>
+              </DockPanel>
+            </Border>
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Border>
+
+    <!-- Toasts -->
+    <ItemsControl ItemsSource="{Binding Toasts.Items}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,20,18" Width="380">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="sv:Toast">
+          <Border Background="{DynamicResource Bg.Popup}" BorderBrush="{DynamicResource Line.Strong}" BorderThickness="1" CornerRadius="10" Padding="14,11" BoxShadow="0 6 22 0 #40000000">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+              <Panel VerticalAlignment="Top" Margin="0,2,0,0">
+                <c:Icon Key="{Binding Icon}" Size="18" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsSuccess}" />
+                <c:Icon Key="{Binding Icon}" Size="18" Foreground="{DynamicResource Bad}" IsVisible="{Binding IsError}" />
+                <c:Icon Key="{Binding Icon}" Size="18" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding Kind, Converter={x:Static s:ToastKindConverter.IsInfo}}" />
+              </Panel>
+              <StackPanel Grid.Column="1" Spacing="8">
+                <TextBlock Text="{Binding Text}" TextWrapping="Wrap" MaxLines="6" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                <ItemsControl ItemsSource="{Binding Actions}" IsVisible="{Binding HasActions}">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="sv:ToastAction"><Button Classes="small" Content="{Binding Label}" Command="{Binding $parent[ItemsControl].((sv:Toast)DataContext).RunCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+              <Button Grid.Column="2" Classes="ghost" Padding="4" MinHeight="0" VerticalAlignment="Top" Command="{Binding CloseCommand}" ToolTip.Tip="{lang:T 'Close'}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </Panel>
+</Window>

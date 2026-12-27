@@ -1,0 +1,78 @@
+# External programs
+
+Most functions of PS Multi Tools are own code. For some it starts programs of other developers. They are in the folder `Tools` next to the program.
+
+## Included programs
+
+| Program | By | Used for | Systems | License |
+| --- | --- | --- | --- | --- |
+| [dokanctl](https://github.com/dokan-dev/dokany) | Dokany project | Closing partitions of the PSX that are open as a drive | Windows | LGPL-3.0, MIT |
+| [fwpkg](https://github.com/UseAfterMe/fwtool) | fail0verflow, evilsperm | CoreOS of the PS3 | all | GPL-3.0 |
+| [hdl_dump](https://github.com/ps2homebrew/hdl-dump) | ps2homebrew | Games on the drive of the PSX | all | GPL-2.0 |
+| IsoPbpConverter | LMAN | Converting between ISO and PBP | Windows | Not stated |
+| make_fself for PS5 | flatz, LightningMods | Signing programs of the PS5 | all | Not stated |
+| [pfsshell, pfsfuse](https://github.com/ps2homebrew/pfsshell) | ps2homebrew | Partitions and files on the drive of the PSX | all | GPL-2.0 |
+| [pkg2zip](https://github.com/lusid1/pkg2zip) | mmozeiko, lusid1 | Packages of the PS Vita | all | Unlicense |
+| [PPPwn](https://github.com/xfangfang/PPPwn_cpp) | TheOfficialFloW, xfangfang | PPPwn for the PS4 | all | GPL-3.0 |
+| [ps3dec](https://github.com/Redrrx/ps3dec) | Redrrx | Decrypting PS3 disc images | all | MIT |
+| [ps3mca-ps1](https://github.com/paolo-caroni/ps3mca-ps1) | paolo-caroni | Reading PS1 memory cards | all | GPL-3.0 |
+| ps3mca-tool | jimmikaelkael | PS2 memory cards | all | GPL-3.0 |
+| [ps3netsrv](https://github.com/aldostools/webMAN-MOD) | Cobra team, aldostools | Sharing backups with the PS3 | all | GPL-3.0 |
+| [pspdecrypt](https://github.com/John-K/pspdecrypt) | John-K | PSP games in PS Classics packages | all | GPL-3.0 |
+| [psvpfsparser](https://github.com/motoharu-gosuto/psvpfstools) | motoharu-gosuto | Decrypting content of the PS Vita | Windows, Linux | Not stated |
+| [RCOMage](https://github.com/kakaroto/RCOMage) | ZiNgA BuRgA, kakaroto | Resource files of PS3 and PSP | all | LGPL-2.1 |
+| [readself](https://github.com/daryl317/fail0verflow-PS3-tools) | fail0verflow | More details about signed PS3 programs | all | Not stated |
+| [SCEDoormat_NoME](https://github.com/ps2dev-mirror/SCEDoormat_NoME) | krHACKen | Wrapping programs for PS2 and PSX | all | Not stated |
+| [wnbd-client](https://github.com/cloudbase/wnbd) | Cloudbase Solutions | Drive of the PSX over the network | Windows | LGPL-2.1 |
+
+Some of these files differ from the ones of earlier versions:
+
+| Program | Change |
+| --- | --- |
+| `fwpkg` | One place is corrected. The original leaves out the end of its compressed data when it encrypts a package. The version for macOS is built again for both processors and uses the encryption library of macOS |
+| `pfsfuse` (Windows) | Official build of pfsshell from December 2026. The program and its library did not fit together before |
+| `ps3netsrv` | Official build 20261110. For Macs with an Intel processor there is only a build from 2019 |
+| `pppwn` (Linux) | Official build of version 1.1.0, which needs no other packages |
+| `pkg2zip`, `pspdecrypt`, `rcomage`, `hdl_dump` (Linux) | Built from the unchanged official source code, so that they also start on older distributions |
+| `pkg2zip`, `rcomage` (macOS) | Built from the official source code for both processors. `rcomage` has one small correction, without which it cannot be built |
+
+The changes and the build script for the macOS programs are in the folder [Build/macOS/Tools](../Build/macOS/Tools).
+
+## Programs you add yourself
+
+These programs belong to Sony or need your own files. They are not part of PS Multi Tools. The pages ask for them.
+
+| Program or file | Used for | Place |
+| --- | --- | --- |
+| `at9tool.exe` | Converting sounds to AT9. Playing AT9 and converting it to WAV works without it | Any folder, or `Tools/PS5` |
+| `prospero-pub-cmd.exe` | Optional: building PS5 packages with the publishing tools | Any folder, or `Tools/PS5` |
+| `orbis-pub-cmd.exe` | Optional: building PS Classics packages with the publishing tools | Any folder |
+| Emulators for PS Classics | PS Classics packages | `Tools/PS4/emus` |
+| `KRYPTO.KHN`, `KRYPTO(CEX).KHN`, `KRYPTO(All).KHN` | KELF wrapper, projects for the PSX | `Tools` |
+| `dkeydb.html` | Finding disc keys of PS3 images | `Tools` |
+
+On Linux and macOS the Windows programs run with Wine.
+
+## Files of the complete release
+
+The complete release contains more data files than an update, for example lists with game titles (`ps1ids.txt`, `ps2ids.txt`), settings for PS2 Classics (`PS4/ps2-configs`) and FreeMcBoot (`PS2/FMCB`). Without such a file only the function that needs it is not available. Its page names the file and the folder.
+
+## Programs of the system
+
+| System | Programs | Used for |
+| --- | --- | --- |
+| Linux | `xorriso` | Burning discs |
+| Linux | `nbd-client`, `fusermount` | Drive of the PSX |
+| Linux | `udisksctl` | Disc images as drives |
+| Linux | `pkexec` | Asking for administrator rights |
+| FreeBSD | `geom`, `sockstat` | USB drives, connections of the PS3 |
+| FreeBSD | `ffmpeg` or `mpv`, `xorriso`, `pkexec` | Sound, burning discs, administrator rights |
+| macOS | `hdiutil`, `drutil`, `diskutil`, `osascript` | Discs, drives, administrator rights |
+| macOS | `codesign` | Renewing the signature after an update |
+| Windows | PowerShell | Disc images as drives |
+
+## No longer included
+
+Version 17 replaces these programs with own code: 7-Zip, bchunk, binmerge, cos, cue2pops, cue2toc, dd, discore, ESR patcher, ffplay, fix_tar, hexdump, makeps3iso and the other PS3 ISO tools, maxcso, mCiso, orbis-pub-cmd for extracting, PAKerUtility, pbppack, pbpunpack, pkg_merge, PS2 pnach converter, ps5_pkg, PSN_get_pkg_info, pup_unpacker, pupunpack, sfo, sngre, stargazer, strings and zPBPTool.
+
+Programs that no function used are removed as well, for example scetool, psxpackager, psxtract, elf2pbp, unar and klicencebruteforce.

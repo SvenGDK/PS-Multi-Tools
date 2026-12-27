@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages" xmlns:t="using:PSMultiTools.Tools"
+             x:Class="PSMultiTools.Pages.ToolListView" x:DataType="p:ToolListViewModel" x:Name="Root">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <ItemsControl ItemsSource="{Binding Groups}" Margin="32,20,32,32" MaxWidth="1240">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="22" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="p:ToolGroupList">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{Binding Name}" />
+            <ItemsControl ItemsSource="{Binding Tools}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="290" MaxColumns="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="t:ToolInfo"><c:ToolTile Command="{Binding #Root.((p:ToolListViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}" Icon="{Binding Icon}" TintKey="{Binding TintKey}" Title="{Binding Title}" Text="{Binding Description}" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </ScrollViewer>
+</UserControl>

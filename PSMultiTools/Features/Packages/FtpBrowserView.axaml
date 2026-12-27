@@ -1,0 +1,178 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Packages"
+             x:Class="PSMultiTools.Features.Packages.FtpBrowserView" x:DataType="p:FtpBrowserTool" x:Name="Root" TextElement.FontFeatures="-calt">
+  <UserControl.Styles>
+    <StyleInclude Source="/Features/Packages/TableStyles.axaml" />
+    <Style Selector="Border.pane"><Setter Property="Padding" Value="10,10,10,8" /></Style>
+    <Style Selector="Border.pane.target"><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+    <Style Selector="c|Icon.entry"><Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /></Style>
+    <Style Selector="c|Icon.entry.strong"><Setter Property="Foreground" Value="{DynamicResource Accent.Text}" /></Style>
+  </UserControl.Styles>
+  <UserControl.Resources>
+    <DataTemplate x:Key="NameCell" x:DataType="p:PaneEntry">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Background="Transparent" ToolTip.Tip="{Binding Name}" ToolTip.ShowDelay="900"><c:Icon Classes="entry" Classes.strong="{Binding IsStrong}" Key="{Binding Icon}" Size="15" /><TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" /></Grid>
+    </DataTemplate>
+    <!-- The table builds its headers again whenever the page is shown, so a button cannot be the header itself. -->
+    <DataTemplate x:Key="SortHeader" x:DataType="p:PaneSort">
+      <Button Classes="sort" Command="{Binding $parent[TableView].((p:FilePane)Tag).SortByCommand}" CommandParameter="{Binding}">
+        <StackPanel Orientation="Horizontal" Spacing="3">
+          <TextBlock Text="{Binding Converter={x:Static p:PaneConverters.Title}}" />
+          <c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="11">
+            <c:Icon.IsVisible><MultiBinding Converter="{x:Static p:PaneConverters.IsAscending}"><Binding /><Binding Path="$parent[TableView].((p:FilePane)Tag).Sort" /><Binding Path="$parent[TableView].((p:FilePane)Tag).IsDescending" /></MultiBinding></c:Icon.IsVisible>
+          </c:Icon>
+          <c:Icon Data="{DynamicResource Icon.ArrowDown}" Size="11">
+            <c:Icon.IsVisible><MultiBinding Converter="{x:Static p:PaneConverters.IsDescending}"><Binding /><Binding Path="$parent[TableView].((p:FilePane)Tag).Sort" /><Binding Path="$parent[TableView].((p:FilePane)Tag).IsDescending" /></MultiBinding></c:Icon.IsVisible>
+          </c:Icon>
+        </StackPanel>
+      </Button>
+    </DataTemplate>
+  </UserControl.Resources>
+
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <!-- Connection -->
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,140,66,Auto,Auto,*,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,12">
+        <ListBox Classes="boxed" ItemsSource="{Binding Targets}" SelectedItem="{Binding Target}" SelectionMode="AlwaysSelected" Padding="3" IsEnabled="{Binding IsIdle}">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="2" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="9,4" /></Style></ListBox.Styles>
+          <ListBox.ItemTemplate><DataTemplate x:DataType="p:FtpTarget"><TextBlock Text="{Binding Name}" /></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+        <TextBox Classes="path" Grid.Column="1" x:Name="HostBox" Text="{Binding Host}" PlaceholderText="192.168.0.20" IsEnabled="{Binding IsDisconnected}" ToolTip.Tip="{lang:T 'IP address of the console'}" />
+        <TextBox Classes="path" Grid.Column="2" x:Name="PortBox" Text="{Binding Port}" PlaceholderText="{lang:T 'Port'}" MaxLength="5" IsEnabled="{Binding IsDisconnected}" ToolTip.Tip="{lang:T 'FTP port'}" />
+        <Button Grid.Column="3" Classes.primary="{Binding IsDisconnected}" Content="{Binding ConnectLabel}" Command="{Binding ConnectCommand}" MinWidth="96" IsEnabled="{Binding IsIdle}" />
+        <Button Grid.Column="4" Classes="icon" ToolTip.Tip="{lang:T 'User name and password'}" IsEnabled="{Binding IsDisconnected}">
+          <c:Icon Data="{DynamicResource Icon.KeyRound}" Size="16" />
+          <Button.Flyout>
+            <Flyout Placement="BottomEdgeAlignedLeft">
+              <StackPanel Spacing="10" Width="240">
+                <StackPanel Spacing="5"><TextBlock Classes="label" Text="{lang:T 'User name'}" /><TextBox Text="{Binding User}" PlaceholderText="anonymous" /></StackPanel>
+                <StackPanel Spacing="5"><TextBlock Classes="label" Text="{lang:T 'Password'}" /><TextBox Text="{Binding Password}" PasswordChar="*" Classes="revealPasswordButton" /></StackPanel>
+                <TextBlock Classes="muted" Text="{lang:T 'Most consoles accept any name.'}" TextWrapping="Wrap" />
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Button Grid.Column="6" Classes="icon" Command="{Binding ToggleLocalCommand}" ToolTip.Tip="{lang:T 'Show or hide the files of this computer'}"><c:Icon Data="{DynamicResource Icon.Columns2}" Size="16" /></Button>
+        <Button Grid.Column="7" Classes="icon" ToolTip.Tip="{lang:T 'More commands'}">
+          <c:Icon Data="{DynamicResource Icon.EllipsisVertical}" Size="16" />
+          <Button.Flyout>
+            <MenuFlyout Placement="BottomEdgeAlignedRight">
+              <MenuItem Header="{lang:T 'Upload files'}" Command="{Binding UploadFilesCommand}" />
+              <MenuItem Header="{lang:T 'Upload folder'}" Command="{Binding UploadFolderCommand}" />
+              <Separator />
+              <MenuItem Header="{lang:T 'Send FTP command'}" Command="{Binding SendCommandCommand}" />
+              <MenuItem Header="{lang:T 'Make system folders writable'}" Command="{Binding RemountCommand}" IsVisible="{Binding CanRemount}" />
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+      </Grid>
+
+      <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="{Binding LocalWidth}" /><ColumnDefinition Width="*" /></Grid.ColumnDefinitions>
+        <!-- This computer -->
+        <Border Classes="card pane" Margin="0,0,10,0" IsVisible="{Binding ShowLocal}" IsEnabled="{Binding IsIdle}">
+          <DockPanel x:DataType="p:FilePane" DataContext="{Binding Local}">
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="2">
+              <TextBlock Classes="label" Text="{lang:T 'This computer'}" VerticalAlignment="Center" Margin="4,0" />
+              <Button Grid.Column="1" Classes="ghost icon" Command="{Binding RefreshCommand}" ToolTip.Tip="{lang:T 'Read again'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="15" /></Button>
+              <Button Grid.Column="2" Classes="ghost icon" Command="{Binding #Root.((p:FtpBrowserTool)DataContext).ShowLocalFolderCommand}" ToolTip.Tip="{lang:T 'Open the folder in the file manager'}"><c:Icon Data="{DynamicResource Icon.ExternalLink}" Size="15" /></Button>
+            </Grid>
+            <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" ColumnSpacing="6" Margin="0,6,0,6">
+              <Button Classes="icon" Command="{Binding UpCommand}" ToolTip.Tip="{lang:T 'Parent folder'}" MinHeight="34"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="15" /></Button>
+              <TextBox Classes="path" Grid.Column="1" x:Name="LocalPath" Text="{Binding PathInput}" PlaceholderText="{lang:T 'Drives of this computer'}"><TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding GoCommand}" /></TextBox.KeyBindings></TextBox>
+            </Grid>
+            <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="4,8,0,0">
+              <TextBlock Classes="muted" Text="{Binding StatusText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              <Button Grid.Column="1" Command="{Binding #Root.((p:FtpBrowserTool)DataContext).UploadSelectedCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Upload'}" /><c:Icon Data="{DynamicResource Icon.ArrowRight}" Size="15" /></StackPanel></Button>
+            </Grid>
+            <Panel>
+              <TableView x:Name="LocalTable" Tag="{Binding}" Classes="table" p:ResponsiveTable.IsEnabled="True" ItemsSource="{Binding Entries}" SelectionMode="Multiple" SelectionChanged="OnSelectionChanged" DoubleTapped="OnDoubleTapped">
+                <TableView.ContextMenu>
+                  <ContextMenu>
+                    <MenuItem Header="{lang:T 'Upload'}" Command="{Binding #Root.((p:FtpBrowserTool)DataContext).UploadSelectedCommand}" />
+                    <MenuItem Header="{lang:T 'Show in the file manager'}" Command="{Binding #Root.((p:FtpBrowserTool)DataContext).ShowLocalFolderCommand}" />
+                    <MenuItem Header="{lang:T 'Read again'}" Command="{Binding RefreshCommand}" />
+                  </ContextMenu>
+                </TableView.ContextMenu>
+                <TableView.Columns>
+                  <TableViewColumn Width="*" MinWidth="120" CellTemplate="{StaticResource NameCell}" Header="{x:Static p:PaneSort.Name}" HeaderTemplate="{StaticResource SortHeader}" />
+                  <TableViewColumn Width="86" HorizontalContentAlignment="Right" Binding="{Binding SizeText, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Size}" HeaderTemplate="{StaticResource SortHeader}" />
+                  <TableViewColumn Width="128" p:ResponsiveTable.From="410" Binding="{Binding ModifiedText, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Modified}" HeaderTemplate="{StaticResource SortHeader}" />
+                </TableView.Columns>
+              </TableView>
+              <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" IsVisible="{Binding IsLoading}" />
+            </Panel>
+          </DockPanel>
+        </Border>
+
+        <!-- The console -->
+        <Border Grid.Column="1" x:Name="RemoteCard" Classes="card pane" DragDrop.AllowDrop="True">
+          <Panel>
+            <StackPanel IsVisible="{Binding IsDisconnected}" Spacing="10" MaxWidth="320" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <c:Icon Data="{DynamicResource Icon.FolderSync}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+              <TextBlock Classes="h2" Text="{lang:T 'Not connected'}" HorizontalAlignment="Center" />
+              <TextBlock Classes="dim" Text="{Binding ConnectHint}" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+            <StackPanel IsVisible="{Binding IsConnecting}" Spacing="12" Width="220" VerticalAlignment="Center" HorizontalAlignment="Center"><TextBlock Classes="dim" Text="{lang:T 'Connecting'}" HorizontalAlignment="Center" /><ProgressBar IsIndeterminate="True" /></StackPanel>
+
+            <DockPanel IsVisible="{Binding IsConnected}" IsEnabled="{Binding IsIdle}">
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto,Auto,Auto" ColumnSpacing="2">
+                <TextBlock Classes="label" Text="{Binding RemoteTitle}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="4,0" />
+                <Button Grid.Column="1" Classes="ghost icon" ToolTip.Tip="{lang:T 'Frequently used folders'}">
+                  <c:Icon Data="{DynamicResource Icon.Bookmark}" Size="15" />
+                  <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedRight">
+                      <ItemsControl ItemsSource="{Binding Target.Places}" MinWidth="250">
+                        <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:FtpPlace"><Button Classes="nav" Command="{Binding #Root.((p:FtpBrowserTool)DataContext).GoToPlaceCommand}" CommandParameter="{Binding}"><StackPanel Spacing="1"><TextBlock Text="{Binding Description}" /><TextBlock Classes="muted" FontSize="11.5" Text="{Binding Path}" /></StackPanel></Button></DataTemplate></ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+                <Button Grid.Column="2" Classes="ghost icon" Command="{Binding NewFolderCommand}" ToolTip.Tip="{lang:T 'New folder'}"><c:Icon Data="{DynamicResource Icon.FolderPlus}" Size="15" /></Button>
+                <Button Grid.Column="3" Classes="ghost icon" Command="{Binding RenameCommand}" ToolTip.Tip="{lang:T 'Rename'}"><c:Icon Data="{DynamicResource Icon.Pencil}" Size="15" /></Button>
+                <Button Grid.Column="4" Classes="ghost icon" Command="{Binding DeleteCommand}" ToolTip.Tip="{lang:T 'Delete'}"><c:Icon Data="{DynamicResource Icon.Trash}" Size="15" /></Button>
+                <Button Grid.Column="5" Classes="ghost icon" Command="{Binding Remote.RefreshCommand}" ToolTip.Tip="{lang:T 'Read again'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="15" /></Button>
+              </Grid>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" ColumnSpacing="6" Margin="0,6,0,6">
+                <Button Classes="icon" Command="{Binding Remote.UpCommand}" ToolTip.Tip="{lang:T 'Parent folder'}" MinHeight="34"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="15" /></Button>
+                <TextBox Classes="path" Grid.Column="1" x:Name="RemotePathBox" Text="{Binding Remote.PathInput}"><TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding Remote.GoCommand}" /></TextBox.KeyBindings></TextBox>
+              </Grid>
+              <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,*" ColumnSpacing="10" Margin="0,8,4,0">
+                <Button Command="{Binding DownloadSelectedCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="15" IsVisible="{Binding ShowLocal}" /><c:Icon Data="{DynamicResource Icon.Download}" Size="15" IsVisible="{Binding !ShowLocal}" /><TextBlock Text="{lang:T 'Download'}" /></StackPanel></Button>
+                <TextBlock Grid.Column="1" Classes="muted" Text="{Binding Remote.StatusText}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextAlignment="End" />
+              </Grid>
+              <Panel>
+                <TableView x:Name="RemoteTable" Tag="{Binding Remote}" Classes="table" p:ResponsiveTable.IsEnabled="True" ItemsSource="{Binding Remote.Entries}" SelectionMode="Multiple" SelectionChanged="OnSelectionChanged" DoubleTapped="OnDoubleTapped">
+                  <TableView.ContextMenu>
+                    <ContextMenu>
+                      <MenuItem Header="{lang:T 'Download'}" Command="{Binding DownloadSelectedCommand}" />
+                      <MenuItem Header="{lang:T 'Download to'}" Command="{Binding DownloadSelectedToCommand}" />
+                      <Separator />
+                      <MenuItem Header="{lang:T 'Upload files'}" Command="{Binding UploadFilesCommand}" />
+                      <MenuItem Header="{lang:T 'Upload folder'}" Command="{Binding UploadFolderCommand}" />
+                      <MenuItem Header="{lang:T 'New folder'}" Command="{Binding NewFolderCommand}" />
+                      <Separator />
+                      <MenuItem Header="{lang:T 'Rename'}" Command="{Binding RenameCommand}" InputGesture="F2" />
+                      <MenuItem Header="{lang:T 'Change permissions'}" Command="{Binding SetPermissionsCommand}" />
+                      <MenuItem Header="{lang:T 'Copy path'}" Command="{Binding CopyPathCommand}" />
+                      <MenuItem Header="{lang:T 'Delete'}" Command="{Binding DeleteCommand}" InputGesture="{x:Static c:Shortcuts.Delete}" />
+                    </ContextMenu>
+                  </TableView.ContextMenu>
+                  <TableView.Columns>
+                    <TableViewColumn Width="*" MinWidth="120" CellTemplate="{StaticResource NameCell}" Header="{x:Static p:PaneSort.Name}" HeaderTemplate="{StaticResource SortHeader}" />
+                    <TableViewColumn Width="86" HorizontalContentAlignment="Right" Binding="{Binding SizeText, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Size}" HeaderTemplate="{StaticResource SortHeader}" />
+                    <TableViewColumn Width="62" p:ResponsiveTable.From="640" Binding="{Binding Type, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Type}" HeaderTemplate="{StaticResource SortHeader}" />
+                    <TableViewColumn Width="128" p:ResponsiveTable.From="410" Binding="{Binding ModifiedText, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Modified}" HeaderTemplate="{StaticResource SortHeader}" />
+                    <TableViewColumn Width="102" p:ResponsiveTable.From="570" Binding="{Binding Permissions, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Permissions}" HeaderTemplate="{StaticResource SortHeader}" />
+                    <TableViewColumn Width="76" p:ResponsiveTable.From="600" Binding="{Binding Owner, DataType=p:PaneEntry}" Header="{x:Static p:PaneSort.Owner}" HeaderTemplate="{StaticResource SortHeader}" />
+                  </TableView.Columns>
+                </TableView>
+                <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" IsVisible="{Binding Remote.IsLoading}" />
+              </Panel>
+            </DockPanel>
+          </Panel>
+        </Border>
+      </Grid>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

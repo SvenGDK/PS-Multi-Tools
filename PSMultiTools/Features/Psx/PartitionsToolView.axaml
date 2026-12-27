@@ -1,0 +1,137 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Psx.PartitionsToolView" x:DataType="p:PartitionsTool" x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="ListBox.table"><Setter Property="Padding" Value="0" /><Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" /></Style>
+    <Style Selector="ListBox.table ListBoxItem"><Setter Property="Padding" Value="10,6" /><Setter Property="CornerRadius" Value="6" /></Style>
+    <Style Selector="Grid.head TextBlock"><Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /><Setter Property="FontSize" Value="12" /></Style>
+  </UserControl.Styles>
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12">
+      <p:DriveCardView />
+
+      <StackPanel Grid.Row="1" IsVisible="{Binding !Session.IsConnected}" Spacing="10" MaxWidth="430" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,40">
+        <c:Icon Data="{DynamicResource Icon.HardDrive}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+        <TextBlock Classes="dim" Text="{lang:T 'Connect the drive of the console to see its partitions, games and files.'}" TextWrapping="Wrap" TextAlignment="Center" />
+      </StackPanel>
+
+      <!-- Lists -->
+      <DockPanel Grid.Row="1" IsVisible="{Binding HasLists}">
+        <ListBox DockPanel.Dock="Top" Classes="tabs" ItemsSource="{Binding Sections}" SelectedIndex="{Binding Section}" Margin="0,0,0,10"><ListBox.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Text="{Binding}" /></DataTemplate></ListBox.ItemTemplate></ListBox>
+
+        <Panel>
+          <DockPanel IsVisible="{Binding IsPartitions}">
+            <WrapPanel DockPanel.Dock="Top" ItemSpacing="7" LineSpacing="7" Margin="0,0,0,10">
+              <Button Classes="primary small" Content="{lang:T 'New partition'}" Command="{Binding CreateCommand}" />
+              <Button Classes="small" Content="{lang:T 'Files'}" Command="{Binding OpenFilesCommand}" ToolTip.Tip="{lang:T 'Shows the files of the selected partition'}" />
+              <Button Classes="small" Content="{Binding VisibleLabel}" Command="{Binding ChangeVisibleCommand}" />
+              <Button Classes="small" Content="{lang:T 'Save header'}" Command="{Binding SaveHeaderCommand}" ToolTip.Tip="{lang:T 'Saves system.cnf, icon.sys, list.ico and the other files of the partition header'}" />
+              <Button Classes="small" Content="{lang:T 'Open as drive'}" Command="{Binding MountCommand}" ToolTip.Tip="{lang:T 'Shows the partition in the file manager of the computer'}" />
+              <Button Classes="small danger" Content="{lang:T 'Delete'}" Command="{Binding DeleteCommand}" />
+            </WrapPanel>
+            <Grid Classes="head" DockPanel.Dock="Top" ColumnDefinitions="7*,4*,92,72,56,76" ColumnSpacing="10" Margin="10,0,10,5"><TextBlock Text="{lang:T 'Name'}" /><TextBlock Grid.Column="1" Text="{lang:T 'Title'}" /><TextBlock Grid.Column="2" Text="{lang:T 'Type'}" /><TextBlock Grid.Column="3" Text="{lang:T 'Size'}" TextAlignment="End" /><TextBlock Grid.Column="4" Text="{lang:T 'Parts'}" TextAlignment="End" /><TextBlock Grid.Column="5" Text="{lang:T 'Position'}" TextAlignment="End" /></Grid>
+            <ListBox x:Name="PartitionList" Classes="table" ItemsSource="{Binding Partitions}" SelectedItem="{Binding Selected}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="p:PartitionRow">
+                  <Grid ColumnDefinitions="7*,4*,92,72,56,76" ColumnSpacing="10" ToolTip.Tip="{Binding Tip}" Background="Transparent">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"><Panel Width="15"><c:Icon Data="{DynamicResource Icon.Lock}" Size="13" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding IsSystem}" /><c:Icon Data="{DynamicResource Icon.Eye}" Size="14" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding IsVisible}" /></Panel><TextBlock Grid.Column="1" Classes="code" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" /></Grid>
+                    <TextBlock Grid.Column="1" Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Classes="dim" Text="{Binding Type}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="{Binding Size}" TextAlignment="End" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Classes="dim" Text="{Binding Parts}" TextAlignment="End" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="5" Classes="code dim" Text="{Binding Start}" TextAlignment="End" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+
+          <DockPanel IsVisible="{Binding IsGames}">
+            <WrapPanel DockPanel.Dock="Top" ItemSpacing="7" LineSpacing="7" Margin="0,0,0,10" IsVisible="{Binding !HasNoGames}">
+              <Button Classes="primary small" Content="{lang:T 'Edit game'}" Command="{Binding ChangeGameCommand}" ToolTip.Tip="{lang:T 'Title, compatibility modes and transfer mode'}" />
+              <Button Classes="small danger" Content="{lang:T 'Delete'}" Command="{Binding DeleteGameCommand}" />
+            </WrapPanel>
+            <TextBlock DockPanel.Dock="Top" Classes="dim" Text="{lang:T 'There are no PS2 games on the drive.'}" IsVisible="{Binding HasNoGames}" Margin="2,8" />
+            <Grid Classes="head" DockPanel.Dock="Top" ColumnDefinitions="3*,2*,44,74,84,84" ColumnSpacing="10" Margin="10,0,10,5" IsVisible="{Binding !HasNoGames}"><TextBlock Text="{lang:T 'Title'}" /><TextBlock Grid.Column="1" Text="{lang:T 'Start file'}" /><TextBlock Grid.Column="2" Text="{lang:T 'Disc'}" /><TextBlock Grid.Column="3" Text="{lang:T 'Size'}" TextAlignment="End" /><TextBlock Grid.Column="4" Text="{lang:T 'Modes'}" /><TextBlock Grid.Column="5" Text="{lang:T 'Transfer'}" /></Grid>
+            <ListBox x:Name="GameList" Classes="table" ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="p:GameRowView">
+                  <Grid ColumnDefinitions="3*,2*,44,74,84,84" ColumnSpacing="10" ToolTip.Tip="{Binding Name}" Background="Transparent">
+                    <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Classes="code" Text="{Binding Startup}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="2" Classes="dim" Text="{Binding Disc}" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="3" Text="{Binding Size}" TextAlignment="End" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="4" Classes="dim" Text="{Binding Modes}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="5" Classes="dim" Text="{Binding Dma}" VerticalAlignment="Center" />
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+
+          <ScrollViewer IsVisible="{Binding IsSupport}">
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12"><TextBlock Classes="dim" Text="{lang:T 'Installed games need these programs on the drive. They are not part of PS Multi Tools.'}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="1" Classes="small" Content="{lang:T 'Check again'}" Command="{Binding CheckSupportCommand}" /></Grid>
+              <ItemsControl ItemsSource="{Binding Support}">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="p:SupportRow">
+                    <Border Classes="card" Padding="14,10">
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="13">
+                        <Panel VerticalAlignment="Center"><c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="19" Foreground="{DynamicResource Ok}" IsVisible="{Binding Exists}" /><c:Icon Data="{DynamicResource Icon.CircleX}" Size="19" Foreground="{DynamicResource Warn}" IsVisible="{Binding IsMissing}" /><c:Icon Data="{DynamicResource Icon.Circle}" Size="19" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding IsLeftOut}" /></Panel>
+                        <StackPanel Grid.Column="1" Spacing="1"><StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Classes="label" Text="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding Location}" VerticalAlignment="Center" /></StackPanel><TextBlock Classes="muted" Text="{Binding Purpose}" TextWrapping="Wrap" /></StackPanel>
+                        <TextBlock Grid.Column="2" Classes="dim" Text="{Binding State}" VerticalAlignment="Center" />
+                        <Button Grid.Column="3" Classes="small" Content="{Binding Action}" Command="{Binding #Root.((p:PartitionsTool)DataContext).CopySupportCommand}" CommandParameter="{Binding}" VerticalAlignment="Center" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </ScrollViewer>
+        </Panel>
+      </DockPanel>
+
+      <!-- Files of a partition -->
+      <ContentControl Grid.Row="1" Content="{Binding Browser}" IsVisible="{Binding HasBrowser}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+        <ContentControl.DataTemplates>
+          <DataTemplate x:DataType="p:PartitionFiles">
+            <DockPanel>
+              <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="10" Margin="0,0,0,10">
+                <Button Classes="small" Command="{Binding #Root.((p:PartitionsTool)DataContext).CloseFilesCommand}"><StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="14" /><TextBlock Text="{lang:T 'Partitions'}" /></StackPanel></Button>
+                <Button Grid.Column="1" Classes="small" Command="{Binding UpCommand}" ToolTip.Tip="{lang:T 'Parent folder'}"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="14" /></Button>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center"><TextBlock Classes="code label" Text="{Binding Partition}" /><TextBlock Classes="code dim" Text="{Binding Folder}" /></StackPanel>
+              </Grid>
+              <WrapPanel DockPanel.Dock="Top" ItemSpacing="7" LineSpacing="7" Margin="0,0,0,10">
+                <Button Classes="primary small" Content="{lang:T 'Add files'}" Command="{Binding AddFilesCommand}" />
+                <Button Classes="small" Content="{lang:T 'Add folder'}" Command="{Binding AddFolderCommand}" />
+                <Button Classes="small" Content="{lang:T 'Copy to computer'}" Command="{Binding SaveCommand}" />
+                <Button Classes="small" Content="{lang:T 'New folder'}" Command="{Binding NewFolderCommand}" />
+                <Button Classes="small" Content="{lang:T 'Rename'}" Command="{Binding RenameCommand}" />
+                <Button Classes="small danger" Content="{lang:T 'Delete'}" Command="{Binding DeleteCommand}" />
+                <Button Classes="small" Command="{Binding ReloadCommand}" ToolTip.Tip="{lang:T 'Read the folder again'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="14" /></Button>
+              </WrapPanel>
+              <Border DockPanel.Dock="Top" Classes="banner warn" Margin="0,0,0,10" IsVisible="{Binding IsSystem}"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="17" /><TextBlock Grid.Column="1" Text="{lang:T 'This partition belongs to the system of the console. Save a copy of its files before you change anything.'}" TextWrapping="Wrap" /></Grid></Border>
+              <Border DockPanel.Dock="Top" Classes="banner bad" Margin="0,0,0,10" IsVisible="{Binding Problem, Converter={x:Static ObjectConverters.IsNotNull}}"><SelectableTextBlock Text="{Binding Problem}" TextWrapping="Wrap" /></Border>
+              <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" IsVisible="{Binding IsLoading}" Margin="0,0,0,8" />
+              <Panel>
+                <TextBlock Classes="dim" Text="{lang:T 'This folder is empty. Drop files here to copy them.'}" IsVisible="{Binding IsEmpty}" Margin="4,10" />
+                <p:FileListBox Classes="table" ItemsSource="{Binding Entries}" SelectionMode="Multiple" DragDrop.AllowDrop="True" Background="Transparent">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="p:PfsRow">
+                      <Grid ColumnDefinitions="Auto,*,90,130" ColumnSpacing="11" Background="Transparent">
+                        <Panel Width="17"><c:Icon Data="{DynamicResource Icon.Folder}" Size="16" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding IsFolder}" /><c:Icon Data="{DynamicResource Icon.File}" Size="16" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !IsFolder}" /></Panel>
+                        <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding Size}" TextAlignment="End" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Classes="dim" Text="{Binding Modified}" TextAlignment="End" VerticalAlignment="Center" />
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </p:FileListBox>
+              </Panel>
+            </DockPanel>
+          </DataTemplate>
+        </ContentControl.DataTemplates>
+      </ContentControl>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

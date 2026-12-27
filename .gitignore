@@ -2,6 +2,15 @@
 *.user
 *.log
 .vs
+.idea
 bin
 obj
-packages
+/packages/
+/artifacts/
+
+# Address of the download server for files without an official page. It is part of the builds, not of the source code.
+PSMultiTools.Core/Data/mirror.txt
+
+# The automatic tests are only on the computer of the developer. The second file gives them access to internal classes.
+/PSMultiTools.Tests/
+/Directory.Build.targets

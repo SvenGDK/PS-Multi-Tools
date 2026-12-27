@@ -1,0 +1,106 @@
+---
+import Page from '../../layouts/Page.astro';
+import ConsoleRow from '../../components/ConsoleRow.astro';
+import Screenshot from '../../components/Screenshot.astro';
+import ToolList from '../../components/ToolList.astro';
+import { addressOf, fill, inAllLanguages, languages, repository, textsOf, tools } from '../../lib/site';
+import { newestRelease, releasesPage, systemNames, systems } from '../../lib/release';
+
+export const getStaticPaths = inAllLanguages;
+
+const { code } = Astro.props;
+const t = textsOf(code), s = t.start, release = await newestRelease();
+const download = addressOf(code, 'download');
+/** Things that people look for most, one from every corner of the program. */
+const popular = ['ps5-pkg-builder', 'ps3-iso', 'fpkg-classics', 'payload-sender', 'pkg-info', 'psx-install', 'ps3-webman', 'ps2-memorycard', 'disc-burner'];
+const kinds = ['PKG', 'ISO', 'BIN/CUE', 'CSO', 'PBP', 'PARAM.SFO', 'param.json', 'RCO', 'PUP', 'ELF', 'BPS'];
+const program = {
+  '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PS Multi Tools', description: s.description, url: new URL(addressOf(code), Astro.site).href,
+  applicationCategory: 'UtilitiesApplication', operatingSystem: 'Windows 10, Windows 11, Linux, macOS 14, FreeBSD 14', softwareVersion: release.version, ...(release.date ? { datePublished: release.date.toISOString().slice(0, 10) } : {}),
+  downloadUrl: new URL(download, Astro.site).href, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, inLanguage: languages.map((l) => l.code), offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  author: { '@type': 'Person', name: 'SvenGDK', url: 'https://github.com/SvenGDK' }, sameAs: [repository], image: new URL('/preview.png', Astro.site).href,
+};
+const site = { '@context': 'https://schema.org', '@type': 'WebSite', name: 'PS Multi Tools', url: Astro.site!.href, inLanguage: code };
+const questions = { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: code, mainEntity: t.questions.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) };
+---
+
+<Page code={code} page="" title={s.title} description={s.description} data={[program, site, questions]}>
+  <section class="hero wide">
+    <div>
+      <h1>{s.heading}</h1>
+      <p class="lead">{s.text}</p>
+    </div>
+    <div class="block">
+      <dl>
+        <div><dt>{s.version}</dt><dd>{release.version}</dd></div>
+        <div><dt>{s.license}</dt><dd dir="ltr">AGPL-3.0</dd></div>
+        <div><dt>{t.tools}</dt><dd>{tools.length}</dd></div>
+        <div><dt>{s.languages}</dt><dd>{languages.length}</dd></div>
+        <div class="full"><dt>{s.systems}</dt><dd dir="ltr">{systems.map((x) => systemNames[x]).join(', ')}</dd></div>
+      </dl>
+      <a class="button" href={download} data-system-link data-labels={JSON.stringify(Object.fromEntries(systems.map((x) => [x, fill(s.downloadFor, { system: systemNames[x] })])))}><span>{t.download}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6" /></svg></a>
+      <a class="other" href={download}>{s.otherSystems}</a>
+    </div>
+  </section>
+
+  <section class="wide plan" aria-label={s.consoles}><ConsoleRow code={code} /></section>
+
+  <section class="wide detail">
+    <div class="intro"><h2>{s.window}</h2><p class="lead">{s.windowText}</p></div>
+    <Screenshot code={code} name="library" alt={s.picture} marks={['a', 'b', 'c']} />
+    <ol class="letters">
+      <li><h3>{s.library}</h3><p>{s.libraryText}</p></li>
+      <li><h3>{s.filter}</h3><p>{s.filterText}</p></li>
+      <li><h3>{s.actions}</h3><p>{s.actionsText}</p></li>
+    </ol>
+  </section>
+
+  <section class="wide">
+    <div class="ask">
+      <h2>{t.tasks.heading}</h2>
+      <form class="find" action={addressOf(code, 'tools')} role="search">
+        <label for="find">{t.tasks.search}</label>
+        <input id="find" type="search" name="q" placeholder={t.tasks.example} autocomplete="off" enterkeyhint="search" />
+        <button class="button" type="submit">{t.tasks.button}</button>
+      </form>
+    </div>
+    <ToolList code={code} ids={popular} withConsoles />
+    <p><a class="more" href={addressOf(code, 'tools')}>{t.tasks.all}</a></p>
+  </section>
+
+  <section class="wide facts">
+    <div>
+      <h2>{s.drop}</h2>
+      <p>{s.dropText}</p>
+      <ul class="kinds">{kinds.map((k) => <li dir="ltr">{k}</li>)}</ul>
+    </div>
+    <div><h2>{s.connection}</h2><p>{s.connectionText}</p></div>
+    <div><h2>{s.downloads}</h2><p>{s.downloadsText}</p></div>
+    <div><h2>{s.ready}</h2><p>{s.readyText}</p></div>
+  </section>
+
+  <section class="wide">
+    <h2>{s.systemsHeading}</h2>
+    <ul class="systems">
+      {systems.map((x) => <li><a href={`${download}#${x}`}><strong dir="ltr">{systemNames[x]}</strong><span>{t.requirements[x]}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="wide halves">
+    <div>
+      <h2>{s.questions}</h2>
+      {t.questions.map(([question, answer]) => <details name="questions"><summary>{question}</summary><p>{answer}</p></details>)}
+    </div>
+    <div class="free">
+      <h2>{s.free}</h2>
+      <p>{s.freeText}</p>
+      <ul>
+        <li><a href={repository}>{s.source}</a></li>
+        <li><a href={`${repository}#credits`}>{s.credits}</a></li>
+        <li><a href={`${repository}/issues`}>{s.report}</a></li>
+        <li><a href={releasesPage}>{t.footer.releases}</a></li>
+      </ul>
+    </div>
+  </section>
+  <script src="../../scripts/system.ts"></script>
+</Page>

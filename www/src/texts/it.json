@@ -1,0 +1,202 @@
+{
+ "skip": "Vai al contenuto",
+ "home": "Home page",
+ "menu": "Menu",
+ "language": "Lingua",
+ "tools": "Strumenti",
+ "download": "Scarica",
+ "docs": "Documentazione",
+ "offer": "Questa pagina è disponibile anche in italiano.",
+ "offerLink": "Leggi in italiano",
+ "close": "Chiudi",
+ "start": {
+  "title": "PS Multi Tools: strumenti per PS1, PS2, PS3, PS4, PS5, PSP e Vita",
+  "description": "Programma gratuito per PS1, PS2, PSX, PS3, PS4, PS5, PSP e PS Vita: gestisci i backup, crea e converti file e connettiti alla console. Windows, Linux, macOS, FreeBSD.",
+  "heading": "Un solo programma per otto console",
+  "text": "Gestisci i tuoi backup, crea e converti file e connettiti alla tua console tramite la rete. Gratuito e open source.",
+  "version": "Versione",
+  "license": "Licenza",
+  "languages": "Lingue",
+  "systems": "Sistemi",
+  "downloadFor": "Scarica per {system}",
+  "otherSystems": "Altri sistemi",
+  "consoles": "Console",
+  "window": "Tutto in una sola finestra",
+  "windowText": "Ogni console ha la sua pagina con i tuoi giochi, gli strumenti e i download.",
+  "picture": "La raccolta PS5 di PS Multi Tools con le copertine dei giochi",
+  "library": "Una raccolta con le copertine",
+  "libraryText": "Scegli le cartelle con i tuoi backup. Giochi, aggiornamenti e contenuti aggiuntivi compaiono con la loro copertina. Con un clic vedi versione, dimensione e tutti gli altri dettagli.",
+  "filter": "Ricerca e filtri",
+  "filterText": "Mostra solo giochi, aggiornamenti o contenuti aggiuntivi, oppure scrivi un titolo o un ID.",
+  "actions": "Tutto per il gioco selezionato",
+  "actionsText": "Leggi e modifica i suoi dati, rinominalo, copialo o avvialo sulla console.",
+  "drop": "Trascina un file e scopri che cosa puoi farne",
+  "dropText": "Il programma riconosce i file dal contenuto e propone gli strumenti adatti. Non serve conoscerne i nomi.",
+  "connection": "Connesso alla tua console",
+  "connectionText": "Invia payload, copia file, leggi il log del kernel, avvia homebrew e monta giochi tramite la tua rete domestica. Le funzioni dipendono dalla console.",
+  "downloads": "Tutti i download in un unico posto",
+  "downloadsText": "Homebrew, payload e software di sistema nella versione più recente, quando possibile direttamente dagli autori e da Sony. I download interrotti riprendono da dove si erano fermati.",
+  "ready": "Pronto dopo l'estrazione",
+  "readyText": "Su Windows e macOS basta estrarre l'archivio e avviare il programma. Il runtime .NET è incluso.",
+  "systemsHeading": "Funziona sul tuo sistema",
+  "free": "Gratuito e open source",
+  "freeText": "Niente pubblicità, niente account, niente tracciamento. Il codice sorgente di PS Multi Tools è su GitHub con licenza AGPL-3.0.",
+  "source": "Codice sorgente",
+  "credits": "Crediti e ringraziamenti",
+  "report": "Segnala un problema",
+  "questions": "Domande frequenti"
+ },
+ "requirements": {
+  "windows": "Windows 10 o 11 a 64 bit",
+  "linux": "PC a 64 bit, distribuzione del 2019 o più recente",
+  "macos": "macOS 14 o successivo, Apple Silicon o Intel",
+  "freebsd": "FreeBSD 14 o successivo con il livello di compatibilità Linux"
+ },
+ "questions": [
+  [
+   "PS Multi Tools è gratuito?",
+   "Sì. È gratuito e open source, senza pubblicità e senza account."
+  ],
+  [
+   "Serve una console modificata?",
+   "Non per i file sul tuo computer: immagini disco, pacchetti, salvataggi e PARAM.SFO. Per le funzioni che comunicano con la console serve invece un homebrew, per esempio webMAN MOD sulla PS3, GoldHEN sulla PS4 o un ELF loader sulla PS5."
+  ],
+  [
+   "Il programma contiene giochi?",
+   "No. Funziona con i tuoi backup."
+  ],
+  [
+   "Perché il mio sistema mostra un avviso quando avvio il programma?",
+   "Il programma non ha un certificato a pagamento, quindi Windows e macOS non ne conoscono l'autore. Con il checksum SHA-256 nella pagina di download puoi verificare che il tuo file sia l'originale."
+  ],
+  [
+   "Come ricevo le nuove versioni?",
+   "Il programma cerca le nuove versioni e le installa con il tuo consenso. Funziona anche per passare dalla versione 16 alla 17, e le tue impostazioni vengono mantenute."
+  ],
+  [
+   "In quali lingue è disponibile il programma?",
+   "In 18 lingue. Si avvia nella lingua del tuo sistema e puoi sceglierne un'altra nelle impostazioni."
+  ]
+ ],
+ "tasks": {
+  "heading": "Che cosa vuoi fare?",
+  "search": "Cerca tra tutti gli strumenti",
+  "example": "Per esempio ISO o payload",
+  "button": "Cerca",
+  "all": "Mostra tutti gli strumenti"
+ },
+ "toolsPage": {
+  "title": "Tutti gli strumenti di PS Multi Tools, da PS1 a PS5, PSP e PS Vita",
+  "description": "Tutti gli strumenti di PS Multi Tools spiegati in breve: pacchetti, immagini disco, memory card, payload, param.json, PARAM.SFO e altro. Cerca e filtra per console.",
+  "heading": "Tutti gli strumenti",
+  "text": "Scrivi una parola o scegli una console.",
+  "allConsoles": "Tutte le console",
+  "found": "Risultati: {count}",
+  "none": "Nessun risultato. Prova con un'altra parola o un'altra console."
+ },
+ "consolePage": {
+  "released": "Anno di uscita",
+  "size": "Dimensioni",
+  "downloads": "Download disponibili",
+  "computer": "Sul tuo computer",
+  "connected": "Con la console",
+  "docs": "Documentazione per questa console (in inglese)",
+  "others": "Altre console"
+ },
+ "consoles": {
+  "ps1": [
+   "Strumenti PS1: immagini disco, POPS e backup",
+   "Converti file BIN e CUE, prepara giochi per POPS sulla PS2, salva le tue memory card e gioca ai tuoi backup con un emulatore."
+  ],
+  "ps2": [
+   "Strumenti PS2: ISO, memory card, ESR e homebrew",
+   "Prepara immagini di DVD per ESR, leggi e scrivi memory card, converti trucchi e crea pacchetti con programmi per la PS2."
+  ],
+  "psx": [
+   "Strumenti PSX: installa giochi sul disco rigido",
+   "Collega il disco rigido della PSX direttamente o tramite la rete, installa giochi PS1, giochi PS2 e homebrew e modifica testi e immagini del menu."
+  ],
+  "psp": [
+   "Strumenti PSP: file ISO, CSO e PBP",
+   "Comprimi immagini disco, converti PBP in ISO e viceversa, estrai pacchetti e gioca ai tuoi backup con un emulatore."
+  ],
+  "ps3": [
+   "Strumenti PS3: ISO, PKG e webMAN MOD",
+   "Crea, dividi e decripta immagini disco, estrai pacchetti e firmware e controlla la console con webMAN MOD. La PS3 può avviare i giochi che si trovano sul tuo computer."
+  ],
+  "ps-vita": [
+   "Strumenti PS Vita: pacchetti, PARAM.SFO e file RCO",
+   "Estrai pacchetti, decripta cartelle di gioco con la tua chiave di licenza e leggi PARAM.SFO e file di risorse."
+  ],
+  "ps4": [
+   "Strumenti PS4: pacchetti, payload e PS Classics",
+   "Leggi ed estrai pacchetti, trasforma giochi PS1, PS2 e PSP in pacchetti per la PS4, estrai firmware e invia payload."
+  ],
+  "ps5": [
+   "Strumenti PS5: pacchetti, payload, param.json e homebrew",
+   "Crea, controlla ed estrai pacchetti, modifica param.json, invia payload, leggi il log del kernel e gestisci gli homebrew sulla console."
+  ]
+ },
+ "downloadPage": {
+  "title": "Scarica PS Multi Tools per Windows, Linux, macOS e FreeBSD",
+  "description": "Scarica la versione più recente di PS Multi Tools per Windows, Linux, macOS e FreeBSD, con le istruzioni per il primo avvio e i checksum SHA-256.",
+  "heading": "Download",
+  "text": "PS Multi Tools è gratuito. Scegli il tuo sistema.",
+  "github": "Apri la pagina di download su GitHub",
+  "windows": [
+   "Estrai l'archivio in una cartella in cui puoi scrivere, per esempio C:\\PS Multi Tools. Non usare C:\\Program Files.",
+   "Avvia PSMultiTools.exe.",
+   "Se Windows mostra una finestra blu, fai clic su “Ulteriori informazioni” e poi su “Esegui comunque”."
+  ],
+  "linux": [
+   "Estrai l'archivio, per esempio nella tua cartella home.",
+   "Apri un terminale nella cartella estratta. Esegui una volta lo script della tua distribuzione: installerà i pacchetti necessari e aggiungerà il programma al menu delle applicazioni.",
+   "Avvia PS Multi Tools dal menu delle applicazioni."
+  ],
+  "macos": [
+   "Estrai l'archivio e sposta PSMultiTools.app nella cartella Applicazioni.",
+   "Avvia il programma. macOS segnala che non è stato possibile verificarlo. Fai clic su “Fine”.",
+   "Apri Impostazioni di Sistema, fai clic su “Privacy e sicurezza”, scorri verso il basso e fai clic su “Apri comunque”. È necessario solo una volta.",
+   "Consenti al programma di trovare i dispositivi sulla rete locale. Altrimenti non può raggiungere le console."
+  ],
+  "freebsd": [
+   "Estrai l'archivio per Linux. Il programma funziona tramite il livello di compatibilità Linux.",
+   "Apri un terminale nella cartella estratta. Esegui lo script come root: attiverà il livello di compatibilità e installerà i pacchetti necessari.",
+   "Avvia PS Multi Tools dal menu delle applicazioni."
+  ],
+  "emulatorsText": "Questi archivi sono facoltativi. Contengono emulatori che avviano i tuoi backup su questo computer. Estrai l'archivio nella cartella di PS Multi Tools. Su un Mac, sposta gli emulatori nella cartella Applicazioni.",
+  "check": "Controlla il tuo file",
+  "checkText": "Questi comandi mostrano il checksum SHA-256 del tuo file. Deve essere uguale a quello dell'elenco.",
+  "file": "File",
+  "older": "Versioni precedenti",
+  "more": "Tutti i dettagli sull'installazione (in inglese)"
+ },
+ "privacy": {
+  "title": "Informativa sulla privacy di PS Multi Tools",
+  "description": "Come questo sito e il programma PS Multi Tools trattano i tuoi dati: niente cookie, niente statistiche, niente account.",
+  "heading": "Privacy",
+  "site": "Questo sito",
+  "siteText": [
+   "Il sito non usa cookie, non raccoglie statistiche e non carica nulla da altri server. Il tuo browser ricorda solo la lingua che hai scelto e se hai chiuso il relativo avviso.",
+   "Il sito è ospitato su GitHub Pages. GitHub vede l'indirizzo IP di ogni visitatore e lo conserva per motivi di sicurezza."
+  ],
+  "siteLink": "Informativa sulla privacy di GitHub",
+  "program": "Il programma",
+  "programText": [
+   "PS Multi Tools non ha account, pubblicità o statistiche. Impostazioni, raccolte e log restano sul tuo computer.",
+   "Il programma si connette a internet per gli aggiornamenti, le copertine, i dati dei giochi e i download, per le pagine che apri al suo interno e quando uno strumento usa un servizio online. Nelle impostazioni puoi disattivare la ricerca degli aggiornamenti e le copertine."
+  ]
+ },
+ "missing": {
+  "heading": "Questa pagina non esiste",
+  "text": "L'indirizzo potrebbe essere vecchio o contenere un errore di battitura.",
+  "link": "Vai alla home page"
+ },
+ "footer": {
+  "program": "Programma",
+  "project": "Progetto",
+  "changes": "Novità della versione 17",
+  "releases": "Tutte le versioni",
+  "independent": "PS Multi Tools è un progetto indipendente e non ha alcun legame con Sony Interactive Entertainment. PlayStation, PS1, PS2, PS3, PS4, PS5, PSP e PS Vita sono marchi di Sony Interactive Entertainment."
+ }
+}

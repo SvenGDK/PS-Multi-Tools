@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:ps3="using:PSMultiTools.Features.Ps3"
+             x:Class="PSMultiTools.Features.Ps3.DiscKeyFieldView" x:DataType="ps3:DiscKeyField">
+  <StackPanel Spacing="6">
+    <TextBlock Classes="label" Text="{Binding Label}" />
+    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+      <TextBox Classes="code" Text="{Binding Text}" PlaceholderText="{lang:T 'Key or path of a key file'}" />
+      <Button Grid.Column="1" Command="{Binding FindCommand}" ToolTip.Tip="{lang:T 'Looks for a key file next to the ISO file, in a REDKEY folder near it, and in the table Tools/dkeydb.html'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.KeyRound}" Size="16" /><TextBlock Text="{lang:T 'Find key'}" /></StackPanel></Button>
+      <Button Grid.Column="2" Content="{lang:T 'Choose file'}" Command="{Binding BrowseCommand}" />
+    </Grid>
+    <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+    <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+  </StackPanel>
+</UserControl>

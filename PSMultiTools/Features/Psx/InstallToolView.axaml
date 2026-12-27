@@ -1,0 +1,58 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.InstallToolView" x:DataType="p:InstallTool">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <p:DriveCardView />
+
+      <Border Classes="card" IsVisible="{Binding HasNoProjects}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13"><c:Icon Data="{DynamicResource Icon.PackagePlus}" Size="22" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Center" /><TextBlock Grid.Column="1" Text="{lang:T 'There is no prepared project yet. Create one on the page PSX DVR and prepare it.'}" TextWrapping="Wrap" VerticalAlignment="Center" /></Grid>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding !HasNoProjects}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18">
+          <ContentControl Content="{Binding Selected}" Width="96" VerticalAlignment="Top" HorizontalContentAlignment="Stretch">
+            <ContentControl.DataTemplates>
+              <DataTemplate x:DataType="p:ProjectEntry">
+                <Border Height="132" CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Plate}"><Panel><TextBlock Text="{Binding Initials}" FontSize="20" FontWeight="SemiBold" Opacity="0.35" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" /><Image Source="{Binding Cover}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel></Border>
+              </DataTemplate>
+            </ContentControl.DataTemplates>
+          </ContentControl>
+          <StackPanel Grid.Column="1" Spacing="13">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="{lang:T 'Project'}" />
+              <ComboBox ItemsSource="{Binding Projects}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch" IsEnabled="{Binding IsIdle}">
+                <ComboBox.ItemTemplate><DataTemplate x:DataType="p:ProjectEntry"><StackPanel Orientation="Horizontal" Spacing="9"><TextBlock Text="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding Subtitle}" VerticalAlignment="Center" /></StackPanel></DataTemplate></ComboBox.ItemTemplate>
+              </ComboBox>
+            </StackPanel>
+            <StackPanel Spacing="6" IsVisible="{Binding CanRename}">
+              <TextBlock Classes="label" Text="{lang:T 'Partition name'}" />
+              <TextBox Classes="code" Text="{Binding Partition}" MaxLength="31" IsEnabled="{Binding IsIdle}" />
+              <TextBlock Classes="muted" Text="{lang:T 'Names that start with PP. appear in the menu of the PSX.'}" TextWrapping="Wrap" />
+            </StackPanel>
+            <TextBlock Classes="muted" Text="{lang:T 'The names of the partitions follow from the ID and the title, because the launcher finds the game by them.'}" TextWrapping="Wrap" IsVisible="{Binding HasFixedName}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Classes="banner bad" IsVisible="{Binding HasProblem}"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.CircleExclamationPoint}" Size="18" VerticalAlignment="Top" /><SelectableTextBlock Grid.Column="1" Text="{Binding Problem}" TextWrapping="Wrap" /></Grid></Border>
+
+      <Border Classes="card" IsVisible="{Binding !!Rows.Count}">
+        <StackPanel Spacing="11">
+          <Grid ColumnDefinitions="*,Auto"><Panel><TextBlock Classes="h2" Text="{lang:T 'New partitions'}" IsVisible="{Binding !IsInstalled}" /><TextBlock Classes="h2" Text="{lang:T 'Installed on the drive'}" IsVisible="{Binding CanUpdate}" /><TextBlock Classes="h2" Text="{lang:T 'Incomplete on the drive'}" IsVisible="{Binding IsIncomplete}" /></Panel><TextBlock Grid.Column="1" Classes="dim" Text="{Binding Space}" VerticalAlignment="Center" /></Grid>
+          <ItemsControl ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:PlanRow"><Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" Margin="0,4"><StackPanel Spacing="1"><SelectableTextBlock Classes="code" Text="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding Purpose}" /></StackPanel><TextBlock Grid.Column="1" Text="{Binding Size}" VerticalAlignment="Center" /></Grid></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="dim" Text="{lang:T 'Only a part of this project is on the drive, for example after an interrupted installation. Remove it, then install the project again.'}" TextWrapping="Wrap" IsVisible="{Binding IsIncomplete}" />
+          <CheckBox IsChecked="{Binding WithDiscs}" IsVisible="{Binding HasDiscs}" Content="{lang:T 'Copy the discs again, too'}" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasSelection}">
+        <Button Classes="primary" MinWidth="110" Content="{lang:T 'Install'}" Command="{Binding InstallCommand}" IsVisible="{Binding !IsInstalled}" />
+        <Button Classes="primary" MinWidth="110" Content="{lang:T 'Update', Explanation='button'}" Command="{Binding UpdateCommand}" IsVisible="{Binding CanUpdate}" />
+        <Button Classes="danger" MinWidth="110" Content="{lang:T 'Remove from drive'}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsInstalled}" />
+        <TextBlock Classes="dim" Text="{lang:T 'Connect the drive of the console to install the project.'}" IsVisible="{Binding !Session.IsConnected}" VerticalAlignment="Center" Margin="6,0,0,0" />
+      </StackPanel>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

@@ -1,6 +1,16 @@
 <Solution>
+  <Folder Name="/Build/">
+    <Project Path="Build/MacSignature/MacSignature.csproj" />
+    <Project Path="Build/Translations/Translations.csproj" />
+    <Project Path="Build/Website/Website.csproj" />
+  </Folder>
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
   </Folder>
   <Project Path="PSMultiTools/PSMultiTools.csproj" />
+  <Project Path="PSMultiTools.Core/PSMultiTools.Core.csproj" />
+  <Project Path="PSMultiTools.Updater/PSMultiTools.Updater.csproj" />
 </Solution>

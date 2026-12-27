@@ -1,0 +1,63 @@
+# Builds the website from the folders www and Docs and publishes it with GitHub Pages at https://psmulti.tools.
+name: Website
+
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'Docs/**', '.github/workflows/website.yml']
+  # The download page shows the files of the newest release.
+  release:
+    types: [published, edited, deleted]
+  workflow_dispatch:
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  # GitHub Pages only takes pages from the branch main, but a release runs on its tag. So it starts this file again for main.
+  release:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run website.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  website:
+    if: github.event_name != 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: www
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: |
+            www
+            Docs
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: www/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: www/dist
+      - id: deployment
+        uses: actions/deploy-pages@v5

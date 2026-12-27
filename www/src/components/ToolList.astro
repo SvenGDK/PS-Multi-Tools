@@ -1,0 +1,32 @@
+---
+import { addressOf, consoles, listSignOf, programTextsOf, tools } from '../lib/site';
+
+interface Props {
+  code: string;
+  ids: string[];
+  /** Level of the headings. */
+  level?: 2 | 3;
+  /** Shows for which consoles a tool is. */
+  withConsoles?: boolean;
+  /** The list on the page with all tools gives every tool its own address. */
+  isMain?: boolean;
+}
+
+const { code, ids, level = 3, withConsoles = false, isMain = false } = Astro.props;
+const names = programTextsOf(code), english = programTextsOf('en');
+const Heading = `h${level}` as const;
+---
+
+<ul class="tools">
+  {ids.map((id) => {
+    const tool = tools.find((x) => x.id === id)!;
+    const [title, text] = names.tools[id]!;
+    return (
+      <li id={isMain ? id : undefined} data-consoles={tool.consoles.join(' ')} data-words={isMain ? [...new Set([title, english.tools[id]![0], tool.keywords, ...tool.consoles])].join(' ') : undefined}>
+        <Heading>{isMain ? title : <a href={`${addressOf(code, 'tools')}#${id}`}>{title}</a>}</Heading>
+        <p>{text}</p>
+        {withConsoles && <p class="small">{consoles.filter((c) => tool.consoles.includes(c.id)).map((c) => c.name).join(listSignOf(code))}</p>}
+      </li>
+    );
+  })}
+</ul>

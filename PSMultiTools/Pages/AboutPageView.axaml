@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages" xmlns:a="using:PSMultiTools.Core.App"
+             x:Class="PSMultiTools.Pages.AboutPageView" x:DataType="p:AboutPageViewModel" x:Name="Root">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="32,26,32,32" Spacing="16" MaxWidth="920">
+      <Border Classes="card" Padding="26,24">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="26">
+          <Path FlowDirection="LeftToRight" Data="{DynamicResource Logo}" Fill="{DynamicResource Logo.Brush}" Stretch="Uniform" Width="104" Height="64" />
+          <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+            <TextBlock Classes="h1" Text="PS Multi Tools" />
+            <TextBlock Classes="dim" Text="{lang:T 'Backup manager and toolbox for PlayStation consoles'}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding Version}" />
+            <TextBlock Classes="muted" Text="{Binding Runtime}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{lang:T 'Copyright SvenGDK 2011-2026. Free software under the AGPL-3.0 license.'}" TextWrapping="Wrap" />
+          </StackPanel>
+        </Grid>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{lang:T 'Updates'}" />
+          <TextBlock Classes="dim" Text="{Binding UpdateText}" TextWrapping="Wrap" IsVisible="{Binding UpdateText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Classes="primary" Content="{lang:T 'Install and restart'}" Command="{Binding InstallCommand}" IsVisible="{Binding HasUpdate}" />
+            <Button Content="{lang:T 'Check for updates'}" Command="{Binding CheckNowCommand}" IsEnabled="{Binding !IsChecking}" />
+            <Button Content="{lang:T 'All versions'}" Command="{Binding OpenCommand}" CommandParameter="{x:Static a:AppInfo.ReleasesUrl}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{lang:T 'Help'}" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'When you report a problem, describe the steps that lead to it and attach the newest log file.'}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{lang:T 'Project page'}" Command="{Binding OpenCommand}" CommandParameter="{x:Static a:AppInfo.RepositoryUrl}" />
+            <Button Content="{lang:T 'Report a problem'}" Command="{Binding OpenCommand}" CommandParameter="{x:Static a:AppInfo.IssuesUrl}" />
+            <Button Content="{lang:T 'Log files'}" Command="{Binding OpenLogsCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+      <Border Classes="card" IsVisible="{Binding HasPrograms}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="{lang:T 'Programs by other developers'}" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'They are in the Tools folder. PS Multi Tools starts them for these functions.'}" />
+          <ItemsControl ItemsSource="{Binding Programs}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:BundledProgram">
+                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,8">
+                  <Grid ColumnDefinitions="2*,2*,3*" ColumnSpacing="12">
+                    <Button Classes="link" HorizontalAlignment="Left" Content="{Binding Name}" Command="{Binding #Root.((p:AboutPageViewModel)DataContext).OpenCommand}" CommandParameter="{Binding Url}" IsVisible="{Binding HasPage}" />
+                    <TextBlock Text="{Binding Name}" IsVisible="{Binding !HasPage}" />
+                    <TextBlock Grid.Column="1" Classes="dim" Text="{Binding By}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Column="2" Classes="muted" Text="{Binding UsedFor}" TextWrapping="Wrap" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="{lang:T 'Libraries by other developers'}" />
+          <ItemsControl ItemsSource="{Binding Credits}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:Credit">
+                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,8">
+                  <Grid ColumnDefinitions="2*,2*,*">
+                    <Button Classes="link" HorizontalAlignment="Left" Content="{Binding Name}" Command="{Binding #Root.((p:AboutPageViewModel)DataContext).OpenCommand}" CommandParameter="{Binding Url}" />
+                    <TextBlock Grid.Column="1" Classes="dim" Text="{Binding By}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Column="2" Classes="muted" Text="{Binding License}" HorizontalAlignment="Right" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

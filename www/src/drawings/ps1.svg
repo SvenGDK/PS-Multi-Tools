@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 276 66">
+  <path class="a" pathLength="1" d="M76 10Q80 1 94 1H176Q190 1 194 10Z"/>
+  <path class="a" pathLength="1" d="M20 10Q22 4 30 4H44Q52 4 54 10ZM216 10Q218 4 226 4H240Q248 4 250 10Z"/>
+  <path class="b" pathLength="1" d="M8 9H262Q267 9 267.6 14L270 50Q270 58 262 58H8Q0 58 0 50L2.4 14Q3 9 8 9Z"/>
+  <path class="t n" pathLength="1" d="M1.6 25H268.4"/>
+  <path class="t c" pathLength="1" d="M64 30H112V36H64ZM158 30H206V36H158Z"/>
+  <rect class="t c" pathLength="1" x="58" y="41" width="60" height="12" rx="4"/><rect class="t c" pathLength="1" x="152" y="41" width="60" height="12" rx="4"/>
+  <path class="t n" pathLength="1" d="M78 41V53M98 41V53M172 41V53M192 41V53"/>
+  <circle class="d o" cx="24" cy="17" r="2.2"/>
+</svg>

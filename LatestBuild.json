@@ -1,0 +1,26 @@
+{
+  "version": "17.0.0",
+  "notes": "",
+  "packages": {
+    "win-x64": {
+      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/Update.zip",
+      "sha256": "e563eff4bf5ad36b7da49c1d8752ee66225283f8977e5c2ee68494c080078534",
+      "size": 101584656
+    },
+    "linux-x64": {
+      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/LinuxUpdate.zip",
+      "sha256": "8dfd5d241feb6eab4afad858a8a9869ef8c061af3f8bdd18d1f1e237d6a50f05",
+      "size": 77460083
+    },
+    "osx-x64": {
+      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/macOSUpdate.zip",
+      "sha256": "0ff4862e214ff2e33adee88ddd390c761b115dac4e56bb40d29a9cd99e526810",
+      "size": 94025786
+    },
+    "osx-arm64": {
+      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/macOSArm64Update.zip",
+      "sha256": "eb086e852c599f2d4047bf263cfedbdcc2498a1a07cf0b84814d50dec2dd9387",
+      "size": 87079438
+    }
+  }
+}

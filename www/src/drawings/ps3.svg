@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 331 104">
+  <path class="c" pathLength="1" d="M4 70H321V95Q321 98 318 98H7Q4 98 4 95Z"/>
+  <path class="b" pathLength="1" d="M140 79H321V95Q321 98 318 98H128Z"/>
+  <path class="t c" pathLength="1" d="M158 46H322V79H140Z"/>
+  <rect class="t b" pathLength="1" x="172" y="53" width="142" height="9" rx="1.5"/>
+  <path class="t c" pathLength="1" d="M178 57.5H308"/>
+  <path class="a" pathLength="1" d="M0 72V12Q0 0 12 0H313Q325 0 325 12V49H164L146 72Z"/>
+  <path class="b o" d="M1.2 34H323.8V48H163.5L145.5 71H1.2Z"/>
+  <path class="t n" pathLength="1" d="M1 12H324M1 34H324"/>
+  <path class="n" pathLength="1" d="M0 72V12Q0 0 12 0H313Q325 0 325 12V49H164L146 72Z"/>
+  <path class="t b" pathLength="1" d="M16 82H30V88H16ZM36 82H50V88H36ZM56 82H70V88H56ZM76 82H90V88H76Z"/>
+  <path class="t n" pathLength="1" d="M4 77H138"/>
+  <g class="d o"><circle pathLength="1" cx="300" cy="70.5" r="2.3"/><circle pathLength="1" cx="311" cy="70.5" r="2.3"/></g>
+</svg>

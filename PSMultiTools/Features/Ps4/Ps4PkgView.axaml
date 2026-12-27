@@ -1,0 +1,30 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps4" xmlns:f="using:PSMultiTools.Tools.Fields"
+             x:Class="PSMultiTools.Features.Ps4.Ps4PkgView" x:DataType="p:Ps4PkgTool">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card" IsVisible="{Binding HasInfo}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+          <Border Width="96" Height="96" CornerRadius="9" ClipToBounds="True" Background="{DynamicResource Plate}" VerticalAlignment="Top">
+            <Panel>
+              <c:Icon Data="{DynamicResource Icon.Package}" Size="30" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" />
+              <Image Source="{Binding Cover}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            </Panel>
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="7" VerticalAlignment="Center">
+            <SelectableTextBlock Text="{Binding PackageTitle}" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+              <TextBlock Classes="dim" Text="{lang:T 'Content ID'}" /><SelectableTextBlock Grid.Column="1" Text="{Binding ContentId}" />
+              <TextBlock Grid.Row="1" Classes="dim" Text="{lang:T 'Type'}" /><SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Kind}" />
+            </Grid>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <f:FormSections Sections="{Binding Sections}" IsEnabled="{Binding IsIdle}" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="primary" MinWidth="110" Content="{Binding RunLabel}" Command="{Binding RunCommand}" IsEnabled="{Binding IsIdle}" HotKey="{x:Static c:Shortcuts.Start}" />
+      </StackPanel>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

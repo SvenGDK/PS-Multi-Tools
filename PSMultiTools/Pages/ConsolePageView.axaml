@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages"
+             x:Class="PSMultiTools.Pages.ConsolePageView" x:DataType="p:ConsolePageViewModel">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="32,20,32,0">
+      <StackPanel Spacing="10">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+          <Border Width="92" Height="62" CornerRadius="10" Background="{DynamicResource Plate}"><Image Source="{Binding Console.Picture}" MaxWidth="76" MaxHeight="50" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3"><TextBlock Classes="h1" Text="{Binding Console.FullName}" /><TextBlock Classes="dim" Text="{Binding Console.Description}" /></StackPanel>
+        </Grid>
+        <ListBox Classes="tabs" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}">
+          <ListBox.ItemTemplate><DataTemplate x:DataType="p:ConsoleTab"><TextBlock Text="{Binding Title}" /></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+      </StackPanel>
+    </Border>
+    <ContentControl Content="{Binding SelectedTab.Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+  </DockPanel>
+</UserControl>

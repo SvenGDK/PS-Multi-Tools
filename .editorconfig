@@ -1,10 +1,23 @@
-﻿[*.cs]
+root = true
 
-# CS0618: Type or member is obsolete (will be replaced when completely obsolete or not working as intended)
-dotnet_diagnostic.CS0618.severity = none
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
 
-# IDE1006: Naming rules (currently ignored for JSON)
-dotnet_diagnostic.IDE1006.severity = none
+[*.{axaml,csproj,props,slnx,json,xml,yml}]
+indent_size = 2
 
-# IDE0059: Unnecessary value assignment
-dotnet_diagnostic.IDE0059.severity = none
+[*.md]
+trim_trailing_whitespace = false
+
+[*.sh]
+end_of_line = lf
+indent_size = 2
+
+[*.cs]
+csharp_style_namespace_declarations = file_scoped:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+dotnet_sort_system_directives_first = true

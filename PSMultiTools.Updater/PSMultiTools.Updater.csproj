@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    PSMT-Update.exe: versions before 17 download this program to update themselves on Windows.
+    Version 17 and later update from inside the program (PSMultiTools.Core/Updates).
+    Build the single file with: dotnet publish -c Release -r win-x64
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>PSMT-Update</AssemblyName>
+    <RootNamespace>PSMultiTools.Updater</RootNamespace>
+    <Title>PS Multi Tools Update</Title>
+    <Description>Installs the newest version of PS Multi Tools over an older one.</Description>
+    <ApplicationIcon>..\PSMultiTools\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <OptimizationPreference>Size</OptimizationPreference>
+    <StackTraceSupport>false</StackTraceSupport>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\PSMultiTools.Core\Updates\UpdateManifest.cs" Link="UpdateManifest.cs" />
+    <!-- The linker would write the complete path of the debug file into the program. -->
+    <LinkerArg Include="/PDBALTPATH:PSMT-Update.pdb" />
+  </ItemGroup>
+</Project>

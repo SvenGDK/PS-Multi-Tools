@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps5Packages"
+             x:Class="PSMultiTools.Features.Ps5Packages.Ps5ViewerView" x:DataType="p:Ps5ViewerTool">
+  <UserControl.Styles><StyleInclude Source="avares://PSMultiTools/Features/Ps5Packages/TableStyles.axaml" /></UserControl.Styles>
+  <c:ToolFrame IsWide="True">
+    <Panel>
+      <Border Classes="card" IsVisible="{Binding IsStart}">
+        <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="430">
+          <c:Icon Data="{DynamicResource Icon.PackageSearch}" Size="34" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Open a PS5 package'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" TextAlignment="Center" Text="{lang:T 'Games, updates and add-ons from the store, fake-signed packages, packages for debug mode and the parts _0.pkg and _sc.pkg of split packages.'}" />
+          <Button Classes="primary" Content="{lang:T 'Open package'}" Command="{Binding OpenCommand}" HorizontalAlignment="Center" Margin="0,6,0,0" />
+        </StackPanel>
+      </Border>
+      <ProgressBar IsIndeterminate="True" Width="220" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsLoading}" />
+
+      <Grid RowDefinitions="Auto,*" RowSpacing="12" IsVisible="{Binding IsOpen}" IsEnabled="{Binding IsIdle}">
+        <Border Classes="card" Padding="14">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+            <ContentControl Content="{Binding Details}" />
+            <StackPanel Grid.Column="1" Spacing="7" VerticalAlignment="Top">
+              <Button Command="{Binding OpenCommand}" HorizontalAlignment="Stretch"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Open package'}" /></StackPanel></Button>
+              <Button Command="{Binding ExtractCommand}" HorizontalAlignment="Stretch"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.PackageOpen}" Size="16" /><TextBlock Text="{lang:T 'Extract'}" /></StackPanel></Button>
+              <Button HorizontalAlignment="Stretch"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Save}" Size="16" /><TextBlock Text="{lang:T 'Save part'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="13" /></StackPanel>
+                <Button.Flyout>
+                  <MenuFlyout Placement="BottomEdgeAlignedRight">
+                    <MenuItem Header="{lang:T 'Icon (PNG)'}" Command="{Binding SaveIconCommand}" IsEnabled="{Binding HasIcon}" />
+                    <MenuItem Header="{lang:T 'Background (PNG)'}" Command="{Binding SaveBackgroundCommand}" IsEnabled="{Binding HasBackground}" />
+                    <MenuItem Header="param.json" Command="{Binding SaveParamCommand}" IsEnabled="{Binding HasParam}" />
+                    <MenuItem Header="{lang:T 'Configuration (XML)'}" Command="{Binding SaveConfigurationCommand}" IsEnabled="{Binding HasConfiguration}" />
+                  </MenuFlyout>
+                </Button.Flyout>
+              </Button>
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" ColumnDefinitions="188,*" ColumnSpacing="12">
+          <Border Classes="card" Padding="7">
+            <ListBox ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}">
+              <ListBox.ItemTemplate><DataTemplate x:DataType="p:ViewerTab"><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" /></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+          </Border>
+          <Border Grid.Column="1" Classes="card" Padding="12">
+            <Grid RowDefinitions="Auto,*,Auto" RowSpacing="9">
+              <TextBox Text="{Binding Search}" PlaceholderText="{lang:T 'Filter the list'}" IsVisible="{Binding HasTable}" />
+              <p:TextTable x:Name="Table" Grid.Row="1" Layout="{Binding Columns}" ItemsSource="{Binding Rows}" SelectionMode="Multiple" IsVisible="{Binding HasTable}" />
+              <TextBox Grid.Row="1" Classes="code multiline" Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="NoWrap" IsVisible="{Binding HasText}" />
+              <StackPanel Grid.Row="1" Spacing="10" MaxWidth="430" VerticalAlignment="Center" IsVisible="{Binding NeedsPasscode}">
+                <TextBlock Text="{Binding FilesProblem}" TextWrapping="Wrap" />
+                <TextBox Classes="code" Text="{Binding Passcode}" MaxLength="32" PlaceholderText="{lang:T 'Passcode with 32 characters'}" />
+                <Button Content="{lang:T 'Show files'}" Command="{Binding UnlockCommand}" />
+              </StackPanel>
+              <Grid Grid.Row="2" ColumnDefinitions="Auto,*" ColumnSpacing="12" IsVisible="{Binding CanSaveRows}">
+                <Button Content="{lang:T 'Save selected files'}" Command="{Binding SaveRowsCommand}" />
+                <TextBlock Grid.Column="1" Classes="muted" Text="{lang:T 'Hold Ctrl or Shift to select several files.'}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+              </Grid>
+            </Grid>
+          </Border>
+        </Grid>
+      </Grid>
+    </Panel>
+  </c:ToolFrame>
+</UserControl>

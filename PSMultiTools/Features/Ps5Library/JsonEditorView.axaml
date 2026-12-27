@@ -1,0 +1,217 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:l="using:PSMultiTools.Features.Ps5Library" xmlns:p="using:PSMultiTools.Core.Ps5"
+             x:Class="PSMultiTools.Features.Ps5Library.JsonEditorView" x:DataType="l:JsonEditorTool" x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="ListBox.groups ListBoxItem"><Setter Property="Padding" Value="11,8" /></Style>
+    <Style Selector="Button.x"><Setter Property="Padding" Value="6" /><Setter Property="MinHeight" Value="0" /><Setter Property="MinWidth" Value="0" /><Setter Property="VerticalAlignment" Value="Center" /></Style>
+  </UserControl.Styles>
+  <UserControl.DataTemplates>
+    <!-- Editors of the single values -->
+    <DataTemplate x:DataType="l:JsonTextRow">
+      <StackPanel Spacing="4"><TextBox Text="{Binding Text}" /><TextBlock Classes="dim" FontSize="12" Text="{Binding Meaning}" IsVisible="{Binding Meaning, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" /></StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonChoiceRow">
+      <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" MinWidth="210" HorizontalAlignment="Left">
+        <ComboBox.ItemTemplate><DataTemplate x:DataType="p:JsonChoice"><StackPanel Orientation="Horizontal" Spacing="9"><TextBlock Text="{Binding Label}" /><TextBlock Classes="muted" Text="{Binding Text}" VerticalAlignment="Center" /></StackPanel></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonSwitchRow"><ToggleSwitch IsChecked="{Binding IsOn}" HorizontalAlignment="Left" /></DataTemplate>
+    <DataTemplate x:DataType="l:JsonListRow">
+      <StackPanel Spacing="7">
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="l:JsonListEntry">
+              <StackPanel Spacing="3">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4"><TextBox Text="{Binding Text}" /><Button Grid.Column="1" Classes="ghost x" ToolTip.Tip="{lang:T 'Remove entry'}" Command="{Binding RemoveCommand}"><c:Icon Data="{DynamicResource Icon.Minus}" Size="14" /></Button></Grid>
+                <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Classes="small" Content="{lang:T 'Add entry'}" Command="{Binding AddEntryCommand}" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonIntentsRow">
+      <StackPanel Spacing="7">
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="l:JsonIntentEntry">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate x:DataType="p:JsonChoice"><TextBlock Text="{Binding Label}" ToolTip.Tip="{Binding Text}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+                <Button Grid.Column="1" Classes="ghost x" ToolTip.Tip="{lang:T 'Remove entry'}" Command="{Binding RemoveCommand}"><c:Icon Data="{DynamicResource Icon.Minus}" Size="14" /></Button>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button Classes="small" Content="{lang:T 'Add entry'}" Command="{Binding AddEntryCommand}" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonLanguagesRow">
+      <StackPanel Spacing="12">
+        <WrapPanel ItemSpacing="10" LineSpacing="8">
+          <StackPanel Orientation="Horizontal" Spacing="9"><TextBlock Classes="label" Text="{lang:T 'Default language'}" VerticalAlignment="Center" /><ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Default}" MinWidth="190" /></StackPanel>
+          <Button Content="{lang:T 'One title for all'}" Command="{Binding RenameAllCommand}" />
+        </WrapPanel>
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="l:JsonTitleEntry">
+              <Grid ColumnDefinitions="172,*,Auto" ColumnSpacing="8">
+                <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" FontSize="11" Text="{Binding Code}" /></StackPanel>
+                <TextBox Grid.Column="1" Text="{Binding Text}" />
+                <Button Grid.Column="2" Classes="ghost x" ToolTip.Tip="{lang:T 'Remove language'}" Command="{Binding RemoveCommand}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+              </Grid>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasFree}">
+          <ComboBox ItemsSource="{Binding Free}" SelectedItem="{Binding Chosen}" PlaceholderText="{lang:T 'Add language'}" MinWidth="230" />
+          <Button Content="{lang:T 'Add all'}" Command="{Binding AddAllCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonAgesRow">
+      <StackPanel Spacing="12">
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <ComboBox ItemsSource="{Binding Free}" SelectedItem="{Binding Chosen}" PlaceholderText="{lang:T 'Add country'}" MinWidth="230" IsVisible="{Binding HasFree}" />
+          <Button Content="{lang:T 'Add all'}" Command="{Binding AddAllCommand}" IsVisible="{Binding HasFree}" />
+          <Button Content="{lang:T 'One age for all'}" Command="{Binding SetAllCommand}" />
+        </WrapPanel>
+        <ItemsControl ItemsSource="{Binding Items}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="216" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="l:JsonAgeEntry">
+              <Border Background="{DynamicResource Bg.Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="11,5,4,5">
+                <Grid ColumnDefinitions="*,52,Auto" ColumnSpacing="4">
+                  <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding Code}" />
+                  <TextBox Grid.Column="1" Text="{Binding Text}" HorizontalContentAlignment="Center" Padding="4,5" MinHeight="30" MinWidth="0" ToolTip.Tip="{Binding Error}" />
+                  <Button Grid.Column="2" Classes="ghost x" ToolTip.Tip="{lang:T 'Remove country'}" Command="{Binding RemoveCommand}"><c:Icon Data="{DynamicResource Icon.X}" Size="13" /></Button>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="l:JsonRawRow"><TextBox Classes="code" AcceptsReturn="True" MaxHeight="220" Text="{Binding Text}" /></DataTemplate>
+  </UserControl.DataTemplates>
+
+  <c:ToolFrame IsWide="True">
+    <Panel>
+      <!-- Nothing is open -->
+      <ScrollViewer IsVisible="{Binding HasNoFile}" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel Spacing="22" MaxWidth="760" Margin="0,26,0,20">
+          <StackPanel Spacing="12" HorizontalAlignment="Center">
+            <c:Icon Data="{DynamicResource Icon.FileBraces}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+            <TextBlock Classes="dim" Text="{Binding StartText}" TextWrapping="Wrap" TextAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center"><Button Classes="primary" Content="{lang:T 'Open file'}" Command="{Binding OpenFileCommand}" /><Button Content="{lang:T 'Open from console'}" Command="{Binding OpenConsoleCommand}" /></StackPanel>
+          </StackPanel>
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{lang:T 'New file'}" />
+            <ItemsControl ItemsSource="{Binding FileType.Templates}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="300" Spacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:JsonTemplate"><c:ToolTile Icon="Icon.FilePlus" TintKey="Tint.Violet" Title="{Binding Name}" Text="{Binding Description}" Command="{Binding #Root.((l:JsonEditorTool)DataContext).NewCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+
+      <DockPanel IsVisible="{Binding HasFile}" IsEnabled="{Binding IsIdle}">
+        <!-- Toolbar -->
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,*,Auto" ColumnSpacing="7">
+          <Button Classes="primary" Content="{lang:T 'Save'}" Command="{Binding SaveCommand}" HotKey="{x:Static c:Shortcuts.Save}" />
+          <Button Grid.Column="1" Content="{lang:T 'Save as'}" Command="{Binding SaveAsCommand}" />
+          <Button Grid.Column="2">
+            <StackPanel Orientation="Horizontal" Spacing="6"><TextBlock Text="{lang:T 'Open'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="13" /></StackPanel>
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="{lang:T 'File'}" Command="{Binding OpenFileCommand}"><MenuItem.Icon><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{lang:T 'From the console'}" Command="{Binding OpenConsoleCommand}"><MenuItem.Icon><c:Icon Data="{DynamicResource Icon.Wifi}" Size="16" /></MenuItem.Icon></MenuItem>
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <Button x:Name="NewButton" Grid.Column="3">
+            <StackPanel Orientation="Horizontal" Spacing="6"><TextBlock Text="{lang:T 'New'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="13" /></StackPanel>
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <ItemsControl ItemsSource="{Binding FileType.Templates}" Width="330">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:JsonTemplate"><c:ToolTile MinHeight="0" Padding="11" Icon="Icon.FilePlus" TintKey="Tint.Violet" Title="{Binding Name}" Text="{Binding Description}" Command="{Binding #Root.((l:JsonEditorTool)DataContext).NewCommand}" CommandParameter="{Binding}" Click="OnTemplateClick" /></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+          <Button Grid.Column="4" Classes="icon" Command="{Binding UndoCommand}" ToolTip.Tip="{lang:T 'Undo'}"><c:Icon Data="{DynamicResource Icon.Undo2}" Size="16" /></Button>
+          <Button Grid.Column="5" Classes="icon" Command="{Binding RedoCommand}" ToolTip.Tip="{lang:T 'Redo'}"><c:Icon Data="{DynamicResource Icon.Redo2}" Size="16" /></Button>
+          <Button Grid.Column="7" Classes="ghost icon" Command="{Binding OpenWikiCommand}" IsVisible="{Binding IsParam}" ToolTip.Tip="{lang:T 'Description of the keys (psdevwiki.com)'}"><c:Icon Data="{DynamicResource Icon.BookOpen}" Size="16" /></Button>
+        </Grid>
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="1,12,0,10">
+          <StackPanel Spacing="1" VerticalAlignment="Center">
+            <TextBlock Classes="h2" Text="{Binding FileTitle}" TextTrimming="CharacterEllipsis" IsVisible="{Binding FileTitle, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <TextBlock Classes="muted" Text="{Binding PlaceText}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding PlaceText}" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+            <Button Classes="filter" Classes.selected="{Binding IsRowsShown}" Content="{lang:T 'Values'}" Command="{Binding ShowRowsCommand}" VerticalAlignment="Center" />
+            <Button Classes="filter" Classes.selected="{Binding IsTextShown}" Content="{lang:T 'Text'}" Command="{Binding ShowPlainTextCommand}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Grid>
+
+        <!-- Problems -->
+        <Border DockPanel.Dock="Top" Classes="banner bad" IsVisible="{Binding HasProblem}" Margin="0,0,0,10">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11"><c:Icon Classes="kind" Data="{DynamicResource Icon.CircleExclamationPoint}" Size="18" VerticalAlignment="Top" /><TextBlock Grid.Column="1" Text="{Binding Problem}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="2" Classes="small" Content="{lang:T 'Show'}" Command="{Binding ShowProblemCommand}" VerticalAlignment="Top" /></Grid>
+        </Border>
+        <Border DockPanel.Dock="Top" Classes="banner warn" IsVisible="{Binding HasExtras}" Margin="0,0,0,10"><TextBlock Text="{lang:T 'The file has comments or a comma after the last value. The console may refuse it. Saving removes both.'}" TextWrapping="Wrap" /></Border>
+        <Border DockPanel.Dock="Bottom" Classes="banner warn" IsVisible="{Binding HasIssues}" Margin="0,10,0,0">
+          <ScrollViewer MaxHeight="96" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Issues}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:JsonIssue"><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9"><c:Icon Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="15" Foreground="{DynamicResource Warn}" VerticalAlignment="Top" Margin="0,1,0,0" /><TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" /><Button Grid.Column="2" Classes="link" Content="{lang:T 'Show'}" Command="{Binding #Root.((l:JsonEditorTool)DataContext).ShowIssueCommand}" CommandParameter="{Binding}" Margin="0,0,10,0" VerticalAlignment="Top" /></Grid></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </ScrollViewer>
+        </Border>
+
+        <Panel>
+          <Grid ColumnDefinitions="148,*" ColumnSpacing="14" IsVisible="{Binding IsRowsShown}" IsEnabled="{Binding CanEditRows}">
+            <ListBox Classes="groups boxed" ItemsSource="{Binding Groups}" SelectedItem="{Binding SelectedGroup}" SelectionMode="AlwaysSelected">
+              <ListBox.ItemTemplate><DataTemplate x:DataType="l:JsonGroup"><Grid ColumnDefinitions="*,Auto" ColumnSpacing="6"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Grid.Column="1" Classes="muted" Text="{Binding Count}" VerticalAlignment="Center" /></Grid></DataTemplate></ListBox.ItemTemplate>
+            </ListBox>
+            <ScrollViewer x:Name="RowsScroll" Grid.Column="1" HorizontalScrollBarVisibility="Disabled">
+              <StackPanel Margin="2,0,14,10" MaxWidth="820" HorizontalAlignment="Stretch">
+                <ItemsControl ItemsSource="{Binding SelectedGroup.Rows}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="l:JsonRow">
+                      <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="0,11">
+                        <Panel>
+                          <Grid ColumnDefinitions="156,*,Auto" ColumnSpacing="12" IsVisible="{Binding !IsWide}">
+                            <StackPanel Spacing="1" VerticalAlignment="Top" Margin="0,3,0,0"><TextBlock Classes="label" Text="{Binding Label}" TextWrapping="Wrap" /><TextBlock Classes="code muted" FontSize="11" Text="{Binding KeyName}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding KeyName}" IsVisible="{Binding HasOwnLabel}" /></StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="5" IsVisible="{Binding IsSet}">
+                              <ContentControl Content="{Binding Narrow}" HorizontalContentAlignment="Stretch" />
+                              <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+                              <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <TextBlock Grid.Column="1" Classes="muted" Text="{lang:T 'Not set'}" IsVisible="{Binding IsMissing}" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Classes="ghost x" ToolTip.Tip="{lang:T 'Remove value'}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsSet}" VerticalAlignment="Top" Margin="0,3,0,0"><c:Icon Data="{DynamicResource Icon.X}" Size="15" /></Button>
+                            <Button Grid.Column="2" Classes="small" Content="{lang:T 'Add'}" Command="{Binding AddCommand}" IsVisible="{Binding IsMissing}" VerticalAlignment="Center" />
+                          </Grid>
+                          <StackPanel Spacing="10" IsVisible="{Binding IsWide}">
+                            <Grid ColumnDefinitions="*,Auto"><StackPanel><TextBlock Classes="label" Text="{Binding Label}" /><TextBlock Classes="code muted" FontSize="11" Text="{Binding KeyName}" /></StackPanel><Button Grid.Column="1" Classes="small" Content="{lang:T 'Remove all'}" Command="{Binding RemoveCommand}" IsVisible="{Binding IsSet}" /><Button Grid.Column="1" Classes="small" Content="{lang:T 'Add'}" Command="{Binding AddCommand}" IsVisible="{Binding IsMissing}" /></Grid>
+                            <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+                            <ContentControl Content="{Binding Wide}" HorizontalContentAlignment="Stretch" IsVisible="{Binding IsSet}" />
+                          </StackPanel>
+                        </Panel>
+                      </Border>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel IsVisible="{Binding IsOthersShown}" Spacing="10" Margin="0,12,0,0"><TextBlock Classes="muted" Text="{lang:T 'Values without a field of their own. They are kept unchanged.'}" TextWrapping="Wrap" /><Button Content="{lang:T 'Add value'}" Command="{Binding AddValueCommand}" /></StackPanel>
+              </StackPanel>
+            </ScrollViewer>
+          </Grid>
+          <Border Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line.Strong}" BorderThickness="1" CornerRadius="7" ClipToBounds="True" IsVisible="{Binding IsTextShown}"><l:JsonTextView x:Name="Text" Document="{Binding Document}" Problem="{Binding Problem}" /></Border>
+        </Panel>
+      </DockPanel>
+    </Panel>
+  </c:ToolFrame>
+</UserControl>

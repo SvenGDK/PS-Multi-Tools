@@ -1,0 +1,335 @@
+{
+ "consoles": {
+  "ps1": "Backups, herramientas para imágenes de disco y homebrew",
+  "ps2": "Backups, herramientas para imágenes de disco, tarjetas de memoria y homebrew",
+  "psx": "Instalar juegos y homebrew en la unidad interna",
+  "psp": "Backups, herramientas para CSO y PBP, homebrew",
+  "ps3": "Backups, herramientas para ISO y paquetes, webMAN MOD",
+  "ps-vita": "Backups, paquetes y homebrew",
+  "ps4": "Paquetes, payloads y homebrew",
+  "ps5": "Backups, paquetes, payloads y herramientas para la consola"
+ },
+ "groups": {
+  "Packages": "Paquetes",
+  "DiscImages": "Imágenes de disco",
+  "Editors": "Editores",
+  "Files": "Archivos",
+  "Sound": "Sonido e imágenes",
+  "Drives": "Unidades y tarjetas de memoria",
+  "Connection": "Conexión con la consola",
+  "System": "Archivos del sistema"
+ },
+ "tools": {
+  "pkg-info": [
+   "Información del paquete",
+   "Muestra el título, las versiones, las imágenes, los archivos, los parámetros y los trofeos de un paquete."
+  ],
+  "ps2-elf": [
+   "Creador de KELF",
+   "Empaqueta un programa de PS2 en un contenedor KELF para el disco duro de la PS2 y el menú de la PSX."
+  ],
+  "ps2-pak": [
+   "Archivos PAK",
+   "Muestra, extrae y crea los archivos PAK de los discos de utilidades de PS2 y de los discos de actualización de PSX."
+  ],
+  "ps2-star": [
+   "Paquetes STAR",
+   "Muestra, extrae y crea paquetes del gestor de paquetes de la PSX."
+  ],
+  "ps3-pkg": [
+   "Extractor de paquetes de PS3 y PSP",
+   "Extrae todos los archivos de un paquete de PS3 o PSP."
+  ],
+  "ps4-pkg": [
+   "Extractor de paquetes de PS4",
+   "Extrae los archivos de un paquete con firma falsa, o de un paquete oficial con su código de acceso."
+  ],
+  "ps4-psn-info": [
+   "Detalles de la tienda",
+   "Muestra la ficha de un paquete en PlayStation Store a partir de su ID de contenido."
+  ],
+  "ps5-patches": [
+   "Actualizaciones de juegos",
+   "Busca y descarga actualizaciones oficiales de juegos desde prosperopatches.com."
+  ],
+  "ps5-pkg-viewer": [
+   "Visor de paquetes de PS5",
+   "Muestra el título, las imágenes, el param.json, las tablas y los archivos de los paquetes de PS5 y guarda partes individuales."
+  ],
+  "ps5-pkg-extractor": [
+   "Extraer paquete de PS5",
+   "Extrae paquetes con firma falsa, otros paquetes con su código de acceso, y las imágenes y los detalles de los paquetes de la tienda."
+  ],
+  "ps5-pkg-builder": [
+   "Crear paquete de PS5",
+   "Empaqueta la carpeta de una aplicación o un proyecto GP5 como paquete con firma falsa. También firma sus programas."
+  ],
+  "ps5-pkg-check": [
+   "Comprobar paquete de PS5",
+   "Muestra si kstuff acepta un paquete, si su aplicación se puede iniciar y si el archivo está dañado."
+  ],
+  "ps5-app-check": [
+   "Comprobar aplicación de PS5",
+   "Muestra si la aplicación o el juego de una carpeta se puede iniciar y qué lo impide."
+  ],
+  "ps5-disc": [
+   "Backup de disco de PS5",
+   "Une las partes de un disco de PS5 en un solo paquete y las comprueba con las sumas de verificación del disco."
+  ],
+  "ps5-shortcut": [
+   "Acceso directo en la pantalla de inicio",
+   "Crea una pequeña aplicación de PS5 que abre una página web, una aplicación homebrew o una página del sistema."
+  ],
+  "pkg-merger": [
+   "Combinar paquetes divididos",
+   "Combina en un solo paquete las partes de juegos y actualizaciones de PS4 y PS5."
+  ],
+  "psp-pbp": [
+   "Empaquetador de PBP",
+   "Desempaqueta un archivo PBP en sus partes y crea un PBP a partir de archivos individuales."
+  ],
+  "psp-pbp-iso": [
+   "Convertidor de PBP e ISO",
+   "Empaqueta una imagen de disco en un EBOOT.PBP firmado, o extrae la imagen de uno."
+  ],
+  "vita-pkg": [
+   "Extractor de paquetes de PS Vita",
+   "Desempaqueta un paquete con pkg2zip. La clave zRIF la escribes tú."
+  ],
+  "fpkg-classics": [
+   "Paquetes de PS Classics",
+   "Crea paquetes para PS4 y PS5 con juegos de PS1, PS2 y PSP y un emulador."
+  ],
+  "disc-convert": [
+   "Convertidor de BIN/CUE",
+   "Convierte imágenes de CD en archivos ISO y WAV, combina o divide sus pistas y crea archivos TOC para la PS4."
+  ],
+  "ps1-pops": [
+   "Convertidor para POPS",
+   "Convierte imágenes de disco de PS1 en archivos VCD para POPS en la PS2 y la PSX, y de nuevo a BIN/CUE."
+  ],
+  "ps2-esr": [
+   "Parcheador ESR",
+   "Prepara imágenes de DVD de PS2 para que un disco grabado se inicie con ESR, y también quita el parche."
+  ],
+  "ps3-iso": [
+   "Herramientas ISO de PS3",
+   "Crea, extrae, parchea, divide, une y descifra imágenes de disco de PS3."
+  ],
+  "disc-cso": [
+   "Convertidor de CSO",
+   "Comprime imágenes de disco de PSP a CSO o ZSO y las vuelve a descomprimir a ISO."
+  ],
+  "disc-burner": [
+   "Grabador de discos",
+   "Graba imágenes ISO en discos Blu-ray, DVD y CD, los comprueba y borra los discos regrabables."
+  ],
+  "sfo-editor": [
+   "Editor de PARAM.SFO",
+   "Crea y edita archivos PARAM.SFO con el título, los ID, las versiones y los atributos."
+  ],
+  "ps2-pnach": [
+   "Convertidor de trucos",
+   "Convierte trucos PNACH de PCSX2 en códigos RAW para Open PS2 Loader, y viceversa."
+  ],
+  "ps5-param": [
+   "Editor de param.json",
+   "Crea y edita el param.json de aplicaciones de PS5: títulos, versiones, límites de edad y todos los demás valores."
+  ],
+  "ps5-manifest": [
+   "Editor de manifest.json",
+   "Crea y edita el manifest.json de aplicaciones del sistema de PS5."
+  ],
+  "ps5-gp5": [
+   "Editor de proyectos de paquetes",
+   "Crea y edita proyectos GP5: archivos, carpetas, fragmentos y código de acceso de un paquete de PS5."
+  ],
+  "psx-ps2-project": [
+   "Proyecto de juego de PS2",
+   "Prepara un juego de PS2 con textos e imágenes para el menú de la PSX."
+  ],
+  "psx-ps1-project": [
+   "Proyecto de juego de PS1",
+   "Prepara un juego de PS1 en formato VCD con textos e imágenes para el menú de la PSX."
+  ],
+  "psx-app-project": [
+   "Proyecto de homebrew",
+   "Prepara un programa de PS2 con textos y una carátula para el menú de la PSX."
+  ],
+  "psx-xmb": [
+   "Textos del menú",
+   "Edita archivos XML y DIC del menú de la PSX y traduce sus textos."
+  ],
+  "emulators": [
+   "Emuladores",
+   "Elige los programas que ejecutan los backups en este ordenador."
+  ],
+  "ps5-assets": [
+   "Multimedia de juegos",
+   "Muestra los vídeos, los sonidos, las imágenes y las fuentes de la carpeta de un juego."
+  ],
+  "files-rename": [
+   "Renombrar backups",
+   "Renombra carpetas, paquetes e imágenes de disco según el título, el ID, la región o la versión, con vista previa y opción de deshacer."
+  ],
+  "sound-at9": [
+   "Convertidor de AT9",
+   "Reproduce sonidos AT9, los guarda como WAV y crea archivos AT9 con at9tool."
+  ],
+  "psx-assets": [
+   "Archivos del menú",
+   "Muestra las imágenes, los vídeos, los sonidos, las fuentes y los textos de una copia del menú de la PSX y permite reemplazarlos."
+  ],
+  "psx-xmb-graphics": [
+   "Colores de imágenes",
+   "Reemplaza colores en imágenes del menú de la PSX."
+  ],
+  "ps2-memorycard": [
+   "Tarjetas de memoria",
+   "Lee, escribe y formatea tarjetas de memoria de PS2 en el adaptador de la PS3 e imágenes de tarjetas. Guarda tarjetas de PS1 como imágenes."
+  ],
+  "drive-writer": [
+   "Grabador de unidades USB",
+   "Graba una imagen en una unidad USB y la comprueba. Para unidades de exploits, como exfathax."
+  ],
+  "psx-install": [
+   "Instalar proyecto",
+   "Instala, actualiza y quita juegos y programas preparados en la unidad de la PSX."
+  ],
+  "psx-partitions": [
+   "Particiones de la unidad",
+   "Muestra las particiones, los juegos y los archivos de la unidad de la PSX y permite modificarlos."
+  ],
+  "ftp-browser": [
+   "Explorador FTP",
+   "Copia, renombra y elimina archivos de una consola por FTP."
+  ],
+  "ps3-webman": [
+   "webMAN MOD",
+   "Controla la PS3 con los comandos y la interfaz web de webMAN MOD."
+  ],
+  "ps3-netsrv": [
+   "Compartir con la PS3",
+   "Permite jugar por la red a los backups de este ordenador con ps3netsrv."
+  ],
+  "ps3-folders": [
+   "Listas de carpetas para ps3netsrv",
+   "Reúne carpetas de varias unidades en una sola carpeta para la PS3."
+  ],
+  "payload-sender": [
+   "Enviar payloads",
+   "Envía payloads a una PS4 o PS5, uno o varios seguidos, y juegos de PS2 al cargador de mast1c0re."
+  ],
+  "ps5-log": [
+   "Registro del kernel",
+   "Muestra en tiempo real el registro del kernel de la PS5, con palabras en color y filtros."
+  ],
+  "ps5-pkg-sender": [
+   "Enviar PKG",
+   "Instala paquetes en la PS5 mediante etaHEN, desde este ordenador o desde una dirección de internet."
+  ],
+  "ps5-websrv": [
+   "Gestor de homebrew",
+   "Instala y edita el homebrew del payload websrv."
+  ],
+  "ps5-ftp-dump": [
+   "Volcado por FTP",
+   "Copia el juego en ejecución, un disco, cualquier carpeta o las bibliotecas del sistema de la PS5 a este ordenador."
+  ],
+  "ps5-notifications": [
+   "Gestor de notificaciones",
+   "Añade accesos directos a la lista de notificaciones de la PS5, por ejemplo, a los ajustes de depuración o al navegador web."
+  ],
+  "ps5-etahen": [
+   "Ajustes de etaHEN",
+   "Cambia los ajustes de etaHEN en la PS5."
+  ],
+  "ps5-app-database": [
+   "Bloquear actualizaciones de aplicaciones",
+   "Evita que la PS5 pida actualizaciones de aplicaciones, por ejemplo, de YouTube."
+  ],
+  "ps5-youtube": [
+   "Herramientas de YouTube",
+   "Herramientas para la aplicación de YouTube con Y2JB: archivo de datos, actualización por USB, reinstalación y payloads."
+  ],
+  "ps5-browser-app": [
+   "Instalador del navegador web",
+   "Añade el navegador web de la PS5 a su pantalla de inicio."
+  ],
+  "ps5-status": [
+   "Información de la consola y acciones rápidas",
+   "Lee el modelo, las versiones, las temperaturas y los datos del disco, desactiva y activa kstuff y vacía el historial de errores."
+  ],
+  "ps5-ports": [
+   "Comprobación de puertos",
+   "Muestra qué servicios de la PS5 responden."
+  ],
+  "ps5-self": [
+   "Descifrador de SELF",
+   "Envía a la PS5 un payload de descifrado o de volcado y muestra su salida."
+  ],
+  "ps5-payload-builder": [
+   "Compilador de payloads",
+   "Compila “Descifrador de SELF” y “Títulos de aplicaciones” con tus ajustes en GitHub y restaura los iconos modificados."
+  ],
+  "ps3-coreos": [
+   "Herramientas de CoreOS",
+   "Descifra, desempaqueta, empaqueta y cifra el CoreOS del firmware de PS3."
+  ],
+  "ps3-fix-tar": [
+   "Corrector de TAR",
+   "Añade a los archivos TAR los datos de propietario que espera el actualizador de la PS3."
+  ],
+  "ps3-pup": [
+   "Desempaquetador de firmware de PS3",
+   "Desempaqueta un PS3UPDAT.PUP y todos los archivos empaquetados que contiene."
+  ],
+  "ps3-rco": [
+   "Archivos de recursos de PS3 y PSP",
+   "Descompone archivos RCO en menús, imágenes, sonidos y textos, y los vuelve a crear."
+  ],
+  "ps3-self": [
+   "Lector de SELF",
+   "Muestra la cabecera de los programas firmados de PS3."
+  ],
+  "ps4-pppwn": [
+   "PPPwn",
+   "Ejecuta un exploit en una PS4 con firmware 7.50 a 11.00 a través de un cable de red."
+  ],
+  "pup-extractor": [
+   "Desempaquetador de PUP",
+   "Divide una actualización descifrada de PS4 o PS5 en sus partes."
+  ],
+  "rco-extractor": [
+   "Archivos de recursos (RCO)",
+   "Muestra y extrae las imágenes, los sonidos y los textos de las aplicaciones del sistema de PS Vita, PS4 y PS5."
+  ],
+  "ps5-bps": [
+   "Parcheador de bibliotecas",
+   "Aplica y crea parches BPS para bibliotecas PRX descifradas y parchea libc para el firmware 6.xx."
+  ],
+  "ps5-backporter": [
+   "Backport",
+   "Reduce la versión del SDK de juegos descifrados para que se inicien en un firmware anterior."
+  ],
+  "ps5-fself": [
+   "Firma falsa de programas",
+   "Añade una firma falsa a todos los archivos ELF, PRX y SPRX descifrados de un juego y restaura los originales."
+  ],
+  "vita-pfs": [
+   "Descifrar contenido PFS",
+   "Descifra con psvpfsparser los archivos protegidos de la carpeta de un juego de Vita."
+  ]
+ },
+ "toolCounts": {
+  "ps1": "6 herramientas",
+  "ps2": "12 herramientas",
+  "psx": "12 herramientas",
+  "psp": "10 herramientas",
+  "ps3": "16 herramientas",
+  "ps-vita": "7 herramientas",
+  "ps4": "16 herramientas",
+  "ps5": "39 herramientas",
+  "all": "75 herramientas"
+ }
+}

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Description>File formats, console connections, library scanners and downloads of PS Multi Tools.</Description>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentFTP" />
+    <PackageReference Include="HtmlAgilityPack" />
+    <PackageReference Include="LTRData.DiscUtils.Iso9660" />
+    <PackageReference Include="LTRData.DiscUtils.Udf" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="SharpCompress" />
+    <PackageReference Include="System.IO.Hashing" />
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="BCnEncoder.Net" />
+  </ItemGroup>
+  <!-- See Libraries/Managed/README.md -->
+  <ItemGroup>
+    <Reference Include="LibOrbisPkg.Core" HintPath="..\Libraries\Managed\LibOrbisPkg.Core.dll" />
+    <Reference Include="LibProsperoPkg" HintPath="..\Libraries\Managed\LibProsperoPkg.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\**\*" />
+    <TranslationFile Include="..\Translations\*.po" />
+  </ItemGroup>
+  <!-- The translations go into the program without comments and with each English text only once, see Build/PackTranslations.cs. -->
+  <UsingTask TaskName="PackTranslations" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)..\Build\PackTranslations.cs" />
+    </Task>
+  </UsingTask>
+  <Target Name="PackTranslationFiles" Inputs="@(TranslationFile);..\Build\PackTranslations.cs" Outputs="$(IntermediateOutputPath)translations\english.txt;@(TranslationFile->'$(IntermediateOutputPath)translations\%(Filename).txt')">
+    <PackTranslations Files="@(TranslationFile)" Folder="$(IntermediateOutputPath)translations\" />
+  </Target>
+  <Target Name="AddTranslations" BeforeTargets="AssignTargetPaths" DependsOnTargets="PackTranslationFiles">
+    <ItemGroup>
+      <PackedTranslation Include="$(IntermediateOutputPath)translations\*.txt" />
+      <EmbeddedResource Include="@(PackedTranslation)" LogicalName="Translations.%(Filename)" WithCulture="false" />
+      <FileWrites Include="@(PackedTranslation)" />
+    </ItemGroup>
+  </Target>
+  <!-- Every text for the user is in T("..."), see Languages/Texts.cs. -->
+  <ItemGroup>
+    <Using Include="PSMultiTools.Core.Languages" />
+    <Using Include="PSMultiTools.Core.Languages.Texts" Static="true" />
+  </ItemGroup>
+</Project>

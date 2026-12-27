@@ -1,0 +1,112 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:t="using:PSMultiTools.Tools" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:s="using:System"
+             x:Class="PSMultiTools.Tools.Fields.FormSections" x:Name="Root">
+  <UserControl.DataTemplates>
+    <DataTemplate x:DataType="f:PathField">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{Binding Label}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+          <TextBox Classes="path" Text="{Binding Path}" PlaceholderText="{Binding Placeholder}" DragDrop.AllowDrop="True" />
+          <Button Grid.Column="1" Content="{Binding BrowseLabel}" Command="{Binding BrowseCommand}" />
+        </Grid>
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:FileListField">
+      <StackPanel Spacing="6">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+          <TextBlock Classes="label" Text="{Binding Label}" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="small" Content="{lang:T 'Add files'}" Command="{Binding BrowseCommand}" />
+          <Button Grid.Column="2" Classes="small" Content="{lang:T 'Remove all'}" Command="{Binding ClearCommand}" IsVisible="{Binding !!Files.Count}" />
+        </Grid>
+        <ListBox x:Name="FileList" Classes="boxed" ItemsSource="{Binding Files}" SelectedItem="{Binding Selected}" MinHeight="64" MaxHeight="230" DragDrop.AllowDrop="True">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="s:String">
+              <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="2">
+                <TextBlock Text="{Binding}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding}" />
+                <Button Grid.Column="1" Classes="ghost" Padding="4" MinHeight="0" ToolTip.Tip="{lang:T 'Move up'}" IsVisible="{Binding $parent[ListBox].((f:FileListField)DataContext).CanSort}" Command="{Binding $parent[ListBox].((f:FileListField)DataContext).MoveUpCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="14" /></Button>
+                <Button Grid.Column="2" Classes="ghost" Padding="4" MinHeight="0" ToolTip.Tip="{lang:T 'Move down'}" IsVisible="{Binding $parent[ListBox].((f:FileListField)DataContext).CanSort}" Command="{Binding $parent[ListBox].((f:FileListField)DataContext).MoveDownCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowDown}" Size="14" /></Button>
+                <Button Grid.Column="3" Classes="ghost" Padding="4" MinHeight="0" ToolTip.Tip="{lang:T 'Remove'}" Command="{Binding $parent[ListBox].((f:FileListField)DataContext).RemoveCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:TextField">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{Binding Label}" />
+        <TextBox Text="{Binding Text}" PlaceholderText="{Binding Placeholder}" MaxLength="{Binding MaxLength}" IsReadOnly="{Binding IsReadOnly}" Classes.multiline="{Binding IsMultiline}" Classes.code="{Binding IsCode}" />
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:NumberField">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{Binding Label}" />
+        <NumericUpDown Value="{Binding Number}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Increment="{Binding Increment}" FormatString="0" HorizontalAlignment="Left" MinWidth="150" />
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:CheckField">
+      <StackPanel Spacing="2">
+        <CheckBox IsChecked="{Binding IsChecked}"><TextBlock Text="{Binding Label}" TextWrapping="Wrap" /></CheckBox>
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" Margin="29,0,0,0" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:ChoiceField">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="label" Text="{Binding Label}" />
+        <ContentControl Content="{Binding}">
+          <ContentControl.ContentTemplate>
+            <f:ChoiceTemplate>
+              <f:ChoiceTemplate.List>
+                <DataTemplate x:DataType="f:ChoiceField"><ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" MinWidth="260" HorizontalAlignment="Left" PlaceholderText="{lang:T 'Choose'}" /></DataTemplate>
+              </f:ChoiceTemplate.List>
+              <f:ChoiceTemplate.Buttons>
+                <DataTemplate x:DataType="f:ChoiceField">
+                  <ListBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Selected}" SelectionMode="Single" AutoScrollToSelectedItem="False" HorizontalAlignment="Left" Classes="boxed" Padding="3" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="3" LineSpacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+                  </ListBox>
+                </DataTemplate>
+              </f:ChoiceTemplate.Buttons>
+            </f:ChoiceTemplate>
+          </ContentControl.ContentTemplate>
+        </ContentControl>
+        <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+        <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:InfoField">
+      <Grid ColumnDefinitions="170,*" ColumnSpacing="10"><TextBlock Classes="dim" Text="{Binding Label}" TextWrapping="Wrap" /><SelectableTextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" /></Grid>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:NoteField">
+      <Border Classes="banner" Classes.warn="{Binding IsWarning}" Background="{DynamicResource Accent.Soft}"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><c:Icon Classes="kind" Key="{Binding Icon}" Size="17" VerticalAlignment="Top" Foreground="{DynamicResource Accent.Text}" /><TextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" /></Grid></Border>
+    </DataTemplate>
+    <DataTemplate x:DataType="f:ButtonField">
+      <StackPanel Spacing="6"><Button Command="{Binding RunCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Key="{Binding Icon}" Size="16" /><TextBlock Text="{Binding Label}" /></StackPanel></Button><TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" /></StackPanel>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+  <ItemsControl Classes="sections" ItemsSource="{Binding #Root.Sections}">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.Styles><Style Selector="ItemsControl.sections > ContentPresenter" x:DataType="t:FormSection"><Setter Property="IsVisible" Value="{Binding IsVisible}" /></Style></ItemsControl.Styles>
+    <ItemsControl.ItemTemplate>
+      <DataTemplate x:DataType="t:FormSection">
+        <Border Classes="card">
+          <StackPanel Spacing="14">
+            <TextBlock Classes="h2" Text="{Binding Title}" IsVisible="{Binding HasTitle}" />
+            <ItemsControl Classes="fields" ItemsSource="{Binding Fields}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.Styles><Style Selector="ItemsControl.fields > ContentPresenter" x:DataType="f:Field"><Setter Property="IsVisible" Value="{Binding IsVisible}" /><Setter Property="IsEnabled" Value="{Binding IsEnabled}" /></Style></ItemsControl.Styles>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </DataTemplate>
+    </ItemsControl.ItemTemplate>
+  </ItemsControl>
+</UserControl>

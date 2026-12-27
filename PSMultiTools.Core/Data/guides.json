@@ -1,0 +1,283 @@
+[
+ {
+  "console": "PS1",
+  "section": "Exploits",
+  "title": "FreePSXBoot",
+  "text": "Memory card exploit for all models, with a list of the files for each model.",
+  "url": "https://github.com/brad-lin/FreePSXBoot"
+ },
+ {
+  "console": "PS1",
+  "section": "Exploits",
+  "title": "tonyhax",
+  "text": "Loader for backups, with a list of the supported games and consoles.",
+  "url": "https://orca.pet/tonyhax/"
+ },
+ {
+  "console": "PS1",
+  "section": "Exploits",
+  "title": "tonyhax International",
+  "text": "Extended version for all regions.",
+  "url": "https://alex-free.github.io/tonyhax-international/"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "FreeMcBoot",
+  "text": "Memory card exploit for all models except the late SCPH-90000 with ROM 2.30.",
+  "url": "https://israpps.github.io/FreeMcBoot-Installer/test/1_Introduction.html"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "FreeHDBoot",
+  "text": "FreeMcBoot for the hard disk of the large PS2.",
+  "url": "https://israpps.github.io/FreeMcBoot-Installer/test/FHDB-TUTO.html"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "OpenTuna",
+  "text": "Memory card exploit for models that FreeMcBoot does not support.",
+  "url": "https://github.com/ps2homebrew/opentuna-installer"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "FreeDVDBoot",
+  "text": "Starts homebrew from a burned DVD.",
+  "url": "https://github.com/CTurt/FreeDVDBoot"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "Yabasic",
+  "text": "Uses the Yabasic demo disc of PAL consoles.",
+  "url": "https://github.com/CTurt/PS2-Yabasic-Exploit"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "PS2 Independence",
+  "text": "The first memory card exploit, for early models.",
+  "url": "https://web.archive.org/web/20050529124415/http://www.0xd6.org/ps2-independence.html"
+ },
+ {
+  "console": "PS2",
+  "section": "Exploits",
+  "title": "Swap Magic",
+  "text": "Starts homebrew by swapping a disc.",
+  "url": "https://www.psdevwiki.com/ps2/Swap_Magic"
+ },
+ {
+  "console": "PSX",
+  "section": "Homebrew",
+  "title": "FreeMcBoot on the PSX",
+  "translate": true,
+  "text": "Explains the installation on the PSX, which needs its own files.",
+  "url": "https://israpps.github.io/FreeMcBoot-Installer/test/1_Introduction.html"
+ },
+ {
+  "console": "PSX",
+  "section": "Homebrew",
+  "title": "DESR-Tools",
+  "text": "Update discs, translations, manuals and restore files for the PSX.",
+  "url": "https://github.com/SvenGDK/DESR-Tools"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 4.05",
+  "title": "cthugha.exploit.menu",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://cthugha.exploit.menu/",
+  "value": "cthugha.exploit.menu"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 4.50 to 5.07",
+  "title": "cthugha.exploit.menu",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://cthugha.exploit.menu/",
+  "value": "cthugha.exploit.menu"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 4.50 to 5.07",
+  "title": "es7in1.site",
+  "text": "For firmware 5.05.",
+  "url": "http://es7in1.site/",
+  "value": "es7in1.site"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 6.72",
+  "title": "cthugha.exploit.menu",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://cthugha.exploit.menu/",
+  "value": "cthugha.exploit.menu"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 6.72",
+  "title": "es7in1.site",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://es7in1.site/",
+  "value": "es7in1.site"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 7.50 and 7.55",
+  "title": "cthugha.exploit.menu",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://cthugha.exploit.menu/",
+  "value": "cthugha.exploit.menu"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 7.50 and 7.55",
+  "title": "es7in1.site",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://es7in1.site/",
+  "value": "es7in1.site"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 9.00",
+  "title": "cthugha.exploit.menu",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://cthugha.exploit.menu/",
+  "value": "cthugha.exploit.menu"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 9.00",
+  "title": "es7in1.site",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://es7in1.site/",
+  "value": "es7in1.site"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 9.00",
+  "title": "kmeps4.site",
+  "text": "Open this address in the web browser of the console.",
+  "url": "http://kmeps4.site/",
+  "value": "kmeps4.site"
+ },
+ {
+  "console": "PS4",
+  "section": "Firmware 7.00 to 11.00",
+  "title": "PPPwn",
+  "text": "Network exploit. The tool \"PPPwn\" of this program starts it for firmware 7.50 and later.",
+  "url": "https://github.com/TheOfficialFloW/PPPwn"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "UMTX Jailbreak",
+  "text": "Firmware 1.00 to 5.50.",
+  "url": "https://github.com/PS5Dev/PS5-UMTX-Jailbreak"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "PS5 IPV6 Kernel Exploit",
+  "text": "Firmware 3.00 to 4.51.",
+  "url": "https://github.com/Cryptogenic/PS5-IPV6-Kernel-Exploit"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "mast1c0re",
+  "text": "PS2 emulator exploit, firmware 7.61 and earlier.",
+  "url": "https://github.com/McCaulay/mast1c0re"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "BD-JB remote JAR loader",
+  "text": "Blu-ray disc exploit, firmware 7.61 and earlier.",
+  "url": "https://github.com/hammer-83/ps5-jar-loader"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "All in one BD-JB",
+  "text": "Prepared disc images for the Blu-ray exploit.",
+  "url": "https://github.com/Viktorious-x/ps5-bdjb-modified-ISOs"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "Y2JB",
+  "text": "Uses the YouTube app, firmware 10.01 and earlier.",
+  "url": "https://github.com/Gezine/Y2JB"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "Y2JB Autoloader",
+  "text": "Starts payloads automatically after Y2JB.",
+  "url": "https://github.com/itsPLK/ps5-y2jb-autoloader"
+ },
+ {
+  "console": "PS5",
+  "section": "Exploits",
+  "title": "Netflix 'N Hack",
+  "text": "Uses the Netflix app, firmware 12.xx and earlier.",
+  "url": "https://github.com/NetflixNHack/Netflix-N-Hack"
+ },
+ {
+  "console": "PS5",
+  "section": "Web hosts",
+  "title": "PS Multi Tools Host",
+  "text": "Open this address in the web browser of the console.",
+  "value": "mirror:/ps5ex/"
+ },
+ {
+  "console": "PS5",
+  "section": "Web hosts",
+  "title": "PKG-Zone",
+  "text": "Open this address in the web browser of the console.",
+  "url": "https://pkg-zone.com/exploit/PS5/index.html",
+  "value": "https://pkg-zone.com/exploit/PS5/index.html"
+ },
+ {
+  "console": "PS5",
+  "section": "Web hosts",
+  "title": "sleirsgoevy",
+  "text": "For firmware 4.03.",
+  "url": "https://sleirsgoevy.github.io/ps4jb2/ps5-403/index.html",
+  "value": "https://sleirsgoevy.github.io/ps4jb2/ps5-403/index.html"
+ },
+ {
+  "console": "PS5",
+  "section": "Web hosts",
+  "title": "zecoxao",
+  "text": "Open this address in the web browser of the console.",
+  "url": "https://zecoxao.github.io/ps5jb/",
+  "value": "https://zecoxao.github.io/ps5jb/"
+ },
+ {
+  "console": "PS5",
+  "section": "DNS servers",
+  "title": "Al Azif",
+  "text": "Enter it as primary DNS in the network settings. It opens an exploit page instead of the user's guide and blocks updates.",
+  "value": "192.241.221.79"
+ },
+ {
+  "console": "PS5",
+  "section": "DNS servers",
+  "title": "Kameleon",
+  "text": "Enter it as primary DNS in the network settings. It opens an exploit page instead of the user's guide and blocks updates.",
+  "value": "62.210.38.117"
+ },
+ {
+  "console": "PS5",
+  "section": "DNS servers",
+  "title": "Local address for Y2JB",
+  "translate": true,
+  "text": "Blocks all connections of the console, used by Y2JB.",
+  "value": "127.0.0.2"
+ }
+]

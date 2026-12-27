@@ -1,0 +1,13 @@
+---
+import type { ConsoleId } from '../lib/site';
+
+interface Props {
+  id: ConsoleId;
+}
+
+/** Front view of a console. One unit is one millimetre. */
+const files = import.meta.glob<string>('../drawings/*.svg', { query: '?raw', import: 'default', eager: true });
+const drawing = files[`../drawings/${Astro.props.id}.svg`]!.replace('<svg ', `<svg class="drawing ${Astro.props.id}" aria-hidden="true" `).replace(/\n\s*/g, '');
+---
+
+<Fragment set:html={drawing} />

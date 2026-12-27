@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:p="using:PSMultiTools.Features.Ps5Packages"
+             x:Class="PSMultiTools.Features.Ps5Packages.AppInfoFieldView" x:DataType="p:AppInfoField">
+  <StackPanel Spacing="6">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+      <Border CornerRadius="9" ClipToBounds="True" Width="104" Height="104" VerticalAlignment="Top" Background="{DynamicResource Bg.Sunken}" IsVisible="{Binding HasIcon}">
+        <Image Source="{Binding Icon}" Stretch="UniformToFill" />
+      </Border>
+      <StackPanel Grid.Column="1" Spacing="9" VerticalAlignment="Center">
+        <SelectableTextBlock Classes="h2" Text="{Binding Title}" TextWrapping="Wrap" />
+        <ItemsControl ItemsSource="{Binding Lines}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="26" LineSpacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="p:AppInfoLine">
+              <StackPanel Spacing="1"><TextBlock Classes="muted" Text="{Binding Label}" /><SelectableTextBlock Text="{Binding Text}" FontFeatures="-calt" /></StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Grid>
+    <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+  </StackPanel>
+</UserControl>

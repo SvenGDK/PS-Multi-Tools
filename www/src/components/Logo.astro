@@ -1,0 +1,5 @@
+---
+import logo from '../drawings/logo.svg?raw';
+---
+
+<Fragment set:html={logo.trim().replace('<svg ', '<svg class="logo" aria-hidden="true" ')} />

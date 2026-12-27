@@ -1,0 +1,119 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:p="using:PSMultiTools.Core.Ps5" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Ps5Network.NotificationsView" x:DataType="n:NotificationsTool" x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="FlyoutPresenter.wide"><Setter Property="MaxWidth" Value="620" /></Style>
+  </UserControl.Styles>
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10" IsEnabled="{Binding IsIdle}">
+          <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+          <Button Grid.Column="1" Classes="primary" Content="{lang:T 'Load notifications'}" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding LoadCommand}" />
+        </Grid>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsLoaded}">
+        <StackPanel Spacing="14" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBlock Classes="h2" Text="{lang:T 'Add a shortcut'}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Users}" SelectedItem="{Binding User}" MinWidth="210" ToolTip.Tip="{lang:T 'Who gets the new notifications'}" />
+          </Grid>
+          <WrapPanel ItemSpacing="8" LineSpacing="8">
+            <ItemsControl ItemsSource="{x:Static n:NotificationsTool.ReadyLinks}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="8" LineSpacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:NotificationBookmark"><Button Content="{Binding Name}" ToolTip.Tip="{Binding Url}" Command="{Binding #Root.((n:NotificationsTool)DataContext).AddReadyCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </WrapPanel>
+          <Separator />
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{lang:T 'Custom shortcut'}" />
+            <Grid ColumnDefinitions="150,*,Auto,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding LinkName}" PlaceholderText="{lang:T 'Name'}" />
+              <TextBox Grid.Column="1" Classes="code" Text="{Binding LinkAddress}" PlaceholderText="pssettings:play?function=network" />
+              <Button Grid.Column="2" x:Name="KnownButton">
+                <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Known addresses'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+                <Button.Flyout>
+                  <Flyout Placement="BottomEdgeAlignedRight" FlyoutPresenterClasses="wide">
+                    <DockPanel Width="520" Height="340">
+                      <TextBox DockPanel.Dock="Top" Text="{Binding AddressFilter}" PlaceholderText="{lang:T 'Filter'}" Margin="0,0,0,8" />
+                      <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{lang:T 'Addresses that end with = need a value, for example a title ID.'}" Margin="2,8,0,0" />
+                      <ListBox x:Name="KnownList" ItemsSource="{Binding KnownAddresses}">
+                        <ListBox.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Classes="code" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding}" /></DataTemplate></ListBox.ItemTemplate>
+                      </ListBox>
+                    </DockPanel>
+                  </Flyout>
+                </Button.Flyout>
+              </Button>
+              <Button Grid.Column="3" Content="{lang:T 'Add'}" Command="{Binding AddOwnCommand}" />
+            </Grid>
+            <TextBlock Classes="error" Text="{Binding LinkError}" IsVisible="{Binding HasLinkError}" />
+          </StackPanel>
+          <Separator />
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{lang:T 'Web browser with these pages'}" />
+            <ItemsControl ItemsSource="{Binding Bookmarks}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:NotificationBookmark">
+                  <Grid ColumnDefinitions="150,*,Auto" ColumnSpacing="8" Margin="0,1">
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Url}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                    <Button Grid.Column="2" Classes="ghost" Padding="5" MinHeight="0" ToolTip.Tip="{lang:T 'Remove'}" Command="{Binding #Root.((n:NotificationsTool)DataContext).RemoveBookmarkCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+                  </Grid>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <Grid ColumnDefinitions="150,*,Auto" ColumnSpacing="8">
+              <TextBox Text="{Binding BookmarkName}" PlaceholderText="{lang:T 'Name of a new page'}" />
+              <TextBox Classes="path" Grid.Column="1" Text="{Binding BookmarkAddress}" PlaceholderText="https://" />
+              <Button Grid.Column="2" Content="{lang:T 'Add page'}" Command="{Binding AddBookmarkCommand}" />
+            </Grid>
+            <Button Content="{lang:T 'Add web browser'}" Command="{Binding AddBrowserCommand}" IsEnabled="{Binding !!Bookmarks.Count}" Margin="0,4,0,0" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding HasPending}">
+        <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+          <TextBlock Classes="h2" Text="{lang:T 'Not written yet'}" />
+          <ItemsControl ItemsSource="{Binding Pending}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="n:PendingChange">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10" Margin="0,3">
+                  <c:Icon Key="{Binding Icon}" Size="15" Foreground="{DynamicResource Accent.Text}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1"><TextBlock Text="{Binding Text}" FontWeight="Medium" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Detail}" /></StackPanel>
+                  <Button Grid.Column="2" Classes="ghost" Padding="5" MinHeight="0" ToolTip.Tip="{lang:T 'Undo this change'}" VerticalAlignment="Center" Command="{Binding #Root.((n:NotificationsTool)DataContext).TakeBackCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Classes="primary" Content="{lang:T 'Write to console'}" Command="{Binding SaveCommand}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsLoaded}">
+        <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="*,Auto"><TextBlock Classes="h2" Text="{lang:T 'On the console'}" /><TextBlock Grid.Column="1" Classes="muted" Text="{Binding EntryCount}" VerticalAlignment="Center" /></Grid>
+          <ListBox Classes="boxed" ItemsSource="{Binding Entries}" MaxHeight="300">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:NotificationEntry">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                  <StackPanel VerticalAlignment="Center"><TextBlock Text="{Binding Text}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Address}" TextTrimming="CharacterEllipsis" IsVisible="{Binding Address, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" /></StackPanel>
+                  <Button Grid.Column="1" Classes="ghost" Padding="5" MinHeight="0" ToolTip.Tip="{lang:T 'Remove with the next &quot;Write to console&quot;'}" VerticalAlignment="Center" Command="{Binding #Root.((n:NotificationsTool)DataContext).RemoveCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Trash}" Size="14" /></Button>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding Backups.HasBackups}">
+        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" IsEnabled="{Binding IsIdle}">
+          <StackPanel VerticalAlignment="Center"><TextBlock Classes="label" Text="{lang:T 'Backups'}" /><TextBlock Classes="muted" Text="{lang:T 'The original list is saved before every change.'}" TextWrapping="Wrap" /></StackPanel>
+          <ComboBox Grid.Column="1" ItemsSource="{Binding Backups.Field.Choices}" SelectedItem="{Binding Backups.Field.Selected}" MaxWidth="400" VerticalAlignment="Center"><ComboBox.ItemTemplate><DataTemplate x:DataType="f:Choice"><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+          <Button Grid.Column="2" Content="{lang:T 'Restore'}" Command="{Binding RestoreCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

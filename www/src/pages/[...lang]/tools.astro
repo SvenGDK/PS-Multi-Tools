@@ -1,0 +1,41 @@
+---
+import Page from '../../layouts/Page.astro';
+import ToolList from '../../components/ToolList.astro';
+import { addressOf, consoles, fullStopOf, inAllLanguages, programTextsOf, textsOf, tools } from '../../lib/site';
+
+export const getStaticPaths = inAllLanguages;
+
+const { code } = Astro.props;
+const t = textsOf(code), p = t.toolsPage, names = programTextsOf(code);
+const groups = Object.keys(names.groups).map((id) => ({ id, name: names.groups[id]!, tools: tools.filter((x) => x.group === id).map((x) => x.id) }));
+const list = {
+  '@context': 'https://schema.org', '@type': 'ItemList', name: p.heading, numberOfItems: tools.length,
+  itemListElement: groups.flatMap((g) => g.tools).map((id, i) => ({ '@type': 'ListItem', position: i + 1, name: names.tools[id]![0], url: new URL(`${addressOf(code, 'tools')}#${id}`, Astro.site).href })),
+};
+---
+
+<Page code={code} page="tools" title={p.title} description={p.description} data={[list]}>
+  <section class="wide head">
+    <h1>{p.heading}</h1>
+    <p class="lead">{names.toolCounts['all']}{fullStopOf(code)}{p.text}</p>
+  </section>
+  <section class="wide" id="finder" data-found={p.found}>
+    <form class="find" role="search">
+      <label for="find">{t.tasks.search}</label>
+      <input id="find" type="search" name="q" placeholder={t.tasks.example} autocomplete="off" enterkeyhint="search" />
+    </form>
+    <div class="chips" role="group" aria-label={t.start.consoles}>
+      <button type="button" data-console="" aria-pressed="true">{p.allConsoles}</button>
+      {consoles.map((c) => <button type="button" data-console={c.id} aria-pressed="false">{c.name}</button>)}
+    </div>
+    <p class="small" role="status"></p>
+    {groups.map((g) => (
+      <section class="group" aria-labelledby={`group-${g.id}`}>
+        <h2 id={`group-${g.id}`}>{g.name}</h2>
+        <ToolList code={code} ids={g.tools} withConsoles isMain />
+      </section>
+    ))}
+    <p class="none" hidden>{p.none}</p>
+  </section>
+  <script src="../../scripts/finder.ts"></script>
+</Page>

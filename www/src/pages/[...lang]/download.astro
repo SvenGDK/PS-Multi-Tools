@@ -1,0 +1,86 @@
+---
+import Page from '../../layouts/Page.astro';
+import { commaOf, inAllLanguages, programTextsOf, textsOf } from '../../lib/site';
+import { filesOf, newestRelease, releasesPage, systemNames, systems } from '../../lib/release';
+
+export const getStaticPaths = inAllLanguages;
+
+const { code } = Astro.props;
+const t = textsOf(code), p = t.downloadPage, release = await newestRelease();
+const megabytes = new Intl.NumberFormat(code, { style: 'unit', unit: 'megabyte', numberingSystem: 'latn', maximumFractionDigits: 0 });
+const date = release.date && new Intl.DateTimeFormat(code, { dateStyle: 'long', numberingSystem: 'latn', timeZone: 'UTC' }).format(release.date);
+const scripts = {
+  linux: [['Debian, Ubuntu, Linux Mint', 'sudo ./Installers/UbuntuDebianMint_Installer.sh'], ['Fedora', 'sudo ./Installers/Fedora_Installer.sh'], ['Arch Linux, Manjaro, CachyOS', 'sudo ./Installers/Arch_Installer.sh']],
+  freebsd: [['FreeBSD', './Installers/FreeBSD_Installer.sh']],
+} as const;
+const commands = [['Windows (PowerShell)', 'Get-FileHash '], ['Linux', 'sha256sum '], ['macOS', 'shasum -a 256 '], ['FreeBSD', 'sha256 ']] as const;
+const known = [...release.files.values(), ...release.emulators.values()].filter((f) => f.sha256);
+const emulators = systems.filter((s) => s !== 'freebsd').flatMap((s) => filesOf[s].map(({ target, label }) => ({ name: label ? `${systemNames[s]} (${label})` : systemNames[s], file: release.emulators.get(target) })));
+---
+
+<Page code={code} page="download" title={p.title} description={p.description}>
+  <section class="wide head">
+    <h1>{p.heading}</h1>
+    <p class="lead">{p.text}</p>
+    <p>{t.start.version} <span dir="ltr">{release.version}</span>{date && commaOf(code) + date}</p>
+  </section>
+
+  {systems.map((system) => (
+    <section class="wide system" id={system} aria-labelledby={`${system}-name`}>
+      <div>
+        <h2 id={`${system}-name`} dir="ltr">{systemNames[system]}</h2>
+        <p>{t.requirements[system]}</p>
+        {release.files.size > 0
+          ? filesOf[system].map(({ target, label }) => {
+              const file = release.files.get(target);
+              return file && (
+                <a class="button" href={file.address}>
+                  <span><bdi>{label ?? t.download}</bdi><small>{megabytes.format(file.size / 2 ** 20)}</small></span>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v14M6 12.5l6 6 6-6" /></svg>
+                </a>
+              );
+            })
+          : <a class="button" href={releasesPage}><span>{p.github}</span></a>}
+      </div>
+      <ol>
+        {p[system].map((step, i) => (
+          <li>
+            <p>{step}</p>
+            {i === 1 && system in scripts && (
+              <dl class="commands">{scripts[system as keyof typeof scripts].map(([name, command]) => <div><dt>{name}</dt><dd><code dir="ltr">{command}</code></dd></div>)}</dl>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+
+  {release.emulators.size > 0 && (
+    <section class="wide">
+      <h2>{programTextsOf(code).tools['emulators']![0]}</h2>
+      <p class="lead">{p.emulatorsText}</p>
+      <ul class="extra">
+        {emulators.map(({ name, file }) => file && <li><a class="more" href={file.address}><bdi>{name}</bdi></a><span>{megabytes.format(file.size / 2 ** 20)}</span></li>)}
+      </ul>
+    </section>
+  )}
+
+  {known.length > 0 && (
+    <section class="wide">
+      <h2>{p.check}</h2>
+      <p class="lead">{p.checkText}</p>
+      <dl class="commands pairs">{commands.map(([name, command]) => <div><dt>{name}</dt><dd><code dir="ltr">{command}{'<'}{p.file}{'>'}</code></dd></div>)}</dl>
+      <div class="scroll">
+        <table>
+          <thead><tr><th>{p.file}</th><th>SHA-256</th></tr></thead>
+          <tbody>{known.map((f) => <tr><td><bdi dir="ltr">{f.name}</bdi></td><td><code dir="ltr">{f.sha256}</code></td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  <section class="wide more-links">
+    <a class="more" href="/docs/installation/" hreflang="en">{p.more}</a>
+    <a class="more" href={releasesPage}>{p.older}</a>
+  </section>
+</Page>

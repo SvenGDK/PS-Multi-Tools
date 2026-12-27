@@ -1,0 +1,10 @@
+<Button xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls"
+        x:Class="PSMultiTools.Controls.ToolTile" x:Name="Root" Classes="tile" x:DataType="c:ToolTile" MinHeight="78">
+  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
+    <Border x:Name="IconPlate" Width="36" Height="36" CornerRadius="8" VerticalAlignment="Top"><c:Icon x:Name="Glyph" Key="{Binding #Root.Icon}" Size="19" /></Border>
+    <StackPanel Grid.Column="1" Spacing="3">
+      <TextBlock Text="{Binding #Root.Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+      <TextBlock Text="{Binding #Root.Text}" TextWrapping="Wrap" FontSize="12" LineHeight="16" Foreground="{DynamicResource Fg.Dim}" />
+    </StackPanel>
+  </Grid>
+</Button>

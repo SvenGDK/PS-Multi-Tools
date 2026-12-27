@@ -1,0 +1,48 @@
+# Explanations for translators: text, tab, explanation. They stand above the text in the files of the folder Translations.
+Volume	loudness of the sound
+Mirror	source of a download: a server with copies of the files
+Subtitle	second line of a title, not the text in a video
+Save data	noun: saved progress of a game
+Backup	noun: safety copy of files from before a change, not a copied game
+Backups	noun: safety copies of files from before a change, not copied games
+Share	verb, label above two choices: what to share with the PS3 over the network
+Power	heading: commands that turn the console off or restart it
+Key	noun: name of a value in a JSON file
+Card	menu (noun): actions for the open memory card
+Fake sign	verb: gives programs a fake signature that consoles with kstuff accept
+Sign	verb: gives programs a signature
+Left	position of a text on an icon
+Right	position of a text on an icon
+Dump	verb: writes the content of a resource file into a folder
+Patch	verb: changes a disc image so that the game starts on older firmware
+Follow	verb, check box: always scrolls to the newest line of the log
+Site	tab (noun): website with the game updates
+Image	a file system image inside of a package, not a picture
+Opens	label: the address that the app opens when it starts
+Unpacked	column title: size of a file without compression
+Links	column title: number of links to a folder in the file system
+Commit	noun: ID of a change in git
+Sharing	heading (noun): save data and add-ons that several games use together
+Created	label: date and time at which the app was built
+Hold Options	keep the button "Options" of the controller pressed
+Hold the Create button	Button of the PS5 controller, called Share on the PS4.
+Update discs	heading (noun): discs with a system update
+Empty	placeholder of a field: the value is empty
+Crop	verb: cuts off the borders of a picture until it fits
+Uprender	option of the PS2 emulator: draws the game in a higher resolution
+Edge smooth	name of an upscaling filter of the PS2 emulator
+Smooth	name of an upscaling filter of the PS2 emulator
+Motion	name of an upscaling filter of the PS2 emulator
+Point	name of an upscaling filter of the PS2 emulator
+Full	display mode of the PS2 emulator: the picture fills the screen
+Position	scroll position of a list, or the place of something on the screen
+Join	verb: puts the parts of a split file together
+Split	verb: divides a file into parts
+Merge	verb: puts several files or folders together
+Form	tab: shows the parameters as a form with fields
+Other	kind of a package that is none of the known kinds
+Not set	the value does not exist
+Count	column title: how many parts there are
+Hide {0}	entry in the menu of macOS, use the word of macOS
+Quit {0}	entry in the menu of macOS, use the word of macOS
+Settings…	entry in the menu of macOS, use the word of macOS

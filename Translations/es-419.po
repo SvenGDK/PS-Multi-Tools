@@ -1,0 +1,4797 @@
+# Español (Latinoamérica): texts of PS Multi Tools
+# How to translate: Docs/Translations.md
+msgid ""
+msgstr ""
+"Project-Id-Version: PS Multi Tools\n"
+"Language: es_419\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. {0} = AppInfo.VersionText
+#. {1} = reason
+#: PSMultiTools/App.axaml.cs
+#, csharp-format
+msgid "The update could not be installed. This is still version {0}. {1}"
+msgstr "No se pudo instalar la actualización. La versión sigue siendo la {0}. {1}"
+
+#: PSMultiTools/App.axaml.cs
+msgid "macOS has started PS Multi Tools from a temporary folder. Quit it, move PSMultiTools.app into the Applications folder and start it there."
+msgstr "macOS abrió PS Multi Tools desde una carpeta temporal. Sal del programa, mueve PSMultiTools.app a la carpeta Aplicaciones y ábrelo desde ahí."
+
+#. {0} = entry.Item.Id
+#. {0} = item.Path
+#. {0} = row.Name
+#. {0} = sku
+#. {0} = text
+#. {0} = value
+#: PSMultiTools/Catalog/CatalogViewModel.cs
+#: PSMultiTools/Features/Ps4/PsnInfoTool.cs
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+#, csharp-format
+msgid "{0} was copied."
+msgstr "Se copió {0}."
+
+#. {0} = Path.GetFileName(file)
+#: PSMultiTools/Controls/VideoPanel.cs
+#, csharp-format
+msgid "{0} could not be played."
+msgstr "No se pudo reproducir {0}."
+
+#: PSMultiTools/Dialogs/ToolChoiceDialogView.axaml
+#, csharp-format
+msgid "What do you want to do with it? Type: {0}"
+msgstr "¿Qué quieres hacer con esto? Tipo: {0}"
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "Check the disc afterwards"
+msgstr "Verificar el disco después de grabarlo"
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "Nothing can be added later. More players and consoles read closed discs."
+msgstr "Después no se puede agregar nada más. Los discos finalizados funcionan en más reproductores y consolas."
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "Open the tray when finished"
+msgstr "Abrir la bandeja al terminar"
+
+#. name of a running job
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgctxt "name of a running job"
+msgid "Burn disc"
+msgstr "Grabación del disco"
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "The disc was burned and has the same content as the image."
+msgstr "Se grabó el disco y su contenido es idéntico al de la imagen."
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "The disc was burned."
+msgstr "Se grabó el disco."
+
+#. name of a running job
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgctxt "name of a running job"
+msgid "Erase disc"
+msgstr "Borrado del disco"
+
+#: PSMultiTools/Features/Burner/BurnTool.cs
+msgid "The disc was erased."
+msgstr "Se borró el disco."
+
+#: PSMultiTools/Features/Burner/BurnerModule.cs
+msgid "Burns ISO images to Blu-ray discs, DVDs and CDs, checks them and erases rewritable discs."
+msgstr "Graba imágenes ISO en discos Blu-ray, DVD y CD y los verifica. También borra discos regrabables."
+
+#: PSMultiTools/Features/Burner/DriveField.cs
+msgid "Disc drive"
+msgstr "Unidad de disco"
+
+#: PSMultiTools/Features/Burner/DriveField.cs
+msgid "Searching for disc drives"
+msgstr "Buscando unidades de disco"
+
+#: PSMultiTools/Features/Burner/DriveField.cs
+msgid "No disc drive was found"
+msgstr "No se encontró ninguna unidad de disco"
+
+#: PSMultiTools/Features/Burner/DriveField.cs
+msgid "Opening the tray"
+msgstr "Abriendo la bandeja"
+
+#: PSMultiTools/Features/Burner/DriveFieldView.axaml
+msgid "Open the tray"
+msgstr "Abrir la bandeja"
+
+#: PSMultiTools/Features/Classics/ClassicForm.cs
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+msgid "Icon"
+msgstr "Ícono"
+
+#: PSMultiTools/Features/Classics/ClassicForm.cs
+msgid "No title ID was found on the disc. Enter a title and a title ID of your own, for example TEST00001."
+msgstr "No se encontró ningún ID de título en el disco. Escribe un título y un ID de título propios, por ejemplo, TEST00001."
+
+#. {0} = Path.GetFileName(target)
+#: PSMultiTools/Features/Classics/ClassicsTool.cs
+#, csharp-format
+msgid "{0} was written, but it cannot be read back."
+msgstr "Se escribió {0}, pero no se puede volver a leer."
+
+#: PSMultiTools/Features/Classics/Ps1Form.cs
+msgid "Only for some European games. Known values are filled in."
+msgstr "Solo para algunos juegos europeos. Los valores conocidos se completan automáticamente."
+
+#: PSMultiTools/Features/Classics/Ps1Form.cs
+#: PSMultiTools/Features/Classics/PspForm.cs
+msgid "Its lines are added at the end of config-title.txt."
+msgstr "Sus líneas se agregan al final de config-title.txt."
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "Settings of the PS3 emulator"
+msgstr "Configuración del emulador de PS3"
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "Its lines are added at the end of config-emu-ps4.txt."
+msgstr "Sus líneas se agregan al final de config-emu-ps4.txt."
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "Settings for this game"
+msgstr "Configuración para este juego"
+
+#. {0} = ListOf(missing)
+#. {1} = Ps2Configs.Folder
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+#, csharp-format
+msgid "The database with settings for single games is incomplete. Put {0} into {1}."
+msgstr "La base de datos con la configuración de juegos específicos está incompleta. Pon {0} en {1}."
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "Choose a disc to see whether the database has settings for the game."
+msgstr "Elige un disco para ver si la base de datos tiene una configuración para el juego."
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "The database has no settings for this game."
+msgstr "La base de datos no tiene ninguna configuración para este juego."
+
+#: PSMultiTools/Features/Classics/Ps2Form.cs
+msgid "The database has settings for this game."
+msgstr "La base de datos tiene una configuración para este juego."
+
+#. {0} = Path.GetFileName(source)
+#. {1} = ByteSize.Format(size)
+#. {2} = console
+#. {3} = usual
+#: PSMultiTools/Features/Emulators/EmulatorLauncher.cs
+#, csharp-format
+msgid "{0} has {1}. A {2} BIOS has {3}."
+msgstr "{0} ocupa {1}. Un archivo de BIOS de {2} ocupa {3}."
+
+#: PSMultiTools/Features/Emulators/EmulatorLauncher.cs
+msgid "Copy anyway"
+msgstr "Copiar de todos modos"
+
+#. {0} = Path.GetFileName(source)
+#. {1} = folder
+#: PSMultiTools/Features/Emulators/EmulatorLauncher.cs
+#, csharp-format
+msgid "{0} was copied to {1}."
+msgstr "Se copió {0} en {1}."
+
+#: PSMultiTools/Features/Emulators/EmulatorLauncher.cs
+msgid "Start anyway"
+msgstr "Iniciar de todos modos"
+
+#: PSMultiTools/Features/Emulators/EmulatorsModule.cs
+msgid "Chooses the programs that play backups on this computer."
+msgstr "Elige los programas que ejecutan los backups en esta computadora."
+
+#: PSMultiTools/Features/Emulators/EmulatorsTool.cs
+msgid "Not found on this computer."
+msgstr "No se encontró en esta computadora."
+
+#: PSMultiTools/Features/Emulators/EmulatorsView.axaml
+msgid "Add BIOS file"
+msgstr "Agregar archivo de BIOS"
+
+#: PSMultiTools/Features/Files/RenameTool.cs
+msgid "No backups or packages were found in this folder."
+msgstr "No se encontraron backups ni paquetes en esta carpeta."
+
+#. {0} = failed
+#: PSMultiTools/Features/Files/RenameTool.cs
+#, csharp-format
+msgid "{0} entry could not be renamed. See the list."
+msgid_plural "{0} entries could not be renamed. See the list."
+msgstr[0] "No se pudo renombrar {0} elemento. Consulta la lista."
+msgstr[1] "No se pudieron renombrar {0} elementos. Consulta la lista."
+
+#. {0} = count
+#: PSMultiTools/Features/Files/RenameTool.cs
+#, csharp-format
+msgid "{0} entry was renamed."
+msgid_plural "{0} entries were renamed."
+msgstr[0] "Se renombró {0} elemento."
+msgstr[1] "Se renombraron {0} elementos."
+
+#. {0} = problems.Count
+#: PSMultiTools/Features/Files/RenameTool.cs
+#, csharp-format
+msgid "{0} entry could not be changed. See the log."
+msgid_plural "{0} entries could not be changed. See the log."
+msgstr[0] "No se pudo cambiar {0} elemento. Consulta el registro."
+msgstr[1] "No se pudieron cambiar {0} elementos. Consulta el registro."
+
+#. {0} = count
+#: PSMultiTools/Features/Files/RenameTool.cs
+#, csharp-format
+msgid "{0} entry has its old name again."
+msgid_plural "{0} entries have their old names again."
+msgstr[0] "{0} elemento recuperó su nombre anterior."
+msgstr[1] "{0} elementos recuperaron su nombre anterior."
+
+#. {0} = names
+#. {1} = folder
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#, csharp-format
+msgid "{0} is already in {1} on the console. \"Merge\" adds the files and replaces those with the same name. \"Replace\" deletes the folder on the console first."
+msgid_plural "{0} are already in {1} on the console. \"Merge\" adds the files and replaces those with the same name. \"Replace\" deletes the folders on the console first."
+msgstr[0] "{0} ya está en {1} en la consola. “Combinar” agrega los archivos y reemplaza los que tienen el mismo nombre. “Reemplazar” elimina primero la carpeta de la consola."
+msgstr[1] "{0} ya están en {1} en la consola. “Combinar” agrega los archivos y reemplaza los que tienen el mismo nombre. “Reemplazar” elimina primero las carpetas de la consola."
+
+#. name of a running job
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgctxt "name of a running job"
+msgid "Upload"
+msgstr "Subida"
+
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgid "Open a folder on this computer first. The list shows the drives now."
+msgstr "Abre primero una carpeta de esta computadora. Ahora la lista muestra las unidades."
+
+#. name of a running job
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgctxt "name of a running job"
+msgid "Download"
+msgstr "Descarga"
+
+#. {0} = files
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#, csharp-format
+msgid "{0} file was uploaded."
+msgid_plural "{0} files were uploaded."
+msgstr[0] "Se subió {0} archivo."
+msgstr[1] "Se subieron {0} archivos."
+
+#. {0} = files
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#, csharp-format
+msgid "{0} file was downloaded."
+msgid_plural "{0} files were downloaded."
+msgstr[0] "Se descargó {0} archivo."
+msgstr[1] "Se descargaron {0} archivos."
+
+#. {0} = skipped
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#, csharp-format
+msgid "{0} complete file was skipped."
+msgid_plural "{0} complete files were skipped."
+msgstr[0] "Se omitió {0} archivo que ya estaba completo."
+msgstr[1] "Se omitieron {0} archivos que ya estaban completos."
+
+#. {0} = failures.Count
+#. {1} = names
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#, csharp-format
+msgid "{0} file failed: {1}. The log shows the reasons."
+msgid_plural "{0} files failed: {1}. The log shows the reasons."
+msgstr[0] "Falló {0} archivo: {1}. El registro muestra los motivos."
+msgstr[1] "Fallaron {0} archivos: {1}. El registro muestra los motivos."
+
+#. name of a running job
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgctxt "name of a running job"
+msgid "Delete"
+msgstr "Eliminación"
+
+#. {0} = entries[0].Name
+#. {0} = entry.Name
+#. {0} = name
+#. {0} = partition.Name
+#. {0} = partitions[0].Name
+#. {0} = project.Name
+#. {0} = single.Name
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0} was deleted."
+msgstr "Se eliminó {0}."
+
+#. {0} = entries.Count
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#: PSMultiTools/Features/Psx/PartitionFiles.cs
+#, csharp-format
+msgid "{0} entry was deleted."
+msgid_plural "{0} entries were deleted."
+msgstr[0] "Se eliminó {0} elemento."
+msgstr[1] "Se eliminaron {0} elementos."
+
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgid "The console accepted the command"
+msgstr "La consola aceptó el comando"
+
+#: PSMultiTools/Features/Packages/FtpBrowserTool.cs
+msgid "The console refused the command"
+msgstr "La consola rechazó el comando"
+
+#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
+msgid "Show or hide the files of this computer"
+msgstr "Mostrar u ocultar los archivos de esta computadora"
+
+#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
+#: PSMultiTools/Library/LibraryViewModel.cs
+msgid "This computer"
+msgstr "Esta computadora"
+
+#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
+msgid "Drives of this computer"
+msgstr "Unidades de esta computadora"
+
+#. {0} = existing
+#. {1} = folder
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#, csharp-format
+msgid "{0} of the files is already in {1}. Replace it?"
+msgid_plural "{0} of the files are already in {1}. Replace them?"
+msgstr[0] "Uno de los archivos ya está en {1}. ¿Reemplazarlo?"
+msgstr[1] "{0} de los archivos ya están en {1}. ¿Reemplazarlos?"
+
+#. {0} = Name
+#. {0} = Path.GetFileName(path)
+#. {0} = Path.GetFileName(readable.First(f => !f.IsFolder).Name)
+#. {0} = Path.GetFileName(target)
+#. {0} = project.Name
+#. {0} = target.Name
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#: PSMultiTools/Features/Packages/PackageInfoTool.cs
+#: PSMultiTools/Features/Packages/SfoEditorTool.cs
+#, csharp-format
+msgid "{0} was saved."
+msgstr "Se guardó {0}."
+
+#. {0} = count
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#: PSMultiTools/Features/Ps5Packages/Ps5ViewerTool.cs
+#, csharp-format
+msgid "{0} file was saved."
+msgid_plural "{0} files were saved."
+msgstr[0] "Se guardó {0} archivo."
+msgstr[1] "Se guardaron {0} archivos."
+
+#. {0} = left
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#, csharp-format
+msgid "{0} encrypted file was left out."
+msgid_plural "{0} encrypted files were left out."
+msgstr[0] "Se omitió {0} archivo cifrado."
+msgstr[1] "Se omitieron {0} archivos cifrados."
+
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgid "PARAM.SFO was saved."
+msgstr "Se guardó PARAM.SFO."
+
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "param.json was saved."
+msgstr "Se guardó param.json."
+
+#. name of a running job
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgctxt "name of a running job"
+msgid "Save pictures"
+msgstr "Guardado de imágenes"
+
+#. {0} = saved
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#, csharp-format
+msgid "{0} picture was saved."
+msgid_plural "{0} pictures were saved."
+msgstr[0] "Se guardó {0} imagen."
+msgstr[1] "Se guardaron {0} imágenes."
+
+#. {0} = failed
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+#, csharp-format
+msgid "{0} picture could not be read."
+msgid_plural "{0} pictures could not be read."
+msgstr[0] "No se pudo leer {0} imagen."
+msgstr[1] "No se pudieron leer {0} imágenes."
+
+#. trophy
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgctxt "trophy"
+msgid "Platinum"
+msgstr "Platino"
+
+#. trophy
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgctxt "trophy"
+msgid "Gold"
+msgstr "Oro"
+
+#. trophy
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgctxt "trophy"
+msgid "Silver"
+msgstr "Plata"
+
+#. trophy
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgctxt "trophy"
+msgid "Bronze"
+msgstr "Bronce"
+
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgid "The package is damaged or was changed. Its own checksum does not match."
+msgstr "El paquete está dañado o fue modificado. Su propia suma de verificación no coincide."
+
+#: PSMultiTools/Features/Packages/PackageInfoTabs.cs
+msgid "The checksums were calculated."
+msgstr "Se calcularon las sumas de verificación."
+
+#: PSMultiTools/Features/Packages/PackageInfoView.axaml
+msgid "Save icon"
+msgstr "Guardar ícono"
+
+#. {0} = name
+#: PSMultiTools/Features/Packages/SfoEditorTool.cs
+#, csharp-format
+msgid "Copy of {0}"
+msgstr "Copia de {0}"
+
+#. {0} = Name
+#. {0} = Path.GetFileName(FilePath)
+#. {0} = Path.GetFileName(path)
+#. {0} = name.Value
+#: PSMultiTools/Features/Packages/SfoEditorTool.cs
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#: PSMultiTools/Features/Psx/XmbPictureTool.cs
+#, csharp-format
+msgid "The changes to {0} are not saved."
+msgstr "Los cambios de {0} no están guardados."
+
+#: PSMultiTools/Features/Packages/SfoEditorTool.cs
+msgid "The changes to the new file are not saved."
+msgstr "Los cambios del archivo nuevo no están guardados."
+
+#. {0} = ListOf(wrong.Select(f => f.Label))
+#: PSMultiTools/Features/Packages/SfoEditorTool.cs
+#, csharp-format
+msgid "These values were not applied: {0}. Correct them, then save again."
+msgstr "Estos valores no se aplicaron: {0}. Corrígelos y vuelve a guardar."
+
+#: PSMultiTools/Features/Packages/SfoEditorView.axaml
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add language"
+msgstr "Agregar idioma"
+
+#: PSMultiTools/Features/Packages/SfoEditorView.axaml
+msgid "Add parameter"
+msgstr "Agregar parámetro"
+
+#: PSMultiTools/Features/Packages/SfoEditorView.axaml
+msgid "Select a parameter to change it, or add a new one."
+msgstr "Selecciona un parámetro para cambiarlo o agrega uno nuevo."
+
+#: PSMultiTools/Features/Packages/SfoRowEditor.cs
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add"
+msgstr "Agregar"
+
+#. PAK or STAR file
+#: PSMultiTools/Features/Ps1Ps2/ArchiveTool.cs
+msgctxt "PAK or STAR file"
+msgid "Archive"
+msgstr "Archivo"
+
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+msgid "As \"bchunk -p\" writes it. No program can mount this file. Only for tools that ask for it."
+msgstr "El mismo formato que crea \"bchunk -p\". Ningún programa puede montar este archivo. Solo para herramientas que lo pidan."
+
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+msgid "CDR, without header"
+msgstr "CDR, sin encabezado"
+
+#. {0} = jobs.Count
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+#, csharp-format
+msgid "{0} file was converted."
+msgid_plural "{0} files were converted."
+msgstr[0] "Se convirtió {0} archivo."
+msgstr[1] "Se convirtieron {0} archivos."
+
+#. {0} = failed
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+#, csharp-format
+msgid "{0} failed. The log shows the reason."
+msgid_plural "{0} failed. The log shows the reasons."
+msgstr[0] "{0} falló. El registro muestra el motivo."
+msgstr[1] "{0} fallaron. El registro muestra los motivos."
+
+#. {0} = jobs.Count - failed
+#. {1} = jobs.Count
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+#, csharp-format
+msgid "{0} of {1} files was converted."
+msgid_plural "{0} of {1} files were converted."
+msgstr[0] "Se convirtió {0} de {1} archivos."
+msgstr[1] "Se convirtieron {0} de {1} archivos."
+
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+msgid "The TOC file was created. Keep it next to the BIN file."
+msgstr "Se creó el archivo TOC. Guárdalo junto al archivo BIN."
+
+#: PSMultiTools/Features/Ps1Ps2/DiscConvertTool.cs
+msgid "The tracks were written."
+msgstr "Se escribieron las pistas."
+
+#: PSMultiTools/Features/Ps1Ps2/EsrTool.cs
+msgid "A burned disc of the image looks like a video DVD, so ESR can start it."
+msgstr "Un disco grabado con la imagen parece un DVD de video, así que ESR puede iniciarlo."
+
+#. {0} = Path.GetFileName(output)
+#: PSMultiTools/Features/Ps1Ps2/EsrTool.cs
+#, csharp-format
+msgid "{0} was patched. Burn it to a DVD and start it with ESR."
+msgstr "Se parcheó {0}. Grábalo en un DVD e inícialo con ESR."
+
+#. {0} = Path.GetFileName(output)
+#: PSMultiTools/Features/Ps1Ps2/EsrTool.cs
+#, csharp-format
+msgid "The patch was removed from {0}."
+msgstr "Se quitó el parche de {0}."
+
+#. consoles
+#: PSMultiTools/Features/Ps1Ps2/KelfTool.cs
+msgctxt "consoles"
+msgid "All"
+msgstr "Todas"
+
+#. {0} = Path.GetFileName(elf.Value)
+#. {1} = Path.GetFileName(output)
+#: PSMultiTools/Features/Ps1Ps2/KelfTool.cs
+#, csharp-format
+msgid "{0} was wrapped as {1}."
+msgstr "Se creó {1} a partir de {0}."
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "Open a memory card first. Then dropped files are added to it."
+msgstr "Abre primero una tarjeta de memoria. Después se le agregarán los archivos que arrastres."
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "Add files to the memory card"
+msgstr "Agregar archivos a la tarjeta de memoria"
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "Add a folder to the memory card"
+msgstr "Agregar una carpeta a la tarjeta de memoria"
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "Adding files"
+msgstr "Agregando archivos"
+
+#. {0} = count
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#, csharp-format
+msgid "{0} file was added to the memory card."
+msgid_plural "{0} files were added to the memory card."
+msgstr[0] "Se agregó {0} archivo a la tarjeta de memoria."
+msgstr[1] "Se agregaron {0} archivos a la tarjeta de memoria."
+
+#. {0} = count
+#. {0} = result.Files
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#: PSMultiTools/Features/Ps1Ps2/PakTool.cs
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "{0} file was extracted."
+msgid_plural "{0} files were extracted."
+msgstr[0] "Se extrajo {0} archivo."
+msgstr[1] "Se extrajeron {0} archivos."
+
+#. {0} = folder
+#. {0} = name
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#: PSMultiTools/Features/Psx/PartitionFiles.cs
+#, csharp-format
+msgid "The folder {0} was created."
+msgstr "Se creó la carpeta {0}."
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "The memory card was formatted."
+msgstr "Se formateó la tarjeta de memoria."
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+msgid "FreeMcBoot was installed. Put the card into slot 1 of the PS2."
+msgstr "Se instaló FreeMcBoot. Inserta la tarjeta en la ranura 1 de la PS2."
+
+#. {0} = Path.GetFileName(path)
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#, csharp-format
+msgid "{0} was saved. DuckStation and ePSXe can open it."
+msgstr "Se guardó {0}. DuckStation y ePSXe pueden abrirlo."
+
+#. {0} = (info.HasBadBlockManagement ? T("yes") : T("no"))
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#, csharp-format
+msgid "Bad block management: {0}"
+msgstr "Administración de bloques defectuosos: {0}"
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardView.axaml
+#: PSMultiTools/Features/Ps5Network/PayloadView.axaml
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "Add files"
+msgstr "Agregar archivos"
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardView.axaml
+#: PSMultiTools/Features/Ps3/Ps3NetFoldersView.axaml
+#: PSMultiTools/Features/Ps5Packages/ProjectEditorView.axaml
+msgid "Add folder"
+msgstr "Agregar carpeta"
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardView.axaml
+msgid "This folder is empty. Drop files here or use \"Add files\"."
+msgstr "Esta carpeta está vacía. Arrastra archivos aquí o usa “Agregar archivos”."
+
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardView.axaml
+msgid "Copies the selected entries to the computer. Without a selection: the complete folder."
+msgstr "Copia a la computadora los elementos seleccionados. Sin selección: la carpeta completa."
+
+#. {0} = errors
+#: PSMultiTools/Features/Ps1Ps2/PakTool.cs
+#, csharp-format
+msgid "{0} of them has a wrong checksum. The archive is damaged. The log shows which one."
+msgid_plural "{0} of them have a wrong checksum. The archive is damaged. The log shows which ones."
+msgstr[0] "Uno de ellos tiene una suma de verificación incorrecta. El archivo PAK está dañado. El registro muestra cuál es."
+msgstr[1] "{0} de ellos tienen una suma de verificación incorrecta. El archivo PAK está dañado. El registro muestra cuáles son."
+
+#. {0} = Path.GetFileName(output)
+#. {1} = count
+#. {1} = sources.Count
+#: PSMultiTools/Features/Ps1Ps2/PakTool.cs
+#: PSMultiTools/Features/Ps1Ps2/StarTool.cs
+#, csharp-format
+msgid "{0} with {1} file was created."
+msgid_plural "{0} with {1} files was created."
+msgstr[0] "Se creó {0} con {1} archivo."
+msgstr[1] "Se creó {0} con {1} archivos."
+
+#: PSMultiTools/Features/Ps1Ps2/PnachTool.cs
+msgid "No codes found"
+msgstr "No se encontraron códigos"
+
+#: PSMultiTools/Features/Ps1Ps2/PopsTool.cs
+msgid "Change the video mode to NTSC and move the picture (vmode)"
+msgstr "Cambiar el modo de video a NTSC y desplazar la imagen (vmode)"
+
+#: PSMultiTools/Features/Ps1Ps2/PopsTool.cs
+msgid "For PAL games that show a shifted or black picture. Not every game can be changed. The log shows what was done."
+msgstr "Para juegos PAL que muestran la imagen desplazada o en negro. No todos los juegos se pueden modificar. El registro muestra lo que se hizo."
+
+#: PSMultiTools/Features/Ps1Ps2/Ps1Ps2Library.cs
+msgid "Emulator settings"
+msgstr "Configuración del emulador"
+
+#: PSMultiTools/Features/Ps1Ps2/Ps1Ps2Module.cs
+msgid "Converts PS1 disc images to VCD files for POPS on the PS2 and PSX, and back to BIN/CUE."
+msgstr "Convierte imágenes de disco de PS1 en archivos VCD para POPS en la PS2 y la PSX, y también archivos VCD en BIN/CUE."
+
+#: PSMultiTools/Features/Ps1Ps2/Ps1Ps2Module.cs
+msgid "Shows, extracts and creates packages of the PSX package manager."
+msgstr "Muestra, extrae y crea paquetes del administrador de paquetes de la PSX."
+
+#. {0} = count
+#: PSMultiTools/Features/Ps1Ps2/StarTool.cs
+#, csharp-format
+msgid "{0} file was extracted and checked."
+msgid_plural "{0} files were extracted and checked."
+msgstr[0] "Se extrajo y verificó {0} archivo."
+msgstr[1] "Se extrajeron y verificaron {0} archivos."
+
+#: PSMultiTools/Features/Ps3/Ps3ConsolePanelView.axaml
+msgid "Folders of this computer are shared with the PS3."
+msgstr "Hay carpetas de esta computadora compartidas con la PS3."
+
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+msgid "Optional. The new image gets the same order, positions and size as the original."
+msgstr "Opcional. La imagen nueva tendrá el mismo orden, las mismas posiciones y el mismo tamaño que la original."
+
+#. {0} = decrypted.Entries.Count
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+#, csharp-format
+msgid "The package was decrypted. The image has {0} file."
+msgid_plural "The package was decrypted. The image has {0} files."
+msgstr[0] "Se descifró el paquete. La imagen tiene {0} archivo."
+msgstr[1] "Se descifró el paquete. La imagen tiene {0} archivos."
+
+#. {0} = unpacked.Entries.Count
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+#, csharp-format
+msgid "{0} file was unpacked."
+msgid_plural "{0} files were unpacked."
+msgstr[0] "Se desempaquetó {0} archivo."
+msgstr[1] "Se desempaquetaron {0} archivos."
+
+#. {0} = result.Entries.Count
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+#, csharp-format
+msgid "The image was built with {0} file."
+msgid_plural "The image was built with {0} files."
+msgstr[0] "Se creó la imagen con {0} archivo."
+msgstr[1] "Se creó la imagen con {0} archivos."
+
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+msgid "The image was encrypted and the package was checked."
+msgstr "Se cifró la imagen y se verificó el paquete."
+
+#. {0} = ByteSize.Format(size)
+#: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
+#, csharp-format
+msgid "The hex dump of {0} was written."
+msgstr "Se creó el volcado hexadecimal de {0}."
+
+#: PSMultiTools/Features/Ps3/Ps3FixTarTool.cs
+msgid "Fix headers"
+msgstr "Corregir encabezados"
+
+#. {0} = entries
+#: PSMultiTools/Features/Ps3/Ps3FixTarTool.cs
+#, csharp-format
+msgid "The header of {0} entry was fixed."
+msgid_plural "The headers of {0} entries were fixed."
+msgstr[0] "Se corrigió el encabezado de {0} entrada."
+msgstr[1] "Se corrigieron los encabezados de {0} entradas."
+
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+msgid "Large files become parts with the extensions .66600, .66601 and so on. Backup managers on the console read them."
+msgstr "Los archivos grandes se convierten en partes con las extensiones .66600, .66601, etc. Los administradores de backups de la consola pueden leerlas."
+
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+msgid "Higher requirements in PARAM.SFO and in the programs of the game are lowered to this version."
+msgstr "Si PARAM.SFO o los programas del juego piden una versión superior, el requisito se reduce a esta."
+
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+msgid "The ISO file was created."
+msgstr "Se creó el archivo ISO."
+
+#. {0} = files.Count
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "The ISO file was created in {0} part."
+msgid_plural "The ISO file was created in {0} parts."
+msgstr[0] "Se creó el archivo ISO en {0} parte."
+msgstr[1] "Se creó el archivo ISO en {0} partes."
+
+#. {0} = version
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "Nothing had to be changed. The game already starts on firmware {0}."
+msgstr "No fue necesario cambiar nada. El juego ya se inicia con el firmware {0}."
+
+#. {0} = patched.Programs.Count
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "{0} program was changed."
+msgid_plural "{0} programs were changed."
+msgstr[0] "Se modificó {0} programa."
+msgstr[1] "Se modificaron {0} programas."
+
+#. {0} = parts.Count
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "The ISO file was split into {0} part."
+msgid_plural "The ISO file was split into {0} parts."
+msgstr[0] "El archivo ISO se dividió en {0} parte."
+msgstr[1] "El archivo ISO se dividió en {0} partes."
+
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+msgid "The parts were joined."
+msgstr "Se unieron las partes."
+
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+msgid "The ISO file was decrypted."
+msgstr "Se descifró el archivo ISO."
+
+#. {0} = (id.Length > 0 ? id : Path.GetFileName(iso))
+#: PSMultiTools/Features/Ps3/Ps3IsoTool.cs
+#, csharp-format
+msgid "No key was found for {0}. Enter it, or choose the .dkey file that belongs to this disc."
+msgstr "No se encontró ninguna clave para {0}. Escríbela o elige el archivo .dkey de este disco."
+
+#: PSMultiTools/Features/Ps3/Ps3Library.cs
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+#: PSMultiTools/Features/Psx/PartitionsToolView.axaml
+msgid "Copy to computer"
+msgstr "Copiar a la computadora"
+
+#: PSMultiTools/Features/Ps3/Ps3Library.cs
+msgid "The path was copied."
+msgstr "Se copió la ruta."
+
+#: PSMultiTools/Features/Ps3/Ps3Library.cs
+msgid "The backup is not in a shared folder, or webMAN MOD has no network server with the address of this computer. Both are shown on the page \"Share with the PS3\"."
+msgstr "El backup no está en una carpeta compartida, o webMAN MOD no tiene ningún servidor de red con la dirección de esta computadora. Ambas cosas se muestran en la página “Compartir con la PS3”."
+
+#: PSMultiTools/Features/Ps3/Ps3Module.cs
+msgid "Writes the owner data that the PS3 updater expects into TAR archives."
+msgstr "Agrega a los archivos TAR los datos de propietario que espera el actualizador de la PS3."
+
+#: PSMultiTools/Features/Ps3/Ps3Module.cs
+msgid "Takes apart RCO files with menus, pictures, sounds and texts, and builds them again."
+msgstr "Separa archivos RCO en sus menús, imágenes, sonidos y textos, y los vuelve a crear."
+
+#: PSMultiTools/Features/Ps3/Ps3Module.cs
+msgid "Shows the header of signed PS3 programs."
+msgstr "Muestra el encabezado de los programas firmados de PS3."
+
+#: PSMultiTools/Features/Ps3/Ps3Module.cs
+msgid "Plays backups from this computer over the network with ps3netsrv."
+msgstr "Permite jugar los backups de esta computadora a través de la red con ps3netsrv."
+
+#: PSMultiTools/Features/Ps3/Ps3NetFoldersView.axaml
+msgid "Not found"
+msgstr "No se encontró"
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "Only the PS3 from the settings may connect"
+msgstr "Solo se puede conectar la PS3 de la configuración"
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "A firewall on this computer has to let connections to this port through."
+msgstr "Si esta computadora tiene un firewall, debe permitir las conexiones a este puerto."
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "The folder lists are empty. Add folders to them first."
+msgstr "Las listas de carpetas están vacías. Agrégales carpetas primero."
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "The address was copied."
+msgstr "Se copió la dirección."
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "Start sharing to play backups from this computer."
+msgstr "Empieza a compartir para jugar los backups de esta computadora."
+
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+msgid "No console is connected at the moment."
+msgstr "En este momento no hay ninguna consola conectada."
+
+#. {0} = created.Count
+#: PSMultiTools/Features/Ps3/Ps3NetServerTool.cs
+#, csharp-format
+msgid "{0} subfolder was created."
+msgid_plural "{0} subfolders were created."
+msgstr[0] "Se creó {0} subcarpeta."
+msgstr[1] "Se crearon {0} subcarpetas."
+
+#. {0} = file.Version
+#. {1} = file.Entries.Count
+#: PSMultiTools/Features/Ps3/Ps3PupTool.cs
+#, csharp-format
+msgid "Firmware {0} was unpacked: {1} file."
+msgid_plural "Firmware {0} was unpacked: {1} files."
+msgstr[0] "Se desempaquetó el firmware {0}: {1} archivo."
+msgstr[1] "Se desempaquetó el firmware {0}: {1} archivos."
+
+#: PSMultiTools/Features/Ps3/Ps3RcoTool.cs
+msgid "Compress header and texts"
+msgstr "Comprimir el encabezado y los textos"
+
+#: PSMultiTools/Features/Ps3/Ps3RcoTool.cs
+msgid "The resource file was built."
+msgstr "Se creó el archivo de recursos."
+
+#. {0} = result.Files
+#: PSMultiTools/Features/Ps3/Ps3RcoTool.cs
+#, csharp-format
+msgid "{0} resource and the structure were saved."
+msgid_plural "{0} resources and the structure were saved."
+msgstr[0] "Se guardaron {0} recurso y la estructura."
+msgstr[1] "Se guardaron {0} recursos y la estructura."
+
+#. {0} = result.Warnings
+#: PSMultiTools/Features/Ps3/Ps3RcoTool.cs
+#, csharp-format
+msgid "{0} resource could not be read. See the log."
+msgid_plural "{0} resources could not be read. See the log."
+msgstr[0] "No se pudo leer {0} recurso. Consulta el registro."
+msgstr[1] "No se pudieron leer {0} recursos. Consulta el registro."
+
+#: PSMultiTools/Features/Ps3/Ps3SelfTool.cs
+msgid "The report was copied."
+msgstr "Se copió el informe."
+
+#: PSMultiTools/Features/Ps3/Ps3SelfTool.cs
+msgid "The report was saved."
+msgstr "Se guardó el informe."
+
+#. {0} = SelfMetadata.KeyFolder
+#: PSMultiTools/Features/Ps3/Ps3SelfTool.cs
+#, csharp-format
+msgid "The encrypted part of the header needs the key files of readself in {0}."
+msgstr "Para la parte cifrada del encabezado se necesitan los archivos de claves de readself en {0}."
+
+#: PSMultiTools/Features/Ps3/Ps3SelfView.axaml
+msgid "EBOOT.BIN, SELF, SPRX and EDAT files. The page lists header, control information, segments and sections."
+msgstr "Archivos EBOOT.BIN, SELF, SPRX y EDAT. La página muestra el encabezado, la información de control, los segmentos y las secciones."
+
+#. {0} = Path.GetFileName(Image.Value)
+#. {1} = drive.Name
+#: PSMultiTools/Features/Ps4/DriveWriterTool.cs
+#, csharp-format
+msgid "{0} was written to {1} and checked."
+msgstr "Se escribió {0} en {1} y se verificó."
+
+#: PSMultiTools/Features/Ps4/DriveWriterView.axaml
+msgid "No removable USB drive found. Connect one and press \"Refresh\"."
+msgstr "No se encontró ninguna unidad USB extraíble. Conecta una y presiona “Actualizar”."
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "Timeout for the PS4 answer in seconds"
+msgstr "Tiempo de espera en segundos para la respuesta de la PS4"
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "20 seconds can improve stability. See pull request 1 of SiSTR0."
+msgstr "20 segundos pueden mejorar la estabilidad. Consulta el pull request 1 de SiSTR0."
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "0 uses the default. A smaller value, such as 10240, saves memory on weak computers but may drop packets."
+msgstr "0 usa el valor predeterminado. Un valor menor, como 10240, ahorra memoria en computadoras poco potentes, pero puede perder paquetes."
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "Only needed if the exploit runs too slowly."
+msgstr "Solo es necesario si el exploit se ejecuta demasiado lento."
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "No network adapter of type Ethernet was found. Connect the PS4 with a cable to a wired adapter of this computer."
+msgstr "No se encontró ningún adaptador de red de tipo Ethernet. Conecta la PS4 con un cable de red a un adaptador Ethernet de esta computadora."
+
+#. {0} = firmware.ValueAs<PppwnFirmware>().Label
+#. {1} = ListOf(missing)
+#. {2} = AppPaths.Tool("PS4", "stage1")
+#. {3} = AppPaths.Tool("PS4", "stage2")
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+#, csharp-format
+msgid "The Stage 1 and Stage 2 files for firmware {0} are missing: {1}. They are part of the full release and belong in {2} and {3}."
+msgstr "Faltan los archivos de Stage 1 y Stage 2 para el firmware {0}: {1}. Forman parte de la versión completa del programa y tienen que estar en {2} y {3}."
+
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+msgid "pppwn finished. Load GoldHEN on the PS4 now."
+msgstr "pppwn terminó. Carga ahora GoldHEN en la PS4."
+
+#. {0} = run.LastLine
+#: PSMultiTools/Features/Ps4/PppwnTool.cs
+#, csharp-format
+msgid "pppwn stopped. {0}"
+msgstr "pppwn se detuvo. {0}"
+
+#: PSMultiTools/Features/Ps4/Ps4Library.cs
+msgid "Add a folder with PS4 packages (.pkg) or extracted apps. Games, updates and add-ons are listed separately."
+msgstr "Agrega una carpeta con paquetes de PS4 (.pkg) o aplicaciones extraídas. Los juegos, las actualizaciones y los complementos se muestran por separado."
+
+#: PSMultiTools/Features/Ps4/Ps4Module.cs
+msgid "Writes an image to a USB drive and checks it. For exploit drives such as exfathax."
+msgstr "Graba una imagen en una unidad USB y la verifica. Para unidades de exploits, como exfathax."
+
+#. {0} = folder
+#: PSMultiTools/Features/Ps4/Ps4PkgTool.cs
+#, csharp-format
+msgid "{0} already contains files. New files are added. Files with the same name are replaced."
+msgstr "{0} ya contiene archivos. Se agregan los archivos nuevos y se reemplazan los que tienen el mismo nombre."
+
+#. {0} = Path.GetFileName(chosenFolder)
+#. {0} = Path.GetFileName(target.Value)
+#: PSMultiTools/Features/Ps4/Ps4PkgTool.cs
+#: PSMultiTools/Features/Vita/VitaPkgTool.cs
+#, csharp-format
+msgid "The package was extracted into {0}."
+msgstr "Se extrajo el paquete en {0}."
+
+#. {0} = Store.Name
+#: PSMultiTools/Features/Ps4/PsnInfoTool.cs
+#, csharp-format
+msgid "The store for {0} does not sell this product. Try the store of its region."
+msgstr "Este producto no se vende en la tienda de {0}. Prueba con la tienda de su región."
+
+#. {0} = result.Written
+#: PSMultiTools/Features/Ps4/PupExtractorTool.cs
+#, csharp-format
+msgid "{0} part was written."
+msgid_plural "{0} parts were written."
+msgstr[0] "Se escribió {0} parte."
+msgstr[1] "Se escribieron {0} partes."
+
+#. {0} = result.Failed.Count
+#. {1} = ListOf(result.Failed)
+#: PSMultiTools/Features/Ps4/PupExtractorTool.cs
+#, csharp-format
+msgid "{0} part could not be read: {1}."
+msgid_plural "{0} parts could not be read: {1}."
+msgstr[0] "No se pudo leer {0} parte: {1}."
+msgstr[1] "No se pudieron leer {0} partes: {1}."
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+msgid "Enter a path that starts with / and ends with .json."
+msgstr "Escribe una ruta que empiece con / y termine en .json."
+
+#. {0} = Source?.Name ?? FileType.FileName
+#. {0} = game.Title
+#. {0} = path
+#. {0} = payload.SourcePath
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#, csharp-format
+msgid "{0} was changed."
+msgstr "Se modificó {0}."
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add value"
+msgstr "Agregar valor"
+
+#. {0} = problem
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#, csharp-format
+msgid "{0} The console would not be able to read the file."
+msgstr "{0} La consola no podría leer el archivo."
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+msgid "A value is not complete"
+msgstr "Hay un valor incompleto"
+
+#. {0} = target.Name
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#, csharp-format
+msgid "{0} was saved on the console."
+msgstr "Se guardó {0} en la consola."
+
+#. {0} = target.Name
+#: PSMultiTools/Features/Ps5Library/JsonEditorTool.cs
+#, csharp-format
+msgid "{0} was changed by another program after you opened it."
+msgstr "Otro programa modificó {0} después de que lo abriste."
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add entry"
+msgstr "Agregar entrada"
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add all"
+msgstr "Agregar todos"
+
+#: PSMultiTools/Features/Ps5Library/JsonEditorView.axaml
+msgid "Add country"
+msgstr "Agregar país"
+
+#. storage drive of the PS5
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgctxt "storage drive of the PS5"
+msgid "Drive"
+msgstr "Unidad"
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgctxt "name of a running job"
+msgid "Start on the console"
+msgstr "Inicio en la consola"
+
+#. {0} = source
+#. {1} = target
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+#, csharp-format
+msgid "{0} will be moved to {1}. All data goes through this computer, so it takes as long as a download and an upload. The original will be deleted when the copy is complete."
+msgstr "{0} se moverá a {1}. Todos los datos pasan por esta computadora, así que tarda lo mismo que una descarga y una subida juntas. El original se eliminará cuando la copia esté completa."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgctxt "name of a running job"
+msgid "Calculate size"
+msgstr "Cálculo del tamaño"
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "New icon"
+msgstr "Nuevo ícono"
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "Change icon"
+msgstr "Cambiar ícono"
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "The icon was changed."
+msgstr "Se cambió el ícono."
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "The background was changed."
+msgstr "Se cambió el fondo."
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "The music was changed."
+msgstr "Se cambió la música."
+
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+msgid "Not everything was renamed"
+msgstr "No se renombró todo"
+
+#. {0} = done
+#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
+#, csharp-format
+msgid "{0} backup was renamed."
+msgid_plural "{0} backups were renamed."
+msgstr[0] "Se renombró {0} backup."
+msgstr[1] "Se renombraron {0} backups."
+
+#: PSMultiTools/Features/Ps5Library/Ps5Links.cs
+msgid "Browse pictures, videos and music"
+msgstr "Ver imágenes, videos y música"
+
+#: PSMultiTools/Features/Ps5Library/Ps5Links.cs
+msgid "Check whether it starts"
+msgstr "Verificar si se inicia"
+
+#: PSMultiTools/Features/Ps5Library/Ps5Links.cs
+#: PSMultiTools/Features/Ps5Packages/PackageMergerTool.cs
+msgid "Check package"
+msgstr "Verificar paquete"
+
+#: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
+msgid "Restart the PS5 now: press the PS button, choose Power and Restart PS5."
+msgstr "Reinicia ahora la PS5: presiona el botón PS, elige Encendido y luego Reiniciar PS5."
+
+#: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
+msgid "Are the Settings open on the PS5 now?"
+msgstr "¿Está abierta ahora la Configuración en la PS5?"
+
+#: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
+msgid "Changes the files over FTP. The originals are saved on this computer first."
+msgstr "Modifica los archivos por FTP. Antes, los originales se guardan en esta computadora."
+
+#: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
+msgid "Changes copies of appinfo.db, app.db and param.json on this computer. Files that are missing are left out."
+msgstr "Modifica copias de appinfo.db, app.db y param.json en esta computadora. Los archivos que faltan se omiten."
+
+#: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
+msgid "Then close the app, wait until running installations are finished, open the Settings and stay there until the PS5 is restarted."
+msgstr "Después, cierra la aplicación, espera a que terminen las instalaciones en curso, abre la Configuración y quédate ahí hasta que se reinicie la PS5."
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools/Features/Ps5Network/AssetsTool.cs
+#, csharp-format
+msgid "The picture could not be saved. {0}"
+msgstr "No se pudo guardar la imagen. {0}"
+
+#. {0} = Path.GetFileName(Path.TrimEndingDirectorySeparator(folder))
+#: PSMultiTools/Features/Ps5Network/AssetsTool.cs
+#, csharp-format
+msgid "{0} contains no videos, sounds, pictures or fonts that can be shown."
+msgstr "{0} no contiene videos, sonidos, imágenes ni fuentes que se puedan mostrar."
+
+#: PSMultiTools/Features/Ps5Network/AssetsTool.cs
+#: PSMultiTools/Features/Psx/XmbAssetsTool.cs
+#: PSMultiTools.Core/Library/PspLibraryScanner.cs
+msgid "Videos"
+msgstr "Videos"
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "Adds the browser for all users. Works with the layout of app.db before firmware 4.00 and with the newer one."
+msgstr "Agrega el navegador para todos los usuarios. Funciona con la estructura de app.db anterior al firmware 4.00 y con la más reciente."
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "Then open the Settings and stay there until the PS5 is restarted."
+msgstr "Después, abre la Configuración y quédate ahí hasta que se reinicie la PS5."
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "Check the connection and the files"
+msgstr "Verificar la conexión y los archivos"
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "The FTP server cannot make /system_ex writable. Use the ftpsrv payload, or add the browser to app.db."
+msgstr "El servidor FTP no puede permitir la escritura en /system_ex. Usa el payload ftpsrv o agrega el navegador a app.db."
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "The web browser was added to the home screen of all users."
+msgstr "Se agregó el navegador web a la pantalla de inicio de todos los usuarios."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgctxt "name of a running job"
+msgid "Check"
+msgstr "Verificación"
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "app.db is there."
+msgstr "Se encontró app.db."
+
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+msgid "/system_ex is there."
+msgstr "Se encontró /system_ex."
+
+#. {0} = folder
+#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
+#, csharp-format
+msgid "Not found in {0}. Copy the folder from PS Multi Tools 16 there or choose it."
+msgstr "No se encontró en {0}. Copia allí la carpeta de PS Multi Tools 16 o elígela."
+
+#: PSMultiTools/Features/Ps5Network/Checks.cs
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+#: PSMultiTools/Pages/SettingsPageViewModel.cs
+msgid "Enter an address that starts with http:// or https://."
+msgstr "Escribe una dirección que empiece con http:// o https://."
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "Load the settings again"
+msgstr "Volver a cargar la configuración"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "Load the etaHEN settings"
+msgstr "Carga de la configuración de etaHEN"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "Save the etaHEN settings"
+msgstr "Guardado de la configuración de etaHEN"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "The console has no settings file yet. It will be created."
+msgstr "La consola todavía no tiene ningún archivo de configuración. Se creará."
+
+#. {0} = changes.Count
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+#, csharp-format
+msgid "{0} etaHEN setting changed"
+msgid_plural "{0} etaHEN settings changed"
+msgstr[0] "{0} opción de etaHEN modificada"
+msgstr[1] "{0} opciones de etaHEN modificadas"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "The file on the console differs from the one that was sent. Save again."
+msgstr "El archivo de la consola no coincide con el que se envió. Vuelve a guardar."
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "The settings were saved on the console. etaHEN uses them the next time it starts."
+msgstr "Se guardó la configuración en la consola. etaHEN la usará la próxima vez que se inicie."
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "Restore the settings"
+msgstr "Restaurar la configuración"
+
+#. {0} = backup.Title
+#. {1} = Address.Host
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+#, csharp-format
+msgid "The settings from the backup \"{0}\" will be written to the PS5 at {1}."
+msgstr "La configuración de la copia de seguridad “{0}” se escribirá en la PS5 ({1})."
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "Restore the etaHEN settings"
+msgstr "Restauración de la configuración de etaHEN"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+msgid "The old settings are back on the console. etaHEN uses them the next time it starts."
+msgstr "La configuración anterior vuelve a estar en la consola. etaHEN la usará la próxima vez que se inicie."
+
+#. {0} = File.GetLastWriteTime(CopyPath)
+#: PSMultiTools/Features/Ps5Network/EtaHenTool.cs
+#, csharp-format
+msgid "Safety copy from {0}"
+msgstr "Copia de seguridad del {0}"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenView.axaml
+msgid "Settings from before each change"
+msgstr "Configuración guardada antes de cada cambio"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenView.axaml
+msgid "Load the settings from the console"
+msgstr "Carga la configuración desde la consola"
+
+#: PSMultiTools/Features/Ps5Network/EtaHenView.axaml
+msgid "Start the FTP server of etaHEN (port 1337), or send the ftpsrv payload (port 2121)."
+msgstr "Inicia el servidor FTP de etaHEN (puerto 1337) o envía el payload ftpsrv (puerto 2121)."
+
+#. {0} = Path.GetFileName(file)
+#. {0} = Path.GetFileName(output)
+#. {0} = Path.GetFileName(result)
+#. {1} = ByteSize.Format(ByteSize.OfFile(output))
+#. {1} = ByteSize.Format(ByteSize.OfFile(result))
+#. {1} = ByteSize.Format(size)
+#. {1} = size
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#: PSMultiTools/Features/Psp/CsoConverterTool.cs
+#: PSMultiTools/Features/Psp/PbpIsoTool.cs
+#, csharp-format
+msgid "{0} was saved ({1})."
+msgstr "Se guardó {0} ({1})."
+
+#. {0} = Path.GetFileName(file)
+#. {1} = size
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#, csharp-format
+msgid "The connection was lost before the archive was complete. The received part was saved as {0} ({1})."
+msgstr "La conexión se perdió antes de que el archivo estuviera completo. La parte recibida se guardó como {0} ({1})."
+
+#. {0} = result.Files
+#. {1} = ByteSize.Format(result.Bytes)
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#, csharp-format
+msgid "{0} file was copied ({1})."
+msgid_plural "{0} files were copied ({1})."
+msgstr[0] "Se copió {0} archivo ({1})."
+msgstr[1] "Se copiaron {0} archivos ({1})."
+
+#. {0} = failures.Count
+#. {1} = names
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#, csharp-format
+msgid "{0} file could not be copied: {1}. The log shows the reason."
+msgid_plural "{0} files could not be copied: {1}. The log shows the reasons."
+msgstr[0] "No se pudo copiar {0} archivo: {1}. El registro muestra el motivo."
+msgstr[1] "No se pudieron copiar {0} archivos: {1}. El registro muestra los motivos."
+
+#: PSMultiTools/Features/Ps5Network/KernelLogTool.cs
+msgid "The console closed the connection"
+msgstr "La consola cerró la conexión"
+
+#: PSMultiTools/Features/Ps5Network/KernelLogTool.cs
+msgid "The visible lines were saved."
+msgstr "Se guardaron las líneas visibles."
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools/Features/Ps5Network/KernelLogTool.cs
+#, csharp-format
+msgid "The log could not be saved. {0}"
+msgstr "No se pudo guardar el registro. {0}"
+
+#: PSMultiTools/Features/Ps5Network/KernelLogTool.cs
+msgid "The visible lines were copied."
+msgstr "Se copiaron las líneas visibles."
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "Open the notifications on the PS5. If they have not changed, restart the console."
+msgstr "Abre las notificaciones en la PS5. Si no cambiaron, reinicia la consola."
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "No user has notifications yet. Take a screenshot on the console, which creates one, and load again."
+msgstr "Ningún usuario tiene notificaciones todavía. Toma una captura de pantalla en la consola, lo que genera una, y vuelve a cargar."
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "Enter a name and an address that starts with http:// or https://."
+msgstr "Escribe un nombre y una dirección que empiece con http:// o https://."
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "Will be removed."
+msgstr "Se quitará."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgctxt "name of a running job"
+msgid "Write the notifications"
+msgstr "Escritura de las notificaciones"
+
+#. {0} = change.Text
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+#, csharp-format
+msgid "Removed: {0}"
+msgstr "Se quitó: {0}"
+
+#. {0} = change.Text
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+#, csharp-format
+msgid "Added: {0}"
+msgstr "Se agregó: {0}"
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "The notifications were written."
+msgstr "Se escribieron las notificaciones."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgctxt "name of a running job"
+msgid "Restore the notifications"
+msgstr "Restauración de las notificaciones"
+
+#: PSMultiTools/Features/Ps5Network/NotificationsTool.cs
+msgid "The old notifications are back."
+msgstr "Se restauraron las notificaciones anteriores."
+
+#: PSMultiTools/Features/Ps5Network/NotificationsView.axaml
+msgid "Add a shortcut"
+msgstr "Agregar un acceso directo"
+
+#: PSMultiTools/Features/Ps5Network/NotificationsView.axaml
+msgid "Add page"
+msgstr "Agregar página"
+
+#: PSMultiTools/Features/Ps5Network/NotificationsView.axaml
+msgid "Add web browser"
+msgstr "Agregar navegador web"
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "Add payloads"
+msgstr "Agregar payloads"
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "Add a payload first."
+msgstr "Agrega primero un payload."
+
+#. {0} = item.Name
+#. {1} = host
+#. {2} = port
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+#, csharp-format
+msgid "{0} was sent to {1}:{2}."
+msgstr "Se envió {0} a {1}:{2}."
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "The payloads after it were not sent."
+msgstr "Los payloads siguientes no se enviaron."
+
+#. {0} = jobs[0].Item.Name
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+#, csharp-format
+msgid "{0} was sent."
+msgstr "Se envió {0}."
+
+#. {0} = jobs.Count
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+#, csharp-format
+msgid "{0} payload was sent."
+msgid_plural "{0} payloads were sent."
+msgstr[0] "Se envió {0} payload."
+msgstr[1] "Se enviaron {0} payloads."
+
+#. {0} = Path.GetFileName(file)
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+#, csharp-format
+msgid "The PS4 refuses the connection for {0}. GoldHEN turns its BinLoader off after every payload. Turn on \"BinLoader Server\" in the GoldHEN settings, then continue."
+msgstr "La PS4 rechaza la conexión para enviar {0}. GoldHEN desactiva su BinLoader después de cada payload. Activa “BinLoader Server” en la configuración de GoldHEN y luego continúa."
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "The payload receiver is off"
+msgstr "El receptor de payloads está desactivado"
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "The game was sent. Send the config file now if the game needs one."
+msgstr "Se envió el juego. Envía ahora el archivo de configuración si el juego lo necesita."
+
+#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+msgid "The config file was sent."
+msgstr "Se envió el archivo de configuración."
+
+#: PSMultiTools/Features/Ps5Network/PayloadView.axaml
+msgid "From downloads"
+msgstr "Desde las descargas"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Address of this computer"
+msgstr "Dirección de esta computadora"
+
+#. {0} = host
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "There is no network connection to {0}. Choose the address of this computer yourself."
+msgstr "No hay conexión de red con {0}. Elige tú la dirección de esta computadora."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "The console can reach this computer now."
+msgstr "Ahora la consola puede conectarse a esta computadora."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "The permission was removed."
+msgstr "Se quitó el permiso."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Check the address"
+msgstr "Verificación de la dirección"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Send anyway"
+msgstr "Enviar de todos modos"
+
+#. {0} = server?.Port
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "The web server is running on port {0}."
+msgstr "El servidor web está en ejecución en el puerto {0}."
+
+#. {0} = file.Name
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "The console has downloaded {0} completely."
+msgstr "La consola descargó {0} por completo."
+
+#. {0} = file.Name
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "The console has downloaded {0}."
+msgstr "La consola descargó {0}."
+
+#. {0} = item.Status
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "Loaded by the console: {0}"
+msgstr "Descargado por la consola: {0}"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
+msgid "File on this computer"
+msgstr "Archivo de esta computadora"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
+msgid "If the console does not download the package, the firewall of this computer may be blocking it. Allow the program when the system asks, or here."
+msgstr "Si la consola no descarga el paquete, es posible que el firewall de esta computadora lo bloquee. Permite el programa cuando el sistema pregunte, o aquí."
+
+#: PSMultiTools/Features/Ps5Network/PortsTool.cs
+msgid "Checking"
+msgstr "Verificando"
+
+#: PSMultiTools/Features/Ps5Network/PortsTool.cs
+msgid "Not checked"
+msgstr "Sin verificar"
+
+#. {0} = host
+#: PSMultiTools/Features/Ps5Network/PortsTool.cs
+#, csharp-format
+msgid "Nothing answers at {0}. Check the address and that a payload is running."
+msgstr "Sin respuesta de {0}. Verifica la dirección y que haya un payload en ejecución."
+
+#: PSMultiTools/Features/Ps5Network/PortsView.axaml
+msgid "Check ports"
+msgstr "Verificar puertos"
+
+#: PSMultiTools/Features/Ps5Network/PortsView.axaml
+#: PSMultiTools/Features/Ps5Packages/AppCheckTool.cs
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+msgid "Check"
+msgstr "Verificar"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Installs packages on the PS5 through etaHEN, from this computer or from an internet address."
+msgstr "Instala paquetes en la PS5 mediante etaHEN, desde esta computadora o desde una dirección de internet."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Homebrew manager"
+msgstr "Administrador de homebrew"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Copies the running game, a disc, any folder or the system libraries from the PS5 to this computer."
+msgstr "Copia el juego en ejecución, un disco, cualquier carpeta o las bibliotecas del sistema de la PS5 a esta computadora."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Notification manager"
+msgstr "Administrador de notificaciones"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Adds shortcuts to the notification list of the PS5, for example to the debug settings or the web browser."
+msgstr "Agrega accesos directos a la lista de notificaciones de la PS5, por ejemplo, a la configuración de depuración o al navegador web."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "etaHEN settings"
+msgstr "Configuración de etaHEN"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Changes the settings of etaHEN on the PS5."
+msgstr "Cambia la configuración de etaHEN en la PS5."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Puts the web browser of the PS5 on its home screen."
+msgstr "Agrega el navegador web de la PS5 a su pantalla de inicio."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Port check"
+msgstr "Verificación de puertos"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Finds and downloads official game updates from prosperopatches.com."
+msgstr "Busca y descarga actualizaciones oficiales de juegos desde prosperopatches.com."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Shows the videos, sounds, pictures and fonts of a game folder."
+msgstr "Muestra los videos, los sonidos, las imágenes y las fuentes de la carpeta de un juego."
+
+#: PSMultiTools/Features/Ps5Network/StatusTool.cs
+msgid "Deletes the list in Settings, System, System Software, Error History over FTP."
+msgstr "Elimina por FTP la lista que está en Configuración, Sistema, Software del sistema, Historial de errores."
+
+#: PSMultiTools/Features/Ps5Network/StatusTool.cs
+msgid "kstuff was turned off or on. Send the payload again to change back."
+msgstr "Se activó o desactivó kstuff. Envía el payload otra vez para volver al estado anterior."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Network/StatusTool.cs
+msgctxt "name of a running job"
+msgid "Clear the error history"
+msgstr "Vaciado del historial de errores"
+
+#. {0} = count
+#: PSMultiTools/Features/Ps5Network/StatusTool.cs
+#, csharp-format
+msgid "The error history was cleared. {0} entry was deleted."
+msgid_plural "The error history was cleared. {0} entries were deleted."
+msgstr[0] "Se vació el historial de errores. Se eliminó {0} entrada."
+msgstr[1] "Se vació el historial de errores. Se eliminaron {0} entradas."
+
+#. {0} = pieces.Count
+#: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
+#, csharp-format
+msgid "{0} part is ready to be merged."
+msgid_plural "{0} parts are ready to be merged."
+msgstr[0] "{0} parte está lista para combinarse."
+msgstr[1] "{0} partes están listas para combinarse."
+
+#. {0} = files[0]
+#: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
+#, csharp-format
+msgid "{0} will be deleted from this computer."
+msgstr "Se eliminará {0} de esta computadora."
+
+#. {0} = files.Count
+#: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
+#, csharp-format
+msgid "{0} file will be deleted from this computer."
+msgid_plural "{0} files will be deleted from this computer."
+msgstr[0] "Se eliminará {0} archivo de esta computadora."
+msgstr[1] "Se eliminarán {0} archivos de esta computadora."
+
+#. {0} = item.FileName
+#. {1} = UserException.Describe(ex)
+#: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
+#, csharp-format
+msgid "{0} could not be deleted. {1}"
+msgstr "No se pudo eliminar {0}. {1}"
+
+#. {0} = item.FileName
+#. {1} = address.Host
+#: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
+#, csharp-format
+msgid "{0} comes from {1}. The system cannot check who runs this server, so the file could be changed on its way. This is a known problem of the server for the last part of an update."
+msgstr "{0} proviene de {1}. El sistema no puede verificar quién administra este servidor, así que el archivo podría modificarse en el camino. Es un problema conocido del servidor con la última parte de las actualizaciones."
+
+#: PSMultiTools/Features/Ps5Network/UpdatesView.axaml
+msgid "In your browser: right-click each download button, copy its address and paste it on the tab Downloads. You can also drag the button there."
+msgstr "En tu navegador: haz clic derecho en cada botón de descarga, copia su dirección y pégala en la pestaña Descargas. También puedes arrastrar el botón hasta allí."
+
+#: PSMultiTools/Features/Ps5Network/UpdatesView.axaml
+msgid "Download state"
+msgstr "Descarga"
+
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+msgid "Nothing has changed."
+msgstr "No hubo cambios."
+
+#. {0} = entry.Name
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0}: homebrew.js was saved."
+msgstr "{0}: se guardó homebrew.js."
+
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+msgid "Choose an icon"
+msgstr "Elegir un ícono"
+
+#. {0} = entry.Name
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "The icon of {0} was replaced."
+msgstr "Se reemplazó el ícono de {0}."
+
+#. {0} = name
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0} was updated."
+msgstr "Se actualizó {0}."
+
+#. {0} = name
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0} was installed."
+msgstr "Se instaló {0}."
+
+#. {0} = names
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "Already on the console: {0}. Files with the same name are replaced."
+msgstr "Archivos que ya están en la consola: {0}. Los archivos con el mismo nombre se reemplazan."
+
+#. name of a running job
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+msgctxt "name of a running job"
+msgid "Upload files"
+msgstr "Subida de archivos"
+
+#. {0} = Path.GetFileName(files[0])
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0} was uploaded to the console."
+msgstr "Se subió {0} a la consola."
+
+#. {0} = files.Count
+#: PSMultiTools/Features/Ps5Network/WebsrvTool.cs
+#, csharp-format
+msgid "{0} file was uploaded to the console."
+msgid_plural "{0} files were uploaded to the console."
+msgstr[0] "Se subió {0} archivo a la consola."
+msgstr[1] "Se subieron {0} archivos a la consola."
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "Copies a homebrew folder from this computer to /data/homebrew"
+msgstr "Copia una carpeta de homebrew de esta computadora a /data/homebrew"
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "Add or update"
+msgstr "Agregar o actualizar"
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+#: PSMultiTools/Features/Ps5Packages/ProjectEditorView.axaml
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Settings"
+msgstr "Configuración"
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "This homebrew has no homebrew.js, so there is nothing to set. websrv starts its eboot.elf directly."
+msgstr "Este homebrew no tiene homebrew.js, así que no hay nada que configurar. websrv inicia directamente su eboot.elf."
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "Replace icon"
+msgstr "Reemplazar ícono"
+
+#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+msgid "The folder is empty. Add files or drop them here."
+msgstr "La carpeta está vacía. Agrega archivos o arrástralos aquí."
+
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+msgid "Downloads the newest update of the Y2JB autoloader. Put the drive into the PS5 and start YouTube, which installs it."
+msgstr "Descarga la actualización más reciente del autoloader de Y2JB. Conecta la unidad a la PS5 e inicia YouTube, que instalará la actualización."
+
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+msgid "The ELF loader that the Y2JB autoloader starts only takes payloads from the PS5 itself. To send from this computer, add your own elfldr.elf to its autoload.txt."
+msgstr "El cargador de ELF iniciado por el autoloader de Y2JB solo acepta payloads de la propia PS5. Para enviarlos desde esta computadora, agrega tu propio elfldr.elf a su autoload.txt."
+
+#. {0} = release.Version
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+#, csharp-format
+msgid "y2jb_update.zip {0} was saved."
+msgstr "Se guardó y2jb_update.zip {0}."
+
+#. {0} = id
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+#, csharp-format
+msgid "The app {0} is not installed on the PS5. Check the title ID, or install YouTube first."
+msgstr "La aplicación {0} no está instalada en la PS5. Verifica el ID de título o instala primero YouTube."
+
+#. {0} = asset.Name
+#. {0} = remote
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+#: PSMultiTools/Features/Psx/XmbAssetsTool.cs
+#, csharp-format
+msgid "{0} was replaced."
+msgstr "Se reemplazó {0}."
+
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+msgid "download0.dat was replaced. Start YouTube on the PS5."
+msgstr "Se reemplazó download0.dat. Inicia YouTube en la PS5."
+
+#. {0} = Path.GetFileName(file)
+#. {1} = port
+#: PSMultiTools/Features/Ps5Network/YouTubeTool.cs
+#, csharp-format
+msgid "{0} was sent to port {1}."
+msgstr "Se envió {0} al puerto {1}."
+
+#: PSMultiTools/Features/Ps5Packages/AppCheckTool.cs
+msgid "Checking the app"
+msgstr "Verificando la aplicación"
+
+#. {0} = drives[i].Name
+#. {0} = name
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#: PSMultiTools.Core/Library/Ps5BackupEditor.cs
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+#, csharp-format
+msgid "Checking {0}"
+msgstr "Verificando {0}"
+
+#. {0} = name
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0} is signed and was left out."
+msgstr "{0} está firmado y se omitió."
+
+#. {0} = changed
+#. {1} = firmware
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0} program was changed for {1}."
+msgid_plural "{0} programs were changed for {1}."
+msgstr[0] "Se modificó {0} programa para {1}."
+msgstr[1] "Se modificaron {0} programas para {1}."
+
+#. {0} = patched
+#. {1} = FakeLibraries
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0} library was saved in {1}."
+msgid_plural "{0} libraries were saved in {1}."
+msgstr[0] "Se guardó {0} biblioteca en {1}."
+msgstr[1] "Se guardaron {0} bibliotecas en {1}."
+
+#. {0} = failed
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0} program could not be changed. See the log."
+msgid_plural "{0} programs could not be changed. See the log."
+msgstr[0] "No se pudo modificar {0} programa. Consulta el registro."
+msgstr[1] "No se pudieron modificar {0} programas. Consulta el registro."
+
+#. {0} = name
+#. {1} = file.SourceCrc
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0} is not the version the patch is made for (CRC-32 {1}). It was left out."
+msgstr "{0} no es la versión para la que está hecho el parche (CRC-32 {1}). Se omitió."
+
+#. {0} = FakeLibraries
+#. {1} = name
+#: PSMultiTools/Features/Ps5Packages/BackportTool.cs
+#, csharp-format
+msgid "{0}/{1} was patched and signed."
+msgstr "Se parcheó y firmó {0}/{1}."
+
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+msgid "Only check"
+msgstr "Solo verificar"
+
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+msgid "Checking the parts"
+msgstr "Verificando las partes"
+
+#. {0} = backup.Parts.Count
+#. {1} = ByteSize.Format(backup.Size)
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+#, csharp-format
+msgid "{0} part was joined ({1})."
+msgid_plural "{0} parts were joined ({1})."
+msgstr[0] "Se unió {0} parte ({1})."
+msgstr[1] "Se unieron {0} partes ({1})."
+
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+msgid "They were not checked, because app.crc is missing."
+msgstr "No se verificaron, porque falta app.crc."
+
+#: PSMultiTools/Features/Ps5Packages/FakeSignTool.cs
+msgid "There are no decrypted programs in this folder. Signed ones do not have to be signed again."
+msgstr "En esta carpeta no hay programas descifrados. No es necesario volver a firmar los que ya están firmados."
+
+#. {0} = done
+#: PSMultiTools/Features/Ps5Packages/FakeSignTool.cs
+#, csharp-format
+msgid "{0} program was signed."
+msgid_plural "{0} programs were signed."
+msgstr[0] "Se firmó {0} programa."
+msgstr[1] "Se firmaron {0} programas."
+
+#. {0} = failed
+#: PSMultiTools/Features/Ps5Packages/FakeSignTool.cs
+#, csharp-format
+msgid "{0} program could not be signed and is unchanged. See the log."
+msgid_plural "{0} programs could not be signed and are unchanged. See the log."
+msgstr[0] "No se pudo firmar {0} programa, que queda sin cambios. Consulta el registro."
+msgstr[1] "No se pudieron firmar {0} programas, que quedan sin cambios. Consulta el registro."
+
+#. {0} = files.Count
+#: PSMultiTools/Features/Ps5Packages/FakeSignTool.cs
+#, csharp-format
+msgid "{0} program was restored."
+msgid_plural "{0} programs were restored."
+msgstr[0] "Se restauró {0} programa."
+msgstr[1] "Se restauraron {0} programas."
+
+#. {0} = Path.GetFileName(source)
+#: PSMultiTools/Features/Ps5Packages/FakeSigner.cs
+#, csharp-format
+msgid "{0} could not be signed."
+msgstr "No se pudo firmar {0}."
+
+#. {0} = ByteSize.Format(created.Length)
+#: PSMultiTools/Features/Ps5Packages/LibraryPatchTool.cs
+#, csharp-format
+msgid "The patch was saved ({0})."
+msgstr "Se guardó el parche ({0})."
+
+#: PSMultiTools/Features/Ps5Packages/LibraryPatchTool.cs
+msgid "This library does not contain the function that the patch changes. Choose the libc.prx of the game."
+msgstr "Esta biblioteca no contiene la función que el parche modifica. Elige el libc.prx del juego."
+
+#: PSMultiTools/Features/Ps5Packages/LibraryPatchTool.cs
+msgid "libc was patched."
+msgstr "Se parcheó libc."
+
+#. {0} = Path.GetFileName(Target)
+#: PSMultiTools/Features/Ps5Packages/LibraryPatchTool.cs
+#, csharp-format
+msgid "{0} was patched."
+msgstr "Se parcheó {0}."
+
+#: PSMultiTools/Features/Ps5Packages/PackageBuild.cs
+msgid "The publishing tools could not build the package."
+msgstr "Las herramientas de publicación no pudieron crear el paquete."
+
+#: PSMultiTools/Features/Ps5Packages/PackageCheckTool.cs
+#: PSMultiTools.Core/Packages/NpPackage.cs
+#: PSMultiTools.Core/Packages/Ps5PackageBuilder.cs
+msgid "Checking the package"
+msgstr "Verificando el paquete"
+
+#. {0} = chosen[0].Parts.Count
+#. {1} = chosen[0].OutputName
+#: PSMultiTools/Features/Ps5Packages/PackageMergerTool.cs
+#, csharp-format
+msgid "{0} part was merged into {1}."
+msgid_plural "{0} parts were merged into {1}."
+msgstr[0] "Se combinó {0} parte en {1}."
+msgstr[1] "Se combinaron {0} partes en {1}."
+
+#. {0} = chosen.Count
+#: PSMultiTools/Features/Ps5Packages/PackageMergerTool.cs
+#, csharp-format
+msgid "{0} package was merged."
+msgid_plural "{0} packages were merged."
+msgstr[0] "Se combinó {0} paquete."
+msgstr[1] "Se combinaron {0} paquetes."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Writes the name of each app on its icon on the home screen."
+msgstr "Agrega el nombre de cada aplicación a su ícono de la pantalla de inicio."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Restore original icons"
+msgstr "Restaurar los íconos originales"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Removes the names that \"App titles\" has written on the icons. This works over FTP and needs no build."
+msgstr "Quita los nombres que “Títulos de aplicaciones” agregó a los íconos. Funciona por FTP y no necesita compilación."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Computer that receives the messages"
+msgstr "Computadora que recibe los mensajes"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Port on this computer"
+msgstr "Puerto de esta computadora"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Restoring icons"
+msgstr "Restaurando íconos"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Restore icons"
+msgstr "Restaurar íconos"
+
+#. {0} = Payload.SourcePath
+#. {1} = Payload.Workflow
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+#, csharp-format
+msgid "The repository has to contain {0} and the workflow .github/workflows/{1}. The settings are saved there as a commit, then GitHub Actions builds the payload."
+msgstr "El repositorio tiene que contener {0} y el workflow .github/workflows/{1}. La configuración se guarda allí como commit; después, GitHub Actions compila el payload."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "The payload was built and downloaded."
+msgstr "Se compiló y descargó el payload."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Looking for icons"
+msgstr "Buscando íconos"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "There are no original icons in /user/appmeta on the console."
+msgstr "En la consola no hay íconos originales en /user/appmeta."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "Restore the icons?"
+msgstr "¿Restaurar los íconos?"
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgid "Nothing was changed."
+msgstr "No se cambió nada."
+
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+msgid "All icons are already the originals."
+msgstr "Todos los íconos ya son los originales."
+
+#. {0} = restored
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+#, csharp-format
+msgid "{0} icon was restored. Restart the PS5 to see it."
+msgid_plural "{0} icons were restored. Restart the PS5 to see them."
+msgstr[0] "Se restauró {0} ícono. Reinicia la PS5 para verlo."
+msgstr[1] "Se restauraron {0} íconos. Reinicia la PS5 para verlos."
+
+#. {0} = failed
+#: PSMultiTools/Features/Ps5Packages/PayloadBuilderTool.cs
+#, csharp-format
+msgid "{0} icon could not be restored. See the log."
+msgid_plural "{0} icons could not be restored. See the log."
+msgstr[0] "No se pudo restaurar {0} ícono. Consulta el registro."
+msgstr[1] "No se pudieron restaurar {0} íconos. Consulta el registro."
+
+#: PSMultiTools/Features/Ps5Packages/ProjectEditorView.axaml
+msgid "Add files and folders below, or add the complete folder of an app."
+msgstr "Agrega archivos y carpetas más abajo, o agrega la carpeta completa de una aplicación."
+
+#: PSMultiTools/Features/Ps5Packages/ProjectEditorView.axaml
+msgid "Add complete app folder"
+msgstr "Agregar carpeta de aplicación completa"
+
+#: PSMultiTools/Features/Ps5Packages/Ps5BuilderTool.cs
+msgid "Makes the package smaller, in the same way as the publishing tools. The build takes longer."
+msgstr "Reduce el tamaño del paquete, igual que las herramientas de publicación. La creación tarda más."
+
+#. {0} = ByteSize.Format(result.Size)
+#: PSMultiTools/Features/Ps5Packages/Ps5BuilderTool.cs
+#, csharp-format
+msgid "The package was built ({0})."
+msgstr "Se creó el paquete ({0})."
+
+#: PSMultiTools/Features/Ps5Packages/Ps5ExtractorTool.cs
+msgid "The game files are encrypted and were left out."
+msgstr "Los archivos del juego están cifrados y se omitieron."
+
+#: PSMultiTools/Features/Ps5Packages/Ps5PackagesModule.cs
+msgid "Check PS5 package"
+msgstr "Verificar paquete de PS5"
+
+#: PSMultiTools/Features/Ps5Packages/Ps5PackagesModule.cs
+msgid "Check PS5 app"
+msgstr "Verificar aplicación de PS5"
+
+#: PSMultiTools/Features/Ps5Packages/Ps5PackagesModule.cs
+msgid "Joins the parts of a PS5 disc into one package and checks them with the checksums of the disc."
+msgstr "Une las partes de un disco de PS5 en un solo paquete y las compara con las sumas de verificación del disco."
+
+#: PSMultiTools/Features/Ps5Packages/Ps5PackagesModule.cs
+msgid "Adds a fake signature to all decrypted ELF, PRX and SPRX files of a game and restores the originals."
+msgstr "Agrega una firma falsa a todos los archivos ELF, PRX y SPRX descifrados de un juego. También restaura los originales."
+
+#: PSMultiTools/Features/Ps5Packages/Ps5PackagesModule.cs
+msgid "Builds \"SELF decrypter\" and \"App titles\" with your settings on GitHub and restores changed icons."
+msgstr "Compila “Descifrador de SELF” y “Títulos de aplicaciones” con tu configuración en GitHub y restaura los íconos modificados."
+
+#: PSMultiTools/Features/Ps5Packages/Ps5ViewerView.axaml
+msgid "Icon (PNG)"
+msgstr "Ícono (PNG)"
+
+#: PSMultiTools/Features/Ps5Packages/Ps5ViewerView.axaml
+msgid "Hold Ctrl or Shift to select several files."
+msgstr "Mantén presionada la tecla Ctrl o Mayús para seleccionar varios archivos."
+
+#. {0} = files.Count
+#: PSMultiTools/Features/Ps5Packages/ResourceTool.cs
+#, csharp-format
+msgid "{0} resource file was downloaded."
+msgid_plural "{0} resource files were downloaded."
+msgstr[0] "Se descargó {0} archivo de recursos."
+msgstr[1] "Se descargaron {0} archivos de recursos."
+
+#. {0} = failed
+#: PSMultiTools/Features/Ps5Packages/ResourceTool.cs
+#, csharp-format
+msgid "{0} resource file could not be read. See the log."
+msgid_plural "{0} resource files could not be read. See the log."
+msgstr[0] "No se pudo leer {0} archivo de recursos. Consulta el registro."
+msgstr[1] "No se pudieron leer {0} archivos de recursos. Consulta el registro."
+
+#: PSMultiTools/Features/Ps5Packages/SelfDecrypterTool.cs
+msgid "The payload was sent and ended without output."
+msgstr "Se envió el payload y terminó sin mostrar ninguna salida."
+
+#: PSMultiTools/Features/Ps5Packages/SelfDecrypterTool.cs
+msgid "The payload ended without reporting a complete dump. See the log."
+msgstr "El payload terminó sin confirmar un volcado completo. Consulta el registro."
+
+#. area of the PS5 home screen
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+#: PSMultiTools/Features/Ps5Packages/ShortcutView.axaml
+msgctxt "area of the PS5 home screen"
+msgid "Media"
+msgstr "Contenido multimedia"
+
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+msgid "Debug settings"
+msgstr "Configuración de depuración"
+
+#. page of the PS5 settings
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+msgctxt "page of the PS5 settings"
+msgid "Storage"
+msgstr "Almacenamiento"
+
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+msgid "Every app on the console needs its own content ID. The nine characters after the hyphen are the title ID."
+msgstr "Cada aplicación de la consola necesita su propio ID de contenido. Los nueve caracteres después del guion son el ID de título."
+
+#. {0} = ByteSize.Format(result.Size)
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+#, csharp-format
+msgid "The package was built ({0}). The console needs kstuff to install it."
+msgstr "Se creó el paquete ({0}). La consola necesita kstuff para instalarlo."
+
+#: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
+msgid "The project was saved."
+msgstr "Se guardó el proyecto."
+
+#: PSMultiTools/Features/Ps5Packages/ShortcutView.axaml
+msgid "Choose the icon"
+msgstr "Elegir el ícono"
+
+#: PSMultiTools/Features/Ps5Packages/ShortcutView.axaml
+msgid "Click the icon or the background to change it."
+msgstr "Haz clic en el ícono o en el fondo para cambiarlo."
+
+#: PSMultiTools/Features/Ps5Packages/SoundTool.cs
+msgid "32-bit float"
+msgstr "32 bits en punto flotante"
+
+#: PSMultiTools/Features/Ps5Packages/SoundTool.cs
+#: PSMultiTools/Features/Psx/XmbAssetsView.axaml
+msgid "Repeat"
+msgstr "Repetición"
+
+#. {0} = run.LastLine
+#: PSMultiTools/Features/Ps5Packages/SoundTool.cs
+#, csharp-format
+msgid "at9tool could not convert the file. {0}"
+msgstr "at9tool no pudo convertir el archivo. {0}"
+
+#: PSMultiTools/Features/Psp/CsoConverterTool.cs
+msgid "2 KB works with every emulator and the PSP. Larger blocks make the file smaller, but need a reader that supports them."
+msgstr "2 KB funciona con todos los emuladores y con la PSP. Con bloques más grandes, el archivo ocupa menos, pero se necesita un lector compatible."
+
+#. {0} = Path.GetFileName(output)
+#. {1} = ByteSize.Format(size)
+#. {2} = 100.0 * size / original
+#: PSMultiTools/Features/Psp/CsoConverterTool.cs
+#, csharp-format
+msgid "{0} was saved ({1}, {2}% of the original)."
+msgstr "Se guardó {0} ({1}, {2} % del original)."
+
+#: PSMultiTools/Features/Psp/PbpTool.cs
+msgid "PMF videos"
+msgstr "Videos PMF"
+
+#. {0} = written.Count
+#. {1} = ListOf(written.Select(s => s.Name))
+#: PSMultiTools/Features/Psp/PbpTool.cs
+#, csharp-format
+msgid "{0} part was written: {1}."
+msgid_plural "{0} parts were written: {1}."
+msgstr[0] "Se escribió {0} parte: {1}."
+msgstr[1] "Se escribieron {0} partes: {1}."
+
+#. {0} = Path.GetFileName(chosenFile)
+#. {1} = ByteSize.Format(ByteSize.OfFile(chosenFile!))
+#: PSMultiTools/Features/Psp/PbpTool.cs
+#, csharp-format
+msgid "{0} was built ({1})."
+msgstr "Se creó {0} ({1})."
+
+#: PSMultiTools/Features/Psp/PspLibrary.cs
+msgid "Add a folder with PSP games: extracted folders, ISO, CSO, ZSO and DAX images, EBOOT.PBP files or packages."
+msgstr "Agrega una carpeta con juegos de PSP: carpetas extraídas, imágenes ISO, CSO, ZSO y DAX, archivos EBOOT.PBP o paquetes."
+
+#: PSMultiTools/Features/Psp/PspModule.cs
+msgid "Compresses PSP disc images to CSO or ZSO and unpacks them back to ISO."
+msgstr "Comprime imágenes de disco de PSP a CSO o ZSO y las descomprime a ISO."
+
+#: PSMultiTools/Features/Psx/DriveCard.cs
+msgid "Checking the drivers"
+msgstr "Verificando los controladores"
+
+#: PSMultiTools/Features/Psx/DriveCardView.axaml
+msgid "Connect the PSX over the network, or its drive directly to this computer."
+msgstr "Conecta la PSX por la red, o su unidad directamente a esta computadora."
+
+#: PSMultiTools/Features/Psx/DriveCardView.axaml
+msgid "Lists the drives of this computer"
+msgstr "Muestra las unidades de esta computadora"
+
+#: PSMultiTools/Features/Psx/DriveCardView.axaml
+msgid "Needed to show a partition as a drive on the computer"
+msgstr "Necesario para mostrar una partición como unidad en la computadora"
+
+#: PSMultiTools/Features/Psx/DriveCardView.axaml
+#: PSMultiTools/Features/Psx/PartitionsToolView.axaml
+msgid "Check again"
+msgstr "Volver a verificar"
+
+#: PSMultiTools/Features/Psx/GameSettingsDialogView.axaml
+msgid "Slower modes help if a game stops while it loads."
+msgstr "Un modo más lento ayuda si un juego se detiene mientras carga."
+
+#. {0} = entry.Name
+#. {1} = current.Partition
+#: PSMultiTools/Features/Psx/InstallTool.cs
+#, csharp-format
+msgid "{0} was installed as {1}."
+msgstr "Se instaló {0} como {1}."
+
+#: PSMultiTools/Features/Psx/InstallTool.cs
+msgid "Check files for POPS"
+msgstr "Verificar archivos para POPS"
+
+#: PSMultiTools/Features/Psx/InstallTool.cs
+msgid "Check files for OPL"
+msgstr "Verificar archivos para OPL"
+
+#. {0} = entry.Name
+#: PSMultiTools/Features/Psx/InstallTool.cs
+#, csharp-format
+msgid "{0} was removed from the drive. The project is still there."
+msgstr "Se quitó {0} de la unidad. El proyecto se conserva."
+
+#: PSMultiTools/Features/Psx/InstallTool.cs
+msgid "Canceled. The drive was not changed."
+msgstr "Cancelado. La unidad no se modificó."
+
+#. name of a running job
+#: PSMultiTools/Features/Psx/InstallTool.cs
+msgctxt "name of a running job"
+msgid "Delete incomplete partitions"
+msgstr "Eliminación de particiones incompletas"
+
+#: PSMultiTools/Features/Psx/InstallTool.cs
+msgid "The incomplete partitions were deleted."
+msgstr "Se eliminaron las particiones incompletas."
+
+#: PSMultiTools/Features/Psx/InstallToolView.axaml
+msgid "There is no prepared project yet. Create one on the page PSX DVR and prepare it."
+msgstr "Todavía no hay ningún proyecto preparado. Crea uno en la página PSX DVR y prepáralo."
+
+#: PSMultiTools/Features/Psx/InstallToolView.axaml
+msgid "Names that start with PP. appear in the menu of the PSX."
+msgstr "Los nombres que empiezan con PP. aparecen en el menú de la PSX."
+
+#: PSMultiTools/Features/Psx/NewPartitionDialogView.axaml
+msgid "Partitions that start with PP. appear in the menu of the PSX."
+msgstr "Las particiones que empiezan con PP. aparecen en el menú de la PSX."
+
+#. {0} = sources.Count
+#. {1} = Place
+#: PSMultiTools/Features/Psx/PartitionFiles.cs
+#, csharp-format
+msgid "{0} entry was copied to {1}."
+msgid_plural "{0} entries were copied to {1}."
+msgstr[0] "Se copió {0} elemento en {1}."
+msgstr[1] "Se copiaron {0} elementos en {1}."
+
+#. {0} = Partition
+#: PSMultiTools/Features/Psx/PartitionFiles.cs
+#, csharp-format
+msgid "Copy files from {0}"
+msgstr "Copiar archivos de {0}"
+
+#. {0} = entries.Count
+#: PSMultiTools/Features/Psx/PartitionFiles.cs
+#, csharp-format
+msgid "{0} entry was copied to the computer."
+msgid_plural "{0} entries were copied to the computer."
+msgstr[0] "Se copió {0} elemento a la computadora."
+msgstr[1] "Se copiaron {0} elementos a la computadora."
+
+#. {0} = wanted.Name
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "The partition {0} was created."
+msgstr "Se creó la partición {0}."
+
+#. {0} = partition.Name
+#. {1} = other!.Name
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "{0} and {1} were deleted."
+msgstr "Se eliminaron {0} y {1}."
+
+#. partition
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgctxt "partition"
+msgid "Show"
+msgstr "Mostrar"
+
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgid "Folder for the header files"
+msgstr "Carpeta para los archivos del encabezado"
+
+#. {0} = partition.Name
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "Save the header of {0}"
+msgstr "Guardar el encabezado de {0}"
+
+#. {0} = partition.Name
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "The header of {0} has no files."
+msgstr "El encabezado de {0} no tiene archivos."
+
+#. {0} = files.Count
+#. {1} = ListOf(files.Select(f => f.Name))
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "{0} file was saved: {1}."
+msgid_plural "{0} files were saved: {1}."
+msgstr[0] "Se guardó {0} archivo: {1}."
+msgstr[1] "Se guardaron {0} archivos: {1}."
+
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgid "Windows needs the Dokan driver to show the partition as a drive. Install it from its website, then open the partition again. The button \"Files\" works without it."
+msgstr "Windows necesita el controlador Dokan para mostrar la partición como una unidad. Instálalo desde su sitio web y vuelve a abrir la partición. El botón “Archivos” funciona sin él."
+
+#. {0} = partition.Name
+#. {1} = target
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "{0} is open at {1}. Close it here when you are finished, so all changes reach the drive."
+msgstr "{0} está abierta en {1}. Ciérrala aquí cuando termines para que todos los cambios se guarden en la unidad."
+
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgid "Check the files"
+msgstr "Verificación de los archivos"
+
+#. {0} = row.File.Partition
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+#, csharp-format
+msgid "The partition {0} will be created first."
+msgstr "Primero se creará la partición {0}."
+
+#: PSMultiTools/Features/Psx/PartitionsTool.cs
+msgid "This partition belongs to the system of the console. Wrong or missing files can stop the PSX from starting. Copy the files to the computer first, so you can put them back."
+msgstr "Esta partición pertenece al sistema de la consola. Si faltan archivos o son incorrectos, es posible que la PSX no arranque. Copia primero los archivos a la computadora para poder restaurarlos."
+
+#: PSMultiTools/Features/Psx/PartitionsToolView.axaml
+msgid "Save header"
+msgstr "Guardar encabezado"
+
+#: PSMultiTools/Features/Psx/PartitionsToolView.axaml
+msgid "Saves system.cnf, icon.sys, list.ico and the other files of the partition header"
+msgstr "Guarda system.cnf, icon.sys, list.ico y los demás archivos del encabezado de la partición"
+
+#: PSMultiTools/Features/Psx/PartitionsToolView.axaml
+msgid "Shows the partition in the file manager of the computer"
+msgstr "Muestra la partición en el explorador de archivos de la computadora"
+
+#: PSMultiTools/Features/Psx/ProjectEntry.cs
+msgid "The disc image was moved or deleted. Choose it again before you install the game."
+msgstr "La imagen de disco se movió o se eliminó. Vuelve a elegirla antes de instalar el juego."
+
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+msgid "PS2 icons"
+msgstr "Íconos de PS2"
+
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+msgid "A PS2 icon like those on memory cards, optional. Windows icons do not work."
+msgstr "Un ícono de PS2 como los de las tarjetas de memoria, opcional. Los íconos de Windows no funcionan."
+
+#. {0} = gameId
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#, csharp-format
+msgid "psxdatacenter.com does not know {0}. Only a cover was found."
+msgstr "psxdatacenter.com no conoce {0}. Solo se encontró una carátula."
+
+#. {0} = gameId
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#, csharp-format
+msgid "No data was found for {0}. Check the ID, or enter texts and pictures yourself."
+msgstr "No se encontraron datos para {0}. Verifica el ID o agrega tú los textos y las imágenes."
+
+#. {0} = pictures.Count
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#, csharp-format
+msgid "The texts and {0} picture were loaded. Check them and save the project."
+msgid_plural "The texts and {0} pictures were loaded. Check them and save the project."
+msgstr[0] "Se cargaron los textos y {0} imagen. Revisa todo y guarda el proyecto."
+msgstr[1] "Se cargaron los textos y {0} imágenes. Revisa todo y guarda el proyecto."
+
+#. {0} = project.Name
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#, csharp-format
+msgid "{0} was saved and prepared."
+msgstr "Se guardó y preparó {0}."
+
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+msgid "The changes to the project are not saved."
+msgstr "Los cambios del proyecto no están guardados."
+
+#. {0} = ListOf(discs.Files.Select((_, i) => PsxProject.DiscName(i)))
+#: PSMultiTools/Features/Psx/ProjectTool.cs
+#, csharp-format
+msgid "DISCS.TXT gets this order: {0}. The files are copied into the project."
+msgstr "El orden en DISCS.TXT será: {0}. Los archivos se copian en el proyecto."
+
+#: PSMultiTools/Features/Psx/ProjectToolView.axaml
+msgid "Load texts and pictures of the game from psxdatacenter.com, or enter them yourself."
+msgstr "Carga los textos y las imágenes del juego desde psxdatacenter.com, o agrégalos tú."
+
+#: PSMultiTools/Features/Psx/ProjectToolView.axaml
+msgid "Settings for Open PS2 Loader. Most games need none of them."
+msgstr "Opciones para Open PS2 Loader. La mayoría de los juegos no necesitan ninguna."
+
+#: PSMultiTools/Features/Psx/ProjectToolView.axaml
+msgid "Also creates the program that the console starts"
+msgstr "También crea el programa que la consola inicia"
+
+#. {0} = failed.Count
+#: PSMultiTools/Features/Psx/ProjectsViewModel.cs
+#, csharp-format
+msgid "{0} project file could not be read."
+msgid_plural "{0} project files could not be read."
+msgstr[0] "No se pudo leer {0} archivo de proyecto."
+msgstr[1] "No se pudieron leer {0} archivos de proyecto."
+
+#: PSMultiTools/Features/Psx/ProjectsViewModel.cs
+msgid "Projects that could not be read"
+msgstr "Proyectos que no se pudieron leer"
+
+#. {0} = partitions.Count
+#: PSMultiTools/Features/Psx/ProjectsViewModel.cs
+#, csharp-format
+msgid "{0} partition was deleted."
+msgid_plural "{0} partitions were deleted."
+msgstr[0] "Se eliminó {0} partición."
+msgstr[1] "Se eliminaron {0} particiones."
+
+#: PSMultiTools/Features/Psx/PsxDialogs.cs
+msgid "None of the drives was formatted by a PS2 or PSX. Check the cable and the power supply of the drive, then search again."
+msgstr "Ninguna de las unidades fue formateada en una PS2 o PSX. Verifica el cable y la alimentación de la unidad y vuelve a buscar."
+
+#: PSMultiTools/Features/Psx/PsxDialogs.cs
+msgid "Skip videos"
+msgstr "Omitir videos"
+
+#: PSMultiTools/Features/Psx/PsxModule.cs
+msgid "Shows pictures, videos, sounds, fonts and texts of a copied PSX menu and replaces them."
+msgstr "Muestra las imágenes, los videos, los sonidos, las fuentes y los textos de una copia del menú de la PSX y permite reemplazarlos."
+
+#: PSMultiTools/Features/Psx/PsxProjects.cs
+#, csharp-format
+msgid "PS2 games are started by OPL-Launcher. The file is not in the Tools folder. Download it from GitHub or choose a file on this computer."
+msgstr "Los juegos de PS2 se inician con OPL-Launcher. El archivo no está en la carpeta Tools. Descárgalo de GitHub o elige un archivo de esta computadora."
+
+#. {0} = project.Name
+#. {1} = project.Folder
+#: PSMultiTools/Features/Psx/PsxProjects.cs
+#, csharp-format
+msgid "{0} was deleted. {1} has other files and was kept."
+msgstr "Se eliminó {0}. {1} contiene otros archivos y se conservó."
+
+#. {0} = open.Partition
+#. {1} = open.Target
+#: PSMultiTools/Features/Psx/PsxSession.cs
+#, csharp-format
+msgid "The partition {0} is still open at {1}. Close it first, so all changes reach the drive."
+msgstr "La partición {0} sigue abierta en {1}. Ciérrala primero para que todos los cambios se guarden en la unidad."
+
+#. name of a running job
+#: PSMultiTools/Features/Psx/PsxSession.cs
+msgctxt "name of a running job"
+msgid "Disconnect"
+msgstr "Desconexión"
+
+#: PSMultiTools/Features/Psx/PsxSession.cs
+#: PSMultiTools.Core/Psx/Drives/RemoteDriveHost.cs
+msgid "The helper with administrator rights has ended. Connect the drive again."
+msgstr "El programa auxiliar con permisos de administrador terminó. Vuelve a conectar la unidad."
+
+#. {0} = folder
+#: PSMultiTools/Features/Psx/XmbAssetsTool.cs
+#, csharp-format
+msgid "{0} has no pictures, videos, sounds, fonts or texts of the menu."
+msgstr "{0} no contiene imágenes, videos, sonidos, fuentes ni textos del menú."
+
+#: PSMultiTools/Features/Psx/XmbAssetsView.axaml
+msgid "Choose the folder xosd or _system that you copied from the PSX, for example on the page \"Drive partitions\". All pictures, videos, sounds, fonts and texts are listed."
+msgstr "Elige la carpeta xosd o _system que copiaste de la PSX, por ejemplo, en la página “Particiones de la unidad”. Se muestran todas las imágenes, los videos, los sonidos, las fuentes y los textos."
+
+#: PSMultiTools/Features/Psx/XmbPictureTool.cs
+#: PSMultiTools/Features/Psx/XmbPictureView.axaml
+msgid "Color to replace"
+msgstr "Color que se reemplazará"
+
+#. {0} = Path.GetFileName(FilePath)
+#. {1} = Path.GetFileName(backup)
+#: PSMultiTools/Features/Psx/XmbPictureTool.cs
+#, csharp-format
+msgid "{0} was saved. The original is {1}."
+msgstr "Se guardó {0}. El original es {1}."
+
+#. {0} = count
+#: PSMultiTools/Features/Psx/XmbPictureTool.cs
+#, csharp-format
+msgid "{0} pixel was changed."
+msgid_plural "{0} pixels were changed."
+msgstr[0] "Se cambió {0} píxel."
+msgstr[1] "Se cambiaron {0} píxeles."
+
+#: PSMultiTools/Features/Psx/XmbPictureView.axaml
+msgid "What a click on the picture sets"
+msgstr "Qué define un clic en la imagen"
+
+#. {0} = skipped
+#: PSMultiTools/Features/Psx/XmbTextTool.cs
+#, csharp-format
+msgid "{0} text stayed unchanged, because a placeholder such as %s was lost."
+msgid_plural "{0} texts stayed unchanged, because a placeholder such as %s was lost."
+msgstr[0] "{0} texto queda sin cambios, porque se perdió un marcador de posición como %s."
+msgstr[1] "{0} textos quedan sin cambios, porque se perdió un marcador de posición como %s."
+
+#. {0} = done
+#. {1} = choice.Language.Name
+#: PSMultiTools/Features/Psx/XmbTextTool.cs
+#, csharp-format
+msgid "{0} text was translated into {1}."
+msgid_plural "{0} texts were translated into {1}."
+msgstr[0] "Se tradujo {0} texto. Idioma: {1}."
+msgstr[1] "Se tradujeron {0} textos. Idioma: {1}."
+
+#: PSMultiTools/Features/Shared/ConsoleAddressField.cs
+msgid "Not tested, because GoldHEN turns its BinLoader off after every connection"
+msgstr "Sin probar, porque GoldHEN desactiva su BinLoader después de cada conexión"
+
+#: PSMultiTools/Features/Shared/ConsoleAddressFieldView.axaml
+msgid "Checks whether the console answers on this port"
+msgstr "Verifica si la consola responde en este puerto"
+
+#: PSMultiTools/Features/Shared/ConsoleAddressPrompt.cs
+msgid "Settings, Network, View Connection Status"
+msgstr "Configuración, Red, Ver estado de conexión"
+
+#: PSMultiTools/Features/Shared/ConsoleAddressPrompt.cs
+msgid "Settings, Network, Connection Status, View Connection Status"
+msgstr "Configuración, Red, Estado de conexión, Ver estado de conexión"
+
+#: PSMultiTools/Features/Vita/VitaLibrary.cs
+msgid "Add a folder with PS Vita backups: game folders, packages (.pkg) or homebrew (.vpk). Covers are downloaded from the internet."
+msgstr "Agrega una carpeta con backups de PS Vita: carpetas de juegos, paquetes (.pkg) o homebrew (.vpk). Las carátulas se descargan de internet."
+
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+msgid "Games and apps need their zRIF key, also dumps made with NoNpDrm. Only folders with a key file of their own (sealedkey) work without it."
+msgstr "Los juegos y las aplicaciones necesitan su clave zRIF, también los volcados de NoNpDrm. Sin ella solo funcionan las carpetas que tienen su propio archivo de clave (sealedkey)."
+
+#. {0} = Service
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+#, csharp-format
+msgid "psvpfsparser asks the key service {0} for keys. The service is run by other people and can be offline."
+msgstr "psvpfsparser pide las claves al servicio de claves {0}. El servicio lo administran otras personas y puede no estar disponible."
+
+#. {0} = Service
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+#, csharp-format
+msgid "The key service {0} cannot be reached. It is needed to decrypt the files and is run by other people. Try again later."
+msgstr "No se puede acceder al servicio de claves {0}. Es necesario para descifrar los archivos y lo administran otras personas. Inténtalo más tarde."
+
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+msgid "This folder has no key of its own. Enter the zRIF key of the game."
+msgstr "Esta carpeta no tiene una clave propia. Escribe la clave zRIF del juego."
+
+#. {0} = Service
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+#, csharp-format
+msgid "The key service {0} did not answer. Try again later."
+msgstr "El servicio de claves {0} no respondió. Inténtalo más tarde."
+
+#. {0} = run.LastLine
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+#, csharp-format
+msgid "psvpfsparser could not decrypt the folder. {0}"
+msgstr "psvpfsparser no pudo descifrar la carpeta. {0}"
+
+#. {0} = Path.GetFileName(target.Value)
+#: PSMultiTools/Features/Vita/VitaPfsTool.cs
+#, csharp-format
+msgid "The files were decrypted into {0}."
+msgstr "Se descifraron los archivos en {0}."
+
+#. {0} = run.LastLine
+#: PSMultiTools/Features/Vita/VitaPkgTool.cs
+#, csharp-format
+msgid "pkg2zip could not extract the package. {0}"
+msgstr "pkg2zip no pudo extraer el paquete. {0}"
+
+#: PSMultiTools/Library/LibraryView.axaml
+msgid "Add a folder with backups"
+msgstr "Agrega una carpeta con backups"
+
+#. {0} = skipped.Count
+#: PSMultiTools/Library/LibraryViewModel.cs
+#, csharp-format
+msgid "{0} item was skipped"
+msgid_plural "{0} items were skipped"
+msgstr[0] "Se omitió {0} elemento"
+msgstr[1] "Se omitieron {0} elementos"
+
+#: PSMultiTools/Library/LibraryViewModel.cs
+msgid "These files look like backups but could not be read."
+msgstr "Estos archivos parecen backups, pero no se pudieron leer."
+
+#. name of a running job
+#: PSMultiTools/Library/LibraryViewModel.cs
+msgctxt "name of a running job"
+msgid "Save covers"
+msgstr "Guardado de carátulas"
+
+#. {0} = result.Saved
+#: PSMultiTools/Library/LibraryViewModel.cs
+#, csharp-format
+msgid "{0} cover was saved."
+msgid_plural "{0} covers were saved."
+msgstr[0] "Se guardó {0} carátula."
+msgstr[1] "Se guardaron {0} carátulas."
+
+#: PSMultiTools/Library/LibraryViewModel.cs
+msgid "The list was saved."
+msgstr "Se guardó la lista."
+
+#: PSMultiTools/Library/LibraryViewModel.cs
+msgid "The library could not be read completely"
+msgstr "No se pudo leer toda la biblioteca"
+
+#: PSMultiTools/Pages/AboutPageView.axaml
+msgid "Backup manager and toolbox for PlayStation consoles"
+msgstr "Administrador de backups y caja de herramientas para consolas PlayStation"
+
+#: PSMultiTools/Pages/AboutPageView.axaml
+msgid "When you report a problem, describe the steps that lead to it and attach the newest log file."
+msgstr "Cuando reportes un problema, describe los pasos que llevan a él y adjunta el archivo de registro más reciente."
+
+#: PSMultiTools/Pages/AboutPageView.axaml
+msgid "Report a problem"
+msgstr "Reportar un problema"
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools/Pages/AboutPageViewModel.cs
+#, csharp-format
+msgid "The check failed. {0}"
+msgstr "La verificación falló. {0}"
+
+#: PSMultiTools/Pages/AboutPageViewModel.cs
+msgid "Download and check"
+msgstr "Descargar y verificar"
+
+#. {0} = item.Status
+#: PSMultiTools/Pages/AboutPageViewModel.cs
+#, csharp-format
+msgid "The update could not be downloaded. {0}"
+msgstr "No se pudo descargar la actualización. {0}"
+
+#. {0} = name
+#. {1} = FileInspector.Describe(kind)
+#: PSMultiTools/Pages/HomePageViewModel.cs
+#, csharp-format
+msgid "{0} is recognized as: {1}. There is no tool for it."
+msgstr "{0} se reconoció como: {1}. No hay ninguna herramienta para esto."
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Used by all tools that connect to a console. The IP address is shown in the network settings of the console."
+msgstr "Las usan todas las herramientas que se conectan a una consola. La dirección IP se muestra en la configuración de red de la consola."
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "PS5 backups on this computer"
+msgstr "Backups de PS5 en esta computadora"
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Load icons"
+msgstr "Cargar íconos"
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Check which files a backup contains"
+msgstr "Verificar qué archivos contiene un backup"
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Storage space"
+msgstr "Espacio de almacenamiento"
+
+#: PSMultiTools/Pages/SettingsPageView.axaml
+msgid "Open settings folder"
+msgstr "Abrir carpeta de configuración"
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools/Pages/SettingsPageViewModel.cs
+#, csharp-format
+msgid "Some files could not be deleted. {0}"
+msgstr "No se pudieron eliminar algunos archivos. {0}"
+
+#. {0} = request.Title
+#: PSMultiTools/Services/DownloadCenter.cs
+#, csharp-format
+msgid "{0} was downloaded."
+msgstr "Se descargó {0}."
+
+#. entry in the menu of macOS, use the word of macOS
+#: PSMultiTools/Services/MacMenu.cs
+msgid "Settings…"
+msgstr "Configuración…"
+
+#: PSMultiTools/Services/SoundPlayer.cs
+msgid "Sound needs the package \"ffmpeg\" or \"mpv\". Videos cannot be played inside of the program on FreeBSD."
+msgstr "El sonido necesita el paquete “ffmpeg” o “mpv”. En FreeBSD no se pueden reproducir videos dentro del programa."
+
+#: PSMultiTools/Services/SoundPlayer.cs
+msgid "Sound and video need VLC. Install the package \"vlc\" of your distribution."
+msgstr "El sonido y el video necesitan VLC. Instala el paquete “vlc” de tu distribución."
+
+#: PSMultiTools/Services/SoundPlayer.cs
+msgid "Sound and video are not available. The VLC files are missing."
+msgstr "El sonido y el video no están disponibles. Faltan los archivos de VLC."
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools/Services/SoundPlayer.cs
+#, csharp-format
+msgid "The sound could not be played. {0}"
+msgstr "No se pudo reproducir el sonido. {0}"
+
+#. {0} = program
+#. {1} = UserException.Describe(ex)
+#: PSMultiTools/Services/SystemOpen.cs
+#, csharp-format
+msgid "Could not open {0}. {1}"
+msgstr "No se pudo abrir {0}. {1}"
+
+#. {0} = info.Title
+#: PSMultiTools/Shell/Navigator.cs
+#, csharp-format
+msgid "{0} is still running. The new selection was not applied."
+msgstr "{0} sigue en ejecución. La nueva selección no se aplicó."
+
+#: PSMultiTools/Shell/ShellViewModel.cs
+msgid "Nothing found."
+msgstr "No se encontró nada."
+
+#: PSMultiTools/Theme/AppThemes.cs
+msgid "Neutral gray, tool icons colored by group"
+msgstr "Gris neutro, íconos de herramientas con un color por grupo"
+
+#: PSMultiTools/Tools/Fields/PathFields.cs
+msgid "Add at least one file."
+msgstr "Agrega al menos un archivo."
+
+#: PSMultiTools/Tools/ToolViewModel.cs
+msgid "Canceled. Unfinished files were removed."
+msgstr "Cancelado. Se eliminaron los archivos incompletos."
+
+#: PSMultiTools.Core/Burning/HdiutilBurner.cs
+#: PSMultiTools.Core/Burning/XorrisoBurner.cs
+msgid "The disc was not burned."
+msgstr "No se grabó el disco."
+
+#: PSMultiTools.Core/Burning/HdiutilBurner.cs
+#: PSMultiTools.Core/Burning/XorrisoBurner.cs
+msgid "The disc was not erased."
+msgstr "No se borró el disco."
+
+#. {0} = drive.Name
+#: PSMultiTools.Core/Burning/HdiutilBurner.cs
+#, csharp-format
+msgid "The drive {0} was not found. Search for drives again."
+msgstr "No se encontró la unidad {0}. Vuelve a buscar unidades."
+
+#: PSMultiTools.Core/Burning/HdiutilBurner.cs
+#: PSMultiTools.Core/Burning/IDiscBurner.cs
+#: PSMultiTools.Core/Burning/ImapiBurner.cs
+msgid "Checking the disc"
+msgstr "Verificando el disco"
+
+#: PSMultiTools.Core/Burning/ImapiBurner.cs
+msgid "The Windows burning service (IMAPI2) is not installed on this computer."
+msgstr "El servicio de grabación de Windows (IMAPI2) no está instalado en esta computadora."
+
+#: PSMultiTools.Core/Burning/ImapiBurner.cs
+msgid "The disc was written, but checking it found errors. Burn another disc at a lower speed."
+msgstr "El disco se grabó, pero la verificación encontró errores. Graba otro disco a menor velocidad."
+
+#: PSMultiTools.Core/Burning/ImapiBurner.cs
+msgid "The drive did not get the data fast enough. Burn at a lower speed and copy the image to an internal drive first."
+msgstr "La unidad no recibió los datos con suficiente rapidez. Copia primero la imagen a una unidad interna y graba a menor velocidad."
+
+#. {0} = error.Message.Trim()
+#. {1} = error.HResult
+#: PSMultiTools.Core/Burning/ImapiBurner.cs
+#, csharp-format
+msgid "The drive reports an error: {0} (0x{1})"
+msgstr "La unidad reporta un error: {0} (0x{1})"
+
+#: PSMultiTools.Core/Burning/XorrisoBurner.cs
+#, csharp-format
+msgid "The disc was burned, but reading it again found errors."
+msgstr "El disco se grabó, pero al volver a leerlo se encontraron errores."
+
+#: PSMultiTools.Core/Burning/XorrisoBurner.cs
+msgid "This disc cannot be written. It was formatted by another program."
+msgstr "Este disco no se puede grabar. Lo formateó otro programa."
+
+#. {0} = (FreeBsd.IsHost ? "operator" : AnyOf(["cdrom", "optical"]))
+#: PSMultiTools.Core/Burning/XorrisoBurner.cs
+#, csharp-format
+msgid "You do not have permission to use the drive. Add your user to the group {0} and sign in again."
+msgstr "No tienes permiso para usar la unidad. Agrega tu usuario al grupo {0} y vuelve a iniciar sesión."
+
+#. {0} = Names[i]
+#. {0} = Path.GetFileName(file)
+#. {0} = Path.GetFileName(file.Path)
+#. {0} = Path.GetFileName(files[i])
+#. {0} = file.Name
+#. {0} = name
+#: PSMultiTools.Core/Classics/Ps4PackageWriter.cs
+#: PSMultiTools.Core/Discs/BinMerger.cs
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+#, csharp-format
+msgid "Adding {0}"
+msgstr "Agregando {0}"
+
+#: PSMultiTools.Core/Classics/PspDisc.cs
+msgid "pspdecrypt could not decrypt the EBOOT.BIN of this game."
+msgstr "pspdecrypt no pudo descifrar el EBOOT.BIN de este juego."
+
+#. {0} = Path.GetFileName(tool)
+#: PSMultiTools.Core/Classics/PublishingTool.cs
+#, csharp-format
+msgid "{0} could not create the package."
+msgstr "{0} no pudo crear el paquete."
+
+#: PSMultiTools.Core/Common/UserException.cs
+msgid "Access denied. Check the write protection and your permissions for this file or folder."
+msgstr "Acceso denegado. Verifica la protección contra escritura y tus permisos para este archivo o carpeta."
+
+#: PSMultiTools.Core/Common/UserException.cs
+msgid "The drive is full."
+msgstr "La unidad está llena."
+
+#. {0} = (int)code
+#: PSMultiTools.Core/Common/UserException.cs
+#, csharp-format
+msgid "The server answered with error {0}."
+msgstr "El servidor respondió con el error {0}."
+
+#: PSMultiTools.Core/Common/UserException.cs
+msgid "The server cannot be reached. Check the internet connection."
+msgstr "No se puede acceder al servidor. Verifica la conexión a internet."
+
+#: PSMultiTools.Core/Common/UserException.cs
+msgid "No connection. Check the IP address, the port and that the service is running."
+msgstr "Sin conexión. Verifica la dirección IP, el puerto y que el servicio esté en ejecución."
+
+#: PSMultiTools.Core/Common/UserException.cs
+msgid "No answer in time."
+msgstr "No hubo respuesta a tiempo."
+
+#. {0} = line + 1
+#. {0} = xml.LineNumber
+#: PSMultiTools.Core/Common/UserException.cs
+#, csharp-format
+msgid "Check line {0}."
+msgstr "Revisa la línea {0}."
+
+#: PSMultiTools.Core/Discs/CompressedIsoStream.cs
+msgid "The header of the compressed image is damaged."
+msgstr "El encabezado de la imagen comprimida está dañado."
+
+#. {0} = info.Name
+#. {1} = missing[0]
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: the file \"{1}\" is missing. It has to be in the folder of the CUE sheet."
+msgstr "No se pudo leer {0}: falta el archivo “{1}”. Tiene que estar en la carpeta del archivo CUE."
+
+#. {0} = info.Name
+#. {1} = missing.Count
+#. {2} = missing[0]
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: {1} file is missing, for example \"{2}\". It has to be in the folder of the CUE sheet."
+msgid_plural "Could not read {0}: {1} files are missing, for example \"{2}\". They have to be in the folder of the CUE sheet."
+msgstr[0] "No se pudo leer {0}: falta {1} archivo, por ejemplo, “{2}”. Tiene que estar en la carpeta del archivo CUE."
+msgstr[1] "No se pudo leer {0}: faltan {1} archivos, por ejemplo, “{2}”. Tienen que estar en la carpeta del archivo CUE."
+
+#. {0} = sheet.Name
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: it contains no tracks. It is not a CUE sheet."
+msgstr "No se pudo leer {0}: no contiene pistas. No es un archivo CUE."
+
+#. {0} = sheet.Name
+#. {1} = track.Number
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: track {1} has no INDEX 01."
+msgstr "No se pudo leer {0}: la pista {1} no tiene INDEX 01."
+
+#. {0} = Name
+#. {1} = tracks[entry.Track].Number
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: the positions of track {1} are not in order."
+msgstr "No se pudo leer {0}: las posiciones de la pista {1} no están en orden."
+
+#. {0} = Name
+#. {1} = tracks[entry.Track].Number
+#. {2} = System.IO.Path.GetFileName(files[f].Path)
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}: track {1} starts after the end of {2}. The file is incomplete."
+msgstr "No se pudo leer {0}: la pista {1} empieza después del final de {2}. El archivo está incompleto."
+
+#. {0} = Name
+#. {1} = line
+#. {2} = text
+#: PSMultiTools.Core/Discs/CueSheet.cs
+#, csharp-format
+msgid "Could not read {0}, line {1}: {2}."
+msgstr "No se pudo leer {0}, línea {1}: {2}."
+
+#. {0} = name
+#: PSMultiTools.Core/Discs/EsrPatch.cs
+#, csharp-format
+msgid "The UDF part of {0} is not built like that of a PS2 DVD. The image was not changed."
+msgstr "La parte UDF de {0} no tiene la estructura de un DVD de PS2. La imagen no se modificó."
+
+#: PSMultiTools.Core/Discs/PopsImage.cs
+msgid "The place for the cheat was not found. The game is unchanged."
+msgstr "No se encontró el lugar para el truco. El juego no se modificó."
+
+#: PSMultiTools.Core/Discs/PopsImage.cs
+msgid "The place for the disc swap fix was not found. The game is unchanged."
+msgstr "No se encontró el lugar para corregir el cambio de disco. El juego no se modificó."
+
+#: PSMultiTools.Core/Discs/PopsImage.cs
+msgid "No video mode was found that could be changed."
+msgstr "No se encontró ningún modo de video que se pueda cambiar."
+
+#. {0} = Games[game].Id
+#: PSMultiTools.Core/Discs/PopsImage.cs
+#, csharp-format
+msgid "The video mode of {0} stays as it is. The game does not run at the right speed in NTSC."
+msgstr "El modo de video de {0} no se cambia. El juego no funciona a la velocidad correcta en NTSC."
+
+#. {0} = (position + i) / SectorSize
+#: PSMultiTools.Core/Discs/PopsImage.cs
+#, csharp-format
+msgid "Video mode changed to NTSC at sector {0}."
+msgstr "Modo de video cambiado a NTSC en el sector {0}."
+
+#: PSMultiTools.Core/Downloads/DownloadResolver.cs
+msgid "This build has no address for the download server. Enter it in the settings under Downloads."
+msgstr "Esta compilación no tiene ninguna dirección para el servidor de descargas. Escríbela en la configuración, en Descargas."
+
+#: PSMultiTools.Core/Downloads/FileDownload.cs
+msgid "The checksum of the downloaded file is wrong. The file was deleted. Try again."
+msgstr "La suma de verificación del archivo descargado es incorrecta. El archivo se eliminó. Inténtalo de nuevo."
+
+#: PSMultiTools.Core/Downloads/FileDownload.cs
+msgid "The server stopped sending data."
+msgstr "El servidor dejó de enviar datos."
+
+#: PSMultiTools.Core/Downloads/FileDownload.cs
+msgid "The connection ended before the file was complete."
+msgstr "La conexión terminó antes de que el archivo estuviera completo."
+
+#: PSMultiTools.Core/Drives/DriveHelper.cs
+msgid "Administrator rights were refused. Nothing was written."
+msgstr "Se denegaron los permisos de administrador. No se escribió nada."
+
+#. {0} = code
+#: PSMultiTools.Core/Drives/DriveHelper.cs
+#, csharp-format
+msgid "The helper with administrator rights ended with error {0}. Nothing was written."
+msgstr "El programa auxiliar con permisos de administrador terminó con el error {0}. No se escribió nada."
+
+#: PSMultiTools.Core/Drives/DriveHelper.cs
+msgid "The helper with administrator rights was stopped. Nothing was written."
+msgstr "El programa auxiliar con permisos de administrador se detuvo. No se escribió nada."
+
+#: PSMultiTools.Core/Drives/DriveHelper.cs
+msgid "The helper with administrator rights ended unexpectedly. The drive may be incomplete. Write the image again."
+msgstr "El programa auxiliar con permisos de administrador terminó de forma inesperada. Es posible que la unidad esté incompleta. Vuelve a escribir la imagen."
+
+#. {0} = ex.Message
+#: PSMultiTools.Core/Drives/DriveHelper.cs
+#: PSMultiTools.Core/Psx/Drives/DriveHelper.cs
+#, csharp-format
+msgid "The helper with administrator rights could not be started. {0}"
+msgstr "No se pudo iniciar el programa auxiliar con permisos de administrador. {0}"
+
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+msgid "Checking the drive"
+msgstr "Verificando la unidad"
+
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+msgid "The chosen drive is not connected anymore. Nothing was written."
+msgstr "La unidad elegida ya no está conectada. No se escribió nada."
+
+#. {0} = drive.Description
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+#, csharp-format
+msgid "A different drive is connected now: {0}. Nothing was written. Choose the drive again."
+msgstr "Ahora hay conectada una unidad distinta: {0}. No se escribió nada. Vuelve a elegir la unidad."
+
+#. {0} = ByteSize.Format(size)
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+#, csharp-format
+msgid "{0} was written."
+msgstr "Se escribieron {0}."
+
+#. {0} = position + same
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+#, csharp-format
+msgid "The drive does not hold what was written. The first wrong byte is at {0}. The drive is damaged or its real size is smaller than it says."
+msgstr "La unidad no conserva lo que se escribió. El primer byte incorrecto está en {0}. La unidad está dañada o su tamaño real es menor de lo que indica."
+
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+msgid "The image was written, but the comparison was stopped."
+msgstr "Se escribió la imagen, pero se detuvo la comparación."
+
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+msgid "Writing was stopped."
+msgstr "Se detuvo la escritura."
+
+#. {0} = UserException.Describe(ex)
+#: PSMultiTools.Core/Drives/DriveWriter.cs
+#, csharp-format
+msgid "Writing failed. {0}"
+msgstr "La escritura falló. {0}"
+
+#. {0} = drive.Name
+#. {0} = place
+#. {1} = run.LastLine
+#: PSMultiTools.Core/Drives/FreeBsdDriveAccess.cs
+#: PSMultiTools.Core/Drives/LinuxDriveAccess.cs
+#: PSMultiTools.Core/Drives/MacDriveAccess.cs
+#, csharp-format
+msgid "{0} could not be unmounted. Close the programs that use it and try again. {1}"
+msgstr "{0} no se pudo desmontar. Cierra los programas que usan la unidad e inténtalo de nuevo. {1}"
+
+#. {0} = place
+#: PSMultiTools.Core/Drives/FreeBsdDriveAccess.cs
+#: PSMultiTools.Core/Drives/LinuxDriveAccess.cs
+#: PSMultiTools.Core/Drives/WindowsDriveAccess.cs
+#, csharp-format
+msgid "{0} was unmounted."
+msgstr "Se desmontó {0}."
+
+#. {0} = drive.Name
+#. {1} = Marshal.GetPInvokeErrorMessage(Marshal.GetLastPInvokeError())
+#: PSMultiTools.Core/Drives/FreeBsdDriveAccess.cs
+#: PSMultiTools.Core/Drives/LinuxDriveAccess.cs
+#: PSMultiTools.Core/Drives/MacDriveAccess.cs
+#, csharp-format
+msgid "{0} could not be opened for writing. {1}."
+msgstr "No se pudo abrir {0} para escribir. {1}."
+
+#. {0} = Marshal.GetPInvokeErrorMessage(Marshal.GetLastPInvokeError())
+#: PSMultiTools.Core/Drives/LinuxDriveAccess.cs
+#, csharp-format
+msgid "The cache of the drive could not be emptied. {0}."
+msgstr "No se pudo vaciar la caché de la unidad. {0}."
+
+#. {0} = drive.Name
+#: PSMultiTools.Core/Drives/WindowsDriveAccess.cs
+#, csharp-format
+msgid "{0} could not be opened for writing."
+msgstr "No se pudo abrir {0} para escribir."
+
+#. {0} = partition
+#. {0} = path
+#. {0} = place
+#: PSMultiTools.Core/Drives/WindowsDriveAccess.cs
+#: PSMultiTools.Core/Psx/Drives/PartitionMount.cs
+#: PSMultiTools.Core/Psx/Drives/WindowsRawDrive.cs
+#, csharp-format
+msgid "{0} could not be opened."
+msgstr "{0} no se pudo abrir."
+
+#. {0} = place
+#: PSMultiTools.Core/Drives/WindowsDriveAccess.cs
+#, csharp-format
+msgid "{0} is in use. Close the programs and Explorer windows that show its files and try again. Nothing was written."
+msgstr "{0} está en uso. Cierra los programas y las ventanas del Explorador que muestran sus archivos e inténtalo de nuevo. No se escribió nada."
+
+#. {0} = place
+#: PSMultiTools.Core/Drives/WindowsDriveAccess.cs
+#, csharp-format
+msgid "{0} could not be unmounted."
+msgstr "{0} no se pudo desmontar."
+
+#: PSMultiTools.Core/External/ElevatedCommand.cs
+msgid "The administrator rights were not granted."
+msgstr "No se concedieron los permisos de administrador."
+
+#. {0} = Name
+#. {0} = Path.GetFileName(program)
+#. {1} = process.ExitCode
+#. {1} = run.ExitCode
+#: PSMultiTools.Core/External/ElevatedCommand.cs
+#: PSMultiTools.Core/External/ExternalTool.cs
+#, csharp-format
+msgid "{0} stopped with error {1}."
+msgstr "{0} se detuvo con el error {1}."
+
+#. {0} = Path.GetFileName(program)
+#: PSMultiTools.Core/External/ElevatedCommand.cs
+#, csharp-format
+msgid "{0} reported an error."
+msgstr "{0} reportó un error."
+
+#. {0} = Name
+#. {0} = Path.GetFileName(program)
+#: PSMultiTools.Core/External/ElevatedCommand.cs
+#: PSMultiTools.Core/External/ExternalTool.cs
+#, csharp-format
+msgid "{0} could not be started."
+msgstr "No se pudo iniciar {0}."
+
+#. {0} = Name
+#. {0} = Path.GetFileName(program)
+#. {1} = error.Message
+#. {1} = ex.Message
+#: PSMultiTools.Core/External/ElevatedCommand.cs
+#: PSMultiTools.Core/External/ExternalTool.cs
+#, csharp-format
+msgid "{0} could not be started. {1}"
+msgstr "No se pudo iniciar {0}. {1}"
+
+#: PSMultiTools.Core/External/ExternalTool.cs
+msgid "This computer has no suitable Visual C++ runtime. The Installation page of the documentation has the links."
+msgstr "Esta computadora no tiene un Visual C++ Runtime adecuado. La página de instalación de la documentación contiene los enlaces."
+
+#. {0} = Name
+#: PSMultiTools.Core/External/ExternalTool.cs
+#, csharp-format
+msgid "{0} is a program for Intel processors and needs Rosetta. Install it once in the terminal with this command: softwareupdate --install-rosetta"
+msgstr "{0} es un programa para procesadores Intel y necesita Rosetta. Instala Rosetta una sola vez en la Terminal con este comando: softwareupdate --install-rosetta"
+
+#: PSMultiTools.Core/Files/RenameRun.cs
+msgid "Access denied. Close programs that use it, or check your permissions for this folder."
+msgstr "Acceso denegado. Cierra los programas que lo usan o verifica tus permisos para esta carpeta."
+
+#: PSMultiTools.Core/Formats/BpsPatch.cs
+msgid "The patch file is damaged. Its header is invalid."
+msgstr "El archivo del parche está dañado. Su encabezado no es válido."
+
+#. {0} = part.Name
+#. {1} = UserException.Describe(ex)
+#: PSMultiTools.Core/Formats/PupFile.cs
+#, csharp-format
+msgid "{0} could not be unpacked: {1}"
+msgstr "No se pudo desempaquetar {0}: {1}"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Video app"
+msgstr "Aplicación de video"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Broadcast video"
+msgstr "Video de transmisión"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Video folder"
+msgstr "Carpeta de videos"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Video"
+msgstr "Video"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+#: PSMultiTools.Core/Library/TitleTexts.cs
+msgid "Mini app or video service"
+msgstr "Miniaplicación o servicio de video"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+#: PSMultiTools.Core/Library/TitleTexts.cs
+msgid "Video service, web app"
+msgstr "Servicio de video, aplicación web"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+#: PSMultiTools.Core/Ps5/JsonRegions.cs
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+msgid "Dutch"
+msgstr "Holandés"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+#: PSMultiTools.Core/Ps5/JsonRegions.cs
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+msgid "Finnish"
+msgstr "Finlandés"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Europe, Middle East and Africa"
+msgstr "Europa, Medio Oriente y África"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Supports the Move controller"
+msgstr "Compatible con el control Move"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Warning: Move controller"
+msgstr "Advertencia: control Move"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Warning: navigation controller (with Move)"
+msgstr "Advertencia: control de navegación (con Move)"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Replaces the XMB settings"
+msgstr "Reemplaza la configuración del XMB"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Checks the sign-up"
+msgstr "Verifica la creación de la cuenta"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Checks the license on the disc"
+msgstr "Verifica la licencia en el disco"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Initial data for the disc"
+msgstr "Datos iniciales para el disco"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Supports video recording"
+msgstr "Admite la grabación de video"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Separate broadcast mode"
+msgstr "Modo de transmisión independiente"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Uses the scheduler of SDK 6.50"
+msgstr "Usa el planificador del SDK 6.50"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Uses the library HubAppUtil"
+msgstr "Usa la biblioteca HubAppUtil"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Uses the Twitter dialog"
+msgstr "Usa el cuadro de diálogo de Twitter"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Save data settings"
+msgstr "Configuración de datos guardados"
+
+#: PSMultiTools.Core/Formats/SfoKeys.cs
+msgid "Save data settings 2"
+msgstr "Configuración de datos guardados 2"
+
+#: PSMultiTools.Core/Imaging/DdsImage.cs
+#: PSMultiTools.Core/Psx/Projects/PalettePng.cs
+msgid "The picture could not be converted."
+msgstr "No se pudo convertir la imagen."
+
+#: PSMultiTools.Core/Imaging/DdsImage.cs
+msgid "The DDS picture could not be converted."
+msgstr "No se pudo convertir la imagen DDS."
+
+#: PSMultiTools.Core/Imaging/Pictures.cs
+msgid "The picture could not be written as PNG."
+msgstr "No se pudo escribir la imagen como PNG."
+
+#: PSMultiTools.Core/Library/Ps4StorePage.cs
+msgid "The PlayStation Store has changed its pages. The data cannot be read anymore. Open the page in the browser instead."
+msgstr "PlayStation Store cambió sus páginas. Los datos ya no se pueden leer. Abre la página en el navegador."
+
+#. {0} = RemotePath.NameOf(program)
+#: PSMultiTools.Core/Library/Ps5WebSrv.cs
+#, csharp-format
+msgid "{0} could not be started. Check that the file is on the console and not already running."
+msgstr "No se pudo iniciar {0}. Verifica que el archivo esté en la consola y que no esté ya en ejecución."
+
+#. {0} = titleId
+#: PSMultiTools.Core/Library/Ps5WebSrv.cs
+#, csharp-format
+msgid "The console could not start {0}. Check that it is installed."
+msgstr "La consola no pudo iniciar {0}. Verifica que esté instalado."
+
+#. {0} = (int)response.StatusCode
+#: PSMultiTools.Core/Library/Ps5WebSrv.cs
+#, csharp-format
+msgid "websrv answered with error {0}."
+msgstr "websrv respondió con el error {0}."
+
+#: PSMultiTools.Core/Library/TitleTexts.cs
+msgid "UMD video"
+msgstr "Video en UMD"
+
+#. {0} = entry.Name
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+#, csharp-format
+msgid "{0} could not be read from the memory card."
+msgstr "No se pudo leer {0} de la tarjeta de memoria."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "The memory card could not be formatted."
+msgstr "No se pudo formatear la tarjeta de memoria."
+
+#. {0} = exitCode
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+#, csharp-format
+msgid "ps3mca-tool stopped with error {0}."
+msgstr "ps3mca-tool se detuvo con el error {0}."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+#, csharp-format
+msgid "The memory card adaptor was not found. Connect it to a USB port."
+msgstr "No se encontró el adaptador de tarjetas de memoria. Conéctalo a un puerto USB."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "Reading or writing the memory card failed. Try again or use another card."
+msgstr "Falló la lectura o la escritura de la tarjeta de memoria. Inténtalo de nuevo o usa otra tarjeta."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "The MagicGate check failed. Only original cards work."
+msgstr "La verificación de MagicGate falló. Solo funcionan las tarjetas originales."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "The file could not be opened."
+msgstr "No se pudo abrir el archivo."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "The file could not be read completely, or it is empty."
+msgstr "No se pudo leer el archivo completo, o está vacío."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+msgid "The file could not be written completely. The card may be full."
+msgstr "No se pudo escribir el archivo completo. Es posible que la tarjeta esté llena."
+
+#. {0} = label
+#: PSMultiTools.Core/MemoryCards/AdaptorCard.cs
+#, csharp-format
+msgid "ps3mca-tool did not report the value \"{0}\". Read the card again."
+msgstr "ps3mca-tool no indicó el valor “{0}”. Vuelve a leer la tarjeta."
+
+#: PSMultiTools.Core/MemoryCards/AdaptorDriver.cs
+msgid "The driver could not be installed. Disconnect the adaptor and try again."
+msgstr "No se pudo instalar el controlador. Desconecta el adaptador e inténtalo de nuevo."
+
+#: PSMultiTools.Core/MemoryCards/FreeMcBoot.cs
+msgid "Checking the links"
+msgstr "Verificando los enlaces"
+
+#. {0} = text
+#. {1} = step
+#. {2} = total
+#. {3} = ex.Message
+#: PSMultiTools.Core/MemoryCards/FreeMcBoot.cs
+#, csharp-format
+msgid "{0} failed (step {1} of {2}). {3} Format the card and try again, or use another 8 MB card."
+msgstr "{0}: falló (paso {1} de {2}). {3} Formatea la tarjeta e inténtalo de nuevo, o usa otra tarjeta de 8 MB."
+
+#. {0} = missing
+#: PSMultiTools.Core/MemoryCards/FreeMcBoot.cs
+#, csharp-format
+msgid "{0} was not created."
+msgstr "No se creó {0}."
+
+#: PSMultiTools.Core/MemoryCards/Ps1Card.cs
+#, csharp-format
+msgid "The PS1 memory card could not be read. Check the adaptor, its driver and the card."
+msgstr "No se pudo leer la tarjeta de memoria de PS1. Verifica el adaptador, su controlador y la tarjeta."
+
+#. {0} = address.Host
+#. {1} = ListOf(ports.Select(p => p.ToString(CultureInfo.InvariantCulture)))
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "No FTP server answers at {0}, ports {1}. Start the FTP payload on the console and check the address."
+msgstr "Ningún servidor FTP responde en {0}, puertos {1}. Inicia el payload de FTP en la consola y verifica la dirección."
+
+#. {0} = folder
+#. {0} = folder.Path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#: PSMultiTools.Core/Ps3/Ps3Remote.cs
+#, csharp-format
+msgid "{0} could not be listed."
+msgstr "No se pudo mostrar el contenido de {0}."
+
+#. {0} = path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be checked."
+msgstr "No se pudo verificar {0}."
+
+#. {0} = entry.Path
+#. {0} = path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#: PSMultiTools.Core/Ps3/Ps3Remote.cs
+#, csharp-format
+msgid "{0} could not be read."
+msgstr "No se pudo leer {0}."
+
+#. {0} = name
+#. {0} = path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#: PSMultiTools.Core/Psx/Drives/WindowsRawDrive.cs
+#, csharp-format
+msgid "{0} could not be written."
+msgstr "No se pudo escribir {0}."
+
+#. {0} = link.Path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} is a link and was left out."
+msgstr "{0} es un enlace y se omitió."
+
+#. {0} = failures.Count
+#. {1} = files.Count
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} of {1} files could not be downloaded."
+msgid_plural "{0} of {1} files could not be downloaded."
+msgstr[0] "No se pudo descargar {0} de {1} archivos."
+msgstr[1] "No se pudieron descargar {0} de {1} archivos."
+
+#. {0} = failures.Count
+#. {1} = files.Count
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} of {1} files could not be uploaded."
+msgid_plural "{0} of {1} files could not be uploaded."
+msgstr[0] "No se pudo subir {0} de {1} archivos."
+msgstr[1] "No se pudieron subir {0} de {1} archivos."
+
+#. {0} = path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "The folder {0} could not be created."
+msgstr "No se pudo crear la carpeta {0}."
+
+#. {0} = from
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be renamed."
+msgstr "No se pudo renombrar {0}."
+
+#. {0} = folder
+#. {0} = path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be deleted."
+msgstr "No se pudo eliminar {0}."
+
+#. {0} = entry.Path
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} is nested too deeply and was left out."
+msgstr "{0} está en un nivel de carpetas demasiado profundo y se omitió."
+
+#. {0} = command.Split(' ')[0]
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "The console refused the command {0}."
+msgstr "La consola rechazó el comando {0}."
+
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+msgid "The command failed."
+msgstr "El comando falló."
+
+#. {0} = Host
+#. {1} = Port
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "The FTP server at {0}:{1} refused the user name or password."
+msgstr "El servidor FTP en {0}:{1} rechazó el nombre de usuario o la contraseña."
+
+#. {0} = Host
+#. {1} = Port
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Start the FTP payload on the console and check the address."
+msgstr "Sin conexión con {0}:{1}. Inicia el payload de FTP en la consola y verifica la dirección."
+
+#. {0} = Shorten(ex)
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "The console answered: {0}"
+msgstr "La consola respondió: {0}"
+
+#. {0} = Host
+#. {1} = Port
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "The connection to {0}:{1} was lost."
+msgstr "Se perdió la conexión con {0}:{1}."
+
+#. {0} = from
+#. {1} = RemotePath.NameOf(to)
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be renamed to {1}. The console refused it."
+msgstr "No se pudo renombrar {0} como {1}. La consola lo rechazó."
+
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+msgid "The file could not be saved."
+msgstr "No se pudo guardar el archivo."
+
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+msgid "The file could not be read."
+msgstr "No se pudo leer el archivo."
+
+#. {0} = entry.Size
+#. {1} = size
+#. {2} = entry.Name
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "Only {0} of {1} bytes of {2} arrived. Check the free space on the console."
+msgstr "Solo llegaron {0} de {1} bytes de {2}. Verifica el espacio libre de la consola."
+
+#. {0} = file.Name
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be downloaded."
+msgstr "No se pudo descargar {0}."
+
+#. {0} = Path.GetFileName(local)
+#. {1} = UserException.Describe(ex)
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be read. {1}"
+msgstr "No se pudo leer {0}. {1}"
+
+#. {0} = name
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} could not be uploaded."
+msgstr "No se pudo subir {0}."
+
+#. {0} = url
+#: PSMultiTools.Core/Net/Http.cs
+#, csharp-format
+msgid "Nothing found at {0}."
+msgstr "No se encontró nada en {0}."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Net/PayloadSender.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Check the address and that the service on the console is running."
+msgstr "Sin conexión con {0}:{1}. Verifica la dirección y que el servicio de la consola esté en ejecución."
+
+#. {0} = host
+#. {1} = port
+#. {2} = ByteSize.Format(sent)
+#. {3} = ByteSize.Format(total)
+#: PSMultiTools.Core/Net/PayloadSender.cs
+#, csharp-format
+msgid "{0}:{1} ended the connection after {2} of {3}."
+msgstr "{0}:{1} cerró la conexión después de {2} de {3}."
+
+#: PSMultiTools.Core/Packages/NpPackage.cs
+msgid "The package is damaged: its header points outside of the file."
+msgstr "El paquete está dañado: su encabezado apunta fuera del archivo."
+
+#: PSMultiTools.Core/Packages/PackageMerger.cs
+msgid "A part changed its size while it was being merged. Start again when all downloads are finished."
+msgstr "El tamaño de una parte cambió mientras se combinaba. Empieza de nuevo cuando terminen todas las descargas."
+
+#: PSMultiTools.Core/Packages/PackageMerger.cs
+msgid "Only one part was found, so there is nothing to merge."
+msgstr "Solo se encontró una parte, así que no hay nada que combinar."
+
+#: PSMultiTools.Core/Packages/PbpFile.cs
+msgid "This is not a PMF video."
+msgstr "Esto no es un video PMF."
+
+#: PSMultiTools.Core/Packages/PbpFile.cs
+msgid "This is not a PSP program. It has to start with ~PSP or ELF."
+msgstr "Esto no es un programa de PSP. Tiene que empezar con ~PSP o ELF."
+
+#. {0} = Path.GetFileName(input)
+#: PSMultiTools.Core/Packages/PbpIsoConverter.cs
+#, csharp-format
+msgid "IsoPbpConverter could not convert {0}. Games with changed files are often refused."
+msgstr "IsoPbpConverter no pudo convertir {0}. A menudo rechaza juegos con archivos modificados."
+
+#: PSMultiTools.Core/Packages/PbpIsoConverter.cs
+msgid "IsoPbpConverter was closed before the conversion was finished."
+msgstr "IsoPbpConverter se cerró antes de terminar la conversión."
+
+#: PSMultiTools.Core/Packages/Ps5PackageCheck.cs
+msgid "This is a part of a split package. Merge all parts and check the result."
+msgstr "Esto es una parte de un paquete dividido. Combina todas las partes y verifica el resultado."
+
+#: PSMultiTools.Core/Packages/Ps5Shortcut.cs
+msgid "Enter the address that the app opens."
+msgstr "Escribe la dirección que la aplicación debe abrir."
+
+#: PSMultiTools.Core/Packages/Ps5Shortcut.cs
+msgid "Enter an address that starts with its scheme, for example https://example.org or pssettings:play?function=debug_settings."
+msgstr "Escribe una dirección que empiece con su esquema, por ejemplo, https://example.org o pssettings:play?function=debug_settings."
+
+#: PSMultiTools.Core/Payloads/AppIcons.cs
+msgid "The icon disappeared."
+msgstr "El ícono desapareció."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "Checking the repository"
+msgstr "Verificando el repositorio"
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "Writing the settings"
+msgstr "Escribiendo la configuración"
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "The source already has these settings."
+msgstr "El código fuente ya tiene esta configuración."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "The build could not be started."
+msgstr "No se pudo iniciar la compilación."
+
+#. {0} = IdOf(run)
+#. {1} = address
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#, csharp-format
+msgid "Build {0} has started. {1}"
+msgstr "La compilación {0} comenzó. {1}"
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "GitHub did not start the build. Check that GitHub Actions is enabled in the repository."
+msgstr "GitHub no inició la compilación. Verifica que GitHub Actions esté activado en el repositorio."
+
+#. {0} = conclusion
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#, csharp-format
+msgid "The build on GitHub ended with \"{0}\". Its log shows the reason."
+msgstr "La compilación en GitHub terminó con “{0}”. Su registro muestra el motivo."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "The build is finished, but it has no payload to download."
+msgstr "La compilación terminó, pero no tiene ningún payload para descargar."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "The payload could not be downloaded."
+msgstr "No se pudo descargar el payload."
+
+#. {0} = path
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#, csharp-format
+msgid "{0} could not be changed."
+msgstr "No se pudo modificar {0}."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "The request to GitHub failed."
+msgstr "La solicitud a GitHub falló."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "GitHub does not answer. Check the internet connection."
+msgstr "GitHub no responde. Verifica la conexión a internet."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "GitHub refused the access token. It is wrong or has expired."
+msgstr "GitHub rechazó el token de acceso. Es incorrecto o expiró."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "Another change was made at the same time. Try again."
+msgstr "Se hizo otro cambio al mismo tiempo. Inténtalo de nuevo."
+
+#. {0} = (int)answer.StatusCode
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+#, csharp-format
+msgid "GitHub answered with error {0}."
+msgstr "GitHub respondió con el error {0}."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "GitHub sent an empty answer."
+msgstr "GitHub envió una respuesta vacía."
+
+#: PSMultiTools.Core/Payloads/PayloadBuild.cs
+msgid "GitHub sent an answer that cannot be read."
+msgstr "GitHub envió una respuesta que no se puede leer."
+
+#. {0} = what
+#: PSMultiTools.Core/Payloads/PayloadSource.cs
+#, csharp-format
+msgid "The source in the repository does not have the setting \"{0}\". It is not the version that this page knows."
+msgstr "El código fuente del repositorio no tiene la opción “{0}”. No es la versión que conoce esta página."
+
+#. {0} = Path.GetFileName(elf)
+#. {0} = name
+#: PSMultiTools.Core/Ps2/KelfWrapper.cs
+#: PSMultiTools.Core/Psx/Projects/ProjectPreparer.cs
+#, csharp-format
+msgid "{0} could not be wrapped."
+msgstr "No se pudo crear el KELF de {0}."
+
+#: PSMultiTools.Core/Ps2/PakArchive.cs
+msgid "right checksum"
+msgstr "suma de verificación correcta"
+
+#. {0} = name
+#. {1} = entry.Path
+#. {2} = i
+#. {3} = entries.Count
+#: PSMultiTools.Core/Ps2/StarArchive.cs
+#, csharp-format
+msgid "{0} is damaged: the checksum of {1} is wrong. {2} of {3} files was extracted."
+msgid_plural "{0} is damaged: the checksum of {1} is wrong. {2} of {3} files were extracted."
+msgstr[0] "{0} está dañado: la suma de verificación de {1} es incorrecta. Se extrajo {2} de {3} archivos."
+msgstr[1] "{0} está dañado: la suma de verificación de {1} es incorrecta. Se extrajeron {2} de {3} archivos."
+
+#. {0} = Path.GetFileName(package)
+#: PSMultiTools.Core/Ps3/CoreOsPackage.cs
+#, csharp-format
+msgid "{0} could not be decrypted. fwpkg has no key for this firmware, or it is not a CoreOS package."
+msgstr "No se pudo descifrar {0}. fwpkg no tiene ninguna clave para este firmware, o el archivo no es un paquete de CoreOS."
+
+#. {0} = ByteSize.Format(after)
+#. {1} = ByteSize.Format(before)
+#: PSMultiTools.Core/Ps3/CoreOsPackage.cs
+#, csharp-format
+msgid "fwpkg wrote a damaged package: only {0} of {1} can be read again. The package was deleted, because a console cannot start with it. This version of fwpkg does not finish its compressed data. Use a corrected one."
+msgstr "fwpkg escribió un paquete dañado: solo se pueden volver a leer {0} de {1}. El paquete se eliminó, porque una consola no puede arrancar con él. Esta versión de fwpkg no termina de escribir sus datos comprimidos. Usa una versión corregida."
+
+#. {0} = Path.GetFileName(source)
+#: PSMultiTools.Core/Ps3/CoreOsPackage.cs
+#, csharp-format
+msgid "fwpkg could not decrypt {0}."
+msgstr "fwpkg no pudo descifrar {0}."
+
+#. {0} = Path.GetFileName(source)
+#: PSMultiTools.Core/Ps3/CoreOsPackage.cs
+#, csharp-format
+msgid "fwpkg could not encrypt {0}."
+msgstr "fwpkg no pudo cifrar {0}."
+
+#: PSMultiTools.Core/Ps3/CoreOsPackage.cs
+msgid "It wrote no data."
+msgstr "No escribió ningún dato."
+
+#. {0} = info.Name
+#: PSMultiTools.Core/Ps3/DiscKeys.cs
+#, csharp-format
+msgid "{0} has no disc key. A .dkey file starts with 32 hex characters."
+msgstr "{0} no tiene ninguna clave de disco. Un archivo .dkey empieza con 32 caracteres hexadecimales."
+
+#: PSMultiTools.Core/Ps3/DiscMounter.cs
+msgid "The system reported no drive."
+msgstr "El sistema no indicó ninguna unidad."
+
+#. {0} = Path.GetFileName(image)
+#. {1} = reason
+#: PSMultiTools.Core/Ps3/DiscMounter.cs
+#, csharp-format
+msgid "{0} could not be mounted. {1} Extract the image and start the game from the folder instead."
+msgstr "No se pudo montar {0}. {1} En su lugar, extrae la imagen e inicia el juego desde la carpeta."
+
+#: PSMultiTools.Core/Ps3/NetIsoClient.cs
+msgid "The ps3netsrv server sent an answer that makes no sense."
+msgstr "El servidor ps3netsrv envió una respuesta sin sentido."
+
+#: PSMultiTools.Core/Ps3/NetIsoClient.cs
+msgid "The ps3netsrv server could not read the file."
+msgstr "El servidor ps3netsrv no pudo leer el archivo."
+
+#: PSMultiTools.Core/Ps3/NetIsoClient.cs
+msgid "The connection to the ps3netsrv server was lost."
+msgstr "Se perdió la conexión con el servidor ps3netsrv."
+
+#: PSMultiTools.Core/Ps3/NetServer.cs
+#, csharp-format
+msgid "ps3netsrv ended unexpectedly."
+msgstr "ps3netsrv terminó de forma inesperada."
+
+#. {0} = file.Parts[0]
+#: PSMultiTools.Core/Ps3/Ps3IsoBuilder.cs
+#, csharp-format
+msgid "{0} changed while the image was being created."
+msgstr "{0} cambió mientras se creaba la imagen."
+
+#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
+#, csharp-format
+msgid "ps3dec could not decrypt the image."
+msgstr "ps3dec no pudo descifrar la imagen."
+
+#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
+msgid "Checking the result"
+msgstr "Verificando el resultado"
+
+#. {0} = ErrorOf(run)
+#: PSMultiTools.Core/Ps3/RcoTool.cs
+#, csharp-format
+msgid "The resource file could not be read. {0}"
+msgstr "No se pudo leer el archivo de recursos. {0}"
+
+#. {0} = ErrorOf(run)
+#: PSMultiTools.Core/Ps3/RcoTool.cs
+#, csharp-format
+msgid "The resource file could not be built. {0}"
+msgstr "No se pudo crear el archivo de recursos. {0}"
+
+#: PSMultiTools.Core/Ps3/SelfFile.cs
+msgid "This is not a signed PS3 program. It has no SCE header."
+msgstr "Esto no es un programa firmado de PS3. No tiene encabezado SCE."
+
+#: PSMultiTools.Core/Ps3/SelfFile.cs
+msgid "The program is damaged or incomplete: its header points outside of the file."
+msgstr "El programa está dañado o incompleto: su encabezado apunta fuera del archivo."
+
+#: PSMultiTools.Core/Ps3/SelfFile.cs
+msgid "The program is damaged: it has no ELF header."
+msgstr "El programa está dañado: no tiene encabezado ELF."
+
+#. {0} = position
+#: PSMultiTools.Core/Ps3/TarFixer.cs
+#, csharp-format
+msgid "The archive is damaged: there is no valid entry at position {0}. Nothing was changed."
+msgstr "El archivo está dañado: no hay ninguna entrada válida en la posición {0}. No se cambió nada."
+
+#: PSMultiTools.Core/Ps3/WebManClient.cs
+msgid "webMAN MOD could not mount the backup."
+msgstr "webMAN MOD no pudo montar el backup."
+
+#: PSMultiTools.Core/Ps3/WebManClient.cs
+msgid "webMAN MOD does not allow connections from this computer. Allow remote access in its setup."
+msgstr "webMAN MOD no permite conexiones desde esta computadora. Permite el acceso remoto en su configuración."
+
+#. {0} = (int)response.StatusCode
+#: PSMultiTools.Core/Ps3/WebManClient.cs
+#, csharp-format
+msgid "The console answered with error {0}."
+msgstr "La consola respondió con el error {0}."
+
+#. {0} = Address.Host
+#: PSMultiTools.Core/Ps3/WebManClient.cs
+#, csharp-format
+msgid "No answer from {0}. Check the address and that webMAN MOD is running on the PS3."
+msgstr "Sin respuesta de {0}. Verifica la dirección y que webMAN MOD esté en ejecución en la PS3."
+
+#: PSMultiTools.Core/Ps3/WebManClient.cs
+msgid "The connection to the PS3 was lost."
+msgstr "Se perdió la conexión con la PS3."
+
+#: PSMultiTools.Core/Ps3/WebManCommands.cs
+msgid "Record video"
+msgstr "Grabar video"
+
+#: PSMultiTools.Core/Ps3/WebManCommands.cs
+msgid "Loads the system software again without a check of the hardware."
+msgstr "Vuelve a cargar el software del sistema sin verificar el hardware."
+
+#: PSMultiTools.Core/Ps5/BrowserInstaller.cs
+msgid "web browser added"
+msgstr "navegador web agregado"
+
+#: PSMultiTools.Core/Ps5/BrowserInstaller.cs
+msgid "app.db has an unknown layout. Nothing was changed."
+msgstr "app.db tiene una estructura desconocida. No se cambió nada."
+
+#. {0} = icons.Length
+#: PSMultiTools.Core/Ps5/BrowserInstaller.cs
+#, csharp-format
+msgid "app.db: the browser was added for {0} user."
+msgid_plural "app.db: the browser was added for {0} users."
+msgstr[0] "app.db: se agregó el navegador para {0} usuario."
+msgstr[1] "app.db: se agregó el navegador para {0} usuarios."
+
+#. {0} = table
+#. {1} = columns
+#. {2} = expected
+#: PSMultiTools.Core/Ps5/BrowserInstaller.cs
+#, csharp-format
+msgid "The firmware of this console uses a different layout of app.db: {0} has {1} columns instead of {2}. Nothing was changed."
+msgstr "El firmware de esta consola usa otra estructura de app.db: {0} tiene {1} columnas en lugar de {2}. No se cambió nada."
+
+#. {0} = table
+#: PSMultiTools.Core/Ps5/BrowserInstaller.cs
+#, csharp-format
+msgid "The browser could not be added to {0}. Nothing was changed."
+msgstr "No se pudo agregar el navegador a {0}. No se cambió nada."
+
+#. {0} = file.RemotePath
+#: PSMultiTools.Core/Ps5/ConsoleBackup.cs
+#, csharp-format
+msgid "{0} was restored."
+msgstr "Se restauró {0}."
+
+#. {0} = backupFolder
+#. {1} = ListOf(files.Select(f => f.Name))
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "The original was saved in {0} ({1})."
+msgstr "El original se guardó en {0} ({1})."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "The console changes {0} all the time. Open the Settings on the console, stay there and try again."
+msgstr "La consola modifica {0} continuamente. Abre la Configuración en la consola, quédate ahí e inténtalo de nuevo."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "{0} changed during the download. Downloading it again."
+msgstr "{0} cambió durante la descarga. Se vuelve a descargar."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "The console has changed {0} since the download. Nothing was uploaded. Open the Settings on the console, stay there and try again."
+msgstr "La consola modificó {0} después de la descarga. No se subió nada. Abre la Configuración en la consola, quédate ahí e inténtalo de nuevo."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "{0} was written to the console and checked."
+msgstr "Se escribió {0} en la consola y se verificó."
+
+#. {0} = RemotePath.NameOf(path)
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "{0} arrived with errors."
+msgstr "{0} llegó con errores."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "{0} could not be written, and the original could not be restored."
+msgstr "No se pudo escribir {0}, y tampoco se pudo restaurar el original."
+
+#. {0} = original
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "Do not restart the console. Check the connection and choose \"Restore a backup\". The original is {0}."
+msgstr "No reinicies la consola. Verifica la conexión y elige “Restaurar una copia de seguridad”. El original es {0}."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "The journal of {0} could not be merged."
+msgstr "No se pudo incorporar el journal de {0}."
+
+#. {0} = path
+#. {1} = ex.Message
+#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
+#, csharp-format
+msgid "The test file {0} could not be deleted: {1}"
+msgstr "No se pudo eliminar el archivo de prueba {0}: {1}"
+
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+msgid "etaHEN did not answer in time. Look at the download list of the console."
+msgstr "etaHEN no respondió a tiempo. Revisa la lista de descargas de la consola."
+
+#. {0} = answer
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+#, csharp-format
+msgid "The console did not install the package. etaHEN: {0}"
+msgstr "La consola no instaló el paquete. etaHEN: {0}"
+
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+msgid "The console did not install the package and gave no reason."
+msgstr "La consola no instaló el paquete y no indicó el motivo."
+
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+msgid "etaHEN did not answer. Look at the messages on the console."
+msgstr "etaHEN no respondió. Revisa los mensajes de la consola."
+
+#. {0} = code
+#. {1} = unchecked((uint)code).ToString("X8", CultureInfo.InvariantCulture)
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+#, csharp-format
+msgid "The console did not install the package, error {0} (0x{1})."
+msgstr "La consola no instaló el paquete, error {0} (0x{1})."
+
+#. {0} = answer
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+#, csharp-format
+msgid "etaHEN sent an unknown answer: {0}"
+msgstr "etaHEN envió una respuesta desconocida: {0}"
+
+#: PSMultiTools.Core/Ps5/DirectInstaller.cs
+msgid "etaHEN closed the connection without an answer. Look at the messages on the console."
+msgstr "etaHEN cerró la conexión sin responder. Revisa los mensajes de la consola."
+
+#. Button of the PS5 controller, called Share on the PS4.
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold the Create button"
+msgstr "Mantener presionado el botón Crear"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Press the Create button once"
+msgstr "Presionar el botón Crear una vez"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Frames per second"
+msgstr "Cuadros por segundo"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Controller shortcuts"
+msgstr "Atajos del control"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold R3 + L3"
+msgstr "Mantener presionados R3 + L3"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold L2 + Triangle"
+msgstr "Mantener presionados L2 + Triángulo"
+
+#. keep the button "Options" of the controller pressed
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold Options"
+msgstr "Mantener presionado el botón Opciones"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold L2 + R3"
+msgstr "Mantener presionados L2 + R3"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold R1 + L1"
+msgstr "Mantener presionados R1 + L1"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold L2 + Circle"
+msgstr "Mantener presionados L2 + Círculo"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold R2 + L2"
+msgstr "Mantener presionados R2 + L2"
+
+#: PSMultiTools.Core/Ps5/EtaHenConfig.cs
+msgid "Hold L2 + Square"
+msgstr "Mantener presionados L2 + Cuadrado"
+
+#: PSMultiTools.Core/Ps5/FirewallRule.cs
+msgid "PS Multi Tools will be added to the allowed programs of the macOS firewall."
+msgstr "PS Multi Tools se agregará a los programas permitidos del firewall de macOS."
+
+#. {0} = number
+#: PSMultiTools.Core/Ps5/FirewallRule.cs
+#, csharp-format
+msgid "No known firewall program (ufw, firewalld) was found. If a firewall is running on this computer, allow incoming connections to TCP port {0} in its settings."
+msgstr "No se encontró ningún programa de firewall conocido (ufw, firewalld). Si hay un firewall en ejecución en esta computadora, permite en su configuración las conexiones entrantes al puerto TCP {0}."
+
+#: PSMultiTools.Core/Ps5/GameDumper.cs
+msgid "No running game was found. Start the game on the PS5 and leave it open."
+msgstr "No se encontró ningún juego en ejecución. Inicia el juego en la PS5 y déjalo abierto."
+
+#. {0} = ex.Message
+#: PSMultiTools.Core/Ps5/GameDumper.cs
+#, csharp-format
+msgid "The metadata could not be copied. {0}"
+msgstr "No se pudieron copiar los metadatos. {0}"
+
+#: PSMultiTools.Core/Ps5/GameDumper.cs
+msgid "The payload on the PS5 ended the connection without data. Start it again."
+msgstr "El payload de la PS5 cerró la conexión sin enviar datos. Vuelve a iniciarlo."
+
+#: PSMultiTools.Core/Ps5/JsonFile.cs
+msgid "The file has to start with { and end with }."
+msgstr "El archivo tiene que empezar con { y terminar con }."
+
+#: PSMultiTools.Core/Ps5/JsonParamKeys.cs
+msgid "Made for the store"
+msgstr "Para la tienda"
+
+#: PSMultiTools.Core/Ps5/JsonRegions.cs
+msgid "Romania"
+msgstr "Rumania"
+
+#: PSMultiTools.Core/Ps5/JsonRegions.cs
+msgid "Saudi Arabia"
+msgstr "Arabia Saudita"
+
+#: PSMultiTools.Core/Ps5/KernelLogReader.cs
+msgid "The console ended the connection."
+msgstr "La consola cerró la conexión."
+
+#: PSMultiTools.Core/Ps5/NotificationDatabase.cs
+msgid "Add at least one page for the web browser."
+msgstr "Agrega al menos una página para el navegador web."
+
+#: PSMultiTools.Core/Ps5/NotificationDatabase.cs
+msgid "The notification could not be added."
+msgstr "No se pudo agregar la notificación."
+
+#. {0} = columns.Count
+#: PSMultiTools.Core/Ps5/NotificationDatabase.cs
+#, csharp-format
+msgid "The firmware of this console stores notifications in an unknown way ({0} columns). Nothing was changed."
+msgstr "El firmware de esta consola guarda las notificaciones de una forma desconocida (columnas: {0}). No se cambió nada."
+
+#. {0} = unknown
+#: PSMultiTools.Core/Ps5/NotificationDatabase.cs
+#, csharp-format
+msgid "The firmware of this console needs a value in the unknown column {0}. Nothing was changed."
+msgstr "El firmware de esta consola necesita un valor en la columna desconocida {0}. No se cambió nada."
+
+#. {0} = repo
+#. {1} = UserException.Describe(ex)
+#: PSMultiTools.Core/Ps5/PayloadStore.cs
+#, csharp-format
+msgid "The newest version of {0} could not be looked up. {1}"
+msgstr "No se pudo consultar la versión más reciente de {0}. {1}"
+
+#. {0} = asset
+#. {1} = repo
+#: PSMultiTools.Core/Ps5/PayloadStore.cs
+#, csharp-format
+msgid "{0} could not be downloaded from {1} on GitHub. Check the internet connection."
+msgstr "No se pudo descargar {0} de {1} en GitHub. Verifica la conexión a internet."
+
+#. {0} = port
+#. {1} = ex.Message
+#: PSMultiTools.Core/Ps5/PkgServer.cs
+#, csharp-format
+msgid "The web server could not start on port {0}. {1}"
+msgstr "No se pudo iniciar el servidor web en el puerto {0}. {1}"
+
+#. {0} = client
+#. {1} = file.Name
+#: PSMultiTools.Core/Ps5/PkgServer.cs
+#, csharp-format
+msgid "{0}: {1}, header only"
+msgstr "{0}: {1}, solo el encabezado"
+
+#: PSMultiTools.Core/Ps5/ServicePorts.cs
+msgid "Payload manager"
+msgstr "Administrador de payloads"
+
+#: PSMultiTools.Core/Ps5/ShellClient.cs
+msgid "The PS5 closed the connection to the shell."
+msgstr "La PS5 cerró la conexión con el shell."
+
+#: PSMultiTools.Core/Ps5/ShellClient.cs
+msgid "The shell server sent no console data. Its version may be too old."
+msgstr "El servidor shell no envió datos de la consola. Es posible que su versión sea demasiado antigua."
+
+#: PSMultiTools.Core/Ps5/ShellClient.cs
+msgid "The shell server on the PS5 did not answer in time."
+msgstr "El servidor shell de la PS5 no respondió a tiempo."
+
+#: PSMultiTools.Core/Ps5/SystemLibraries.cs
+msgid "No libraries were found. The FTP server has no access to /system."
+msgstr "No se encontró ninguna biblioteca. El servidor FTP no tiene acceso a /system."
+
+#. {0} = titleId
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+#, csharp-format
+msgid "The console has no param.json for {0}. Check the title ID."
+msgstr "La consola no tiene ningún param.json para {0}. Verifica el ID de título."
+
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+msgid "param.json was changed."
+msgstr "Se modificó param.json."
+
+#. {0} = key
+#. {1} = titleId
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+#, csharp-format
+msgid "appinfo.db has no {0} for {1}. Check the title ID and that the app is installed."
+msgstr "appinfo.db no tiene {0} para {1}. Verifica el ID de título y que la aplicación esté instalada."
+
+#. {0} = changed
+#. {1} = rows
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+#, csharp-format
+msgid "appinfo.db: {0} instead of {1} rows would change. Nothing was written."
+msgstr "appinfo.db: número de filas que cambiarían: {0} en lugar de {1}. No se escribió nada."
+
+#. {0} = titleId
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+#, csharp-format
+msgid "app.db has no app information for {0}. Check the title ID and that the app is installed."
+msgstr "app.db no tiene información de aplicación para {0}. Verifica el ID de título y que la aplicación esté instalada."
+
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+msgid "app.db could not be changed. Nothing was written."
+msgstr "No se pudo modificar app.db. No se escribió nada."
+
+#. {0} = Version
+#. {1} = Address
+#. {2} = rows.Count
+#: PSMultiTools.Core/Ps5/UpdateBlocker.cs
+#, csharp-format
+msgid "app.db: version {0} and address {1} were set ({2} row)."
+msgid_plural "app.db: version {0} and address {1} were set ({2} rows)."
+msgstr[0] "app.db: se definieron la versión {0} y la dirección {1} ({2} fila)."
+msgstr[1] "app.db: se definieron la versión {0} y la dirección {1} ({2} filas)."
+
+#. {0} = expected
+#: PSMultiTools.Core/Psx/Drives/ApaEditor.cs
+#, csharp-format
+msgid "The partition table has changed: {0} is no longer in its place. Read the drive again."
+msgstr "La tabla de particiones cambió: {0} ya no está en su lugar. Vuelve a leer la unidad."
+
+#: PSMultiTools.Core/Psx/Drives/ApaEditor.cs
+msgid "The drive did not accept the new name. The partition table was read back with different data."
+msgstr "La unidad no aceptó el nombre nuevo. Al volver a leer la tabla de particiones, los datos eran distintos."
+
+#. {0} = sector
+#: PSMultiTools.Core/Psx/Drives/ApaTable.cs
+#, csharp-format
+msgid "The partition table of the drive is damaged at sector {0}: no header."
+msgstr "La tabla de particiones de la unidad está dañada en el sector {0}: no hay encabezado."
+
+#. {0} = sector
+#. {1} = Start
+#: PSMultiTools.Core/Psx/Drives/ApaTable.cs
+#, csharp-format
+msgid "The partition table of the drive is damaged at sector {0}: the header belongs to sector {1}."
+msgstr "La tabla de particiones de la unidad está dañada en el sector {0}: el encabezado corresponde al sector {1}."
+
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+msgid "Not formatted by a PS2 or PSX."
+msgstr "No se formateó en una PS2 o PSX."
+
+#. {0} = chosen.Label
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+#, csharp-format
+msgid "The drive is gone: {0}. Nothing was written. Connect it again."
+msgstr "La unidad desapareció: {0}. No se escribió nada. Vuelve a conectarla."
+
+#. {0} = chosen.Label
+#. {1} = now.Label
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+#, csharp-format
+msgid "There is now a different drive in place of the chosen one. Chosen: {0}. Found: {1}. Nothing was written. Choose the drive again."
+msgstr "Ahora hay una unidad distinta en lugar de la elegida. Elegida: {0}. Encontrada: {1}. No se escribió nada. Vuelve a elegir la unidad."
+
+#. {0} = chosen.Label
+#. {1} = check.Text
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+#, csharp-format
+msgid "{0} cannot be written. {1} Nothing was written."
+msgstr "No se puede escribir en {0}. {1} No se escribió nada."
+
+#. {0} = chosen.Label
+#: PSMultiTools.Core/Psx/Drives/DriveGuard.cs
+#, csharp-format
+msgid "{0} was formatted again or is another drive of the same model. Nothing was written. Choose the drive again."
+msgstr "{0} se volvió a formatear o es otra unidad del mismo modelo. No se escribió nada. Vuelve a elegir la unidad."
+
+#: PSMultiTools.Core/Psx/Drives/DriveHelper.cs
+msgid "The helper with administrator rights could not be started. Details are in the log file of the program."
+msgstr "No se pudo iniciar el programa auxiliar con permisos de administrador. Los detalles están en el archivo de registro del programa."
+
+#: PSMultiTools.Core/Psx/Drives/DriveHelper.cs
+msgid "Without administrator rights the drive cannot be read. Nothing was changed."
+msgstr "Sin permisos de administrador no se puede leer la unidad. No se cambió nada."
+
+#. {0} = detail
+#: PSMultiTools.Core/Psx/Drives/HdlDump.cs
+#, csharp-format
+msgid "The drive or a file could not be opened. {0}"
+msgstr "No se pudo abrir la unidad o un archivo. {0}"
+
+#: PSMultiTools.Core/Psx/Drives/HdlDump.cs
+msgid "The installation was interrupted."
+msgstr "Se interrumpió la instalación."
+
+#. {0} = detail
+#: PSMultiTools.Core/Psx/Drives/HdlDump.cs
+#, csharp-format
+msgid "The connection to the console was interrupted. {0}"
+msgstr "Se interrumpió la conexión con la consola. {0}"
+
+#: PSMultiTools.Core/Psx/Drives/HdlDump.cs
+msgid "The program is not wrapped correctly (invalid KELF header)."
+msgstr "El programa no está bien preparado para la consola (encabezado KELF no válido)."
+
+#. {0} = run.ExitCode
+#. {1} = detail
+#: PSMultiTools.Core/Psx/Drives/HdlDump.cs
+#, csharp-format
+msgid "hdl_dump stopped with error {0}. {1}"
+msgstr "hdl_dump se detuvo con el error {0}. {1}"
+
+#: PSMultiTools.Core/Psx/Drives/IDriveSystem.cs
+msgid "The programs for the drive of the PSX do not run on FreeBSD. Use a computer with Windows, Linux or macOS."
+msgstr "Los programas para la unidad de la PSX no funcionan en FreeBSD. Usa una computadora con Windows, Linux o macOS."
+
+#: PSMultiTools.Core/Psx/Drives/LocalDriveHost.cs
+msgid "This system has no driver for network block devices. Connect the drive directly to the computer."
+msgstr "Este sistema no tiene ningún controlador para dispositivos de bloques de red. Conecta la unidad directamente a la computadora."
+
+#: PSMultiTools.Core/Psx/Drives/MacDriveSystem.cs
+msgid "diskutil gave no list of drives."
+msgstr "diskutil no devolvió ninguna lista de unidades."
+
+#: PSMultiTools.Core/Psx/Drives/MacDriveSystem.cs
+msgid "diskutil gave an answer that cannot be read."
+msgstr "diskutil devolvió una respuesta que no se puede leer."
+
+#. {0} = host
+#: PSMultiTools.Core/Psx/Drives/NetworkDrive.cs
+#, csharp-format
+msgid "No connection to {0}. Check the address and that the NBD server is running on the console."
+msgstr "Sin conexión con {0}. Verifica la dirección y que el servidor NBD esté en ejecución en la consola."
+
+#. {0} = host
+#. {1} = ConnectLimit.TotalSeconds
+#: PSMultiTools.Core/Psx/Drives/NetworkDrive.cs
+#, csharp-format
+msgid "The connection to {0} exists, but no drive appeared within {1} seconds. Disconnect and try again."
+msgstr "La conexión con {0} existe, pero no apareció ninguna unidad en {1} segundos. Desconéctala e inténtalo de nuevo."
+
+#: PSMultiTools.Core/Psx/Drives/NetworkDrive.cs
+#, csharp-format
+msgid "The drive could not be disconnected. Close all programs that use it and try again."
+msgstr "No se pudo desconectar la unidad. Cierra todos los programas que la usan e inténtalo de nuevo."
+
+#. {0} = partition
+#. {1} = target
+#: PSMultiTools.Core/Psx/Drives/PartitionMount.cs
+#, csharp-format
+msgid "{0} did not appear at {1}."
+msgstr "{0} no apareció en {1}."
+
+#. {0} = Target
+#: PSMultiTools.Core/Psx/Drives/PartitionMount.cs
+#, csharp-format
+msgid "{0} could not be closed. Close all windows and programs that use it and try again."
+msgstr "No se pudo cerrar {0}. Cierra todas las ventanas y los programas que usan la unidad e inténtalo de nuevo."
+
+#: PSMultiTools.Core/Psx/Drives/PartitionNames.cs
+msgid "The name has to start with \"PP.\" to appear in the menu of the PSX."
+msgstr "El nombre tiene que empezar con “PP.” para aparecer en el menú de la PSX."
+
+#: PSMultiTools.Core/Psx/Drives/PartitionNames.cs
+msgid "Names that start with \"__\" belong to the console."
+msgstr "Los nombres que empiezan con “__” pertenecen a la consola."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+msgid "A file on the computer does not exist."
+msgstr "Un archivo de la computadora no existe."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+msgid "A file on the computer cannot be opened."
+msgstr "Un archivo de la computadora no se puede abrir."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+msgid "The drive of the computer is full."
+msgstr "La unidad de la computadora está llena."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+msgid "pfsshell no longer answered and was stopped. The partition may be full, or the connection was lost."
+msgstr "pfsshell dejó de responder y se detuvo. Es posible que la partición esté llena o que se haya perdido la conexión."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+msgid "pfsshell was stopped."
+msgstr "pfsshell se detuvo."
+
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+#, csharp-format
+msgid "The drive could not be opened."
+msgstr "No se pudo abrir la unidad."
+
+#. {0} = text
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+#, csharp-format
+msgid "pfsshell ended before \"{0}\"."
+msgstr "pfsshell terminó antes de “{0}”."
+
+#. {0} = text
+#: PSMultiTools.Core/Psx/Drives/PfsShell.cs
+#, csharp-format
+msgid "pfsshell reports an error at \"{0}\"."
+msgstr "pfsshell reporta un error en “{0}”."
+
+#: PSMultiTools.Core/Psx/Drives/PhysicalDrive.cs
+msgid "The drive has partitions of a computer."
+msgstr "La unidad tiene particiones de una computadora."
+
+#: PSMultiTools.Core/Psx/Drives/RemoteDriveHost.cs
+msgid "The helper with administrator rights gave no answer."
+msgstr "El programa auxiliar con permisos de administrador no respondió."
+
+#: PSMultiTools.Core/Psx/Drives/WindowsDriveSystem.cs
+msgid "Windows could not list its volumes. Without this list no drive can be used safely."
+msgstr "Windows no pudo mostrar sus volúmenes. Sin esta lista no se puede usar ninguna unidad de forma segura."
+
+#: PSMultiTools.Core/Psx/Drives/WindowsDriveSystem.cs
+msgid "The Windows drive could not be determined. Without it no drive can be used safely."
+msgstr "No se pudo determinar la unidad de Windows. Sin este dato no se puede usar ninguna unidad de forma segura."
+
+#. {0} = file.Name
+#: PSMultiTools.Core/Psx/PfsFiles.cs
+#, csharp-format
+msgid "{0} was not copied completely."
+msgstr "{0} no se copió por completo."
+
+#: PSMultiTools.Core/Psx/PfsFiles.cs
+msgid "Checking the files"
+msgstr "Verificando los archivos"
+
+#. {0} = path
+#: PSMultiTools.Core/Psx/Projects/ProjectContent.cs
+#, csharp-format
+msgid "The icon {0} does not exist."
+msgstr "El ícono {0} no existe."
+
+#. {0} = ByteSize.Format(Drives.PartitionHeader.MaxIconSize)
+#: PSMultiTools.Core/Psx/Projects/ProjectContent.cs
+#, csharp-format
+msgid "The icon is too large. The maximum is {0}."
+msgstr "El ícono es demasiado grande. El máximo es {0}."
+
+#: PSMultiTools.Core/Psx/Projects/ProjectContent.cs
+msgid "This is not a PS2 icon. Windows icons do not work here. Choose an icon from a PS2 memory card."
+msgstr "Esto no es un ícono de PS2. Los íconos de Windows no funcionan aquí. Elige un ícono de una tarjeta de memoria de PS2."
+
+#. {0} = target
+#: PSMultiTools.Core/Psx/Projects/ProjectPreparer.cs
+#, csharp-format
+msgid "{0} was created."
+msgstr "Se creó {0}."
+
+#. {0} = name
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+#, csharp-format
+msgid "pfsshell did not create the partition {0}."
+msgstr "pfsshell no creó la partición {0}."
+
+#. {0} = ByteSize.Format(created.Size)
+#. {1} = ByteSize.Format(sizeInMb * (Chunk / ChunkInMb))
+#. {2} = name
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+#, csharp-format
+msgid "Only {0} of {1} could be created for {2}. The free space of the drive is split into too many parts."
+msgstr "Solo se pudieron crear {0} de {1} para {2}. El espacio libre de la unidad está dividido en demasiadas partes."
+
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+msgid "hdl_dump sees different partitions than this program. Nothing was written. Disconnect the drive and choose it again."
+msgstr "hdl_dump ve particiones distintas de las que ve este programa. No se escribió nada. Desconecta la unidad y vuelve a elegirla."
+
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+msgid "The compressed image with the extension .zso next to the disc image was installed."
+msgstr "Se instaló la imagen comprimida con la extensión .zso que está junto a la imagen de disco."
+
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+msgid "Checking the game"
+msgstr "Verificando el juego"
+
+#. {0} = plan.GamePartition
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+#, csharp-format
+msgid "The game was written, but {0} is not complete on the drive."
+msgstr "Se escribió el juego, pero {0} no está completa en la unidad."
+
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+msgid "Writing the header of the partition"
+msgstr "Escribiendo el encabezado de la partición"
+
+#. {0} = name
+#. {1} = partition
+#: PSMultiTools.Core/Psx/PsxInstaller.cs
+#, csharp-format
+msgid "hdl_dump did not write {0} into the header of {1}. The file may be too large."
+msgstr "hdl_dump no escribió {0} en el encabezado de {1}. Es posible que el archivo sea demasiado grande."
+
+#: PSMultiTools.Core/Psx/Xmb/PictureEditor.cs
+msgid "The picture could not be read."
+msgstr "No se pudo leer la imagen."
+
+#: PSMultiTools.Core/Psx/Xmb/PictureEditor.cs
+msgid "The picture could not be written as JPG."
+msgstr "No se pudo escribir la imagen como JPG."
+
+#. {0} = value
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+#, csharp-format
+msgid "{0}  (not changed because the translation lost a placeholder)"
+msgstr "{0}  (sin cambios, porque en la traducción se perdió un marcador de posición)"
+
+#. {0} = service.Address
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+#, csharp-format
+msgid "The translation service {0} cannot be reached. Check the address."
+msgstr "No se puede acceder al servicio de traducción {0}. Verifica la dirección."
+
+#. {0} = detail
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+#, csharp-format
+msgid "The translation service refused the request: {0}"
+msgstr "El servicio de traducción rechazó la solicitud: {0}"
+
+#. {0} = (int)status
+#: PSMultiTools.Core/Psx/Xmb/Translator.cs
+#, csharp-format
+msgid "The translation service answered with error {0}."
+msgstr "El servicio de traducción respondió con el error {0}."
+
+#. {0} = bits
+#: PSMultiTools.Core/Sound/SoundInfo.cs
+#, csharp-format
+msgid "{0}-bit float"
+msgstr "punto flotante de {0} bits"
+
+#. {0} = manifest.Version
+#. {1} = PlatformKey
+#. {2} = AppInfo.ReleasesUrl
+#: PSMultiTools.Core/Updates/UpdateService.cs
+#, csharp-format
+msgid "Version {0} has no package for this computer ({1}). See {2}."
+msgstr "La versión {0} no tiene ningún paquete para esta computadora ({1}). Consulta {2}."
+
+#. About tonyhax International
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Extended version for all regions. It also handles the copy protection of import games."
+msgstr "Versión ampliada para todas las regiones. También se encarga de la protección anticopia de los juegos importados."
+
+#. About OPL Launcher
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Starts a game on the hard disk from the menu of the console."
+msgstr "Inicia un juego del disco duro desde el menú de la consola."
+
+#. About MechaPwn
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Changes the region settings of the console, so it reads discs from all regions."
+msgstr "Cambia la configuración de región de la consola para que lea discos de todas las regiones."
+
+#. About wLaunchELF
+#: PSMultiTools.Core/Data/downloads.json
+msgid "File manager and program launcher."
+msgstr "Administrador de archivos y lanzador de programas."
+
+#. About Cheat Device
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Cheat codes and manager for saved games."
+msgstr "Códigos de trucos y administrador de partidas guardadas."
+
+#. About HDD Checker
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Checks and repairs the file system of the hard disk."
+msgstr "Verifica y repara el sistema de archivos del disco duro."
+
+#. About SMS Media Player
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Plays videos and music from USB, disc, hard disk and network."
+msgstr "Reproduce videos y música desde USB, disco, disco duro y red."
+
+#. About GSM Selector
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Forces a different video mode, for example 480p."
+msgstr "Fuerza otro modo de video, por ejemplo, 480p."
+
+#. About Bmp2Icon
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Creates icons for saved games from pictures."
+msgstr "Crea íconos para partidas guardadas a partir de imágenes."
+
+#. About wLaunchELF for the PSX
+#: PSMultiTools.Core/Data/downloads.json
+msgid "File manager with access to the DVR partitions."
+msgstr "Administrador de archivos con acceso a las particiones del DVR."
+
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Backup managers"
+msgstr "Administradores de backups"
+
+#. About Apollo Save Tool
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Manages, re-signs and copies saved games."
+msgstr "Administra, vuelve a firmar y copia partidas guardadas."
+
+#. About ps3netsrv
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Server for backups on a computer. The tool \"Share with the PS3\" of this program does the same."
+msgstr "Servidor para los backups de una computadora. La herramienta “Compartir con la PS3” de este programa hace lo mismo."
+
+#. About ps3netsrv
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Server for backups on a computer."
+msgstr "Servidor para los backups de una computadora."
+
+#. About PS2CONFIG
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Settings for many PS2 games."
+msgstr "Configuraciones para muchos juegos de PS2."
+
+#. About Theme Colorful
+#. About Theme Flowerification
+#. About Theme Metalification
+#. About Theme Rebugification
+#. About Theme Standard
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Other icons for the webMAN MOD entries on the XMB."
+msgstr "Otros íconos para las entradas de webMAN MOD en el XMB."
+
+#. About PS4-Xplorer 2
+#. About PS5-Xplorer
+#: PSMultiTools.Core/Data/downloads.json
+msgid "File manager."
+msgstr "Administrador de archivos."
+
+#. About Remote Package Installer
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Installs packages that a computer sends."
+msgstr "Instala paquetes que envía una computadora."
+
+#. About Debug Settings
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Shortcut to the debug settings."
+msgstr "Acceso directo a la configuración de depuración."
+
+#. About CMFileManager
+#: PSMultiTools.Core/Data/downloads.json
+msgid "File manager for all models except the PSP Go."
+msgstr "Administrador de archivos para todos los modelos excepto la PSP Go."
+
+#. About pspIdent
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Shows model and mainboard."
+msgstr "Muestra el modelo y la placa madre."
+
+#. About RemoteJoyLite
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Shows the screen of the PSP on the computer."
+msgstr "Muestra la pantalla de la PSP en la computadora."
+
+#. About VitaShell
+#: PSMultiTools.Core/Data/downloads.json
+msgid "File manager with FTP server and package installer."
+msgstr "Administrador de archivos con servidor FTP e instalador de paquetes."
+
+#. About Adrenaline Bubble Manager
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Creates home screen icons for PSP and PS1 games."
+msgstr "Crea íconos en la pantalla de inicio para juegos de PSP y PS1."
+
+#. About AdrenalineStates
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Manages save states of Adrenaline."
+msgstr "Administra los estados guardados de Adrenaline."
+
+#. About iTLS-Enso
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Adds TLS 1.2, so stores and web pages work again."
+msgstr "Agrega TLS 1.2 para que las tiendas y las páginas web vuelvan a funcionar."
+
+#. About Moonlight
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Streams games from a computer."
+msgstr "Transmite juegos desde una computadora."
+
+#. About NetStream
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Plays videos from the network."
+msgstr "Reproduce videos de la red."
+
+#. About MVPlayer0
+#. About Vita Media Player
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Video player."
+msgstr "Reproductor de video."
+
+#. About Media Importer
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Imports music and videos from the memory card."
+msgstr "Importa música y videos de la tarjeta de memoria."
+
+#. About FreePSXBoot
+#: PSMultiTools.Core/Data/guides.json
+msgid "Memory card exploit for all models, with a list of the files for each model."
+msgstr "Exploit en tarjeta de memoria para todos los modelos, con una lista de los archivos para cada modelo."
+
+#. About tonyhax
+#: PSMultiTools.Core/Data/guides.json
+msgid "Loader for backups, with a list of the supported games and consoles."
+msgstr "Cargador de backups, con una lista de los juegos y las consolas compatibles."
+
+#. About FreeHDBoot
+#: PSMultiTools.Core/Data/guides.json
+msgid "FreeMcBoot for the hard disk of the large PS2."
+msgstr "FreeMcBoot para el disco duro de la PS2 grande (fat)."
+
+#. About FreeMcBoot on the PSX
+#: PSMultiTools.Core/Data/guides.json
+msgid "Explains the installation on the PSX, which needs its own files."
+msgstr "Explica la instalación en la PSX, que necesita sus propios archivos."
+
+#. About Al Azif
+#. About Kameleon
+#: PSMultiTools.Core/Data/guides.json
+msgid "Enter it as primary DNS in the network settings. It opens an exploit page instead of the user's guide and blocks updates."
+msgstr "Escríbelo como DNS primario en la configuración de red. Abre una página de exploits en lugar de la guía del usuario y bloquea las actualizaciones."
+
+#. macOS shows it when it asks whether the program may use the home network
+#: Build/macOS/Info.plist
+msgid "PS Multi Tools connects to the console in your home network."
+msgstr "PS Multi Tools se conecta a tu consola a través de la red doméstica."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "'{0}' cannot be written to this computer. The name is not allowed."
+msgstr "“{0}” no se puede escribir en esta computadora. El nombre no está permitido."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "'{0}' got smaller during the build."
+msgstr "El tamaño de “{0}” se redujo mientras se creaba el paquete."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Checking the package..."
+msgstr "Verificando el paquete..."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The ELF file is damaged. Its program headers have {0} instead of {1} bytes."
+msgstr "El archivo ELF está dañado. Sus encabezados de programa tienen {0} bytes en lugar de {1}."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The PNG picture has no header."
+msgstr "La imagen PNG no tiene encabezado."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The file is damaged. Its header has the size {0}."
+msgstr "El archivo está dañado. Su encabezado tiene el tamaño {0}."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file is shorter than its header says."
+msgstr "El archivo es más corto de lo que indica su encabezado."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The header of the PNG picture is damaged."
+msgstr "El encabezado de la imagen PNG está dañado."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The header of the compression container is damaged."
+msgstr "El encabezado del contenedor de compresión está dañado."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The header of the container is damaged."
+msgstr "El encabezado del contenedor está dañado."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The header of the program cannot be read. {0}"
+msgstr "No se puede leer el encabezado del programa. {0}"
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The image is encrypted for the store. Only a console can check it."
+msgstr "La imagen está cifrada para la tienda. Solo una consola puede verificarla."
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}."
+msgstr "Los encabezados de programa del archivo ELF tienen que estar en 0x{0}. Están en 0x{1}."
+
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "its header does not fit to its size"
+msgstr "su encabezado no corresponde a su tamaño"
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} could not be fake-signed. {1}"
+msgstr "No se pudo aplicar la firma falsa a {0}. {1}"
+
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} of {1} files cannot be read. The package was built with an old version of LibProsperoPkg that did not store how they are packed. All other files were extracted. Missing: {2}"
+msgstr "Archivos que no se pueden leer: {0} de {1}. El paquete se creó con una versión antigua de LibProsperoPkg que no guardaba cómo están comprimidos. Se extrajeron todos los demás archivos. Faltan: {2}"

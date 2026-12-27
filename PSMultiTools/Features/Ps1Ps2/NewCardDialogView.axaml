@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:p="using:PSMultiTools.Features.Ps1Ps2"
+             x:Class="PSMultiTools.Features.Ps1Ps2.NewCardDialogView" x:DataType="p:NewCardDialog">
+  <StackPanel Spacing="16">
+    <StackPanel Spacing="6">
+      <TextBlock Classes="label" Text="{lang:T 'For use with'}" />
+      <ComboBox ItemsSource="{Binding Kinds}" SelectedItem="{Binding Kind}" HorizontalAlignment="Stretch" />
+    </StackPanel>
+    <StackPanel Spacing="6" IsVisible="{Binding CanChooseSize}">
+      <TextBlock Classes="label" Text="{lang:T 'Size'}" />
+      <ComboBox ItemsSource="{Binding Sizes}" SelectedItem="{Binding Size}" HorizontalAlignment="Stretch" />
+      <TextBlock Classes="muted" Text="{lang:T 'Games are made for cards with 8 MB. Some report an error with larger ones.'}" TextWrapping="Wrap" />
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{lang:T 'Choose file name'}" Command="{Binding ConfirmCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

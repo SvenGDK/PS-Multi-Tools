@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps5Packages"
+             x:Class="PSMultiTools.Features.Ps5Packages.ResourceView" x:DataType="p:ResourceTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12" IsEnabled="{Binding IsIdle}">
+      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes.primary="{Binding !HasFiles}" Command="{Binding OpenFilesCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.File}" Size="16" /><TextBlock Text="{lang:T 'Open files'}" /></StackPanel></Button>
+          <Button Command="{Binding OpenFolderCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Open folder'}" /></StackPanel></Button>
+          <Button Command="{Binding DownloadCommand}" ToolTip.Tip="{lang:T 'Downloads the resource files of the home screen over FTP'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Download}" Size="16" /><TextBlock Text="{lang:T 'Get from PS5'}" /></StackPanel></Button>
+        </StackPanel>
+        <ComboBox Grid.Column="1" ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}" IsVisible="{Binding HasSeveral}" HorizontalAlignment="Stretch" />
+      </Grid>
+
+      <Border Grid.Row="1" Classes="card" IsVisible="{Binding !HasFiles}">
+        <StackPanel Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="430">
+          <c:Icon Data="{DynamicResource Icon.Images}" Size="34" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Open a resource file'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" TextWrapping="Wrap" TextAlignment="Center" Text="{lang:T 'Resource files (*.rco) contain the pictures, sounds and texts of system apps. They are in dumps of the PS Vita, PS4 and PS5 firmware.'}" />
+        </StackPanel>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="3*,4*" ColumnSpacing="12" RowDefinitions="*,Auto" RowSpacing="12" IsVisible="{Binding HasFiles}">
+        <Border Classes="card" Padding="12">
+          <DockPanel>
+            <TextBox DockPanel.Dock="Top" Text="{Binding Search}" PlaceholderText="{lang:T 'Filter by name'}" />
+            <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Filters}" Margin="0,8">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="p:ResourceFilter"><Button Classes="filter small" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((p:ResourceTool)DataContext).FilterCommand}" CommandParameter="{Binding}" /></DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <TextBlock DockPanel.Dock="Top" Classes="dim" Text="{lang:T 'Nothing matches the filter.'}" IsVisible="{Binding IsEmpty}" Margin="4,8" />
+            <ListBox ItemsSource="{Binding Items}" SelectedItem="{Binding SelectedItem}">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="p:ResourceItem">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <c:Icon Key="{Binding Icon}" Size="17" Foreground="{DynamicResource Fg.Dim}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Spacing="1"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" /><TextBlock Classes="muted" Text="{Binding Detail}" TextTrimming="CharacterEllipsis" /></StackPanel>
+                  </Grid>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+        </Border>
+
+        <Border Grid.Column="1" Classes="card" Padding="12">
+          <Grid RowDefinitions="*,Auto" RowSpacing="10" IsVisible="{Binding HasItem}">
+            <Border CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Bg.Sunken}">
+              <Panel>
+                <!-- Most icons are white, some are black. Both can be seen on a middle gray. -->
+                <Border Background="{DynamicResource Fg.Muted}" Opacity="0.6" IsVisible="{Binding HasPicture}" />
+                <Image Source="{Binding Picture}" Stretch="Uniform" StretchDirection="DownOnly" Margin="12" IsVisible="{Binding HasPicture}" />
+                <TextBox Text="{Binding PreviewText, Mode=OneWay}" Classes="code multiline" IsReadOnly="True" TextWrapping="NoWrap" BorderThickness="0" Background="Transparent" IsVisible="{Binding HasPreviewText}" />
+              </Panel>
+            </Border>
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+              <StackPanel Spacing="1" VerticalAlignment="Center"><SelectableTextBlock Text="{Binding ItemName}" TextWrapping="Wrap" /><TextBlock Classes="muted" Text="{Binding PreviewNote}" TextWrapping="Wrap" /></StackPanel>
+              <Button Grid.Column="1" Command="{Binding PlayCommand}" IsVisible="{Binding CanPlay}" VerticalAlignment="Center" ToolTip.Tip="{lang:T 'Play or stop'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Play}" Size="16" /><TextBlock Text="{lang:T 'Play'}" /></StackPanel></Button>
+              <Button Grid.Column="2" Content="{lang:T 'Save file'}" Command="{Binding SaveItemCommand}" VerticalAlignment="Center" />
+            </Grid>
+          </Grid>
+        </Border>
+
+        <WrapPanel Grid.Row="1" Grid.ColumnSpan="2" ItemSpacing="14" LineSpacing="8">
+          <Button Classes="primary" Content="{lang:T 'Extract'}" Command="{Binding ExtractCommand}" ToolTip.Tip="{lang:T 'Saves all entries to the Converted folder next to the resource file'}" />
+          <Button Content="{Binding ExtractAllLabel}" Command="{Binding ExtractAllCommand}" IsVisible="{Binding HasSeveral}" />
+          <CheckBox IsChecked="{Binding TexturesAsPng}" Content="{lang:T 'Also save textures as PNG'}" VerticalAlignment="Center" />
+          <CheckBox IsChecked="{Binding TextAsXml}" Content="{lang:T 'Also save string tables as XML'}" VerticalAlignment="Center" />
+        </WrapPanel>
+      </Grid>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

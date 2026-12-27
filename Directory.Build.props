@@ -1,0 +1,28 @@
+<Project>
+  <!-- One place for the version number, the target framework and the compiler settings of all projects. -->
+  <PropertyGroup>
+    <Version>17.0.0</Version>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+  <!-- Released programs do not name the folder of the computer that built them. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release' and $(MSBuildProjectName.StartsWith('PSMultiTools')) and !$(MSBuildProjectName.EndsWith('Tests'))">
+    <PathMap>$(MSBuildThisFileDirectory)=/_/</PathMap>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Company>SvenGDK</Company>
+    <Authors>SvenGDK</Authors>
+    <Product>PS Multi Tools</Product>
+    <Copyright>Copyright © SvenGDK 2011-2026</Copyright>
+    <PackageProjectUrl>https://github.com/SvenGDK/PS-Multi-Tools</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SvenGDK/PS-Multi-Tools.git</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+  </PropertyGroup>
+</Project>

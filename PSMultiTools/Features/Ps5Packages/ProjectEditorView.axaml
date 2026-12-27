@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps5Packages"
+             x:Class="PSMultiTools.Features.Ps5Packages.ProjectEditorView" x:DataType="p:ProjectEditorTool">
+  <UserControl.Styles><StyleInclude Source="avares://PSMultiTools/Features/Ps5Packages/TableStyles.axaml" /></UserControl.Styles>
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <Button Command="{Binding CreateCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FilePlus}" Size="16" /><TextBlock Text="{lang:T 'New'}" /></StackPanel></Button>
+          <Button Command="{Binding OpenCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Open'}" /></StackPanel></Button>
+          <Button Command="{Binding SaveCommand}" HotKey="{x:Static c:Shortcuts.Save}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Save}" Size="16" /><TextBlock Text="{lang:T 'Save'}" /></StackPanel></Button>
+          <Button Content="{lang:T 'Save as'}" Command="{Binding SaveAsCommand}" />
+          <TextBlock Text="{Binding FileText}" Classes="label" VerticalAlignment="Center" Margin="6,0,0,0" />
+        </WrapPanel>
+        <Button Grid.Column="1" Classes="primary" Command="{Binding BuildCommand}" VerticalAlignment="Top"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.PackagePlus}" Size="16" /><TextBlock Text="{lang:T 'Build package'}" /></StackPanel></Button>
+      </Grid>
+
+      <Border Grid.Row="1" Classes="card" Padding="12">
+        <Grid RowDefinitions="*,Auto" RowSpacing="9">
+          <p:TextTable x:Name="Table" Layout="{Binding Columns}" ItemsSource="{Binding Rows}" SelectionMode="Multiple" IsVisible="{Binding HasRows}" />
+          <StackPanel Spacing="10" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="440" IsVisible="{Binding !HasRows}">
+            <c:Icon Data="{DynamicResource Icon.ListTree}" Size="32" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" TextAlignment="Center" Text="{lang:T 'Add files and folders below, or add the complete folder of an app.'}" />
+            <Button Content="{lang:T 'Add complete app folder'}" Command="{Binding ImportCommand}" HorizontalAlignment="Center" />
+          </StackPanel>
+          <Grid Grid.Row="1" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8" IsVisible="{Binding HasRows}">
+            <Button Classes="small" Content="{lang:T 'Change place'}" Command="{Binding MoveCommand}" />
+            <Button Grid.Column="1" Classes="small" Content="{lang:T 'Remove'}" Command="{Binding RemoveCommand}" />
+            <TextBlock Grid.Column="2" Classes="dim" Classes.error="{Binding HasProblem}" Text="{Binding Summary}" TextAlignment="End" TextWrapping="Wrap" VerticalAlignment="Center" />
+          </Grid>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12">
+        <Border Classes="card" Padding="14,12">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{lang:T 'Add'}" />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+              <StackPanel Spacing="5"><TextBlock Classes="label" Text="{lang:T 'Folder in the package'}" /><TextBox Classes="path" Text="{Binding TargetFolder}" PlaceholderText="{lang:T 'Root of the package'}" /></StackPanel>
+              <StackPanel Grid.Column="1" Spacing="5"><TextBlock Classes="label" Text="{lang:T 'Chunk'}" /><NumericUpDown Value="{Binding Chunk}" Minimum="0" Maximum="999" FormatString="0" Width="104" /></StackPanel>
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{lang:T 'Add files'}" Command="{Binding AddFilesCommand}" />
+              <Button Content="{lang:T 'Add folder'}" Command="{Binding AddFolderCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Border>
+        <Border Grid.Column="1" Classes="card" Padding="14,12">
+          <StackPanel Spacing="10">
+            <TextBlock Classes="h2" Text="{lang:T 'Settings'}" />
+            <StackPanel Spacing="5">
+              <TextBlock Classes="label" Text="{lang:T 'Passcode'}" />
+              <TextBox Classes="code" Text="{Binding Passcode}" MaxLength="32" />
+              <TextBlock Classes="error" Text="{Binding PasscodeError}" IsVisible="{Binding HasPasscodeError}" />
+            </StackPanel>
+            <StackPanel Spacing="5" IsVisible="{Binding IsAddOn}">
+              <TextBlock Classes="label" Text="{lang:T 'Key of the add-on (only if the game asks for one)'}" />
+              <TextBox Classes="code" Text="{Binding EntitlementKey}" MaxLength="32" />
+              <TextBlock Classes="error" Text="{Binding EntitlementKeyError}" IsVisible="{Binding HasEntitlementKeyError}" />
+            </StackPanel>
+            <WrapPanel ItemSpacing="12" LineSpacing="6">
+              <CheckBox IsChecked="{Binding IsAddOn}" Content="{lang:T 'Add-on without program'}" VerticalAlignment="Center" />
+              <Button Classes="link" Content="{lang:T 'Edit param.json'}" Command="{Binding EditParamCommand}" IsVisible="{Binding HasParamEditor}" VerticalAlignment="Center" />
+              <Button Classes="link" Content="{lang:T 'Edit manifest.json'}" Command="{Binding EditManifestCommand}" IsVisible="{Binding HasManifestEditor}" VerticalAlignment="Center" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

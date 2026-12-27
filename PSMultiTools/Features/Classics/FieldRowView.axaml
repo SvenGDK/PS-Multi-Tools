@@ -1,0 +1,8 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:k="using:PSMultiTools.Features.Classics"
+             x:Class="PSMultiTools.Features.Classics.FieldRowView" x:DataType="k:FieldRow" x:Name="Root">
+  <ItemsControl ItemsSource="{Binding Fields}">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="{Binding #Root.((k:FieldRow)DataContext).MinWidth}" Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.Styles><Style Selector="ItemsControl > ContentPresenter" x:DataType="f:Field"><Setter Property="IsVisible" Value="{Binding IsVisible}" /><Setter Property="IsEnabled" Value="{Binding IsEnabled}" /></Style></ItemsControl.Styles>
+  </ItemsControl>
+</UserControl>

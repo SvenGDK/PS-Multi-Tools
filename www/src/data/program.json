@@ -1,0 +1,798 @@
+{
+ "version": "17.0.0",
+ "languages": [
+  {
+   "code": "de",
+   "name": "Deutsch",
+   "isRightToLeft": false
+  },
+  {
+   "code": "en",
+   "name": "English",
+   "isRightToLeft": false
+  },
+  {
+   "code": "es",
+   "name": "Español (España)",
+   "isRightToLeft": false
+  },
+  {
+   "code": "es-419",
+   "name": "Español (Latinoamérica)",
+   "isRightToLeft": false
+  },
+  {
+   "code": "fr",
+   "name": "Français",
+   "isRightToLeft": false
+  },
+  {
+   "code": "it",
+   "name": "Italiano",
+   "isRightToLeft": false
+  },
+  {
+   "code": "nl",
+   "name": "Nederlands",
+   "isRightToLeft": false
+  },
+  {
+   "code": "pl",
+   "name": "Polski",
+   "isRightToLeft": false
+  },
+  {
+   "code": "pt-BR",
+   "name": "Português (Brasil)",
+   "isRightToLeft": false
+  },
+  {
+   "code": "pt-PT",
+   "name": "Português (Portugal)",
+   "isRightToLeft": false
+  },
+  {
+   "code": "tr",
+   "name": "Türkçe",
+   "isRightToLeft": false
+  },
+  {
+   "code": "ru",
+   "name": "Русский",
+   "isRightToLeft": false
+  },
+  {
+   "code": "ar",
+   "name": "العربية",
+   "isRightToLeft": true
+  },
+  {
+   "code": "fa",
+   "name": "فارسی",
+   "isRightToLeft": true
+  },
+  {
+   "code": "ko",
+   "name": "한국어",
+   "isRightToLeft": false
+  },
+  {
+   "code": "ja",
+   "name": "日本語",
+   "isRightToLeft": false
+  },
+  {
+   "code": "zh-Hans",
+   "name": "简体中文",
+   "isRightToLeft": false
+  },
+  {
+   "code": "zh-Hant",
+   "name": "繁體中文",
+   "isRightToLeft": false
+  }
+ ],
+ "consoles": [
+  {
+   "id": "ps1",
+   "name": "PS1",
+   "fullName": "PlayStation",
+   "tools": 6,
+   "downloads": 15
+  },
+  {
+   "id": "ps2",
+   "name": "PS2",
+   "fullName": "PlayStation 2",
+   "tools": 12,
+   "downloads": 37
+  },
+  {
+   "id": "psx",
+   "name": "PSX DVR",
+   "fullName": "PSX (DESR)",
+   "tools": 12,
+   "downloads": 12
+  },
+  {
+   "id": "psp",
+   "name": "PSP",
+   "fullName": "PlayStation Portable",
+   "tools": 10,
+   "downloads": 30
+  },
+  {
+   "id": "ps3",
+   "name": "PS3",
+   "fullName": "PlayStation 3",
+   "tools": 16,
+   "downloads": 65
+  },
+  {
+   "id": "ps-vita",
+   "name": "PS Vita",
+   "fullName": "PlayStation Vita",
+   "tools": 7,
+   "downloads": 45
+  },
+  {
+   "id": "ps4",
+   "name": "PS4",
+   "fullName": "PlayStation 4",
+   "tools": 16,
+   "downloads": 47
+  },
+  {
+   "id": "ps5",
+   "name": "PS5",
+   "fullName": "PlayStation 5",
+   "tools": 39,
+   "downloads": 75
+  }
+ ],
+ "tools": [
+  {
+   "id": "pkg-info",
+   "group": "Packages",
+   "consoles": [
+    "psp",
+    "ps3",
+    "ps-vita",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "PKG viewer details content id trophies icon background checksum PBP"
+  },
+  {
+   "id": "ps2-elf",
+   "group": "Packages",
+   "consoles": [
+    "ps2",
+    "psx"
+   ],
+   "keywords": "ELF to KELF SCEDoormat EXECUTE.KELF PSX DESR"
+  },
+  {
+   "id": "ps2-pak",
+   "group": "Packages",
+   "consoles": [
+    "ps2",
+    "psx"
+   ],
+   "keywords": "PAKerUtility FILES.PAK manifest"
+  },
+  {
+   "id": "ps2-star",
+   "group": "Packages",
+   "consoles": [
+    "ps2",
+    "psx"
+   ],
+   "keywords": "stargazer PackmanJr PSX DESR"
+  },
+  {
+   "id": "ps3-pkg",
+   "group": "Packages",
+   "consoles": [
+    "psp",
+    "ps3"
+   ],
+   "keywords": "PKG unpack decrypt"
+  },
+  {
+   "id": "ps4-pkg",
+   "group": "Packages",
+   "consoles": [
+    "ps4"
+   ],
+   "keywords": "pkg fpkg extract unpack orbis passcode"
+  },
+  {
+   "id": "ps4-psn-info",
+   "group": "Packages",
+   "consoles": [
+    "ps4"
+   ],
+   "keywords": "psn store product price description picture"
+  },
+  {
+   "id": "ps5-patches",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "patches prosperopatches update pkg sc merge"
+  },
+  {
+   "id": "ps5-pkg-viewer",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "pkg viewer reader entries chunks icon0 pic0"
+  },
+  {
+   "id": "ps5-pkg-extractor",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "pkg extractor unpack passcode"
+  },
+  {
+   "id": "ps5-pkg-builder",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "pkg builder create pack fpkg debug publishing tools prospero-pub-cmd"
+  },
+  {
+   "id": "ps5-pkg-check",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "validate verify checksum damaged corrupt install error kstuff fpkg"
+  },
+  {
+   "id": "ps5-app-check",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "launch readiness start report eboot encrypted signed dump"
+  },
+  {
+   "id": "ps5-disc",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "app.json app.crc app_0.pkg app_sc.pkg bluray dump merge verify"
+  },
+  {
+   "id": "ps5-shortcut",
+   "group": "Packages",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "shortcut pkg creator url deeplink homebrew media app web"
+  },
+  {
+   "id": "pkg-merger",
+   "group": "Packages",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "pkg merger _sc.pkg _0.pkg join"
+  },
+  {
+   "id": "psp-pbp",
+   "group": "Packages",
+   "consoles": [
+    "psp"
+   ],
+   "keywords": "pbp eboot unpack pack sections zpbptool"
+  },
+  {
+   "id": "psp-pbp-iso",
+   "group": "Packages",
+   "consoles": [
+    "psp"
+   ],
+   "keywords": "pbp iso sign npumdimg eboot converter"
+  },
+  {
+   "id": "vita-pkg",
+   "group": "Packages",
+   "consoles": [
+    "ps-vita"
+   ],
+   "keywords": "pkg pkg2zip extract unpack zrif nonpdrm"
+  },
+  {
+   "id": "fpkg-classics",
+   "group": "Packages",
+   "consoles": [
+    "ps1",
+    "ps2",
+    "psp",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "fpkg fake pkg builder emulator ps1hd psphd jak rogue multitap widescreen libcrypt guncon toc gp4 orbis-pub-cmd"
+  },
+  {
+   "id": "disc-convert",
+   "group": "DiscImages",
+   "consoles": [
+    "ps1",
+    "ps2"
+   ],
+   "keywords": "bchunk binmerge cue2toc merge split tracks ISO WAV CDR TOC"
+  },
+  {
+   "id": "ps1-pops",
+   "group": "DiscImages",
+   "consoles": [
+    "ps1",
+    "ps2",
+    "psx"
+   ],
+   "keywords": "cue2pops pops2cue POPStarter VCD IMAGE0 PSX"
+  },
+  {
+   "id": "ps2-esr",
+   "group": "DiscImages",
+   "consoles": [
+    "ps2"
+   ],
+   "keywords": "esrpatch esrunpatch DVD video burn"
+  },
+  {
+   "id": "ps3-iso",
+   "group": "DiscImages",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "makeps3iso extractps3iso patchps3iso splitps3iso ps3dec dkey redump key FAT32 66600 firmware"
+  },
+  {
+   "id": "disc-cso",
+   "group": "DiscImages",
+   "consoles": [
+    "psp"
+   ],
+   "keywords": "cso zso dax ciso compress maxcso mciso"
+  },
+  {
+   "id": "disc-burner",
+   "group": "DiscImages",
+   "consoles": [
+    "ps2",
+    "ps3",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "burn write blu-ray bluray bd-r bd-re dvd cd erase drive imapi xorriso hdiutil"
+  },
+  {
+   "id": "sfo-editor",
+   "group": "Editors",
+   "consoles": [
+    "psp",
+    "ps3",
+    "ps-vita",
+    "ps4"
+   ],
+   "keywords": "SFO PSF attribute title id resolution category"
+  },
+  {
+   "id": "ps2-pnach",
+   "group": "Editors",
+   "consoles": [
+    "ps2"
+   ],
+   "keywords": "PNACH CHT RAW codes OPL PCSX2 PS2_pnach_converter"
+  },
+  {
+   "id": "ps5-param",
+   "group": "Editors",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "title language firmware content id json metadata"
+  },
+  {
+   "id": "ps5-manifest",
+   "group": "Editors",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "react native rnps json"
+  },
+  {
+   "id": "ps5-gp5",
+   "group": "Editors",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "gp5 creator project chunk"
+  },
+  {
+   "id": "psx-ps2-project",
+   "group": "Editors",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB OPL launcher ISO CUE cover manual"
+  },
+  {
+   "id": "psx-ps1-project",
+   "group": "Editors",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB POPSTARTER POPS VCD discs cover manual"
+  },
+  {
+   "id": "psx-app-project",
+   "group": "Editors",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB KELF ELF wLaunchELF OPL application"
+  },
+  {
+   "id": "psx-xmb",
+   "group": "Editors",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB xosd translate LibreTranslate dictionary editor"
+  },
+  {
+   "id": "emulators",
+   "group": "Files",
+   "consoles": [
+    "ps1",
+    "ps2",
+    "psp",
+    "ps3",
+    "ps-vita",
+    "ps4"
+   ],
+   "keywords": "ePSXe DuckStation PCSX2 RPCS3 shadPS4 psOff PPSSPP Vita3K BIOS settings play"
+  },
+  {
+   "id": "ps5-assets",
+   "group": "Files",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "browser preview dds mp4 webm ogg ttf"
+  },
+  {
+   "id": "files-rename",
+   "group": "Files",
+   "consoles": [
+    "ps1",
+    "ps2",
+    "psp",
+    "ps3",
+    "ps-vita",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "batch rename redump dkeydb region languages gametitle gameid names organize webman"
+  },
+  {
+   "id": "sound-at9",
+   "group": "Sound",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "atrac9 snd0.at9 wav music home screen"
+  },
+  {
+   "id": "psx-assets",
+   "group": "Sound",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB xosd assets browser DDS PNG MP4 OGG TTF XML DIC"
+  },
+  {
+   "id": "psx-xmb-graphics",
+   "group": "Sound",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB xosd graphics editor recolor color picker PNG DDS"
+  },
+  {
+   "id": "ps2-memorycard",
+   "group": "Drives",
+   "consoles": [
+    "ps1",
+    "ps2"
+   ],
+   "keywords": "ps3mca-tool CECHZM1 VMC PCSX2 vm2 Free MC Boot FMCB save game mcd Speicherkarte"
+  },
+  {
+   "id": "drive-writer",
+   "group": "Drives",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "usb write image dd img iso exfathax burn"
+  },
+  {
+   "id": "psx-install",
+   "group": "Drives",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR XMB hdl_dump pfsshell HDD partition"
+  },
+  {
+   "id": "psx-partitions",
+   "group": "Drives",
+   "consoles": [
+    "psx"
+   ],
+   "keywords": "PSX DESR HDD manager APA PFS HDL hdl_dump pfsshell pfsfuse Dokan POPS OPL header flags DMA"
+  },
+  {
+   "id": "ftp-browser",
+   "group": "Connection",
+   "consoles": [
+    "ps3",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "file manager upload download explorer webMAN GoldHEN etaHEN ftpsrv"
+  },
+  {
+   "id": "ps3-webman",
+   "group": "Connection",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "mount eject insert shutdown restart reboot refresh XML install package theme temperature fan browser record"
+  },
+  {
+   "id": "ps3-netsrv",
+   "group": "Connection",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "ps3netsrv server net0 network folder structure GAMES PS3ISO webMAN MOD"
+  },
+  {
+   "id": "ps3-folders",
+   "group": "Connection",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "virtual folders INI GAMES.INI PS3ISO.INI PS2ISO PSXISO PSPISO ROMS GAMEI PKG REDKEY BDISO DVDISO"
+  },
+  {
+   "id": "payload-sender",
+   "group": "Connection",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "elf bin jar js lua dispatcher loader goldhen etahen mast1c0re inject"
+  },
+  {
+   "id": "ps5-log",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "klog klogsrv debug"
+  },
+  {
+   "id": "ps5-pkg-sender",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "direct package installer dpi etahen install web server url"
+  },
+  {
+   "id": "ps5-websrv",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "webman websrv homebrew roms emulator retroarch start page file browser"
+  },
+  {
+   "id": "ps5-ftp-dump",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "grabber dumper backup metadata trophies self libraries sprx"
+  },
+  {
+   "id": "ps5-notifications",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "notification2.db debug settings browser bookmarks shortcut"
+  },
+  {
+   "id": "ps5-etahen",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "configurator config.ini overlay kstuff shortcuts"
+  },
+  {
+   "id": "ps5-app-database",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "app database updater appinfo.db app.db param.json youtube"
+  },
+  {
+   "id": "ps5-youtube",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "y2jb yt2jb download0.dat lapse autoloader"
+  },
+  {
+   "id": "ps5-browser-app",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "internet browser adder NPXS20102 NPXS40169 app.db"
+  },
+  {
+   "id": "ps5-status",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "authid serial temperature shsrv telnet disc info kstuff toggle spoof firmware error history websrv"
+  },
+  {
+   "id": "ps5-ports",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "port checker open closed elf ftp klog"
+  },
+  {
+   "id": "ps5-self",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "self dumper decrypt payload elf"
+  },
+  {
+   "id": "ps5-payload-builder",
+   "group": "Connection",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "github actions elf app title icon restore"
+  },
+  {
+   "id": "ps3-coreos",
+   "group": "System",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "CORE_OS_PACKAGE fwpkg cosunpkg cospkg discore hexdump lv2_kernel firmware"
+  },
+  {
+   "id": "ps3-fix-tar",
+   "group": "System",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "fix_tar update_files firmware PUP"
+  },
+  {
+   "id": "ps3-pup",
+   "group": "System",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "PUP pupunpack update_files firmware"
+  },
+  {
+   "id": "ps3-rco",
+   "group": "System",
+   "consoles": [
+    "psp",
+    "ps3"
+   ],
+   "keywords": "RCO rcomage dump compile plugin XMB"
+  },
+  {
+   "id": "ps3-self",
+   "group": "System",
+   "consoles": [
+    "ps3"
+   ],
+   "keywords": "readself SPRX EBOOT.BIN fself program information"
+  },
+  {
+   "id": "ps4-pppwn",
+   "group": "System",
+   "consoles": [
+    "ps4"
+   ],
+   "keywords": "pppwn exploit jailbreak goldhen stage payload"
+  },
+  {
+   "id": "pup-extractor",
+   "group": "System",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "pup update firmware unpack dec"
+  },
+  {
+   "id": "rco-extractor",
+   "group": "System",
+   "consoles": [
+    "ps-vita",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "rco extractor cxml dds vag resource container dump"
+  },
+  {
+   "id": "ps5-bps",
+   "group": "System",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "bps prx sprx rom patcher libc"
+  },
+  {
+   "id": "ps5-backporter",
+   "group": "System",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "backporter sdk downgrade fakelib"
+  },
+  {
+   "id": "ps5-fself",
+   "group": "System",
+   "consoles": [
+    "ps5"
+   ],
+   "keywords": "make_fself fself elf esbak"
+  },
+  {
+   "id": "vita-pfs",
+   "group": "System",
+   "consoles": [
+    "ps-vita"
+   ],
+   "keywords": "pfs decrypt psvpfsparser nonpdrm sce_pfs sealed key"
+  }
+ ]
+}

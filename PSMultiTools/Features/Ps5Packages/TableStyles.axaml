@@ -1,0 +1,15 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="TableView">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+  </Style>
+  <!-- The condition gives these values priority over the ones in the template. -->
+  <Style Selector="TableView:not(.standard) /template/ ScrollViewer#PART_ScrollViewer /template/ DockPanel#ContentPanel > Border">
+    <Setter Property="Background" Value="{DynamicResource Bg.Sunken}" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Padding" Value="4,7" />
+  </Style>
+  <Style Selector="TableViewColumnHeader"><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /><Setter Property="FontWeight" Value="Medium" /></Style>
+  <Style Selector="TableViewRow"><Setter Property="Padding" Value="4,6" /><Setter Property="MinHeight" Value="0" /><Setter Property="CornerRadius" Value="6" /></Style>
+</Styles>

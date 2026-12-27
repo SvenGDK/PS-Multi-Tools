@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network"
+             x:Class="PSMultiTools.Features.Ps5Network.AssetsView" x:DataType="n:AssetsTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Margin="0,0,0,12">
+        <Button Classes="primary" Command="{Binding ChooseFolderCommand}" IsEnabled="{Binding IsIdle}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Choose folder'}" /></StackPanel></Button>
+        <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Folder}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding Folder}" />
+        <Button Grid.Column="2" IsVisible="{Binding HasAssets}" Command="{Binding ToggleListCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.PanelLeft}" Size="15" /><Panel><TextBlock Text="{lang:T 'Hide list'}" IsVisible="{Binding IsListVisible}" /><TextBlock Text="{lang:T 'Show list'}" IsVisible="{Binding !IsListVisible}" /></Panel></StackPanel></Button>
+      </Grid>
+
+      <Panel>
+        <StackPanel IsVisible="{Binding HasNoAssets}" Spacing="10" MaxWidth="440" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <c:Icon Data="{DynamicResource Icon.Images}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{Binding EmptyText}" TextWrapping="Wrap" TextAlignment="Center" LineHeight="20" />
+        </StackPanel>
+
+        <DockPanel IsVisible="{Binding HasAssets}">
+          <Border DockPanel.Dock="Left" Classes="card" Padding="10" Width="350" Margin="0,0,14,0" IsVisible="{Binding IsListVisible}">
+            <DockPanel>
+              <TextBox DockPanel.Dock="Top" Text="{Binding Search}" PlaceholderText="{lang:T 'Filter by name or folder'}" Margin="0,0,0,8" />
+              <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Filters}" Margin="0,0,0,8">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate x:DataType="n:AssetFilter"><Button Classes="filter small" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((n:AssetsTool)DataContext).SelectFilterCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <ListBox ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}">
+                <ListBox.ItemTemplate>
+                  <DataTemplate x:DataType="n:AssetItem">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                      <c:Icon Key="{Binding Icon}" Size="17" Foreground="{DynamicResource Accent.Text}" />
+                      <StackPanel Grid.Column="1"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Folder}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Folder}" /></StackPanel>
+                      <TextBlock Grid.Column="2" Classes="muted" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                    </Grid>
+                  </DataTemplate>
+                </ListBox.ItemTemplate>
+              </ListBox>
+            </DockPanel>
+          </Border>
+
+          <Border Classes="card" Padding="14">
+            <DockPanel>
+              <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="10" Margin="0,12,0,0" IsVisible="{Binding HasSelection}">
+                <Button x:Name="PlayButton" Classes="icon" IsVisible="{Binding HasMedia}" ToolTip.Tip="{lang:T 'Play or pause'}"><Panel><c:Icon Data="{DynamicResource Icon.Pause}" Size="16" IsVisible="{Binding #Player.IsPlaying}" /><c:Icon Data="{DynamicResource Icon.Play}" Size="16" IsVisible="{Binding !#Player.IsPlaying}" /></Panel></Button>
+                <Button Grid.Column="1" x:Name="StopButton" Classes="icon" IsVisible="{Binding HasMedia}" ToolTip.Tip="{lang:T 'Stop'}"><c:Icon Data="{DynamicResource Icon.Square}" Size="16" /></Button>
+                <Panel Grid.Column="2" VerticalAlignment="Center">
+                  <Slider Minimum="0" Maximum="1" Value="{Binding #Player.Position, Mode=TwoWay}" IsVisible="{Binding HasMedia}" />
+                  <TextBlock Classes="dim" Text="{Binding Details}" TextWrapping="Wrap" IsVisible="{Binding !HasMedia}" />
+                </Panel>
+                <Button Grid.Column="3" Content="{lang:T 'Save as PNG'}" Command="{Binding SaveAsPngCommand}" IsVisible="{Binding IsPicture}" />
+                <Button Grid.Column="4" Content="{lang:T 'Show in folder'}" Command="{Binding ShowInFolderCommand}" />
+              </Grid>
+              <Panel>
+                <TextBlock Classes="dim" Text="{lang:T 'Choose a file from the list.'}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasSelection}" />
+                <c:VideoPanel x:Name="Player" Source="{Binding MediaFile}" IsVisible="{Binding HasMedia}" />
+                <Image Source="{Binding Picture}" Stretch="Uniform" StretchDirection="DownOnly" IsVisible="{Binding HasPicture}" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                <c:Icon Data="{DynamicResource Icon.AudioLines}" Size="72" Weight="1.2" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding HasSound}" IsHitTestVisible="False" HorizontalAlignment="Center" VerticalAlignment="Center" />
+              </Panel>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

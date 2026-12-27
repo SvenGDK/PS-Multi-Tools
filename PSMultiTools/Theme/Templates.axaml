@@ -1,0 +1,106 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages"
+        xmlns:c="using:PSMultiTools.Controls"
+        xmlns:t="using:PSMultiTools.Tools"
+        xmlns:l="using:PSMultiTools">
+  <Styles.Resources>
+    <!-- Progress, result and log of a tool -->
+    <DataTemplate x:Key="JobPanel" x:DataType="t:ToolViewModel">
+      <Border Classes="card" IsVisible="{Binding HasJobPanel}" Padding="16,14">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="9" IsVisible="{Binding IsBusy}">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+              <TextBlock Classes="label" Text="{Binding Status}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Percent, StringFormat={lang:T '{}{0:0} %'}}" IsVisible="{Binding !IsIndeterminate}" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Classes="small" Content="{lang:T 'Cancel'}" Command="{Binding CancelCommand}" />
+            </Grid>
+            <ProgressBar Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" />
+          </StackPanel>
+
+          <ContentControl Content="{Binding Result}" IsVisible="{Binding HasResult}" HorizontalContentAlignment="Stretch">
+            <ContentControl.ContentTemplate>
+              <DataTemplate x:DataType="t:ToolResult">
+                <StackPanel Spacing="12">
+                  <Border Classes="banner" Classes.ok="{Binding IsSuccess}" Classes.warn="{Binding IsWarning}" Classes.bad="{Binding IsError}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+                      <c:Icon Classes="kind" Key="{Binding Icon}" Size="19" VerticalAlignment="Top" />
+                      <SelectableTextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7" VerticalAlignment="Top">
+                        <ItemsControl ItemsSource="{Binding Actions}">
+                          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                          <ItemsControl.ItemTemplate>
+                            <DataTemplate x:DataType="t:ResultAction">
+                              <Button Classes="small" Content="{Binding Label}" Command="{Binding $parent[c:ToolFrame].((t:ToolViewModel)DataContext).RunActionCommand}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                          </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <Button Classes="small" Content="{lang:T 'Open folder'}" IsVisible="{Binding OutputPath, Converter={x:Static ObjectConverters.IsNotNull}}" Command="{Binding $parent[c:ToolFrame].((t:ToolViewModel)DataContext).OpenOutputCommand}" />
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                  <!-- The single lines of a report -->
+                  <ItemsControl ItemsSource="{Binding Lines}" IsVisible="{Binding HasLines}" Margin="13,0">
+                    <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="9" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="t:ResultLine">
+                        <Grid ColumnDefinitions="Auto,190,*" ColumnSpacing="11">
+                          <c:Icon Classes="state" Classes.ok="{Binding IsRight}" Classes.warn="{Binding IsWarning}" Classes.bad="{Binding IsWrong}" Key="{Binding Icon}" Size="16" VerticalAlignment="Top" Margin="0,1,0,0" />
+                          <SelectableTextBlock Grid.Column="1" Classes="label" Text="{Binding Check.Name}" TextWrapping="Wrap" />
+                          <SelectableTextBlock Grid.Column="2" Classes="dim" Text="{Binding Check.Text}" TextWrapping="Wrap" FontFeatures="-calt" />
+                        </Grid>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </DataTemplate>
+            </ContentControl.ContentTemplate>
+          </ContentControl>
+
+          <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="7" IsVisible="{Binding Log.HasText}" ClipToBounds="True">
+            <c:LogView Buffer="{Binding Log}" MinHeight="60" MaxHeight="240" />
+          </Border>
+        </StackPanel>
+      </Border>
+    </DataTemplate>
+  </Styles.Resources>
+
+  <Style Selector="c|ToolFrame">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ScrollViewer x:DataType="t:ToolViewModel" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Margin="32,20,32,32" Spacing="16" MaxWidth="920" HorizontalAlignment="Stretch">
+            <Button Classes="ghost small" HorizontalAlignment="Left" Margin="-9,0,0,-6" Command="{Binding Source={x:Static l:AppHost.Navigator}, Path=BackCommand}" IsVisible="{Binding Source={x:Static l:AppHost.Navigator}, Path=CanGoBack}">
+              <StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="14" /><TextBlock Text="{Binding Source={x:Static l:AppHost.Navigator}, Path=BackTitle}" /></StackPanel>
+            </Button>
+            <StackPanel Spacing="4">
+              <TextBlock Classes="h1" Text="{Binding Title}" />
+              <TextBlock Classes="dim" Text="{Binding Info.Description}" TextWrapping="Wrap" />
+            </StackPanel>
+            <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+            <ContentControl Content="{Binding}" ContentTemplate="{StaticResource JobPanel}" />
+          </StackPanel>
+        </ScrollViewer>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="c|ToolFrame[IsWide=True]">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid x:DataType="t:ToolViewModel" RowDefinitions="Auto,*,Auto" Margin="24,16,24,18" RowSpacing="12">
+          <Grid ColumnDefinitions="Auto,Auto,*" ColumnSpacing="12">
+            <Button Classes="ghost icon" Command="{Binding Source={x:Static l:AppHost.Navigator}, Path=BackCommand}" IsVisible="{Binding Source={x:Static l:AppHost.Navigator}, Path=CanGoBack}" ToolTip.Tip="{Binding Source={x:Static l:AppHost.Navigator}, Path=BackTitle}">
+              <c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="17" />
+            </Button>
+            <TextBlock Grid.Column="1" Classes="h1" FontSize="19" Text="{Binding Title}" VerticalAlignment="Center" />
+            <TextBlock Grid.Column="2" Classes="dim" Text="{Binding Info.Description}" ToolTip.Tip="{Binding Info.Description}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Margin="0,3,0,0" />
+          </Grid>
+          <ContentPresenter Grid.Row="1" Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <ContentControl Grid.Row="2" Content="{Binding}" ContentTemplate="{StaticResource JobPanel}" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+</Styles>

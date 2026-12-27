@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Collects the texts of the program and writes them into the files of the folder Translations. See Docs/Translations.md. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+  </ItemGroup>
+  <!-- The list of the languages and their plural rules. -->
+  <ItemGroup>
+    <Compile Include="..\..\PSMultiTools.Core\Languages\Language.cs;..\..\PSMultiTools.Core\Languages\Plurals.cs;..\..\PSMultiTools.Core\Languages\LibraryTexts.cs" LinkBase="Languages" />
+  </ItemGroup>
+</Project>

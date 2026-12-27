@@ -1,0 +1,118 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps1Ps2" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Ps1Ps2.MemoryCardView" x:DataType="p:MemoryCardTool">
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,*" RowSpacing="12">
+      <!-- Open and card functions -->
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" IsEnabled="{Binding CanWork}">
+        <WrapPanel ItemSpacing="8" LineSpacing="8">
+          <Button Classes.primary="{Binding !HasCard}" Command="{Binding ReadCardCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Usb}" Size="16" /><TextBlock Text="{lang:T 'Read card in adaptor'}" /></StackPanel></Button>
+          <Button Command="{Binding OpenImageCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Open image'}" /></StackPanel></Button>
+          <Button Command="{Binding NewImageCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FilePlus}" Size="16" /><TextBlock Text="{lang:T 'New image'}" /></StackPanel></Button>
+        </WrapPanel>
+        <Button Grid.Column="1" VerticalAlignment="Top">
+          <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Card'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+          <Button.Flyout>
+            <MenuFlyout Placement="BottomEdgeAlignedRight">
+              <MenuItem Header="{lang:T 'Save card as image'}" Command="{Binding SaveImageCommand}" IsEnabled="{Binding CanChange}" />
+              <MenuItem Header="{lang:T 'Install FreeMcBoot 1.94'}" Command="{Binding InstallFreeMcBootCommand}" IsEnabled="{Binding IsAdaptor}" />
+              <MenuItem Header="{lang:T 'Format card'}" Command="{Binding FormatCommand}" IsEnabled="{Binding CanChange}" />
+              <Separator />
+              <MenuItem Header="{lang:T 'Save PS1 card in adaptor as image'}" Command="{Binding SavePs1CardCommand}" />
+            </MenuFlyout>
+          </Button.Flyout>
+        </Button>
+      </Grid>
+
+      <!-- Nothing is open -->
+      <ScrollViewer Grid.Row="1" IsVisible="{Binding !HasCard}">
+        <StackPanel Spacing="12" MaxWidth="560" VerticalAlignment="Center" Margin="0,10,0,30">
+          <c:Icon Data="{DynamicResource Icon.MemoryStick}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Open a PS2 memory card'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" TextAlignment="Center" TextWrapping="Wrap" LineHeight="20" Text="{lang:T 'Real cards need the memory card adaptor of the PS3 (CECHZM1). They have to be original PS2 cards with 8 MB. Image files of PCSX2, the PS3 and Open PS2 Loader open without the adaptor.'}" />
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsReading}" Margin="60,4" />
+          <Border Classes="banner warn" IsVisible="{Binding NeedsDriver}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11">
+              <c:Icon Classes="kind" Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="18" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{lang:T 'The driver of the adaptor is not installed.'}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <Button Grid.Column="2" Classes="small" Content="{lang:T 'Install driver'}" Command="{Binding InstallDriverCommand}" />
+            </Grid>
+          </Border>
+          <Border Classes="banner warn" IsVisible="{Binding HasNoAdaptor}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
+              <c:Icon Classes="kind" Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="18" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{lang:T 'The adaptor cannot be used on FreeBSD, because its Linux layer has no access to USB devices. Image files work.'}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            </Grid>
+          </Border>
+          <Border Classes="banner warn" IsVisible="{Binding NeedsAccessRule}">
+            <StackPanel Spacing="8">
+              <TextBlock Text="{Binding AccessRuleText}" TextWrapping="Wrap" />
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <TextBox Classes="code" IsReadOnly="True" Text="{Binding AccessRule, Mode=OneWay}" />
+                <Button Grid.Column="1" Content="{lang:T 'Copy'}" Command="{Binding CopyAccessRuleCommand}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Content of the card -->
+      <Grid Grid.Row="1" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="10" IsVisible="{Binding HasCard}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+          <TextBlock Classes="h2" Text="{Binding CardName}" MaxWidth="260" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding CardName}" VerticalAlignment="Center" />
+          <ItemsControl Grid.Column="1" ItemsSource="{Binding Facts}" VerticalAlignment="Center">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="6" LineSpacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate x:DataType="s:String"><Border Classes="chip"><TextBlock Text="{Binding}" /></Border></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Button Grid.Column="2" Classes="ghost icon" ToolTip.Tip="{lang:T 'Read the card again'}" Command="{Binding RefreshCommand}" IsEnabled="{Binding CanWork}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="16" /></Button>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="7" IsEnabled="{Binding CanBrowse}">
+          <Button Classes="icon" ToolTip.Tip="{lang:T 'Parent folder'}" Command="{Binding GoUpCommand}" IsEnabled="{Binding CanGoUp}"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="16" /></Button>
+          <TextBox Classes="path" x:Name="PathBox" Grid.Column="1" Text="{Binding PathText}" PlaceholderText="/" />
+          <Button Grid.Column="2" Content="{lang:T 'Open'}" Command="{Binding GoToPathCommand}" />
+          <Button Grid.Column="3" Content="{lang:T 'Add files'}" Command="{Binding AddFilesCommand}" Margin="8,0,0,0" />
+          <Button Grid.Column="4" Content="{lang:T 'Add folder'}" Command="{Binding AddFolderCommand}" />
+          <Button Grid.Column="5" Content="{lang:T 'New folder'}" Command="{Binding CreateFolderCommand}" />
+        </Grid>
+
+        <Grid Grid.Row="2" RowDefinitions="Auto,*">
+          <Grid ColumnDefinitions="*,70,90,150" ColumnSpacing="12" Margin="15,0,15,5">
+            <TextBlock Classes="muted" Text="{lang:T 'Name'}" />
+            <TextBlock Grid.Column="1" Classes="muted" Text="{lang:T 'Kind'}" />
+            <TextBlock Grid.Column="2" Classes="muted" Text="{lang:T 'Size'}" IsVisible="{Binding !IsAdaptor}" HorizontalAlignment="Right" />
+            <TextBlock Grid.Column="3" Classes="muted" Text="{lang:T 'Modified (UTC)'}" />
+          </Grid>
+          <ListBox x:Name="List" Grid.Row="1" Classes="boxed" SelectionMode="Multiple" ItemsSource="{Binding Rows}" SelectedItems="{Binding Selection}" IsEnabled="{Binding CanBrowse}">
+            <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="10,5" /></Style></ListBox.Styles>
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:CardRow">
+                <Grid ColumnDefinitions="*,70,90,150" ColumnSpacing="12" Background="Transparent">
+                  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="9">
+                    <c:Icon Key="{Binding Icon}" Size="16" Foreground="{DynamicResource Fg.Dim}" />
+                    <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Name}" VerticalAlignment="Center" />
+                  </Grid>
+                  <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Kind}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="dim" Text="{Binding SizeText}" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="3" Classes="dim" Text="{Binding Modified}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Grid.Row="1" Classes="dim" Text="{lang:T 'This folder is empty. Drop files here or use &quot;Add files&quot;.'}" IsVisible="{Binding IsEmptyFolder}" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" />
+          <StackPanel Grid.Row="1" Spacing="10" IsVisible="{Binding IsUnformatted}" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock Classes="h2" Text="{lang:T 'This memory card is not formatted'}" HorizontalAlignment="Center" />
+            <Button Classes="primary" Content="{lang:T 'Format card'}" Command="{Binding FormatCommand}" HorizontalAlignment="Center" />
+          </StackPanel>
+          <ProgressBar Grid.Row="1" IsIndeterminate="True" IsVisible="{Binding IsReading}" VerticalAlignment="Top" Margin="2" />
+        </Grid>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8" IsEnabled="{Binding CanBrowse}">
+          <TextBlock Classes="dim" Text="{Binding SelectionText}" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Content="{lang:T 'Extract'}" Command="{Binding ExtractCommand}" ToolTip.Tip="{lang:T 'Copies the selected entries to the computer. Without a selection: the complete folder.'}" />
+          <Button Grid.Column="2" Classes="danger" Content="{lang:T 'Delete'}" Command="{Binding DeleteCommand}" IsEnabled="{Binding HasSelection}" />
+        </Grid>
+      </Grid>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

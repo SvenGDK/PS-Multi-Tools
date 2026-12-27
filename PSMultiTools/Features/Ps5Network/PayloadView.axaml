@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:sh="using:PSMultiTools.Features.Shared" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Ps5Network.PayloadView" x:DataType="n:PayloadTool" x:Name="Root">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <ListBox Classes="tabs" SelectedIndex="{Binding Page}" Margin="2,-8,0,0">
+        <ListBoxItem Content="{lang:T 'Payloads'}" /><ListBoxItem Content="{lang:T 'PS2 game'}" />
+      </ListBox>
+      <Border Classes="card">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18" IsEnabled="{Binding IsIdle}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{lang:T 'Console'}" />
+            <ListBox Classes="boxed" ItemsSource="{Binding ConsoleChoice.Choices}" SelectedItem="{Binding ConsoleChoice.Selected}" SelectionMode="AlwaysSelected" Padding="3">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+              <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+            </ListBox>
+          </StackPanel>
+          <ContentControl Grid.Column="1" Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+        </Grid>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding !IsGamePage}">
+        <StackPanel Spacing="12" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Classes="h2" Text="{lang:T 'Payloads'}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" IsVisible="{Binding HasFound}">
+              <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'From downloads'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+              <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                  <ListBox x:Name="FoundList" ItemsSource="{Binding Found}" Width="420" MaxHeight="360">
+                    <ListBox.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Text="{Binding}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding}" /></DataTemplate></ListBox.ItemTemplate>
+                  </ListBox>
+                </Flyout>
+              </Button.Flyout>
+            </Button>
+            <Button Grid.Column="2" Command="{Binding AddFilesCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Plus}" Size="15" /><TextBlock Text="{lang:T 'Add files'}" /></StackPanel></Button>
+          </Grid>
+          <TextBlock Classes="dim" Text="{lang:T 'ELF, BIN, JAR, JS or LUA. Files can also be dropped on this page. The list is kept for the next time.'}" TextWrapping="Wrap" IsVisible="{Binding !HasItems}" />
+
+          <StackPanel IsVisible="{Binding HasItems}" Spacing="4">
+            <Grid ColumnDefinitions="26,*,74,84,88,Auto" ColumnSpacing="10" Margin="0,0,0,2">
+              <TextBlock Grid.Column="1" Classes="muted" Text="{lang:T 'File'}" />
+              <TextBlock Grid.Column="2" Classes="muted" Text="{lang:T 'Wait (s)'}" ToolTip.Tip="{lang:T 'Seconds before this file is sent, after the previous one is finished'}" />
+              <TextBlock Grid.Column="3" Classes="muted" Text="{lang:T 'Port'}" />
+              <TextBlock Grid.Column="4" Classes="muted" Text="mast1c0re" ToolTip.Tip="{lang:T 'Sends the size before the file, as the network game loader of mast1c0re expects it'}" />
+              <Panel Grid.Column="5" Width="90" />
+            </Grid>
+            <ItemsControl ItemsSource="{Binding Items}">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="n:PayloadItem">
+                  <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,8">
+                    <Grid ColumnDefinitions="26,*,74,84,88,Auto" ColumnSpacing="10">
+                      <Panel VerticalAlignment="Center" HorizontalAlignment="Left">
+                        <c:Icon Key="{Binding StateIcon}" Size="18" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsSent}" />
+                        <c:Icon Key="{Binding StateIcon}" Size="18" Foreground="{DynamicResource Bad}" IsVisible="{Binding IsFailed}" />
+                        <c:Icon Key="{Binding StateIcon}" Size="18" Foreground="{DynamicResource Fg.Muted}"><c:Icon.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="!IsSent" /><Binding Path="!IsFailed" /></MultiBinding></c:Icon.IsVisible></c:Icon>
+                      </Panel>
+                      <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="1">
+                        <TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Path}" />
+                        <TextBlock Classes="muted" Text="{Binding Folder}" TextTrimming="PathSegmentEllipsis" IsVisible="{Binding !HasHint}" />
+                        <TextBlock FontSize="12" Foreground="{DynamicResource Warn}" Text="{Binding Hint}" TextWrapping="Wrap" IsVisible="{Binding HasHint}" />
+                      </StackPanel>
+                      <NumericUpDown Grid.Column="2" Value="{Binding Delay}" Minimum="0" Maximum="3600" FormatString="0" ShowButtonSpinner="False" VerticalAlignment="Center" />
+                      <NumericUpDown Grid.Column="3" Value="{Binding Port}" Minimum="1" Maximum="65535" FormatString="0" ShowButtonSpinner="False" PlaceholderText="{Binding #Root.((n:PayloadTool)DataContext).PortHint}" VerticalAlignment="Center" />
+                      <CheckBox Grid.Column="4" IsChecked="{Binding UseHeader}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                      <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                        <Button Classes="ghost" Padding="6" MinHeight="0" ToolTip.Tip="{lang:T 'Move up'}" Command="{Binding #Root.((n:PayloadTool)DataContext).MoveUpCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="15" /></Button>
+                        <Button Classes="ghost" Padding="6" MinHeight="0" ToolTip.Tip="{lang:T 'Move down'}" Command="{Binding #Root.((n:PayloadTool)DataContext).MoveDownCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowDown}" Size="15" /></Button>
+                        <Button Classes="ghost" Padding="6" MinHeight="0" ToolTip.Tip="{lang:T 'Remove'}" Command="{Binding #Root.((n:PayloadTool)DataContext).RemoveCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="15" /></Button>
+                      </StackPanel>
+                    </Grid>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <WrapPanel ItemSpacing="18" LineSpacing="2" Margin="0,8,0,0">
+              <TextBlock Classes="label" Text="{lang:T 'Then open'}" VerticalAlignment="Center" />
+              <CheckBox Content="{lang:T 'websrv in the browser'}" IsChecked="{Binding OpenWebsrv}" />
+              <CheckBox Content="{lang:T 'Kernel log'}" IsChecked="{Binding OpenLog}" />
+              <CheckBox Content="{lang:T 'SELF decrypter'}" IsChecked="{Binding OpenSelf}" IsVisible="{Binding CanOpenSelf}" />
+            </WrapPanel>
+          </StackPanel>
+          <Button Classes="primary" MinWidth="110" Content="{lang:T 'Send'}" Command="{Binding SendCommand}" HotKey="{x:Static c:Shortcuts.Start}" HorizontalAlignment="Left" IsEnabled="{Binding HasItems}" />
+        </StackPanel>
+      </Border>
+
+      <f:FormSections Sections="{Binding GameSections}" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsGamePage}" />
+      <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsGamePage}">
+        <Button Classes="primary" Content="{lang:T 'Send game'}" Command="{Binding SendGameCommand}" />
+        <Button Content="{lang:T 'Send config file'}" Command="{Binding SendConfigCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

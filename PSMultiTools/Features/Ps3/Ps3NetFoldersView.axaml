@@ -1,0 +1,46 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:ps3="using:PSMultiTools.Features.Ps3"
+             x:Class="PSMultiTools.Features.Ps3.Ps3NetFoldersView" x:DataType="ps3:Ps3NetFoldersTool">
+  <c:ToolFrame IsWide="True">
+    <Grid ColumnDefinitions="260,*" ColumnSpacing="16">
+      <ListBox Classes="boxed" ItemsSource="{Binding Lists}" SelectedItem="{Binding Selected}" SelectionMode="AlwaysSelected">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="ps3:NetFolderList">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+              <StackPanel Spacing="1"><TextBlock Text="{Binding Name}" FontWeight="SemiBold" /><TextBlock Classes="muted" Text="{Binding Description}" TextWrapping="Wrap" /></StackPanel>
+              <Border Grid.Column="1" Classes="chip" Padding="8,1" VerticalAlignment="Center" IsVisible="{Binding !IsEmpty}"><TextBlock Text="{Binding CountText}" /></Border>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+      <DockPanel Grid.Column="1">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,0,0,10">
+          <StackPanel Spacing="2" VerticalAlignment="Center">
+            <TextBlock Classes="h2" Text="{Binding Selected.Name}" />
+            <TextBlock Classes="dim" Text="{lang:T 'The content of these folders appears as one folder on the PS3.'}" TextWrapping="Wrap" />
+          </StackPanel>
+          <Button Grid.Column="1" VerticalAlignment="Center" Command="{Binding ShareCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Server}" Size="16" /><TextBlock Text="{lang:T 'Share the lists'}" /></StackPanel></Button>
+        </Grid>
+        <WrapPanel DockPanel.Dock="Bottom" ItemSpacing="8" LineSpacing="8" Margin="0,10,0,0">
+          <Button Classes="primary" Command="{Binding AddCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderPlus}" Size="16" /><TextBlock Text="{lang:T 'Add folder'}" /></StackPanel></Button>
+          <Button Command="{Binding RemoveCommand}" IsEnabled="{Binding HasFolder}" ToolTip.Tip="{lang:T 'Takes the folder off the list. No file is deleted.'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Minus}" Size="16" /><TextBlock Text="{lang:T 'Remove from list'}" /></StackPanel></Button>
+          <Button Command="{Binding OpenCommand}" IsEnabled="{Binding HasFolder}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /><TextBlock Text="{lang:T 'Open folder'}" /></StackPanel></Button>
+        </WrapPanel>
+        <Panel>
+          <ListBox Classes="boxed" ItemsSource="{Binding Selected.Folders}" SelectedItem="{Binding SelectedFolder}">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="ps3:NetFolder">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+                  <c:Icon Data="{DynamicResource Icon.Folder}" Size="16" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Path}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Classes="muted" Text="{lang:T 'Not found'}" Foreground="{DynamicResource Warn}" IsVisible="{Binding IsMissing}" VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="dim" Text="{lang:T 'This list has no folders.'}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding Selected.IsEmpty}" />
+        </Panel>
+      </DockPanel>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

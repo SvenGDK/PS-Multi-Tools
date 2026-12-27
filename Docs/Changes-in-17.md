@@ -1,0 +1,106 @@
+# Changes in version 17
+
+## New
+
+- One window with a side bar instead of many separate windows. Every console has its library, tools, downloads, connection and guides on one page.
+- 18 languages, also with writing from right to left. The program starts in the language of the system.
+- Four themes: Midnight, Graphite, Deep blue and Light.
+- Search over all tools, downloads and consoles with Ctrl+K, on macOS with Cmd+K.
+- Files and folders can be dropped anywhere. The program recognizes them by their content.
+- Every job shows progress, a log and a cancel button. The page Activity lists all jobs and downloads.
+- Downloads follow the newest release on GitHub, continue after an interruption and are checked with SHA-256.
+- Newest system software for PS3, PS4, PS5 and PS Vita directly from Sony.
+- Libraries remember their folders, save covers next to the backups for webMAN MOD and save the list as a table.
+- Links to files and folders work in all libraries and tools, for example to games on another drive.
+- `.pkg` files can be opened with a double click.
+- A separate archive with emulators for Windows, Linux and macOS.
+- PS5 packages are built without the publishing tools. They are fake-signed for consoles with `kstuff`, with all programs in them.
+- PS5 packages and app folders can be checked before they go to the console. The check names programs that cannot start and finds damaged files.
+- The parts of a PS5 disc are joined into one package and checked with the checksums of the disc.
+- The website [psmulti.tools](https://psmulti.tools) shows all tools and the documentation.
+- The program updates itself on all systems. When something goes wrong, the old version stays complete.
+
+## Technical changes
+
+- .NET 10 with C# 14 and Avalonia 12.
+- The .NET runtime is part of the program. Nothing has to be installed before the first start on Windows and macOS.
+- Most external programs are replaced by own code, see [External programs](External-programs.md) for the remaining ones. This also makes the functions work the same on every system.
+- The embedded Chromium browser is gone. Pages use the web view of the system.
+- Settings are in the folder of the user and no longer next to the program. The old settings are taken over.
+
+## Fixed problems
+
+| Issue | Solution |
+| --- | --- |
+| [#8](https://github.com/SvenGDK/PS-Multi-Tools/issues/8) Covers and network folders on the PS3 | Libraries save covers as pictures next to the backups. The PS3 library reads the hard disk, USB drives and the network folders of ps3netsrv from the console. A new page renames backups |
+| [#20](https://github.com/SvenGDK/PS-Multi-Tools/issues/20), [#24](https://github.com/SvenGDK/PS-Multi-Tools/issues/24) PS Classics builder crashes | The builder is rewritten and needs no `crc` program |
+| [#23](https://github.com/SvenGDK/PS-Multi-Tools/issues/23) macOS version does not start | The macOS version used parts for Linux. It is a complete Mac app now for Apple Silicon and Intel, with a signature, its own menu and the shortcuts of macOS |
+| [#27](https://github.com/SvenGDK/PS-Multi-Tools/issues/27) PS5 packages in FIH format | Supported in the library, the viewer and the package information |
+| [#28](https://github.com/SvenGDK/PS-Multi-Tools/issues/28) Unclear fields when decrypting a PS3 image | Every operation has its own page with named fields |
+
+### Whole program
+
+- The update check always said "Update found", and "up to date" without a connection.
+- Files, folders and the settings file were only found when the program was started from its own folder.
+- One unreadable folder or damaged file ended the program while a library was loading. Such entries are listed as skipped now, with the reason.
+- Copying a backup always said "success", also after an error. On Linux and macOS the copy went to the wrong place.
+- Loading libraries, searching packages and FTP transfers blocked the window for seconds or minutes.
+- Music went on after a window was closed, and a missing player ended the program.
+- Downloads ran on invisibly after closing their window, or replaced a file without asking.
+- Changed settings were lost when the settings file did not exist yet.
+- On Linux and macOS programs had no execute permission after an update.
+- On FreeBSD the program had no sound, and its pages named packages that FreeBSD does not have. Sound, USB drives, burning, the net server for the PS3 and Windows programs work there now.
+
+### PS1, PS2 and memory cards
+
+- The extended search for title IDs never found one. Discs with other folder names or Japanese, Korean and Asian IDs stayed without a title.
+- CSO images were listed without ID, title and cover.
+- "Send to PS4 or PS5" put the game into the field for payloads.
+- BIOS files were copied to the wrong place, so ePSXe asked again at every start.
+- The POPS converter wrote wrong times for some discs and left random data in the silence it adds.
+
+### PS3
+
+- Decrypting images never worked on Linux.
+- The firmware unpacker stopped in the middle of newer firmware files.
+- The bundled `fwpkg` cut off the end of CoreOS packages when it encrypted them.
+- The resource dumper missed its definition files and could not work.
+- Folder lists for ps3netsrv only showed the first folder on the console.
+
+### PS4
+
+- Homebrew packages and packages of other consoles ended the library.
+- "Stop PPPwn" started a second PPPwn. On Linux and macOS PPPwn could not work at all.
+- On Linux and macOS the package extractor could not start.
+- PS Classics builder: it did not work on Windows, took the wrong files for memory card and configuration, lost settings, packed distorted pictures and reported success or failure at random.
+
+### PS5
+
+- Renaming a game or changing its type removed all values the program did not know from `param.json`.
+- Packages in FIH format were skipped, and the progress window stayed open.
+- One damaged backup stopped the library from loading the rest.
+- Block app updates, Notification manager and Web browser installer deleted the database on the console before the new one arrived. A lost connection could leave the console without it.
+- "Check before install" of the web browser installer and the FTP dump could not connect.
+- The shortcut and package builders reported "PKG created!" after a failure.
+- A folder in a package project got the name of its parent folder.
+
+### PSX DVR
+
+- The PSX pages had no function in version 16. All functions of version 15 are back, now also for Linux.
+- Version 15 took the first drive that looked right. Now you choose the drive, and it is checked again before every change.
+- Installing went on after an error of an external program. Now it stops with the message.
+
+### PSP and PS Vita
+
+- Numbers in PARAM.SFO files were read wrongly, for example the region.
+- `pspdecrypt`, which PSP packages for the PS4 need, did not start on current Linux distributions.
+- `pkg2zip` for Linux only started on distributions from 2023 on.
+- On Macs with an Apple processor `pkg2zip` and `rcomage` needed Rosetta.
+
+## Removed
+
+- NoPayStation browser with automatic licenses, and the online search for zRIF keys. The PS Vita package extractor takes a zRIF key that you enter.
+- DNAS patcher for PS2 games.
+- The page for PS Vita backup images (`.psvimg`), which only said "Not ready yet".
+- Downloads that no longer exist anywhere.
+- The bundled ffplay, npcap and Chromium. The program plays sounds itself, Npcap comes from its official page.

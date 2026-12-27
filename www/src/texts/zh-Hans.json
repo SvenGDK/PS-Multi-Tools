@@ -1,0 +1,202 @@
+{
+ "skip": "跳到主要内容",
+ "home": "首页",
+ "menu": "菜单",
+ "language": "语言",
+ "tools": "工具",
+ "download": "下载",
+ "docs": "文档（英文）",
+ "offer": "本页也有简体中文版。",
+ "offerLink": "切换到简体中文",
+ "close": "关闭",
+ "start": {
+  "title": "PS Multi Tools：PS1 至 PS5、PSP 和 PS Vita 工具箱",
+  "description": "适用于 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免费工具箱。在 Windows、Linux、macOS 和 FreeBSD 上管理游戏备份，创建和转换文件，并操作主机。",
+  "heading": "八款主机，一个工具箱",
+  "text": "管理游戏备份，创建和转换文件，还能通过网络操作主机。免费开源。",
+  "version": "版本",
+  "license": "许可证",
+  "languages": "语言",
+  "systems": "操作系统",
+  "downloadFor": "下载 {system} 版",
+  "otherSystems": "其他系统",
+  "consoles": "主机",
+  "window": "所有功能都在一个窗口中",
+  "windowText": "每款主机都有自己的页面，包含您的游戏、工具和下载。",
+  "picture": "PS Multi Tools 的 PS5 游戏库，显示各款游戏的封面",
+  "library": "带封面的游戏库",
+  "libraryText": "选择存放游戏备份的文件夹，游戏、更新和追加内容就会连同封面一起列出。点击后可查看版本、大小和其他所有信息。",
+  "filter": "搜索和筛选",
+  "filterText": "可以只显示游戏、更新或追加内容，也可以输入标题或 ID 查找。",
+  "actions": "所选游戏的所有操作",
+  "actionsText": "查看和更改游戏信息、重命名、复制到主机，或直接在主机上启动。",
+  "drop": "拖入文件，找到工具",
+  "dropText": "程序会根据内容识别文件，并列出适用的工具。不知道工具的名称也没关系。",
+  "connection": "连接主机",
+  "connectionText": "通过家庭网络发送 payload、复制文件、查看内核日志、启动自制程序和挂载游戏。可用功能因主机而异。",
+  "downloads": "下载集中在一处",
+  "downloadsText": "自制程序、payload 和系统软件都是最新版本，并尽可能直接从作者和索尼获取。下载中断后可以继续。",
+  "ready": "解压即用",
+  "readyText": "在 Windows 和 macOS 上，解压后即可启动。程序自带 .NET 运行时，无需另外安装。",
+  "systemsHeading": "支持的系统",
+  "free": "免费开源",
+  "freeText": "PS Multi Tools 没有广告，不需要账号，也不跟踪用户。源代码公开在 GitHub 上，采用 AGPL-3.0 许可证。",
+  "source": "源代码",
+  "credits": "所用程序及其作者",
+  "report": "报告问题",
+  "questions": "常见问题"
+ },
+ "requirements": {
+  "windows": "Windows 10 或 11，64 位",
+  "linux": "64 位电脑，2019 年或更新的发行版",
+  "macos": "macOS 14 或更高版本，Apple Silicon 或 Intel 芯片",
+  "freebsd": "FreeBSD 14 或更高版本，通过 Linux 兼容层运行"
+ },
+ "questions": [
+  [
+   "PS Multi Tools 免费吗？",
+   "是的。它免费开源，没有广告，也不需要账号。"
+  ],
+  [
+   "主机需要越狱吗？",
+   "不一定。处理电脑上的文件时不需要，例如光盘映像、软件包、存档和 PARAM.SFO。与主机通信的功能则需要主机上运行相应的自制程序，例如 PS3 上的 webMAN MOD、PS4 上的 GoldHEN 或 PS5 上的 ELF 加载器。"
+  ],
+  [
+   "程序包含游戏吗？",
+   "不包含。您使用的是自己的游戏备份。"
+  ],
+  [
+   "为什么系统会对程序发出警告？",
+   "程序没有付费的数字证书，因此 Windows 和 macOS 无法确认作者的身份。您可以用下载页面上的 SHA-256 值核对文件是否为原版。"
+  ],
+  [
+   "如何获取新版本？",
+   "程序会检查新版本，并在您同意后安装。从版本 16 更新到版本 17 也是如此，您的设置会保留。"
+  ],
+  [
+   "支持哪些语言？",
+   "支持 18 种语言。程序启动时使用系统的语言，您也可以在设置中选择其他语言。"
+  ]
+ ],
+ "tasks": {
+  "heading": "想要做什么？",
+  "search": "搜索所有工具",
+  "example": "例如 ISO、记忆卡或 payload",
+  "button": "搜索",
+  "all": "查看所有工具"
+ },
+ "toolsPage": {
+  "title": "PS Multi Tools 所有工具：PS1 至 PS5、PSP 和 PS Vita",
+  "description": "PS Multi Tools 的所有工具，附简短说明：软件包、光盘映像、记忆卡、payload、param.json、PARAM.SFO 等。可以搜索，也可以按主机筛选。",
+  "heading": "所有工具",
+  "text": "输入关键词或选择主机。",
+  "allConsoles": "所有主机",
+  "found": "找到 {count} 个工具",
+  "none": "没有找到工具。换个关键词或选择其他主机试试。"
+ },
+ "consolePage": {
+  "released": "发售年份",
+  "size": "尺寸",
+  "downloads": "下载项",
+  "computer": "在电脑上使用",
+  "connected": "连接主机后使用",
+  "docs": "这款主机的文档（英文）",
+  "others": "其他主机"
+ },
+ "consoles": {
+  "ps1": [
+   "PS1 工具：BIN/CUE 转换和游戏备份管理",
+   "转换 BIN 和 CUE 文件，为 PS2 上的 POPS 准备游戏，将记忆卡保存为映像，并用模拟器运行游戏备份。"
+  ],
+  "ps2": [
+   "PS2 工具：ISO、记忆卡、ESR 和自制程序",
+   "为 DVD 映像添加 ESR 补丁，读取和写入记忆卡，转换金手指，并打包 PS2 程序。"
+  ],
+  "psx": [
+   "PSX DVR 工具：在内置硬盘上安装游戏",
+   "直接或通过网络连接 PSX 的硬盘，安装 PS1 和 PS2 游戏以及自制程序，并更改菜单中的文本和图片。"
+  ],
+  "psp": [
+   "PSP 工具：ISO、CSO 和 PBP 转换",
+   "压缩光盘映像，在 PBP 和 ISO 之间转换，提取软件包，并用模拟器运行游戏备份。"
+  ],
+  "ps3": [
+   "PS3 工具：ISO、PKG 和 webMAN MOD",
+   "创建、拆分和解密光盘映像，提取软件包（PKG），解包固件，并用 webMAN MOD 控制主机。PS3 还能通过网络运行电脑上的游戏。"
+  ],
+  "ps-vita": [
+   "PS Vita 工具：PKG、PARAM.SFO 和资源文件",
+   "提取软件包（PKG），用自己的许可证密钥（zRIF）解密游戏文件夹，并查看 PARAM.SFO 和资源文件。"
+  ],
+  "ps4": [
+   "PS4 工具：PKG、payload 和 PS Classics",
+   "查看和提取软件包（PKG），将 PS1、PS2 和 PSP 游戏打包成 PS4 软件包，解包固件，并发送 payload。"
+  ],
+  "ps5": [
+   "PS5 工具：PKG、payload、param.json 和自制程序",
+   "构建、检查和提取软件包（PKG），编辑 param.json，发送 payload，查看内核日志，并管理主机上的自制程序。"
+  ]
+ },
+ "downloadPage": {
+  "title": "下载 PS Multi Tools：Windows、Linux、macOS、FreeBSD",
+  "description": "下载适用于 Windows、Linux、macOS 和 FreeBSD 的最新版 PS Multi Tools，附首次启动说明和 SHA-256 值。",
+  "heading": "下载",
+  "text": "PS Multi Tools 是免费的。选择您的系统。",
+  "github": "前往 GitHub 下载页面",
+  "windows": [
+   "将压缩包解压到您有写入权限的文件夹，例如 C:\\PS Multi Tools。不要使用 C:\\Program Files。",
+   "启动 PSMultiTools.exe。",
+   "如果 Windows 显示蓝色窗口，点击“更多信息”，再点击“仍要运行”。"
+  ],
+  "linux": [
+   "将压缩包解压到一个文件夹，例如您的主目录。",
+   "在解压后的文件夹中打开终端。运行适用于您的发行版的脚本，只需运行一次。它会安装程序所需的软件包，并将程序添加到应用程序菜单。",
+   "从应用程序菜单启动 PS Multi Tools。"
+  ],
+  "macos": [
+   "解压下载的文件，将 PSMultiTools.app 移到“应用程序”文件夹。",
+   "启动程序。macOS 会提示无法验证该程序，点击“完成”。",
+   "打开“系统设置”>“隐私与安全性”，向下滚动，点击“仍要打开”。此步骤只需进行一次。",
+   "允许程序查找本地网络上的设备，否则无法连接主机。"
+  ],
+  "freebsd": [
+   "解压 Linux 版的压缩包。程序在 Linux 兼容层中运行。",
+   "在解压后的文件夹中打开终端。以 root 身份运行脚本。它会启用兼容层，并安装所需的软件包。",
+   "从应用程序菜单启动 PS Multi Tools。"
+  ],
+  "emulatorsText": "这些压缩包是可选的，其中包含可在此电脑上运行游戏备份的模拟器。将压缩包解压到 PS Multi Tools 的文件夹。在 Mac 上，请将模拟器移到“应用程序”文件夹。",
+  "check": "校验文件",
+  "checkText": "这些命令会显示文件的 SHA-256 值，必须与列表中的值一致。",
+  "file": "文件",
+  "older": "旧版本",
+  "more": "完整安装说明（英文）"
+ },
+ "privacy": {
+  "title": "PS Multi Tools 隐私说明",
+  "description": "本网站和 PS Multi Tools 程序如何处理您的数据：不使用 Cookie，不做统计，不需要账号。",
+  "heading": "隐私说明",
+  "site": "本网站",
+  "siteText": [
+   "本网站不使用 Cookie，不做访问统计，也不从其他服务器加载任何内容。您的浏览器只会记住您关闭过语言提示或切换过语言。",
+   "本网站托管在 GitHub Pages 上。GitHub 会看到每位访问者的 IP 地址，并出于安全原因将其保存。"
+  ],
+  "siteLink": "GitHub 隐私声明",
+  "program": "本程序",
+  "programText": [
+   "PS Multi Tools 不需要账号，没有广告，也不做统计。您的设置、游戏库和日志都保留在您的电脑上。",
+   "程序会联网检查更新、获取封面和游戏数据、下载文件，以及加载您在程序中打开的网页；个别工具还会使用网络服务。您可以在设置中关闭更新检查和封面下载。"
+  ]
+ },
+ "missing": {
+  "heading": "页面不存在",
+  "text": "网址可能已失效，或者输入有误。",
+  "link": "返回首页"
+ },
+ "footer": {
+  "program": "程序",
+  "project": "项目",
+  "changes": "版本 17 的更新内容",
+  "releases": "所有版本",
+  "independent": "PS Multi Tools 是独立项目，与索尼互动娱乐（Sony Interactive Entertainment）没有任何关联。PlayStation、PS1、PS2、PS3、PS4、PS5、PSP 和 PS Vita 是索尼互动娱乐的商标。"
+ }
+}

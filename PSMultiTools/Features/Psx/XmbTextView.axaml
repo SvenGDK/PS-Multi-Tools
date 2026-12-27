@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:ae="https://github.com/avaloniaui/avaloniaedit"
+             x:Class="PSMultiTools.Features.Psx.XmbTextView" x:DataType="p:XmbTextTool">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="7" LineSpacing="7" Margin="0,0,0,10">
+        <Button Classes="primary small" Content="{lang:T 'Open'}" Command="{Binding OpenCommand}" IsEnabled="{Binding IsIdle}" />
+        <Button Classes="small" Content="{lang:T 'Save'}" Command="{Binding SaveCommand}" HotKey="{x:Static c:Shortcuts.Save}" />
+        <Button Classes="small" Content="{lang:T 'Save as'}" Command="{Binding SaveAsCommand}" IsEnabled="{Binding IsIdle}" />
+        <Button x:Name="UndoButton" Classes="small" ToolTip.Tip="{lang:T 'Undo'}"><c:Icon Data="{DynamicResource Icon.Undo2}" Size="14" /></Button>
+        <Button x:Name="RedoButton" Classes="small" ToolTip.Tip="{lang:T 'Redo'}"><c:Icon Data="{DynamicResource Icon.Redo2}" Size="14" /></Button>
+        <Button x:Name="FindButton" Classes="small" ToolTip.Tip="{lang:T 'Find text'}"><c:Icon Data="{DynamicResource Icon.Search}" Size="14" /></Button>
+        <Button Classes="small" Command="{Binding TranslateCommand}" IsEnabled="{Binding IsIdle}"><StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{DynamicResource Icon.Languages}" Size="14" /><TextBlock Text="{lang:T 'Translate'}" /></StackPanel></Button>
+        <ComboBox ItemsSource="{Binding Syntaxes}" SelectedItem="{Binding Syntax}" MinHeight="26" Padding="9,2,0,2" FontSize="12" ToolTip.Tip="{lang:T 'Determines the colors and which texts are translated'}" />
+        <CheckBox IsChecked="{Binding ShowLineNumbers}" Content="{lang:T 'Line numbers'}" FontSize="12" />
+      </WrapPanel>
+      <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="2,7,2,0"><TextBlock Classes="muted" Text="{Binding FilePath, TargetNullValue={lang:T 'New file'}}" TextTrimming="PathSegmentEllipsis" /><TextBlock Grid.Column="1" Classes="muted" Text="{Binding State}" /></Grid>
+      <Border Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line.Strong}" BorderThickness="1" CornerRadius="8" ClipToBounds="True">
+        <ae:TextEditor x:Name="Editor" Document="{Binding Document}" ShowLineNumbers="{Binding ShowLineNumbers}" IsReadOnly="{Binding IsBusy}" Foreground="{DynamicResource Fg}" FontSize="13" Padding="8,8,0,0" LineNumbersForeground="{DynamicResource Fg.Muted}"
+                       HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+      </Border>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

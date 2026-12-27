@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.TranslateDialogView" x:DataType="p:TranslateDialog">
+  <StackPanel Spacing="14">
+    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{DynamicResource Fg.Dim}" />
+    <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Translate into'}" /><ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}" MinWidth="240" HorizontalAlignment="Left" /></StackPanel>
+    <StackPanel Spacing="6">
+      <Grid ColumnDefinitions="*,Auto"><TextBlock Classes="label" Text="{lang:T 'Address of the server'}" /><Button Grid.Column="1" Classes="link" Content="{lang:T 'About LibreTranslate'}" Command="{Binding OpenProjectCommand}" /></Grid>
+      <TextBox Classes="path" Text="{Binding Address}" PlaceholderText="http://localhost:5000" />
+      <TextBlock Classes="error" Text="{Binding AddressError}" IsVisible="{Binding AddressError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    </StackPanel>
+    <Grid ColumnDefinitions="*,150" ColumnSpacing="12">
+      <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'API key'}" /><TextBox Text="{Binding ApiKey}" PlaceholderText="{lang:T 'Only if the server needs one'}" PasswordChar="•" /></StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Pause in seconds'}" /><NumericUpDown Value="{Binding Pause}" Minimum="0" Maximum="60" Increment="0.5" FormatString="0.#" /></StackPanel>
+    </Grid>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{lang:T 'Translate'}" Command="{Binding StartCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

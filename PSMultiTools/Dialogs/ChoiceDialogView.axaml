@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls" xmlns:d="using:PSMultiTools.Dialogs" x:Class="PSMultiTools.Dialogs.ChoiceDialogView" x:DataType="d:ChoiceDialog" x:Name="Root">
+  <StackPanel Spacing="18">
+    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="20" Foreground="{DynamicResource Fg.Dim}" />
+    <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="7" IsVisible="{Binding HasDetails}"><ScrollViewer MaxHeight="260"><SelectableTextBlock Classes="code" Margin="12,10" Text="{Binding Details}" TextWrapping="Wrap" /></ScrollViewer></Border>
+    <ItemsControl ItemsSource="{Binding Choices}" HorizontalAlignment="Right">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate><DataTemplate x:DataType="d:DialogChoice"><Button MinWidth="84" Classes.primary="{Binding IsPrimary}" Classes.danger="{Binding IsDangerous}" IsDefault="{Binding IsPrimary}" Content="{Binding Label}" Command="{Binding #Root.((d:ChoiceDialog)DataContext).ChooseCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </StackPanel>
+</UserControl>

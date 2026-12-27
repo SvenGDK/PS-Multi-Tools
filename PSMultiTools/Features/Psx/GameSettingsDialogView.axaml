@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Psx.GameSettingsDialogView" x:DataType="p:GameSettingsDialog">
+  <StackPanel Spacing="14">
+    <TextBlock Classes="code" Text="{Binding Partition}" />
+    <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Title'}" /><TextBox Text="{Binding GameTitle}" /><TextBlock Classes="error" Text="{Binding TitleError}" IsVisible="{Binding TitleError, Converter={x:Static ObjectConverters.IsNotNull}}" /><CheckBox IsChecked="{Binding ChangeMenu}" IsVisible="{Binding HasMenu}" Content="{lang:T 'Change the title in the menu of the console, too'}" /></StackPanel>
+    <StackPanel Spacing="6">
+      <TextBlock Classes="label" Text="{lang:T 'Compatibility modes'}" />
+      <ItemsControl ItemsSource="{Binding Modes}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:GameMode"><CheckBox IsChecked="{Binding IsOn}" Content="{Binding Text}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+    </StackPanel>
+    <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Transfer mode'}" /><ComboBox ItemsSource="{Binding DmaModes}" SelectedItem="{Binding Dma}" MinWidth="200" HorizontalAlignment="Left" /><TextBlock Classes="muted" Text="{lang:T 'Slower modes help if a game stops while it loads.'}" TextWrapping="Wrap" /></StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{lang:T 'Change'}" Command="{Binding ApplyCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

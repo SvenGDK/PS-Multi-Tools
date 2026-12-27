@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleName</key>
+    <string>PS Multi Tools</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>de</string>
+        <string>en</string>
+        <string>es</string>
+        <string>es-419</string>
+        <string>fr</string>
+        <string>it</string>
+        <string>nl</string>
+        <string>pl</string>
+        <string>pt-BR</string>
+        <string>pt-PT</string>
+        <string>tr</string>
+        <string>ru</string>
+        <string>ar</string>
+        <string>fa</string>
+        <string>ko</string>
+        <string>ja</string>
+        <string>zh-Hans</string>
+        <string>zh-Hant</string>
+    </array>
+    <key>CFBundleDisplayName</key>
+    <string>PS Multi Tools</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.psmultitools</string>
+    <key>CFBundleExecutable</key>
+    <string>PSMultiTools</string>
+    <key>CFBundleIconFile</key>
+    <string>PSMultiTools.icns</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleVersion</key>
+    <string>$(Version)</string>
+    <key>CFBundleShortVersionString</key>
+    <string>$(Version)</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSHumanReadableCopyright</key>
+    <string>Copyright © SvenGDK 2011-2026</string>
+    <key>NSLocalNetworkUsageDescription</key>
+    <string>PS Multi Tools connects to the console in your home network.</string>
+    <key>NSAppTransportSecurity</key>
+    <dict>
+        <key>NSAllowsLocalNetworking</key>
+        <true/>
+        <key>NSAllowsArbitraryLoadsInWebContent</key>
+        <true/>
+    </dict>
+    <key>CFBundleDocumentTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeName</key>
+            <string>PlayStation package</string>
+            <key>CFBundleTypeRole</key>
+            <string>Viewer</string>
+            <key>LSHandlerRank</key>
+            <string>Alternate</string>
+            <key>CFBundleTypeExtensions</key>
+            <array>
+                <string>pkg</string>
+                <string>sfo</string>
+                <string>pbp</string>
+                <string>rco</string>
+                <string>elf</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

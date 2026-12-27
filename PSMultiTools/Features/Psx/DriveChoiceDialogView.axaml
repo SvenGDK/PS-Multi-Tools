@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Psx.DriveChoiceDialogView" x:DataType="p:DriveChoiceDialog">
+  <StackPanel Spacing="14">
+    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{DynamicResource Fg.Dim}" />
+    <ListBox Classes="boxed" ItemsSource="{Binding Drives}" SelectedItem="{Binding Selected}" MaxHeight="330">
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="p:DriveRow">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12" Margin="0,3">
+            <Panel VerticalAlignment="Center"><c:Icon Data="{DynamicResource Icon.HardDrive}" Size="20" Foreground="{DynamicResource Ok}" IsVisible="{Binding CanBeUsed}" /><c:Icon Data="{DynamicResource Icon.HardDrive}" Size="20" Foreground="{DynamicResource Fg.Disabled}" IsVisible="{Binding !CanBeUsed}" /></Panel>
+            <StackPanel Grid.Column="1" Spacing="1">
+              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><TextBlock Classes="label" Text="{Binding Model}" /><TextBlock Grid.Column="1" Classes="dim" Text="{Binding Details}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Details}" /></Grid>
+              <TextBlock Classes="muted" Text="{Binding Text}" TextWrapping="Wrap" />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" Content="{lang:T 'Use this drive'}" Command="{Binding UseCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

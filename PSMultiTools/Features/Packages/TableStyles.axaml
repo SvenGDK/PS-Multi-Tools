@@ -1,0 +1,39 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- A scrolling page part. Its scroll bar is in the margin of the window, so the cards line up with the rest. -->
+  <Style Selector="ScrollViewer.page"><Setter Property="Margin" Value="0,0,-18,0" /><Setter Property="Padding" Value="0,0,18,4" /><Setter Property="HorizontalScrollBarVisibility" Value="Disabled" /></Style>
+  <!-- A white chip on a white card needs a line around it. -->
+  <Style Selector="Border.chip"><Setter Property="BorderBrush" Value="{DynamicResource Line}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="Padding" Value="8,2" /></Style>
+  <!-- Tables of the package pages: flat, with a quiet header line. -->
+  <Style Selector="TableView.table">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0,3,8,3" />
+  </Style>
+  <Style Selector="TableView.table /template/ ScrollViewer#PART_ScrollViewer /template/ DockPanel#ContentPanel > Border">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="4,8,12,8" />
+  </Style>
+  <Style Selector="TableView.table TableViewColumnHeader">
+    <Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="TableView.table TableViewRow">
+    <Setter Property="Padding" Value="4,5" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="MinHeight" Value="28" />
+  </Style>
+  <Style Selector="TableView.table TableViewCell"><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+  <!-- The copy button of a value stays quiet until the pointer is on its row. -->
+  <Style Selector="Button.copy"><Setter Property="Opacity" Value="0.35" /></Style>
+  <Style Selector="Grid.copyrow:pointerover Button.copy"><Setter Property="Opacity" Value="1" /></Style>
+  <Style Selector="Button.copy:focus-visible"><Setter Property="Opacity" Value="1" /></Style>
+  <Style Selector="Button.sort">
+    <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /><Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.sort:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+  <Style Selector="Button.sort:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Style>
+</Styles>

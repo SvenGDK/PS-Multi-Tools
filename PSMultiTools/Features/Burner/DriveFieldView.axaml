@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:b="using:PSMultiTools.Features.Burner" xmlns:d="using:PSMultiTools.Core.Burning"
+             x:Class="PSMultiTools.Features.Burner.DriveFieldView" x:DataType="b:DriveField">
+  <StackPanel Spacing="14">
+    <StackPanel Spacing="6">
+      <TextBlock Classes="label" Text="{Binding Label}" />
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <ComboBox ItemsSource="{Binding Drives}" SelectedItem="{Binding Selected}" PlaceholderText="{lang:T 'No drive'}" HorizontalAlignment="Stretch">
+          <ComboBox.ItemTemplate><DataTemplate x:DataType="d:DiscDrive"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /></DataTemplate></ComboBox.ItemTemplate>
+        </ComboBox>
+        <Button Grid.Column="1" Classes="icon" Command="{Binding ReadDrivesCommand}" ToolTip.Tip="{lang:T 'Search for drives and read the disc again'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="16" /></Button>
+        <Button Grid.Column="2" Classes="icon" Command="{Binding EjectCommand}" ToolTip.Tip="{lang:T 'Open the tray'}"><c:Icon Data="{DynamicResource Icon.Eject}" Size="16" /></Button>
+      </Grid>
+      <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+    </StackPanel>
+    <Border Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="14,11">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+        <c:Icon Data="{DynamicResource Icon.Disc3}" Size="22" Weight="1.6" Foreground="{DynamicResource Fg.Dim}" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+          <TextBlock Classes="label" Text="{Binding Status}" TextWrapping="Wrap" />
+          <TextBlock Classes="error" Text="{Binding Problem}" IsVisible="{Binding HasProblem}" />
+          <TextBlock Classes="muted" Text="{lang:T 'The content of this disc will be lost when you burn it.'}" IsVisible="{Binding HasContent}" TextWrapping="Wrap" />
+        </StackPanel>
+        <Button Grid.Column="2" Classes="small" Content="{lang:T 'Erase disc'}" Command="{Binding EraseCommand}" IsVisible="{Binding CanErase}" VerticalAlignment="Center" />
+      </Grid>
+    </Border>
+    <StackPanel Spacing="6" IsVisible="{Binding HasSpeeds}">
+      <TextBlock Classes="label" Text="{lang:T 'Speed'}" />
+      <ComboBox ItemsSource="{Binding Speeds}" SelectedItem="{Binding Speed}" MinWidth="260" HorizontalAlignment="Left">
+        <ComboBox.ItemTemplate><DataTemplate x:DataType="d:WriteSpeed"><TextBlock Text="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate>
+      </ComboBox>
+      <TextBlock Classes="muted" Text="{lang:T 'A lower speed can make the disc easier to read.'}" TextWrapping="Wrap" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,107 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:net="using:PSMultiTools.Core.Net"
+             x:Class="PSMultiTools.Features.Ps5Network.WebsrvView" x:DataType="n:WebsrvTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <WrapPanel DockPanel.Dock="Top" ItemSpacing="10" Margin="0,0,0,12">
+        <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" Width="196" IsEnabled="{Binding IsIdle}" />
+        <Button Classes="primary" Content="{Binding ConnectLabel}" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding ConnectCommand}" IsEnabled="{Binding IsIdle}" />
+        <Button MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding OpenStartPageCommand}" ToolTip.Tip="{lang:T 'Starts homebrew and games from the browser'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.ExternalLink}" Size="15" /><TextBlock Text="{lang:T 'Start page'}" /></StackPanel></Button>
+        <Button MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding OpenFileBrowserCommand}" ToolTip.Tip="{lang:T 'Shows the files of the PS5 in the browser, read-only'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderTree}" Size="15" /><TextBlock Text="{lang:T 'File browser'}" /></StackPanel></Button>
+      </WrapPanel>
+
+      <Panel>
+        <StackPanel IsVisible="{Binding IsDisconnected}" Spacing="10" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <c:Icon Data="{DynamicResource Icon.Gamepad2}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Connect to see the installed homebrew'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{lang:T 'Send the ftpsrv payload or turn on the FTP server of etaHEN. Its port is found automatically. The start page and the file browser need the websrv payload.'}" TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+
+        <Grid ColumnDefinitions="250,*" ColumnSpacing="14" IsVisible="{Binding IsConnected}">
+          <Border Classes="card" Padding="10">
+            <DockPanel>
+              <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,8,0,0" IsEnabled="{Binding IsIdle}">
+                <Button Command="{Binding AddFolderCommand}" HorizontalAlignment="Stretch" ToolTip.Tip="{lang:T 'Copies a homebrew folder from this computer to /data/homebrew'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderPlus}" Size="15" /><TextBlock Text="{lang:T 'Add or update'}" /></StackPanel></Button>
+                <Button Grid.Column="1" Classes="icon" Command="{Binding RemoveHomebrewCommand}" IsEnabled="{Binding HasSelection}" ToolTip.Tip="{lang:T 'Delete the selected homebrew'}"><c:Icon Data="{DynamicResource Icon.Trash}" Size="16" /></Button>
+              </Grid>
+              <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding State}" TextTrimming="CharacterEllipsis" Margin="4,8,4,0" />
+              <Panel>
+                <TextBlock Classes="dim" Margin="10" Text="{lang:T 'No homebrew in /data/homebrew or on USB drives.'}" TextWrapping="Wrap" IsVisible="{Binding IsEmpty}" />
+                <ListBox ItemsSource="{Binding Entries}" SelectedItem="{Binding Selected}">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="n:HomebrewEntry">
+                      <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
+                        <Border Width="38" Height="38" CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Bg.Control}">
+                          <Panel><c:Icon Data="{DynamicResource Icon.Gamepad2}" Size="19" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !HasIcon}" /><Image Source="{Binding Icon}" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel>
+                        </Border>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Path}" /></StackPanel>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+              </Panel>
+            </DockPanel>
+          </Border>
+
+          <Border Grid.Column="1" Classes="card" IsVisible="{Binding HasSelection}">
+            <DockPanel IsEnabled="{Binding IsIdle}">
+              <ListBox DockPanel.Dock="Top" Classes="tabs" SelectedIndex="{Binding Page}" Margin="0,-8,0,14">
+                <ListBoxItem Content="{lang:T 'Settings'}" /><ListBoxItem Content="{lang:T 'ROMs'}" IsVisible="{Binding HasRoms}" /><ListBoxItem Content="{lang:T 'Media files'}" IsVisible="{Binding HasMedia}" />
+              </ListBox>
+              <ProgressBar DockPanel.Dock="Bottom" IsIndeterminate="True" IsVisible="{Binding IsLoading}" Margin="0,10,0,0" />
+
+              <Panel>
+                <ScrollViewer IsVisible="{Binding IsSettingsPage}" HorizontalScrollBarVisibility="Disabled" Margin="0,0,-12,0" Padding="0,0,12,0">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="20">
+                    <TextBlock Classes="dim" Text="{lang:T 'This homebrew has no homebrew.js, so there is nothing to set. websrv starts its eboot.elf directly.'}" TextWrapping="Wrap" IsVisible="{Binding IsWithoutScript}" />
+                    <StackPanel Spacing="12" IsVisible="{Binding HasScript}">
+                      <ItemsControl ItemsSource="{Binding Values}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="n:ScriptValue">
+                            <StackPanel Spacing="5">
+                              <TextBlock Classes="label" Text="{Binding Label}" />
+                              <TextBox Text="{Binding Text}" Classes.code="{Binding IsCode}" IsEnabled="{Binding IsKnown}" PlaceholderText="{Binding Placeholder}" ToolTip.Tip="{Binding Help}" TextWrapping="Wrap" />
+                            </StackPanel>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                      <Button Classes="primary" Content="{lang:T 'Save homebrew.js'}" Command="{Binding SaveCommand}" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Spacing="8" Width="136">
+                      <Border Width="136" Height="136" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Bg.Sunken}">
+                        <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                          <ContentControl.DataTemplates><DataTemplate x:DataType="n:HomebrewEntry"><Panel><c:Icon Data="{DynamicResource Icon.Image}" Size="30" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !HasIcon}" /><Image Source="{Binding Icon}" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel></DataTemplate></ContentControl.DataTemplates>
+                        </ContentControl>
+                      </Border>
+                      <Button Classes="small" Content="{lang:T 'Replace icon'}" Command="{Binding ReplaceIconCommand}" HorizontalAlignment="Stretch" />
+                    </StackPanel>
+                  </Grid>
+                </ScrollViewer>
+
+                <DockPanel IsVisible="{Binding IsFilePage}">
+                  <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+                    <Button Command="{Binding AddFilesCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Plus}" Size="15" /><TextBlock Text="{lang:T 'Add files'}" /></StackPanel></Button>
+                    <Button Content="{lang:T 'Delete'}" Command="{Binding RemoveFileCommand}" IsEnabled="{Binding HasFile}" />
+                  </StackPanel>
+                  <StackPanel DockPanel.Dock="Right" Spacing="8" Width="150" Margin="14,0,0,0" IsVisible="{Binding IsRomPage}">
+                    <Border Width="150" Height="150" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Bg.Sunken}"><Image Source="{Binding FilePicture}" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+                    <Button Classes="small" Content="{lang:T 'Replace picture'}" Command="{Binding ReplaceFilePictureCommand}" IsEnabled="{Binding HasFile}" HorizontalAlignment="Stretch" />
+                  </StackPanel>
+                  <Panel>
+                    <ListBox Classes="boxed" ItemsSource="{Binding Files}" SelectedItem="{Binding SelectedFile}">
+                      <ListBox.ItemTemplate>
+                        <DataTemplate x:DataType="net:FtpEntry"><StackPanel><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Path}" TextTrimming="PathSegmentEllipsis" /></StackPanel></DataTemplate>
+                      </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Classes="dim" Text="{lang:T 'The folder is empty. Add files or drop them here.'}" TextWrapping="Wrap" Margin="16" IsVisible="{Binding HasNoFiles}" />
+                  </Panel>
+                </DockPanel>
+              </Panel>
+            </DockPanel>
+          </Border>
+        </Grid>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

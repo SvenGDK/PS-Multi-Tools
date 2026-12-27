@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 307 84">
+  <path class="c" pathLength="1" d="M16 73H44V78H16ZM232 73H260V78H232Z"/>
+  <rect class="c" pathLength="1" x="6" y="48" width="264" height="26" rx="1"/>
+  <rect class="b" pathLength="1" x="0" y="0" width="301" height="50" rx="1.5"/>
+  <path class="t n" pathLength="1" d="M1 9.5H300M1 19.5H300M1 29.5H300M1 39.5H300"/>
+  <rect class="t a" pathLength="1" x="142" y="4" width="132" height="15.5" rx="1"/>
+  <path class="t a" pathLength="1" d="M34 11.5H78V17.5H34ZM88 11.5H132V17.5H88Z"/>
+  <rect class="t a" pathLength="1" x="32" y="29" width="48" height="11" rx="3.5"/><rect class="t a" pathLength="1" x="86" y="29" width="48" height="11" rx="3.5"/>
+  <path class="t n" pathLength="1" d="M48 29V40M64 29V40M102 29V40M118 29V40"/>
+  <rect class="t d" pathLength="1" x="282" y="6" width="11" height="9" rx="1"/><rect class="t d" pathLength="1" x="282" y="34" width="11" height="10" rx="1"/>
+  <rect class="t d" pathLength="1" x="11" y="53" width="38" height="17" rx="1"/><path class="t a" pathLength="1" d="M15 55.5H28V60H15ZM15 63H28V67.5H15ZM35 57H44V63.5H35Z"/>
+  <path class="t n dash" d="M66 57H256M66 62.5H256M66 68H256"/>
+</svg>

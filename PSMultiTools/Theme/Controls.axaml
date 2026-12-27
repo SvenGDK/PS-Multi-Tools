@@ -1,0 +1,160 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:PSMultiTools.Controls"
+        xmlns:ae="https://github.com/avaloniaui/avaloniaedit">
+  <Styles.Resources>
+    <CornerRadius x:Key="ControlCornerRadius">7</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">9</CornerRadius>
+    <x:Double x:Key="ContentControlFontSize">13</x:Double>
+    <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+    <x:Double x:Key="ToolTipContentThemeFontSize">12.5</x:Double>
+    <x:Double x:Key="TextControlPlaceholderOpacity">1</x:Double>
+    <FontFamily x:Key="CodeFont">Cascadia Mono, Consolas, SF Mono, Menlo, DejaVu Sans Mono, monospace</FontFamily>
+  </Styles.Resources>
+
+  <!-- Names with an underscore are shown as they are. Without this the letter behind it would become a keyboard shortcut and the underscore would disappear. -->
+  <Style Selector="Button /template/ ContentPresenter, ToggleButton /template/ ContentPresenter, CheckBox /template/ ContentPresenter, RadioButton /template/ ContentPresenter, MenuItem /template/ ContentPresenter, TabItem /template/ ContentPresenter, DropDownButton /template/ ContentPresenter, SplitButton /template/ ContentPresenter">
+    <Setter Property="RecognizesAccessKey" Value="False" />
+  </Style>
+
+  <Style Selector="Window">
+    <Setter Property="Background" Value="{DynamicResource Bg.App}" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <!-- Text -->
+  <Style Selector=":is(TextBlock).h1"><Setter Property="FontSize" Value="23" /><Setter Property="FontWeight" Value="SemiBold" /><Setter Property="LetterSpacing" Value="-0.3" /></Style>
+  <!-- Letters of Arabic and Persian are joined, so nothing may stand between them. -->
+  <Style Selector="Window[FlowDirection=RightToLeft] :is(TextBlock).h1"><Setter Property="LetterSpacing" Value="0" /></Style>
+  <Style Selector=":is(TextBlock).h2"><Setter Property="FontSize" Value="15" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+  <Style Selector=":is(TextBlock).label"><Setter Property="FontWeight" Value="Medium" /></Style>
+  <Style Selector=":is(TextBlock).dim"><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /></Style>
+  <Style Selector=":is(TextBlock).muted"><Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /><Setter Property="FontSize" Value="12" /></Style>
+  <Style Selector=":is(TextBlock).error"><Setter Property="Foreground" Value="{DynamicResource Bad}" /><Setter Property="FontSize" Value="12" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector=":is(TextBlock).code"><Setter Property="FontFamily" Value="{StaticResource CodeFont}" /><Setter Property="FontSize" Value="12.5" /></Style>
+  <!-- Names for screen readers. With the direction in the selector they replace the English ones of the template. -->
+  <Style Selector="ScrollBar:vertical /template/ RepeatButton#PART_LineUpButton, ScrollBar:horizontal /template/ RepeatButton#PART_LineUpButton"><Setter Property="AutomationProperties.Name" Value="{DynamicResource StringScrollBarScrollUp}" /></Style>
+  <Style Selector="ScrollBar:vertical /template/ RepeatButton#PART_LineDownButton, ScrollBar:horizontal /template/ RepeatButton#PART_LineDownButton"><Setter Property="AutomationProperties.Name" Value="{DynamicResource StringScrollBarScrollDown}" /></Style>
+  <Style Selector="ScrollBar:vertical /template/ RepeatButton#PART_PageUpButton, ScrollBar:horizontal /template/ RepeatButton#PART_PageUpButton"><Setter Property="AutomationProperties.Name" Value="{DynamicResource StringScrollBarPageUp}" /></Style>
+  <Style Selector="ScrollBar:vertical /template/ RepeatButton#PART_PageDownButton, ScrollBar:horizontal /template/ RepeatButton#PART_PageDownButton"><Setter Property="AutomationProperties.Name" Value="{DynamicResource StringScrollBarPageDown}" /></Style>
+  <Style Selector="ScrollBar:vertical /template/ Thumb, ScrollBar:horizontal /template/ Thumb"><Setter Property="AutomationProperties.Name" Value="{DynamicResource ScrollPosition}" /></Style>
+
+  <Style Selector="TextBox.code"><Setter Property="FontFamily" Value="{StaticResource CodeFont}" /><Setter Property="FontSize" Value="12.5" /></Style>
+  <!-- Paths, ids and code run from left to right in every language. -->
+  <Style Selector="TextBox.code, TextBox.path, :is(TextBlock).code, :is(TextBlock).path, ae|TextEditor"><Setter Property="FlowDirection" Value="LeftToRight" /></Style>
+
+  <!-- Surfaces -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Bg.Card}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Padding" Value="18,16" />
+  </Style>
+  <Style Selector="Border.chip"><Setter Property="Background" Value="{DynamicResource Bg.Control}" /><Setter Property="CornerRadius" Value="6" /><Setter Property="Padding" Value="8,3" /></Style>
+  <Style Selector="Border.chip > TextBlock"><Setter Property="FontSize" Value="11.5" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /></Style>
+  <Style Selector="Border.banner"><Setter Property="CornerRadius" Value="8" /><Setter Property="Padding" Value="13,11" /></Style>
+  <Style Selector="Border.banner.ok"><Setter Property="Background" Value="{DynamicResource Ok.Soft}" /></Style>
+  <Style Selector="Border.banner.warn"><Setter Property="Background" Value="{DynamicResource Warn.Soft}" /></Style>
+  <Style Selector="Border.banner.bad"><Setter Property="Background" Value="{DynamicResource Bad.Soft}" /></Style>
+  <Style Selector="Border.banner.ok c|Icon.kind"><Setter Property="Foreground" Value="{DynamicResource Ok}" /></Style>
+  <Style Selector="Border.banner.warn c|Icon.kind"><Setter Property="Foreground" Value="{DynamicResource Warn}" /></Style>
+  <Style Selector="Border.banner.bad c|Icon.kind"><Setter Property="Foreground" Value="{DynamicResource Bad}" /></Style>
+  <Style Selector="c|Icon.state"><Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /></Style>
+  <Style Selector="c|Icon.state.ok"><Setter Property="Foreground" Value="{DynamicResource Ok}" /></Style>
+  <Style Selector="c|Icon.state.warn"><Setter Property="Foreground" Value="{DynamicResource Warn}" /></Style>
+  <Style Selector="c|Icon.state.bad"><Setter Property="Foreground" Value="{DynamicResource Bad}" /></Style>
+  <Style Selector="Separator"><Setter Property="Background" Value="{DynamicResource Line}" /><Setter Property="Height" Value="1" /><Setter Property="Margin" Value="0" /></Style>
+
+  <!-- Buttons -->
+  <Style Selector="Button">
+    <Setter Property="Background" Value="{DynamicResource Bg.Control}" />
+    <Setter Property="Foreground" Value="{DynamicResource Fg}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource Line.Strong}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="7" />
+    <Setter Property="Padding" Value="13,7" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="FontWeight" Value="Medium" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.ControlHover}" /><Setter Property="Foreground" Value="{DynamicResource Fg}" /><Setter Property="BorderBrush" Value="{DynamicResource Line.Strong}" /></Style>
+    <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.ControlPressed}" /><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Style>
+    <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.Control}" /><Setter Property="Foreground" Value="{DynamicResource Fg.Disabled}" /><Setter Property="BorderBrush" Value="{DynamicResource Line}" /></Style>
+    <Style Selector="^.primary">
+      <Setter Property="Background" Value="{DynamicResource Accent}" /><Setter Property="Foreground" Value="{DynamicResource Fg.OnAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource Accent}" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent.Hover}" /><Setter Property="Foreground" Value="{DynamicResource Fg.OnAccent}" /><Setter Property="BorderBrush" Value="{DynamicResource Accent.Hover}" /></Style>
+      <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent.Pressed}" /><Setter Property="Foreground" Value="{DynamicResource Fg.OnAccent}" /></Style>
+      <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.Control}" /><Setter Property="Foreground" Value="{DynamicResource Fg.Disabled}" /><Setter Property="BorderBrush" Value="{DynamicResource Line}" /></Style>
+    </Style>
+    <Style Selector="^.danger">
+      <Setter Property="Foreground" Value="{DynamicResource Bad}" /><Setter Property="BorderBrush" Value="{DynamicResource Bad}" /><Setter Property="Background" Value="{DynamicResource Bad.Soft}" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource Bad}" /><Setter Property="BorderBrush" Value="{DynamicResource Bad}" /><Setter Property="Background" Value="{DynamicResource Bad.Soft}" /></Style>
+    </Style>
+    <Style Selector="^.ghost">
+      <Setter Property="Background" Value="Transparent" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="BorderBrush" Value="Transparent" /></Style>
+      <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderBrush" Value="Transparent" /></Style>
+    </Style>
+    <Style Selector="^.icon"><Setter Property="Padding" Value="7" /><Setter Property="MinWidth" Value="32" /></Style>
+    <Style Selector="^.small"><Setter Property="Padding" Value="9,4" /><Setter Property="MinHeight" Value="26" /><Setter Property="FontSize" Value="12" /></Style>
+    <Style Selector="^.link">
+      <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /><Setter Property="MinHeight" Value="0" /><Setter Property="Foreground" Value="{DynamicResource Accent.Text}" /><Setter Property="Cursor" Value="Hand" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Accent.Hover}" /></Style>
+    </Style>
+    <Style Selector="^.tile">
+      <Setter Property="Background" Value="{DynamicResource Bg.Card}" /><Setter Property="BorderBrush" Value="{DynamicResource Line}" /><Setter Property="CornerRadius" Value="10" /><Setter Property="Padding" Value="14" /><Setter Property="FontWeight" Value="Normal" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="VerticalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="VerticalContentAlignment" Value="Top" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.CardHover}" /><Setter Property="BorderBrush" Value="{DynamicResource Line.Strong}" /></Style>
+    </Style>
+    <Style Selector="^.nav">
+      <Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /><Setter Property="Padding" Value="10,6" /><Setter Property="MinHeight" Value="36" /><Setter Property="Margin" Value="0,1" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Stretch" /><Setter Property="FontWeight" Value="Normal" /><Setter Property="FontSize" Value="13.5" />
+      <Style Selector="^:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Bg.Card}" /></Style>
+      <Style Selector="^.selected"><Setter Property="Foreground" Value="{DynamicResource Accent.Text}" /></Style>
+      <Style Selector="^.selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent.Soft}" /><Setter Property="Foreground" Value="{DynamicResource Accent.Text}" /></Style>
+    </Style>
+    <Style Selector="^.filter">
+      <Setter Property="Padding" Value="12,5" /><Setter Property="MinHeight" Value="30" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" />
+      <Style Selector="^.selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="{DynamicResource Accent.Soft}" /><Setter Property="Foreground" Value="{DynamicResource Accent.Text}" /><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+    </Style>
+  </Style>
+  <Style Selector=":is(Button):focus-visible /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="BorderBrush" Value="{DynamicResource Accent.Text}" /></Style>
+
+  <!-- Input -->
+  <Style Selector="TextBox"><Setter Property="CornerRadius" Value="7" /><Setter Property="Padding" Value="11,7" /><Setter Property="MinHeight" Value="34" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+  <Style Selector="TextBox.multiline"><Setter Property="AcceptsReturn" Value="True" /><Setter Property="TextWrapping" Value="Wrap" /><Setter Property="VerticalContentAlignment" Value="Top" /><Setter Property="MinHeight" Value="96" /></Style>
+  <Style Selector="TextBox:focus /template/ Border#PART_BorderElement"><Setter Property="BorderThickness" Value="1" /></Style>
+  <Style Selector="ComboBox"><Setter Property="CornerRadius" Value="7" /><Setter Property="MinHeight" Value="34" /><Setter Property="Padding" Value="11,6,0,6" /></Style>
+  <Style Selector="ComboBoxItem"><Setter Property="Padding" Value="11,7" /><Setter Property="CornerRadius" Value="6" /></Style>
+  <Style Selector="NumericUpDown"><Setter Property="MinHeight" Value="34" /><Setter Property="CornerRadius" Value="7" /></Style>
+  <Style Selector="CheckBox"><Setter Property="Padding" Value="9,0,0,0" /><Setter Property="MinHeight" Value="26" /><Setter Property="VerticalContentAlignment" Value="Center" /></Style>
+  <Style Selector="CheckBox /template/ Border#NormalRectangle"><Setter Property="CornerRadius" Value="5" /></Style>
+  <Style Selector="ToggleSwitch"><Setter Property="OnContent" Value="" /><Setter Property="OffContent" Value="" /><Setter Property="MinHeight" Value="28" /></Style>
+  <Style Selector="ProgressBar"><Setter Property="Height" Value="6" /><Setter Property="MinHeight" Value="6" /><Setter Property="CornerRadius" Value="3" /></Style>
+  <Style Selector="ToolTip"><Setter Property="Padding" Value="10,7" /></Style>
+  <Style Selector="MenuItem"><Setter Property="Padding" Value="11,7" /></Style>
+
+  <!-- Lists -->
+  <Style Selector="ListBox"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /></Style>
+  <Style Selector="ListBoxItem"><Setter Property="CornerRadius" Value="7" /><Setter Property="Padding" Value="10,7" /></Style>
+  <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Style>
+  <Style Selector="ListBox.tabs">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="ItemsPanel"><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="22" /></ItemsPanelTemplate></Setter>
+    <Style Selector="^ ListBoxItem">
+      <Setter Property="Padding" Value="1,9" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /><Setter Property="FontWeight" Value="Medium" /><Setter Property="BorderThickness" Value="0,0,0,2" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="CornerRadius" Value="0" />
+    </Style>
+    <Style Selector="^ ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Fg}" /></Style>
+    <Style Selector="^ ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{DynamicResource Fg}" /><Setter Property="BorderBrush" Value="{DynamicResource Accent}" /></Style>
+  </Style>
+  <Style Selector="ListBox.boxed">
+    <Setter Property="Background" Value="{DynamicResource Bg.Sunken}" /><Setter Property="BorderBrush" Value="{DynamicResource Line.Strong}" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="7" /><Setter Property="Padding" Value="4" />
+  </Style>
+
+  <!-- Log -->
+  <Style Selector="ae|TextEditor">
+    <Setter Property="FontFamily" Value="{StaticResource CodeFont}" /><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /><Setter Property="Background" Value="Transparent" />
+  </Style>
+</Styles>

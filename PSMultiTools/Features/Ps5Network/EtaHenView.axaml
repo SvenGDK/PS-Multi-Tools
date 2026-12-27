@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:f="using:PSMultiTools.Tools.Fields"
+             x:Class="PSMultiTools.Features.Ps5Network.EtaHenView" x:DataType="n:EtaHenTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto" ColumnSpacing="10" Margin="0,0,0,12">
+        <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" Width="470" IsEnabled="{Binding IsIdle}" />
+        <Button Grid.Column="1" Classes="primary" Content="{lang:T 'Load from console'}" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding LoadCommand}" IsEnabled="{Binding IsIdle}" />
+      </Grid>
+
+      <Border DockPanel.Dock="Bottom" Classes="card" Padding="16,10" Margin="0,12,0,0" IsVisible="{Binding IsLoaded}">
+        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto" ColumnSpacing="8" IsEnabled="{Binding IsIdle}">
+          <Button Classes="primary" Content="{lang:T 'Save to console'}" Command="{Binding SaveCommand}" IsEnabled="{Binding HasChanges}" />
+          <Button Grid.Column="1" Content="{lang:T 'Undo all'}" Command="{Binding UndoAllCommand}" IsVisible="{Binding HasChanges}" />
+          <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="6,0,0,0"><TextBlock Classes="label" Text="{Binding ChangeText}" /><TextBlock Classes="muted" Text="{Binding Source}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Source}" /></StackPanel>
+          <ComboBox Grid.Column="3" ItemsSource="{Binding Backups.Field.Choices}" SelectedItem="{Binding Backups.Field.Selected}" MinWidth="200" MaxWidth="290" IsVisible="{Binding Backups.HasBackups}" ToolTip.Tip="{lang:T 'Settings from before each change'}"><ComboBox.ItemTemplate><DataTemplate x:DataType="f:Choice"><TextBlock Text="{Binding Label}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Label}" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+          <Button Grid.Column="4" Content="{lang:T 'Restore'}" Command="{Binding RestoreCommand}" IsVisible="{Binding Backups.HasBackups}" />
+        </Grid>
+      </Border>
+
+      <Panel>
+        <StackPanel IsVisible="{Binding !IsLoaded}" Spacing="10" MaxWidth="440" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <c:Icon Data="{DynamicResource Icon.SlidersHorizontal}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Load the settings from the console'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{lang:T 'Start the FTP server of etaHEN (port 1337), or send the ftpsrv payload (port 2121).'}" TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+        <ScrollViewer IsVisible="{Binding IsLoaded}" HorizontalScrollBarVisibility="Disabled" Margin="0,0,-12,0" Padding="0,0,12,0">
+          <ItemsControl ItemsSource="{Binding Groups}" IsEnabled="{Binding IsIdle}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="380" MaxColumns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="n:EtaHenGroup">
+                <Border Classes="card" Padding="16,13">
+                  <StackPanel Spacing="8">
+                    <TextBlock Classes="h2" Text="{Binding Name}" Margin="0,0,0,3" />
+                    <ItemsControl ItemsSource="{Binding Items}">
+                      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="n:EtaHenItem">
+                          <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="8">
+                            <Border Width="6" Height="6" CornerRadius="3" Background="{DynamicResource Accent}" IsVisible="{Binding IsChanged}" ToolTip.Tip="{lang:T 'Changed'}" />
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" ToolTip.Tip="{Binding Key}">
+                              <TextBlock Text="{Binding Label}" TextWrapping="Wrap" />
+                              <TextBlock Classes="muted" Text="{Binding Help}" TextWrapping="Wrap" IsVisible="{Binding HasHelp}" />
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" IsChecked="{Binding IsOn}" IsVisible="{Binding IsSwitch}" MinWidth="0" Margin="0,0,-12,0" VerticalAlignment="Center" />
+                            <NumericUpDown Grid.Column="2" Value="{Binding Number}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" FormatString="0" ShowButtonSpinner="False" Width="84" IsVisible="{Binding IsNumber}" VerticalAlignment="Center" />
+                            <ComboBox Grid.Column="2" ItemsSource="{Binding Choices}" SelectedIndex="{Binding Index}" MinWidth="170" IsVisible="{Binding IsChoice}" VerticalAlignment="Center" />
+                          </Grid>
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

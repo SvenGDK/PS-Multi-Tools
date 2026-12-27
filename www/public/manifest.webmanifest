@@ -1,0 +1,14 @@
+{
+  "name": "PS Multi Tools",
+  "short_name": "PS Multi Tools",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0c3580",
+  "theme_color": "#0c3580",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" },
+    { "src": "/icon-maskable.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ]
+}

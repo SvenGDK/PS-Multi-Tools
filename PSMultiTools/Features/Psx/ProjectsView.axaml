@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:core="using:PSMultiTools.Core.Library"
+             x:Class="PSMultiTools.Features.Psx.ProjectsView" x:DataType="p:ProjectsViewModel" x:Name="Root">
+  <Grid RowDefinitions="Auto,*">
+    <p:DriveCardView Margin="32,16,32,0" ShowLinks="True" />
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" Margin="0,14,0,0">
+      <DockPanel Margin="32,0,14,0">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*" ColumnSpacing="8" Margin="0,0,6,10">
+          <Button Classes="primary">
+            <StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Plus}" Size="16" /><TextBlock Text="{lang:T 'New project'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+            <Button.Flyout>
+              <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                <MenuItem Header="{lang:T 'PS2 game'}" Command="{Binding NewProjectCommand}" CommandParameter="Ps2Game"><MenuItem.Icon><c:Icon Data="{DynamicResource Icon.Disc3}" Size="15" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{lang:T 'PS1 game'}" Command="{Binding NewProjectCommand}" CommandParameter="Ps1Game"><MenuItem.Icon><c:Icon Data="{DynamicResource Icon.Disc}" Size="15" /></MenuItem.Icon></MenuItem>
+                <MenuItem Header="{lang:T 'Homebrew'}" Command="{Binding NewProjectCommand}" CommandParameter="Homebrew"><MenuItem.Icon><c:Icon Data="{DynamicResource Icon.SquareTerminal}" Size="15" /></MenuItem.Icon></MenuItem>
+              </MenuFlyout>
+            </Button.Flyout>
+          </Button>
+          <Button Grid.Column="1" Classes="icon" ToolTip.Tip="{lang:T 'Folder with the projects'}">
+            <c:Icon Data="{DynamicResource Icon.Folder}" Size="16" />
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedLeft">
+                <StackPanel Width="400" Spacing="10">
+                  <TextBlock Classes="h2" Text="{lang:T 'Folder with the projects'}" />
+                  <SelectableTextBlock Text="{Binding Folder}" TextWrapping="Wrap" />
+                  <StackPanel Orientation="Horizontal" Spacing="8"><Button Classes="small" Content="{lang:T 'Open folder'}" Command="{Binding OpenFolderCommand}" /><Button Classes="small" Content="{lang:T 'Use another folder'}" Command="{Binding ChangeFolderCommand}" /><Button Classes="small" Content="{lang:T 'Read again'}" Command="{Binding ReloadCommand}" /></StackPanel>
+                </StackPanel>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+          <TextBox Grid.Column="2" Text="{Binding Search}" PlaceholderText="{lang:T 'Filter by title or ID'}" MaxWidth="260" MinWidth="120" HorizontalAlignment="Right" />
+        </Grid>
+        <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Filters}" IsVisible="{Binding !IsEmpty}" Margin="0,0,0,8">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="7" LineSpacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:ProjectFilter"><Button Classes="filter" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((p:ProjectsViewModel)DataContext).SelectFilterCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <Button DockPanel.Dock="Bottom" Classes="link" HorizontalAlignment="Left" Margin="2,8,0,12" Content="{Binding Broken}" IsVisible="{Binding HasBroken}" Command="{Binding ShowBrokenCommand}" />
+        <Panel>
+          <ListBox x:Name="List" ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}" Padding="0,2,6,20" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:ProjectEntry">
+                <Grid ColumnDefinitions="44,*,Auto" ColumnSpacing="13">
+                  <Border Width="44" Height="58" CornerRadius="5" ClipToBounds="True" Background="{DynamicResource Plate}"><Panel><TextBlock Text="{Binding Initials}" FontSize="11" FontWeight="SemiBold" Opacity="0.5" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" /><Image Source="{Binding Cover}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel></Border>
+                  <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center"><TextBlock Classes="label" Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" /></StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                    <c:Icon Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="16" Foreground="{DynamicResource Warn}" IsVisible="{Binding HasProblem}" ToolTip.Tip="{Binding Problem}" />
+                    <Border Classes="chip"><StackPanel Orientation="Horizontal" Spacing="5"><c:Icon Data="{DynamicResource Icon.Check}" Size="12" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsUsable}" /><TextBlock Text="{Binding State}" FontSize="11.5" Foreground="{DynamicResource Fg.Dim}" /></StackPanel></Border>
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+          <TextBlock Classes="dim" Text="{lang:T 'Nothing matches the filter.'}" IsVisible="{Binding HasNoHits}" Margin="4,16" />
+          <StackPanel IsVisible="{Binding IsEmpty}" Spacing="10" MaxWidth="430" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,40">
+            <c:Icon Data="{DynamicResource Icon.PackagePlus}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+            <TextBlock Classes="h2" Text="{lang:T 'No projects yet'}" HorizontalAlignment="Center" />
+            <TextBlock Classes="dim" Text="{lang:T 'A project contains a game or program with its texts and pictures for the menu of the PSX. Create one, then install it on the drive.'}" TextWrapping="Wrap" TextAlignment="Center" />
+          </StackPanel>
+        </Panel>
+      </DockPanel>
+
+      <!-- Details -->
+      <Border Grid.Column="1" Width="300" BorderBrush="{DynamicResource Line}" BorderThickness="1,1,0,0" IsVisible="{Binding HasSelection}">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="7" Margin="18,10,18,16">
+            <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch">
+              <ContentControl.DataTemplates>
+                <DataTemplate x:DataType="p:ProjectEntry">
+                  <Panel>
+                    <Button Classes="primary" HorizontalAlignment="Stretch" Content="{lang:T 'Prepare'}" Command="{Binding #Root.((p:ProjectsViewModel)DataContext).PrepareCommand}" IsVisible="{Binding !IsPrepared}" />
+                    <Button Classes="primary" HorizontalAlignment="Stretch" Content="{Binding IsInstalled, Converter={x:Static p:ProjectsView.InstallLabel}}" Command="{Binding #Root.((p:ProjectsViewModel)DataContext).InstallCommand}" IsVisible="{Binding IsPrepared}" />
+                  </Panel>
+                </DataTemplate>
+              </ContentControl.DataTemplates>
+            </ContentControl>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="7" RowDefinitions="Auto,Auto" RowSpacing="7">
+              <Button HorizontalAlignment="Stretch" Content="{lang:T 'Edit'}" Command="{Binding EditCommand}" />
+              <Button Grid.Column="1" HorizontalAlignment="Stretch" Content="{lang:T 'Open folder'}" Command="{Binding OpenProjectFolderCommand}" />
+              <Button Grid.Row="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="6,7" Command="{Binding RemoveCommand}" ToolTip.Tip="{lang:T 'Deletes the partitions of the project from the drive'}"><TextBlock Text="{lang:T 'Uninstall'}" TextWrapping="Wrap" TextAlignment="Center" /></Button>
+              <Button Grid.Row="1" Grid.Column="1" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="6,7" Command="{Binding DeleteCommand}"><TextBlock Text="{lang:T 'Delete project'}" TextWrapping="Wrap" TextAlignment="Center" /></Button>
+            </Grid>
+          </StackPanel>
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch">
+              <ContentControl.DataTemplates>
+                <DataTemplate x:DataType="p:ProjectEntry">
+                  <StackPanel>
+                    <Border Height="132" Background="{DynamicResource Plate}"><Panel><TextBlock Text="{Binding Initials}" FontSize="30" FontWeight="SemiBold" Opacity="0.35" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" /><Image Source="{Binding Cover}" Stretch="Uniform" Margin="16,12" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel></Border>
+                    <StackPanel Margin="18,14,18,8" Spacing="12">
+                      <StackPanel Spacing="2"><SelectableTextBlock Text="{Binding Name}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" /><TextBlock Classes="muted" Text="{Binding Subtitle}" TextWrapping="Wrap" /></StackPanel>
+                      <Border Classes="banner warn" IsVisible="{Binding HasProblem}"><TextBlock Text="{Binding Problem}" TextWrapping="Wrap" /></Border>
+                      <ItemsControl ItemsSource="{Binding Details}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="core:DetailRow"><StackPanel Margin="0,4" Spacing="1"><TextBlock Classes="muted" Text="{Binding Label}" /><TextBlock Text="{Binding Value}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Value}" /></StackPanel></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+                    </StackPanel>
+                  </StackPanel>
+                </DataTemplate>
+              </ContentControl.DataTemplates>
+            </ContentControl>
+          </ScrollViewer>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

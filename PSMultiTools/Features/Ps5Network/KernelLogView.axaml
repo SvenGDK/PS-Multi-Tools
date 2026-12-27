@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:ae="https://github.com/avaloniaui/avaloniaedit"
+             x:Class="PSMultiTools.Features.Ps5Network.KernelLogView" x:DataType="n:KernelLogTool" x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="ColorPicker /template/ DropDownButton"><Setter Property="Background" Value="{DynamicResource Bg.Control}" /><Setter Property="Foreground" Value="{DynamicResource Fg.Dim}" /><Setter Property="BorderBrush" Value="{DynamicResource Line.Strong}" /></Style>
+  </UserControl.Styles>
+  <c:ToolFrame IsWide="True">
+    <Grid ColumnDefinitions="*,250" RowDefinitions="Auto,Auto,*" ColumnSpacing="14" RowSpacing="10">
+      <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" Spacing="10">
+        <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" IsEnabled="{Binding IsDisconnected}" Width="470" />
+        <Button Classes="primary" MinWidth="110" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Content="{Binding ConnectLabel}" Command="{Binding ToggleCommand}" />
+      </StackPanel>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,*,Auto" ColumnSpacing="8">
+        <TextBox Text="{Binding ShowOnly, Delay=250}" PlaceholderText="{lang:T 'Show only lines with'}" ToolTip.Tip="{lang:T 'Separate several words with commas'}" />
+        <TextBox Grid.Column="1" Text="{Binding Hide, Delay=250}" PlaceholderText="{lang:T 'Hide lines with'}" ToolTip.Tip="{lang:T 'Separate several words with commas'}" />
+        <CheckBox Grid.Column="2" Content="{lang:T 'Follow'}" IsChecked="{Binding Follow}" ToolTip.Tip="{lang:T 'Scrolls to the newest line'}" />
+      </Grid>
+
+      <Border Grid.Row="2" x:Name="Back" Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="9" ClipToBounds="True">
+        <DockPanel>
+          <Border DockPanel.Dock="Bottom" Background="{DynamicResource Bg.Card}" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="12,5,6,5">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto,Auto" ColumnSpacing="7">
+              <TextBlock Classes="muted" Text="{Binding State}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Classes="muted" Text="{Binding CountText}" VerticalAlignment="Center" Margin="0,0,5,0" />
+              <Button Grid.Column="2" Classes="small" Content="{lang:T 'Copy'}" ToolTip.Tip="{lang:T 'Copies the visible lines'}" Command="{Binding CopyAllCommand}" />
+              <Button Grid.Column="3" Classes="small" Content="{lang:T 'Save'}" ToolTip.Tip="{lang:T 'Saves the visible lines'}" Command="{Binding SaveCommand}" />
+              <Button Grid.Column="4" Classes="small" Content="{lang:T 'Clear'}" Command="{Binding ClearLinesCommand}" />
+            </Grid>
+          </Border>
+          <Panel>
+            <ae:TextEditor x:Name="Editor" IsReadOnly="True" WordWrap="False" Padding="12,9" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto" />
+            <TextBlock Classes="dim" IsVisible="{Binding IsEmpty}" MaxWidth="430" Margin="24" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" LineHeight="20"
+                       Text="{lang:T 'Turn on Klog in the etaHEN toolbox under Services (port 9081), or send the klogsrv payload (port 3232). Then connect.'}" />
+          </Panel>
+        </DockPanel>
+      </Border>
+
+      <Border Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Classes="card" Padding="14,12">
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Bottom" Spacing="9" Margin="0,12,0,0">
+            <Separator />
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="{lang:T 'Font size'}" TextWrapping="Wrap" VerticalAlignment="Center" /><ComboBox Grid.Column="1" ItemsSource="{x:Static n:KernelLogTool.FontSizes}" SelectedItem="{Binding FontSize}" MinWidth="78" /></Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="{lang:T 'Text color'}" VerticalAlignment="Center" /><ColorPicker Grid.Column="1" Color="{Binding PickedTextColor, Mode=TwoWay}" IsAlphaVisible="False" /></Grid>
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8"><TextBlock Text="{lang:T 'Background'}" VerticalAlignment="Center" /><ColorPicker Grid.Column="1" Color="{Binding PickedBackColor, Mode=TwoWay}" IsAlphaVisible="False" /></Grid>
+            <Button Classes="small" Content="{lang:T 'Use the colors of the theme'}" Command="{Binding ResetColorsCommand}" IsVisible="{Binding HasOwnColors}" HorizontalAlignment="Stretch" />
+            <CheckBox Content="{lang:T 'Hide priority numbers'}" IsChecked="{Binding HidePriority}" ToolTip.Tip="{lang:T 'For example &lt;118&gt; at the start of a line'}" />
+          </StackPanel>
+          <StackPanel DockPanel.Dock="Top" Spacing="9">
+            <TextBlock Classes="h2" Text="{lang:T 'Colored words'}" />
+            <AutoCompleteBox Text="{Binding NewWord, Mode=TwoWay}" ItemsSource="{x:Static n:KernelLogTool.KnownWords}" FilterMode="Contains" MinimumPrefixLength="0" MaxDropDownHeight="260" PlaceholderText="{lang:T 'Word, for example [KERNEL]'}" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+              <ColorPicker Color="{Binding NewColor, Mode=TwoWay}" IsAlphaVisible="False" />
+              <Button Grid.Column="1" Content="{lang:T 'Add'}" Command="{Binding AddRuleCommand}" HorizontalAlignment="Stretch" />
+            </Grid>
+          </StackPanel>
+          <DockPanel Margin="0,10,0,0">
+            <Button DockPanel.Dock="Bottom" Classes="link" Content="{lang:T 'Remove all'}" Command="{Binding ClearRulesCommand}" IsVisible="{Binding HasRules}" HorizontalAlignment="Left" Margin="0,6,0,0" />
+            <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+              <ItemsControl ItemsSource="{Binding Rules}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="n:LogRule">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8" Margin="0,2">
+                      <Border Width="12" Height="12" CornerRadius="3" Background="{Binding Brush}" VerticalAlignment="Center" />
+                      <TextBlock Grid.Column="1" Text="{Binding Word}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                      <Button Grid.Column="2" Classes="ghost" Padding="4" MinHeight="0" ToolTip.Tip="{lang:T 'Remove'}" Command="{Binding #Root.((n:KernelLogTool)DataContext).RemoveRuleCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </ScrollViewer>
+          </DockPanel>
+        </DockPanel>
+      </Border>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

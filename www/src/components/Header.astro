@@ -1,0 +1,38 @@
+---
+import Logo from './Logo.astro';
+import { addressOf, languageOf, languages, repository, textsOf } from '../lib/site';
+
+interface Props {
+  code: string;
+  page: string;
+  onlyEnglish: boolean;
+}
+
+const { code, page, onlyEnglish } = Astro.props;
+const t = textsOf(code);
+const links = [
+  { label: t.tools, address: addressOf(code, 'tools'), isCurrent: page === 'tools' },
+  { label: t.download, address: addressOf(code, 'download'), isCurrent: page === 'download' },
+  { label: t.docs, address: '/docs/', isCurrent: page.startsWith('docs') },
+  { label: 'GitHub', address: repository, isCurrent: false },
+];
+---
+
+<header class="top wide">
+  <a class="brand" href={addressOf(code)} aria-label={`PS Multi Tools, ${t.home}`}><Logo /><span>PS Multi Tools</span></a>
+  <nav id="menu" popover aria-label={t.menu}>
+    <ul>{links.map((l) => <li><a href={l.address} aria-current={l.isCurrent ? 'page' : undefined}>{l.label}</a></li>)}</ul>
+  </nav>
+  <button class="switch" type="button" popovertarget="languages" aria-label={`${t.language}: ${languageOf(code).name}`}>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" /><path d="M2.8 12h18.4M12 2.8c5.4 5.2 5.4 13.2 0 18.4M12 2.8c-5.4 5.2-5.4 13.2 0 18.4" /></svg>
+    <span>{languageOf(code).name}</span>
+  </button>
+  <nav id="languages" popover aria-label={t.language}>
+    <ul>
+      {languages.map((l) => (
+        <li><a href={onlyEnglish ? addressOf(l.code) : addressOf(l.code, page)} lang={l.code} hreflang={l.code} dir={l.isRightToLeft ? 'rtl' : 'ltr'} aria-current={l.code === code ? 'true' : undefined}>{l.name}</a></li>
+      ))}
+    </ul>
+  </nav>
+  <button class="switch small-only" type="button" popovertarget="menu" aria-label={t.menu}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18" /></svg></button>
+</header>

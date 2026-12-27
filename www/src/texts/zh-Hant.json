@@ -1,0 +1,202 @@
+{
+ "skip": "跳到主要內容",
+ "home": "首頁",
+ "menu": "選單",
+ "language": "語言",
+ "tools": "工具",
+ "download": "下載",
+ "docs": "說明文件（英文）",
+ "offer": "這個頁面也有繁體中文版。",
+ "offerLink": "切換到繁體中文",
+ "close": "關閉",
+ "start": {
+  "title": "PS Multi Tools：PS1 到 PS5、PSP 和 PS Vita 工具箱",
+  "description": "適用於 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免費工具箱。在 Windows、Linux、macOS 和 FreeBSD 上管理遊戲備份，建立和轉換檔案，並操作主機。",
+  "heading": "八款主機，一個工具箱",
+  "text": "管理遊戲備份，建立和轉換檔案，還能透過網路操作主機。免費開源。",
+  "version": "版本",
+  "license": "授權",
+  "languages": "語言",
+  "systems": "作業系統",
+  "downloadFor": "下載 {system} 版",
+  "otherSystems": "其他系統",
+  "consoles": "主機",
+  "window": "所有功能都在同一個視窗",
+  "windowText": "每款主機都有自己的頁面，包含您的遊戲、工具和下載。",
+  "picture": "PS Multi Tools 的 PS5 遊戲庫，顯示各款遊戲的封面",
+  "library": "有封面的遊戲庫",
+  "libraryText": "選擇存放遊戲備份的資料夾，遊戲、更新檔和追加內容就會連同封面一起列出。按一下即可查看版本、大小和其他所有資訊。",
+  "filter": "搜尋與篩選",
+  "filterText": "可以只顯示遊戲、更新檔或追加內容，也可以輸入標題或 ID 來尋找。",
+  "actions": "所選遊戲的所有操作",
+  "actionsText": "查看和變更遊戲資訊、重新命名、複製到主機，或直接在主機上啟動。",
+  "drop": "拖放檔案，找到工具",
+  "dropText": "程式會依內容辨識檔案，並列出適用的工具。不知道工具的名稱也沒關係。",
+  "connection": "與主機連線",
+  "connectionText": "透過家用網路傳送 payload、複製檔案、查看核心記錄、啟動自製程式及掛載遊戲。可用功能因主機而異。",
+  "downloads": "下載集中在一處",
+  "downloadsText": "自製程式、payload 和系統軟體都是最新版本，並盡可能直接從作者和 Sony 取得。下載中斷後可以繼續。",
+  "ready": "解壓縮後就能用",
+  "readyText": "在 Windows 和 macOS 上，解壓縮後就能啟動。程式已內含 .NET 執行階段，不必另外安裝。",
+  "systemsHeading": "支援的系統",
+  "free": "免費開源",
+  "freeText": "PS Multi Tools 沒有廣告、不需要帳戶，也不會追蹤使用者。原始碼公開在 GitHub 上，採用 AGPL-3.0 授權。",
+  "source": "原始碼",
+  "credits": "使用的程式與作者",
+  "report": "回報問題",
+  "questions": "常見問題"
+ },
+ "requirements": {
+  "windows": "Windows 10 或 11，64 位元",
+  "linux": "64 位元電腦，2019 年或之後推出的發行版",
+  "macos": "macOS 14 或以上版本，Apple Silicon 或 Intel 晶片",
+  "freebsd": "FreeBSD 14 或以上版本，透過 Linux 相容層執行"
+ },
+ "questions": [
+  [
+   "PS Multi Tools 是免費的嗎？",
+   "是的。它免費開源、沒有廣告，也不需要帳戶。"
+  ],
+  [
+   "主機需要改機嗎？",
+   "不一定。處理電腦上的檔案時不需要，例如光碟映像檔、套件、保存資料和 PARAM.SFO。與主機連線的功能則需要主機上執行對應的自製程式，例如 PS3 的 webMAN MOD、PS4 的 GoldHEN 或 PS5 的 ELF 載入器。"
+  ],
+  [
+   "程式裡有附遊戲嗎？",
+   "沒有。您使用的是自己的遊戲備份。"
+  ],
+  [
+   "為什麼系統會對程式發出警告？",
+   "程式沒有付費的數位憑證，因此 Windows 和 macOS 無法確認作者的身分。您可以用下載頁面上的 SHA-256 值，確認檔案是否為原始檔案。"
+  ],
+  [
+   "如何取得新版本？",
+   "程式會檢查新版本，並在您同意後安裝。從版本 16 更新到版本 17 也一樣，您的設定會保留。"
+  ],
+  [
+   "支援哪些語言？",
+   "支援 18 種語言。程式啟動時使用系統的語言，您也可以在設定中選擇其他語言。"
+  ]
+ ],
+ "tasks": {
+  "heading": "想要做什麼？",
+  "search": "搜尋所有工具",
+  "example": "例如 ISO、記憶卡或 payload",
+  "button": "搜尋",
+  "all": "查看所有工具"
+ },
+ "toolsPage": {
+  "title": "PS Multi Tools 所有工具：PS1 到 PS5、PSP 和 PS Vita",
+  "description": "PS Multi Tools 的所有工具，附簡短說明：套件、光碟映像檔、記憶卡、payload、param.json、PARAM.SFO 等。可以搜尋，也可以依主機篩選。",
+  "heading": "所有工具",
+  "text": "輸入關鍵字或選擇主機。",
+  "allConsoles": "所有主機",
+  "found": "找到 {count} 個工具",
+  "none": "找不到工具。換個關鍵字，或選擇其他主機試試。"
+ },
+ "consolePage": {
+  "released": "發售年份",
+  "size": "尺寸",
+  "downloads": "下載項目",
+  "computer": "在電腦上使用",
+  "connected": "連線到主機後使用",
+  "docs": "這款主機的說明文件（英文）",
+  "others": "其他主機"
+ },
+ "consoles": {
+  "ps1": [
+   "PS1 工具：BIN/CUE 轉換與遊戲備份管理",
+   "轉換 BIN 和 CUE 檔案，為 PS2 上的 POPS 準備遊戲，將記憶卡另存為映像檔，並用模擬器執行遊戲備份。"
+  ],
+  "ps2": [
+   "PS2 工具：ISO、記憶卡、ESR 和自製程式",
+   "為 DVD 映像檔套用 ESR 修補，讀取和寫入記憶卡，轉換金手指，並打包 PS2 程式。"
+  ],
+  "psx": [
+   "PSX DVR 工具：將遊戲安裝到內接硬碟",
+   "直接或透過網路連接 PSX 的硬碟，安裝 PS1 和 PS2 遊戲及自製程式，並變更選單中的文字和圖片。"
+  ],
+  "psp": [
+   "PSP 工具：ISO、CSO 和 PBP 轉換",
+   "壓縮光碟映像檔，在 PBP 與 ISO 之間轉換，解壓縮套件，並用模擬器執行遊戲備份。"
+  ],
+  "ps3": [
+   "PS3 工具：ISO、PKG 和 webMAN MOD",
+   "建立、分割和解密光碟映像檔，解壓縮套件（PKG），解包韌體，並用 webMAN MOD 控制主機。PS3 還能透過網路執行電腦上的遊戲。"
+  ],
+  "ps-vita": [
+   "PS Vita 工具：PKG、PARAM.SFO 和資源檔",
+   "解壓縮套件（PKG），用自己的授權金鑰（zRIF）解密遊戲資料夾，並查看 PARAM.SFO 和資源檔。"
+  ],
+  "ps4": [
+   "PS4 工具：PKG、payload 和 PS Classics",
+   "查看和解壓縮套件（PKG），將 PS1、PS2 和 PSP 遊戲打包成 PS4 套件，解包韌體，並傳送 payload。"
+  ],
+  "ps5": [
+   "PS5 工具：PKG、payload、param.json 和自製程式",
+   "建立、檢查和解壓縮套件（PKG），編輯 param.json，傳送 payload，查看核心記錄，並管理主機上的自製程式。"
+  ]
+ },
+ "downloadPage": {
+  "title": "下載 PS Multi Tools：Windows、Linux、macOS、FreeBSD",
+  "description": "下載 Windows、Linux、macOS 和 FreeBSD 適用的最新版 PS Multi Tools，附首次啟動說明和 SHA-256 值。",
+  "heading": "下載",
+  "text": "PS Multi Tools 是免費的。選擇您的系統。",
+  "github": "前往 GitHub 下載頁面",
+  "windows": [
+   "將壓縮檔解壓縮到您有寫入權限的資料夾，例如 C:\\PS Multi Tools。不要使用 C:\\Program Files。",
+   "啟動 PSMultiTools.exe。",
+   "如果 Windows 顯示藍色視窗，按一下「其他資訊」，再按一下「仍要執行」。"
+  ],
+  "linux": [
+   "將壓縮檔解壓縮到一個資料夾，例如您的家目錄。",
+   "在解壓縮後的資料夾中開啟終端機。執行適用於您的發行版的指令碼，只需執行一次。它會安裝程式所需的套件，並將程式加入應用程式選單。",
+   "從應用程式選單啟動 PS Multi Tools。"
+  ],
+  "macos": [
+   "將下載的檔案解壓縮，再將 PSMultiTools.app 移到「應用程式」資料夾。",
+   "啟動程式。macOS 會顯示無法驗證這個程式，按一下「完成」。",
+   "開啟「系統設定」>「隱私權與安全性」，向下捲動，再按一下「強制打開」。這個步驟只需要做一次。",
+   "允許程式尋找區域網路上的裝置，否則無法連線到主機。"
+  ],
+  "freebsd": [
+   "將 Linux 版的壓縮檔解壓縮。程式會在 Linux 相容層中執行。",
+   "在解壓縮後的資料夾中開啟終端機。以 root 身分執行指令碼。它會啟用相容層，並安裝所需的套件。",
+   "從應用程式選單啟動 PS Multi Tools。"
+  ],
+  "emulatorsText": "這些壓縮檔可依需要下載，內含可在這台電腦上執行遊戲備份的模擬器。將壓縮檔解壓縮到 PS Multi Tools 的資料夾。在 Mac 上，請將模擬器移到「應用程式」資料夾。",
+  "check": "驗證檔案",
+  "checkText": "這些指令會顯示檔案的 SHA-256 值，必須與清單中的值相同。",
+  "file": "檔案",
+  "older": "舊版本",
+  "more": "完整安裝說明（英文）"
+ },
+ "privacy": {
+  "title": "PS Multi Tools 隱私權說明",
+  "description": "本網站和 PS Multi Tools 程式如何處理您的資料：不使用 Cookie、不做統計、不需要帳戶。",
+  "heading": "隱私權說明",
+  "site": "本網站",
+  "siteText": [
+   "本網站不使用 Cookie、不做流量統計，也不會從其他伺服器載入任何內容。您的瀏覽器只會記住您關閉過語言提示或切換過語言。",
+   "本網站架設在 GitHub Pages 上。GitHub 會看到每位訪客的 IP 位址，並基於安全因素加以保存。"
+  ],
+  "siteLink": "GitHub 隱私權聲明",
+  "program": "本程式",
+  "programText": [
+   "PS Multi Tools 不需要帳戶、沒有廣告，也不做統計。您的設定、遊戲庫和記錄都保留在您的電腦上。",
+   "程式會連上網路檢查更新、取得封面和遊戲資料、下載檔案，以及載入您在程式中開啟的網頁；部分工具也會使用網路服務。您可以在設定中關閉更新檢查和封面下載。"
+  ]
+ },
+ "missing": {
+  "heading": "這個頁面不存在",
+  "text": "網址可能已經失效，或是輸入有誤。",
+  "link": "回到首頁"
+ },
+ "footer": {
+  "program": "程式",
+  "project": "專案",
+  "changes": "版本 17 的更新內容",
+  "releases": "所有版本",
+  "independent": "PS Multi Tools 是獨立專案，與 Sony Interactive Entertainment 沒有任何關聯。PlayStation、PS1、PS2、PS3、PS4、PS5、PSP 和 PS Vita 是 Sony Interactive Entertainment 的商標。"
+ }
+}

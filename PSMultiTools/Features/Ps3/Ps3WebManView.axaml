@@ -1,0 +1,63 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:sh="using:PSMultiTools.Features.Shared" xmlns:ps3="using:PSMultiTools.Features.Ps3"
+             x:Class="PSMultiTools.Features.Ps3.Ps3WebManView" x:DataType="ps3:Ps3WebManTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="210,Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" Margin="0,0,0,12">
+        <sh:ConsoleAddressFieldView DataContext="{Binding Address}" />
+        <Button Grid.Column="1" VerticalAlignment="Bottom" MinHeight="34" Command="{Binding ReadStatusCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Thermometer}" Size="16" /><TextBlock Text="{lang:T 'Read temperatures'}" /></StackPanel></Button>
+        <TextBlock Grid.Row="1" Grid.ColumnSpan="4" Classes="dim" Text="{Binding Temperatures}" TextWrapping="Wrap" Margin="2,8,0,0" IsVisible="{Binding Temperatures, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+        <ListBox Grid.Column="3" Classes="boxed" Padding="3" SelectionMode="AlwaysSelected" SelectedIndex="{Binding Tab}" VerticalAlignment="Bottom">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+          <ListBoxItem Content="{lang:T 'Commands'}" />
+          <ListBoxItem Content="{lang:T 'Web interface'}" />
+        </ListBox>
+      </Grid>
+
+      <Panel>
+        <ScrollViewer IsVisible="{Binding ShowsCommands}" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel Spacing="14" Margin="0,0,6,8">
+            <ItemsControl ItemsSource="{Binding Groups}" IsEnabled="{Binding CanSend}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="ps3:WebManGroup">
+                  <Border Classes="card" Padding="16,13">
+                    <StackPanel Spacing="10">
+                      <TextBlock Classes="h2" Text="{Binding Title}" />
+                      <ItemsControl ItemsSource="{Binding Buttons}">
+                        <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="180" Spacing="8" MaxColumns="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                          <DataTemplate x:DataType="ps3:WebManButton">
+                            <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" ToolTip.Tip="{Binding Description}" Command="{Binding #Root.((ps3:Ps3WebManTool)DataContext).RunCommand}" CommandParameter="{Binding}">
+                              <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"><c:Icon Key="{Binding Icon}" Size="16" VerticalAlignment="Center" /><TextBlock Grid.Column="1" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" /></Grid>
+                            </Button>
+                          </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                      </ItemsControl>
+                    </StackPanel>
+                  </Border>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            <f:FormSections Sections="{Binding Form}" IsEnabled="{Binding CanSend}" />
+            <Button Classes="primary" HorizontalAlignment="Left" MinWidth="110" Content="{Binding SendLabel}" Command="{Binding SendFormCommand}" IsEnabled="{Binding CanSend}" />
+          </StackPanel>
+        </ScrollViewer>
+
+        <DockPanel IsVisible="{Binding ShowsPages}">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,220,*,Auto" ColumnSpacing="8" Margin="0,0,0,10">
+            <Button x:Name="BackButton" Classes="icon" ToolTip.Tip="{lang:T 'Back'}"><c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="16" /></Button>
+            <Button x:Name="ReloadButton" Grid.Column="1" Classes="icon" ToolTip.Tip="{lang:T 'Reload the page'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="16" /></Button>
+            <ComboBox Grid.Column="2" ItemsSource="{Binding Pages}" SelectedItem="{Binding SelectedPage}" HorizontalAlignment="Stretch">
+              <ComboBox.ItemTemplate><DataTemplate x:DataType="ps3:WebManPage"><TextBlock Text="{Binding Title}" /></DataTemplate></ComboBox.ItemTemplate>
+            </ComboBox>
+            <TextBlock Grid.Column="3" Classes="muted" Text="{Binding PageAddress}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            <Button Grid.Column="4" Command="{Binding OpenInBrowserCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.ExternalLink}" Size="16" /><TextBlock Text="{lang:T 'Open in browser'}" /></StackPanel></Button>
+          </Grid>
+          <Border CornerRadius="10" ClipToBounds="True" BorderBrush="{DynamicResource Line}" BorderThickness="1" Background="{DynamicResource Bg.Sunken}"><ContentControl x:Name="Host" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" /></Border>
+        </DockPanel>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

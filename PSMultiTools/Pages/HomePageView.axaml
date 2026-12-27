@@ -1,0 +1,69 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages" xmlns:t="using:PSMultiTools.Tools"
+             x:Class="PSMultiTools.Pages.HomePageView" x:DataType="p:HomePageViewModel" x:Name="Root">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="32,26,32,32" Spacing="22" MaxWidth="1240">
+      <Grid ColumnDefinitions="*,280" ColumnSpacing="20">
+        <StackPanel Spacing="4">
+          <TextBlock Classes="h1" Text="{lang:T 'What do you want to do?'}" />
+          <TextBlock Classes="dim" Text="{lang:T 'Drop a file to see what can be done with it, or pick a console.'}" TextWrapping="Wrap" />
+        </StackPanel>
+        <Button Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Height="36" Command="{Binding SearchCommand}">
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+            <c:Icon Data="{DynamicResource Icon.Search}" Size="15" Foreground="{DynamicResource Fg.Muted}" />
+            <TextBlock Grid.Column="1" Classes="dim" FontWeight="Normal" Text="{lang:T 'Search'}" />
+            <TextBlock Grid.Column="2" Classes="muted" FontWeight="Normal" Text="{x:Static c:Shortcuts.SearchText}" />
+          </Grid>
+        </Button>
+      </Grid>
+
+      <Border Classes="card" Padding="24,22">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="18">
+          <Border Width="48" Height="48" CornerRadius="10" Background="{DynamicResource Accent.Soft}"><c:Icon Data="{DynamicResource Icon.FileInput}" Size="24" Foreground="{DynamicResource Accent.Text}" /></Border>
+          <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+            <TextBlock Classes="h2" Text="{lang:T 'Drop files or a folder here'}" TextWrapping="Wrap" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'PKG, ISO, BIN/CUE, CSO, PBP, PARAM.SFO, param.json, RCO, PUP, ELF and BPS are recognized.'}" />
+          </StackPanel>
+          <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="{lang:T 'Open folder'}" Command="{Binding OpenFolderCommand}" />
+            <Button Classes="primary" Content="{lang:T 'Open file'}" Command="{Binding OpenFileCommand}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h2" Text="{lang:T 'Consoles'}" />
+        <ItemsControl ItemsSource="{Binding Consoles}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="210" MaxColumns="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="p:ConsoleTile">
+              <Button Classes="tile" Padding="0" Command="{Binding #Root.((p:HomePageViewModel)DataContext).OpenConsoleCommand}" CommandParameter="{Binding}">
+                <Grid RowDefinitions="100,Auto">
+                  <Border CornerRadius="9,9,0,0" Background="{DynamicResource Plate}"><Image Source="{Binding Console.Picture}" MaxWidth="118" MaxHeight="76" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+                  <StackPanel Grid.Row="1" Margin="14,9,14,11" Spacing="1"><TextBlock Text="{Binding Console.Name}" FontSize="14" FontWeight="SemiBold" /><TextBlock Classes="muted" Text="{Binding Summary}" TextWrapping="Wrap" /></StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+
+      <StackPanel Spacing="10" IsVisible="{Binding HasRecent}">
+        <TextBlock Classes="h2" Text="{lang:T 'Recently used'}" />
+        <ItemsControl ItemsSource="{Binding Recent}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="260" MaxColumns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="t:ToolInfo">
+              <Button Classes="tile" Padding="13,11" Command="{Binding #Root.((p:HomePageViewModel)DataContext).OpenToolCommand}" CommandParameter="{Binding}">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                  <c:Icon Key="{Binding Icon}" Size="19" Foreground="{DynamicResource Accent.Text}" />
+                  <StackPanel Grid.Column="1"><TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding ConsolesText}" TextTrimming="CharacterEllipsis" /></StackPanel>
+                </Grid>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

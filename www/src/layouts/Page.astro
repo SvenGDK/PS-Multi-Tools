@@ -1,0 +1,84 @@
+---
+import '../styles/site.css';
+import { Font, fontData } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { addressOf, languageOf, languages, textsOf } from '../lib/site';
+import { transitions } from '../lib/transitions';
+
+interface Props {
+  code: string;
+  /** Part of the address behind the language, for example "tools". */
+  page: string;
+  title: string;
+  description: string;
+  /** Pages of the documentation only exist in English. */
+  onlyEnglish?: boolean;
+  /** Descriptions for search engines, see schema.org. */
+  data?: object[];
+}
+
+const { code, page, title, description, onlyEnglish = false, data = [] } = Astro.props;
+const language = languageOf(code);
+const t = textsOf(code);
+const absolute = (address: string) => new URL(address, Astro.site).href;
+const address = absolute(addressOf(code, page));
+// Search engines cut long titles, and they show the name of the website anyway.
+const fullTitle = title.includes('PS Multi Tools') || title.length > 55 ? title : `${title} - PS Multi Tools`;
+const isLost = page === '404';
+const offers = Object.fromEntries(languages.filter((l) => l.code !== code).map((l) => [l.code, [textsOf(l.code).offer, textsOf(l.code).offerLink, addressOf(l.code, page), l.isRightToLeft ? 'rtl' : 'ltr', textsOf(l.code).close]]));
+// The parts of the fonts that the first lines of the page need: Latin, Cyrillic or Arabic letters.
+const [cyrillic, , latin] = fontData['--font-latin'], [arabic] = fontData['--font-arabic'];
+const fonts = (language.isRightToLeft ? [arabic, latin] : code === 'ru' ? [cyrillic, latin] : [latin]).map((f) => f!.src[0]!.url);
+---
+
+<!doctype html>
+<html lang={code} dir={language.isRightToLeft ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style is:inline set:html={transitions} />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {isLost ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={address} />}
+    {!onlyEnglish && languages.map((l) => <link rel="alternate" hreflang={l.code} href={absolute(addressOf(l.code, page))} />)}
+    {!onlyEnglish && <link rel="alternate" hreflang="x-default" href={absolute(addressOf('en', page))} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PS Multi Tools" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {!isLost && <meta property="og:url" content={address} />}
+    <meta property="og:locale" content={code.replace('-', '_')} />
+    <meta property="og:image" content={absolute('/preview.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PS Multi Tools" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f5f8fe" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c3580" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    {fonts.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-latin" />
+    <Font cssVariable="--font-arabic" />
+    {data.map((d) => <script is:inline type="application/ld+json" set:html={JSON.stringify(d).replaceAll('<', '\\u003c')} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skip}</a>
+    <Header code={code} page={page} onlyEnglish={onlyEnglish} />
+    {!onlyEnglish && (
+      <aside id="offer" hidden>
+        <p></p>
+        <a></a>
+        <button type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" /></svg></button>
+      </aside>
+      <script is:inline type="application/json" id="offers" set:html={JSON.stringify(offers).replaceAll('<', '\\u003c')} />
+    )}
+    <main id="content"><slot /></main>
+    <Footer code={code} page={page} onlyEnglish={onlyEnglish} />
+    <script src="../scripts/language.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,202 @@
+{
+ "skip": "İçeriğe geç",
+ "home": "Ana sayfa",
+ "menu": "Menü",
+ "language": "Dil",
+ "tools": "Araçlar",
+ "download": "İndir",
+ "docs": "Belgeler",
+ "offer": "Bu sayfanın Türkçesi de var.",
+ "offerLink": "Türkçe oku",
+ "close": "Kapat",
+ "start": {
+  "title": "PS Multi Tools: PS1-PS5, PSP ve PS Vita için tek araç kutusu",
+  "description": "PS1, PS2, PSX, PS3, PS4, PS5, PSP ve PS Vita için ücretsiz program. Yedekleri yönetin, dosya oluşturup dönüştürün, konsola bağlanın. Windows, Linux, macOS, FreeBSD.",
+  "heading": "Sekiz konsol için tek araç kutusu",
+  "text": "Yedeklerinizi yönetin, dosya oluşturup dönüştürün ve konsolunuza ağ üzerinden bağlanın. Ücretsiz ve açık kaynaklı.",
+  "version": "Sürüm",
+  "license": "Lisans",
+  "languages": "Diller",
+  "systems": "İşletim sistemleri",
+  "downloadFor": "{system} için indir",
+  "otherSystems": "Diğer işletim sistemleri",
+  "consoles": "Konsollar",
+  "window": "Her şey tek pencerede",
+  "windowText": "Her konsolun kendi sayfası var: oyunlarınız, araçlar ve indirmeler bir arada.",
+  "picture": "PS Multi Tools'un oyun kapaklarını gösteren PS5 kitaplığı",
+  "library": "Kapak resimli oyun kitaplığı",
+  "libraryText": "Yedeklerinizin bulunduğu klasörleri seçin. Oyunlar, güncellemeler ve eklentiler kapaklarıyla görünür. Tıkladığınızda sürüm, boyut ve diğer tüm ayrıntılar açılır.",
+  "filter": "Arama ve filtreleme",
+  "filterText": "Yalnızca oyunları, güncellemeleri veya eklentileri gösterin ya da bir başlık veya kimlik yazın.",
+  "actions": "Seçtiğiniz oyun için her şey",
+  "actionsText": "Bilgilerini görün ve düzenleyin, adını değiştirin, konsola kopyalayın veya orada başlatın.",
+  "drop": "Dosyayı sürükleyip bırakın, neler yapabileceğinizi görün",
+  "dropText": "Program dosyaları içeriklerinden tanır ve uygun araçları önerir. Araçların adlarını bilmeniz gerekmez.",
+  "connection": "Konsolunuza bağlanın",
+  "connectionText": "Ev ağınız üzerinden payload gönderin, dosya kopyalayın, çekirdek günlüğünü okuyun, homebrew uygulamalarını başlatın ve oyunları bağlayın (mount). İşlevler konsola göre değişir.",
+  "downloads": "İndirmeler tek yerde",
+  "downloadsText": "Homebrew, payload ve sistem yazılımlarının en yeni sürümleri mümkün olduğunca doğrudan geliştiricilerinden ve Sony'den indirilir. Yarıda kalan indirmeler kaldığı yerden devam eder.",
+  "ready": "Ayıklayın, program hazır",
+  "readyText": "Windows ve macOS'te arşivi ayıklayıp programı başlatmanız yeterli. Gereken .NET çalışma zamanı programla birlikte gelir.",
+  "systemsHeading": "Sisteminizde çalışır",
+  "free": "Ücretsiz ve açık kaynaklı",
+  "freeText": "PS Multi Tools reklam göstermez, hesap istemez ve sizi izlemez. Kaynak kodunu AGPL-3.0 lisansıyla GitHub'da bulabilirsiniz.",
+  "source": "Kaynak kod",
+  "credits": "Kullanılan programlar ve emeği geçenler",
+  "report": "Sorun bildir",
+  "questions": "Sık sorulan sorular"
+ },
+ "requirements": {
+  "windows": "Windows 10 veya 11, 64 bit",
+  "linux": "64 bit bilgisayar, 2019 veya sonrasında çıkmış bir dağıtım",
+  "macos": "macOS 14 veya sonrası, Apple Silicon veya Intel",
+  "freebsd": "FreeBSD 14 veya sonrası, Linux uyumluluk katmanıyla"
+ },
+ "questions": [
+  [
+   "PS Multi Tools ücretsiz mi?",
+   "Evet. Ücretsiz ve açık kaynaklıdır. Reklam içermez, hesap gerektirmez."
+  ],
+  [
+   "Modifiye edilmiş bir konsola ihtiyacım var mı?",
+   "Disk görüntüleri, paketler, oyun kayıtları ve PARAM.SFO gibi bilgisayarınızdaki dosyalar için gerekmez. Konsola bağlanan işlevler içinse konsolda homebrew gerekir, örneğin PS3'te webMAN MOD, PS4'te GoldHEN veya PS5'te bir ELF yükleyicisi."
+  ],
+  [
+   "Programın içinde oyun var mı?",
+   "Hayır. Kendi yedeklerinizi kullanırsınız."
+  ],
+  [
+   "Bilgisayarım neden bu program hakkında uyarı veriyor?",
+   "Programın ücretli bir sertifikası yok, bu yüzden Windows ve macOS geliştiricisini tanımıyor. İndirme sayfasındaki SHA-256 değeriyle dosyanızın özgün olup olmadığını kontrol edebilirsiniz."
+  ],
+  [
+   "Yeni sürümleri nasıl alırım?",
+   "Program yeni sürümleri arar ve onayınızla kurar. Sürüm 16'dan sürüm 17'ye de bu şekilde geçebilirsiniz, ayarlarınız korunur."
+  ],
+  [
+   "Program hangi dilleri destekliyor?",
+   "Program 18 dili destekliyor. Sisteminizin dilinde açılır, ayarlardan başka bir dil seçebilirsiniz."
+  ]
+ ],
+ "tasks": {
+  "heading": "Ne yapmak istiyorsunuz?",
+  "search": "Tüm araçlarda ara",
+  "example": "Örneğin ISO veya payload",
+  "button": "Ara",
+  "all": "Tüm araçları göster"
+ },
+ "toolsPage": {
+  "title": "Tüm PS Multi Tools araçları: PS1-PS5, PSP ve PS Vita",
+  "description": "Tüm PS Multi Tools araçları kısa açıklamalarıyla: paketler, disk görüntüleri, hafıza kartları, payload'lar, param.json, PARAM.SFO. Arayın, konsola göre filtreleyin.",
+  "heading": "Tüm araçlar",
+  "text": "Bir sözcük yazın veya bir konsol seçin.",
+  "allConsoles": "Tüm konsollar",
+  "found": "{count} araç bulundu",
+  "none": "Hiçbir şey bulunamadı. Başka bir sözcük veya başka bir konsol deneyin."
+ },
+ "consolePage": {
+  "released": "Çıkış yılı",
+  "size": "Boyutlar",
+  "downloads": "Mevcut indirmeler",
+  "computer": "Bilgisayarınızda",
+  "connected": "Konsol bağlantısıyla",
+  "docs": "Bu konsolla ilgili belgeler (İngilizce)",
+  "others": "Diğer konsollar"
+ },
+ "consoles": {
+  "ps1": [
+   "PS1 araçları: BIN/CUE dönüştürme ve yedekler",
+   "BIN ve CUE dosyalarını dönüştürün, oyunları PS2'deki POPS için hazırlayın, hafıza kartlarını kaydedin ve yedeklerinizi bir emülatörle oynayın."
+  ],
+  "ps2": [
+   "PS2 araçları: ISO, hafıza kartı, ESR ve homebrew",
+   "DVD görüntülerini ESR için hazırlayın, hafıza kartlarını okuyup yazın, hileleri dönüştürün ve programları PS2 için paketleyin."
+  ],
+  "psx": [
+   "PSX araçları: dahili sabit diske oyun kurma",
+   "PSX'in sabit diskini doğrudan veya ağ üzerinden bağlayın, PS1 ve PS2 oyunları ile homebrew uygulamaları kurun, menünün metinlerini ve resimlerini değiştirin."
+  ],
+  "psp": [
+   "PSP araçları: ISO, CSO ve PBP dosyaları",
+   "Disk görüntülerini sıkıştırın, PBP ve ISO dosyalarını birbirine dönüştürün, paketleri ayıklayın ve yedeklerinizi bir emülatörle oynayın."
+  ],
+  "ps3": [
+   "PS3 araçları: ISO, PKG ve webMAN MOD",
+   "Disk görüntüsü oluşturun, bölün ve şifresini çözün, paketleri ve firmware'i ayıklayın, konsolu webMAN MOD ile yönetin. PS3, bilgisayarınızdaki oyunları da çalıştırır."
+  ],
+  "ps-vita": [
+   "PS Vita araçları: PKG, PARAM.SFO ve RCO dosyaları",
+   "Paketleri ayıklayın, oyun klasörlerinin şifresini kendi lisans anahtarınızla çözün, PARAM.SFO ve kaynak dosyalarını okuyun."
+  ],
+  "ps4": [
+   "PS4 araçları: PKG, payload ve PS Classics",
+   "Paketleri inceleyin ve ayıklayın, PS1, PS2 ve PSP oyunlarını PS4 paketlerine dönüştürün, firmware'i ayıklayın ve payload gönderin."
+  ],
+  "ps5": [
+   "PS5 araçları: PKG, payload, param.json ve homebrew",
+   "Paket oluşturun, kontrol edin ve ayıklayın, param.json düzenleyin, payload gönderin, çekirdek günlüğünü okuyun ve konsoldaki homebrew uygulamalarını yönetin."
+  ]
+ },
+ "downloadPage": {
+  "title": "PS Multi Tools indir: Windows, Linux, macOS ve FreeBSD",
+  "description": "PS Multi Tools'un en yeni sürümünü Windows, Linux, macOS ve FreeBSD için indirin. İlk başlatma adımları ve SHA-256 değerleri de bu sayfada.",
+  "heading": "İndir",
+  "text": "PS Multi Tools ücretsizdir. İşletim sisteminizi seçin.",
+  "github": "GitHub'daki indirme sayfasını aç",
+  "windows": [
+   "Arşivi, yazma izninizin olduğu bir klasöre ayıklayın, örneğin C:\\PS Multi Tools. C:\\Program Files klasörünü kullanmayın.",
+   "PSMultiTools.exe dosyasını başlatın.",
+   "Windows mavi bir pencere gösterirse önce “Ek bilgi” bağlantısına, ardından “Yine de çalıştır” düğmesine tıklayın."
+  ],
+  "linux": [
+   "Arşivi ayıklayın, örneğin kullanıcı klasörünüze.",
+   "Ayıklanan klasörde bir terminal açın. Dağıtımınıza uygun betiği bir kez çalıştırın. Betik, programın ihtiyaç duyduğu paketleri kurar ve programı uygulama menüsüne ekler.",
+   "PS Multi Tools'u uygulama menüsünden başlatın."
+  ],
+  "macos": [
+   "Arşivi ayıklayın ve PSMultiTools.app dosyasını Uygulamalar klasörüne taşıyın.",
+   "Programı başlatın. macOS, programı doğrulayamadığını bildirir. “Bitti” düğmesine tıklayın.",
+   "Sistem Ayarları > Gizlilik ve Güvenlik bölümünü açın, aşağı kaydırın ve “Yine de Aç” düğmesine tıklayın. Bu yalnızca bir kez gerekir.",
+   "Programın yerel ağdaki aygıtları bulmasına izin verin. Aksi halde program konsola ulaşamaz."
+  ],
+  "freebsd": [
+   "Linux arşivini ayıklayın. Program, Linux uyumluluk katmanında çalışır.",
+   "Ayıklanan klasörde bir terminal açın. Betiği root olarak çalıştırın. Betik, uyumluluk katmanını etkinleştirir ve gereken paketleri kurar.",
+   "PS Multi Tools'u uygulama menüsünden başlatın."
+  ],
+  "emulatorsText": "Bu arşivler isteğe bağlıdır. Yedeklerinizi bu bilgisayarda çalıştıran emülatörleri içerir. Arşivi PS Multi Tools klasörüne ayıklayın. Mac'te emülatörleri Uygulamalar klasörüne taşıyın.",
+  "check": "Dosyanızı kontrol edin",
+  "checkText": "Bu komutlar dosyanızın SHA-256 değerini gösterir. Değer, listedekiyle aynı olmalıdır.",
+  "file": "Dosya",
+  "older": "Eski sürümler",
+  "more": "Kurulumla ilgili tüm ayrıntılar (İngilizce)"
+ },
+ "privacy": {
+  "title": "PS Multi Tools ve gizliliğiniz",
+  "description": "Bu web sitesi ve PS Multi Tools programı verilerinizle ne yapar? Çerez yok, istatistik yok, hesap yok.",
+  "heading": "Gizlilik",
+  "site": "Bu web sitesi",
+  "siteText": [
+   "Web sitesi çerez kullanmaz, istatistik toplamaz ve başka sunuculardan hiçbir şey yüklemez. Tarayıcınız yalnızca seçtiğiniz dili ve dilinizle ilgili notu kapatıp kapatmadığınızı hatırlar.",
+   "Web sitesi GitHub Pages üzerinde barındırılır. GitHub, her ziyaretçinin IP adresini görür ve güvenlik nedeniyle saklar."
+  ],
+  "siteLink": "GitHub'ın gizlilik bildirimi",
+  "program": "Program",
+  "programText": [
+   "PS Multi Tools hesap istemez, reklam göstermez ve istatistik tutmaz. Ayarlarınız, kitaplıklarınız ve günlükleriniz bilgisayarınızda kalır.",
+   "Program; güncellemeler, kapaklar, oyun bilgileri, indirmeler ve programda açtığınız sayfalar için internete bağlanır. Bazı araçlar da internetteki hizmetleri kullanır. Güncelleme kontrolünü ve kapakların indirilmesini ayarlardan kapatabilirsiniz."
+  ]
+ },
+ "missing": {
+  "heading": "Böyle bir sayfa yok",
+  "text": "Adres eskimiş veya yanlış yazılmış olabilir.",
+  "link": "Ana sayfaya git"
+ },
+ "footer": {
+  "program": "Program",
+  "project": "Proje",
+  "changes": "Sürüm 17'deki değişiklikler",
+  "releases": "Tüm sürümler",
+  "independent": "PS Multi Tools bağımsız bir projedir ve Sony Interactive Entertainment ile hiçbir bağlantısı yoktur. PlayStation, PS1, PS2, PS3, PS4, PS5, PSP ve PS Vita, Sony Interactive Entertainment'ın ticari markalarıdır."
+ }
+}

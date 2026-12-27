@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network"
+             x:Class="PSMultiTools.Features.Ps5Network.PortsView" x:DataType="n:PortsTool">
+  <UserControl.Resources>
+    <DataTemplate x:Key="PortCard" x:DataType="n:PortItem">
+      <Border Classes="card" Padding="14,11">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <StackPanel Spacing="2">
+            <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{Binding Provider}" TextTrimming="CharacterEllipsis" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Spacing="2" HorizontalAlignment="Right">
+            <TextBlock Classes="code" Text="{Binding Port}" HorizontalAlignment="Right" />
+            <StackPanel Orientation="Horizontal" Spacing="5" HorizontalAlignment="Right">
+              <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="13" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsOpen}" />
+              <c:Icon Data="{DynamicResource Icon.CircleX}" Size="13" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding IsClosed}" />
+              <TextBlock FontSize="12" Text="{Binding StateText}" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsOpen}" />
+              <TextBlock Classes="muted" Text="{Binding StateText}" IsVisible="{Binding !IsOpen}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </DataTemplate>
+  </UserControl.Resources>
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+          <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+          <Button Grid.Column="1" Classes="primary" Content="{lang:T 'Check ports'}" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding CheckCommand}" />
+        </Grid>
+      </Border>
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsChecking}" />
+      <TextBlock Classes="dim" Text="{Binding Summary}" TextWrapping="Wrap" IsVisible="{Binding Summary, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+      <ItemsControl ItemsSource="{Binding Items}" ItemTemplate="{StaticResource PortCard}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="260" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+      <ItemsControl ItemsSource="{Binding Own}" ItemTemplate="{StaticResource PortCard}" IsVisible="{Binding !!Own.Count}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="260" /></ItemsPanelTemplate></ItemsControl.ItemsPanel></ItemsControl>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <TextBlock Text="{lang:T 'Other port'}" VerticalAlignment="Center" />
+        <NumericUpDown Value="{Binding OwnPort}" Minimum="1" Maximum="65535" FormatString="0" ShowButtonSpinner="False" Width="100" />
+        <Button Content="{lang:T 'Check'}" Command="{Binding CheckOwnCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

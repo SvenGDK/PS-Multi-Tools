@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.ProjectToolView" x:DataType="p:ProjectTool" x:Name="Root">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+        <TextBlock Classes="muted" Text="{Binding State}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding State}" VerticalAlignment="Center" />
+        <Button Grid.Column="2" Classes="small" Command="{Binding SaveCommand}" IsEnabled="{Binding IsIdle}"><StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{DynamicResource Icon.Save}" Size="14" /><TextBlock Text="{lang:T 'Save'}" /></StackPanel></Button>
+        <Button Grid.Column="1" Classes="small" Command="{Binding NewCommand}" IsEnabled="{Binding IsIdle}"><StackPanel Orientation="Horizontal" Spacing="6"><c:Icon Data="{DynamicResource Icon.FilePlus}" Size="14" /><TextBlock Text="{lang:T 'New project'}" /></StackPanel></Button>
+      </Grid>
+      <f:FormSections Sections="{Binding FileSections}" IsEnabled="{Binding IsIdle}" />
+
+      <Border Classes="card" Padding="18,13" IsVisible="{Binding IsGame}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+          <c:Icon Data="{DynamicResource Icon.CloudDownload}" Size="20" Foreground="{DynamicResource Accent.Text}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Text="{lang:T 'Load texts and pictures of the game from psxdatacenter.com, or enter them yourself.'}" TextWrapping="Wrap" VerticalAlignment="Center" />
+          <Button Grid.Column="2" Content="{lang:T 'Load data'}" Command="{Binding LoadDataCommand}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
+
+      <f:FormSections Sections="{Binding MenuSections}" IsEnabled="{Binding IsIdle}" />
+
+      <Border Classes="card" IsEnabled="{Binding IsIdle}">
+        <StackPanel Spacing="13">
+          <TextBlock Classes="h2" Text="{lang:T 'Pictures'}" />
+          <ItemsControl ItemsSource="{Binding Slots}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="14" LineSpacing="14" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:PictureSlot">
+                <StackPanel Spacing="7" Width="{Binding Width}">
+                  <Button Padding="0" Height="150" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" ClipToBounds="True" Background="{DynamicResource Bg.Sunken}"
+                          Command="{Binding #Root.((p:ProjectTool)DataContext).ChoosePictureCommand}" CommandParameter="{Binding}" DragDrop.AllowDrop="True" ToolTip.Tip="{lang:T 'Choose a picture or drop it here'}">
+                    <Panel>
+                      <c:Icon Data="{DynamicResource Icon.Image}" Size="28" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasPreview}" />
+                      <Image Source="{Binding Preview}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    </Panel>
+                  </Button>
+                  <Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding Label}" VerticalAlignment="Center" /><Button Grid.Column="1" Classes="ghost" Padding="4" MinHeight="0" ToolTip.Tip="{lang:T 'Remove'}" IsVisible="{Binding HasPreview}" Command="{Binding #Root.((p:ProjectTool)DataContext).RemovePictureCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="14" /></Button></Grid>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <TextBlock Classes="muted" Text="{lang:T 'Pictures of any size are adapted to the size the console needs.'}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsEnabled="{Binding IsIdle}">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="{lang:T 'Information page'}" />
+          <c:AdaptiveGrid MinItemWidth="300" Spacing="14" MaxColumns="2">
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Title'}" /><TextBox Text="{Binding InfoTitle}" PlaceholderText="{lang:T 'The same as in the menu'}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Release date'}" /><TextBox Text="{Binding ReleaseDate}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Developer'}" /><TextBox Text="{Binding Developer}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Publisher'}" /><TextBox Text="{Binding Publisher}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Genre'}" /><TextBox Text="{Binding Genre}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Region'}" /><ComboBox ItemsSource="{Binding Regions}" SelectedItem="{Binding Region}" HorizontalAlignment="Stretch" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Website'}" /><TextBox Text="{Binding Website}" /></StackPanel>
+            <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Note'}" /><TextBox Text="{Binding Note}" /></StackPanel>
+          </c:AdaptiveGrid>
+          <StackPanel Spacing="2"><CheckBox IsChecked="{Binding ShowSubtitle}" Content="{lang:T 'Show the subtitle or ID in the menu'}" /><CheckBox IsChecked="{Binding ShowCopyright}" Content="{lang:T 'Show the copyright information in the menu'}" /></StackPanel>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsPs2}" IsEnabled="{Binding IsIdle}">
+        <StackPanel Spacing="13">
+          <TextBlock Classes="h2" Text="{lang:T 'Compatibility'}" />
+          <TextBlock Classes="muted" Text="{lang:T 'Settings for Open PS2 Loader. Most games need none of them.'}" TextWrapping="Wrap" />
+          <ItemsControl ItemsSource="{Binding Modes}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="240" Spacing="2" MaxColumns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="p:GameMode"><CheckBox IsChecked="{Binding IsOn}" Content="{Binding Text}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Transfer mode'}" /><ComboBox ItemsSource="{Binding DmaModes}" SelectedItem="{Binding Dma}" MinWidth="200" HorizontalAlignment="Left" /></StackPanel>
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="primary" MinWidth="110" Content="{lang:T 'Save and prepare'}" Command="{Binding SaveAndPrepareCommand}" IsEnabled="{Binding IsIdle}" HotKey="{x:Static c:Shortcuts.Start}" ToolTip.Tip="{lang:T 'Also creates the program that the console starts'}" />
+        <Button MinWidth="90" Content="{lang:T 'Save'}" Command="{Binding SaveCommand}" IsEnabled="{Binding IsIdle}" HotKey="{x:Static c:Shortcuts.Save}" />
+        <TextBlock Classes="dim" Text="{lang:T 'There are changes that are not saved.'}" IsVisible="{Binding HasChanges}" VerticalAlignment="Center" Margin="6,0,0,0" />
+      </StackPanel>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

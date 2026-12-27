@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 188 90">
+  <path class="b" pathLength="1" d="M36 0H146Q150 0 152 4Q154 8 160 9Q182 14 182 42.5Q182 70 160 75Q154 76 152 79.5Q150 83.5 146 83.5H36Q32 83.5 30 79.5Q28 76 22 75Q0 70 0 42.5Q0 14 22 9Q28 8 30 4Q32 0 36 0Z"/>
+  <path class="t n" pathLength="1" d="M30 5H152"/>
+  <rect class="t d" pathLength="1" x="36" y="9.5" width="110" height="62" rx="1.5"/>
+  <circle class="t n" pathLength="1" cx="18" cy="29" r="12.5"/><circle class="t n" pathLength="1" cx="164" cy="29" r="12.5"/>
+  <path class="t a" pathLength="1" d="M15 20H21V26H27V32H21V38H15V32H9V26H15Z"/>
+  <circle class="t a" pathLength="1" cx="164" cy="21.5" r="3.5"/><circle class="t a" pathLength="1" cx="164" cy="36.5" r="3.5"/><circle class="t a" pathLength="1" cx="156.5" cy="29" r="3.5"/><circle class="t a" pathLength="1" cx="171.5" cy="29" r="3.5"/>
+  <circle class="t a" pathLength="1" cx="22" cy="51" r="7.5"/><circle class="t n" pathLength="1" cx="22" cy="51" r="4.2"/>
+  <circle class="t a" pathLength="1" cx="160" cy="51" r="7.5"/><circle class="t n" pathLength="1" cx="160" cy="51" r="4.2"/>
+  <rect class="t a" pathLength="1" x="17" y="64" width="12" height="5" rx="2.5"/><rect class="t a" pathLength="1" x="151" y="64" width="7" height="4.5" rx="2.2"/><rect class="t a" pathLength="1" x="161" y="64" width="7" height="4.5" rx="2.2"/>
+  <g class="l o"><circle pathLength="1" cx="6" cy="49" r="1"/><circle pathLength="1" cx="10" cy="49" r="1"/><circle pathLength="1" cx="6" cy="53" r="1"/><circle pathLength="1" cx="10" cy="53" r="1"/><circle pathLength="1" cx="172" cy="49" r="1"/><circle pathLength="1" cx="176" cy="49" r="1"/><circle pathLength="1" cx="172" cy="53" r="1"/><circle pathLength="1" cx="176" cy="53" r="1"/></g>
+</svg>

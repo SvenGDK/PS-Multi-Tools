@@ -1,0 +1,106 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network"
+             x:Class="PSMultiTools.Features.Ps5Network.UpdatesView" x:DataType="n:UpdatesTool" x:Name="Root">
+  <UserControl.Styles>
+    <Style Selector="Button.head"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0,3" /><Setter Property="MinHeight" Value="0" /><Setter Property="HorizontalContentAlignment" Value="Left" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="FontSize" Value="12" /><Setter Property="Foreground" Value="{DynamicResource Fg.Muted}" /></Style>
+  </UserControl.Styles>
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Margin="0,0,0,8">
+        <StackPanel Spacing="4">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox x:Name="SearchBox" Classes="code" Text="{Binding SearchText}" PlaceholderText="PPSA01650" MaxLength="9" Width="150" />
+            <Button Classes="primary" Content="{lang:T 'Search'}" MinHeight="34" Command="{Binding SearchCommand}" IsDefault="{Binding #SearchBox.IsFocused}" />
+          </StackPanel>
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsSearching}" />
+          <TextBlock Classes="error" Text="{Binding SearchError}" MaxWidth="240" IsVisible="{Binding HasSearchError}" />
+        </StackPanel>
+        <Grid Grid.Column="1" ColumnDefinitions="Auto,*" ColumnSpacing="11" IsVisible="{Binding HasTitle}">
+          <Border Width="38" Height="38" CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Plate}"><Image Source="{Binding Cover}" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+          <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Text="{Binding TitleName}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" /><SelectableTextBlock Classes="muted" Text="{Binding TitleDetails}" TextTrimming="CharacterEllipsis" /></StackPanel>
+        </Grid>
+        <Button Grid.Column="2" VerticalAlignment="Top" MinHeight="34" Command="{Binding OpenInBrowserCommand}" ToolTip.Tip="{lang:T 'Opens prosperopatches.com in your browser'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.ExternalLink}" Size="15" /><TextBlock Text="{lang:T 'Open in browser'}" /></StackPanel></Button>
+      </Grid>
+
+      <ListBox DockPanel.Dock="Top" Classes="tabs" SelectedIndex="{Binding Page}" Margin="0,0,0,10">
+        <ListBoxItem Content="{lang:T 'Site'}" /><ListBoxItem Content="{Binding DownloadsLabel}" />
+      </ListBox>
+
+      <Panel>
+        <!-- Site -->
+        <DockPanel IsVisible="{Binding IsSitePage}">
+          <TextBlock DockPanel.Dock="Bottom" Classes="dim" TextWrapping="Wrap" Margin="0,10,0,0" Text="{lang:T 'In your browser: right-click each download button, copy its address and paste it on the tab Downloads. You can also drag the button there.'}"><TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="HasTitle" /><Binding Path="!#Web.HasBrowser" /></MultiBinding></TextBlock.IsVisible></TextBlock>
+          <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="8" Margin="0,8,0,0">
+            <Grid.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="HasTitle" /><Binding Path="#Web.HasBrowser" /></MultiBinding></Grid.IsVisible>
+            <Button x:Name="BackButton" Classes="icon" ToolTip.Tip="{lang:T 'Back'}"><c:Icon Data="{DynamicResource Icon.ArrowLeft}" Size="15" /></Button>
+            <Button x:Name="ReloadButton" Grid.Column="1" Classes="icon" ToolTip.Tip="{lang:T 'Reload the page'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="15" /></Button>
+            <TextBlock Grid.Column="2" Classes="dim" Text="{Binding Message}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            <CheckBox Grid.Column="3" Content="{lang:T 'Download immediately'}" IsChecked="{Binding LoadAtOnce}" ToolTip.Tip="{lang:T 'Otherwise the packages wait in the Downloads list'}" />
+          </Grid>
+          <Panel>
+            <Border Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="9" ClipToBounds="True" IsVisible="{Binding HasTitle}">
+              <DockPanel>
+                <ProgressBar DockPanel.Dock="Top" IsIndeterminate="True" IsVisible="{Binding #Web.IsLoading}" />
+                <c:WebPanel x:Name="Web" Address="{Binding PageAddress}" />
+              </DockPanel>
+            </Border>
+            <StackPanel IsVisible="{Binding !HasTitle}" Spacing="10" MaxWidth="470" HorizontalAlignment="Center" VerticalAlignment="Center">
+              <c:Icon Data="{DynamicResource Icon.PackageSearch}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+              <TextBlock Classes="h2" Text="{lang:T 'Search for a game by its title ID'}" HorizontalAlignment="Center" />
+              <TextBlock Classes="dim" TextWrapping="Wrap" TextAlignment="Center" LineHeight="20" Text="{lang:T 'The updates come from prosperopatches.com. Choose an update on the page and click its download buttons: every numbered part and SC. The packages are collected in the Downloads list.'}" />
+            </StackPanel>
+          </Panel>
+        </DockPanel>
+
+        <!-- Downloads -->
+        <DockPanel x:Name="DownloadsPage" IsVisible="{Binding !IsSitePage}" DragDrop.AllowDrop="True">
+          <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,10,0,0">
+            <TextBox Text="{Binding PastedText}" PlaceholderText="{lang:T 'Paste addresses of .pkg files here, or drop links from your browser on the list'}" />
+            <Button Grid.Column="1" Content="{lang:T 'Add'}" Command="{Binding AddPastedCommand}" />
+          </Grid>
+          <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" Margin="0,10,0,0" IsEnabled="{Binding IsIdle}">
+            <Button Classes="primary" Command="{Binding DownloadCommand}" IsEnabled="{Binding HasItems}" ToolTip.Tip="{lang:T 'Downloads the selected packages, or all new ones'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Download}" Size="15" /><TextBlock Text="{lang:T 'Download'}" /></StackPanel></Button>
+            <Button Command="{Binding MergeCommand}" IsEnabled="{Binding HasSelection}" ToolTip.Tip="{lang:T 'Collects all parts of the selected update and opens &quot;Merge split packages&quot;'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Combine}" Size="15" /><TextBlock Text="{lang:T 'Merge'}" /></StackPanel></Button>
+            <Button Content="{lang:T 'Delete'}" Command="{Binding DeleteCommand}" IsEnabled="{Binding HasSelection}" />
+            <Button Content="{lang:T 'Show in folder'}" Command="{Binding ShowFileCommand}" />
+          </StackPanel>
+          <Border Background="{DynamicResource Bg.Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="9" ClipToBounds="True">
+            <DockPanel>
+              <Border DockPanel.Dock="Top" BorderBrush="{DynamicResource Line}" BorderThickness="0,0,0,1" Padding="16,5,16,5">
+                <Grid ColumnDefinitions="94,*,80,134,120,34" ColumnSpacing="10">
+                  <Button Classes="head" Content="{lang:T 'Title ID'}" Command="{Binding SortCommand}" CommandParameter="Title" />
+                  <Button Grid.Column="1" Classes="head" Content="{lang:T 'File'}" Command="{Binding SortCommand}" CommandParameter="File" />
+                  <Button Grid.Column="2" Classes="head" Content="{lang:T 'Size'}" Command="{Binding SortCommand}" CommandParameter="Size" />
+                  <Button Grid.Column="3" Classes="head" Command="{Binding SortCommand}" CommandParameter="State"><TextBlock Text="{lang:T 'Download state'}" TextWrapping="Wrap" /></Button>
+                  <Button Grid.Column="4" Classes="head" Command="{Binding SortCommand}" CommandParameter="Merge"><TextBlock Text="{lang:T 'Merge state'}" TextWrapping="Wrap" /></Button>
+                </Grid>
+              </Border>
+              <Panel>
+                <ListBox x:Name="List" ItemsSource="{Binding Items}" SelectionMode="Multiple" Padding="4">
+                  <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="n:UpdateItem">
+                      <Grid ColumnDefinitions="94,*,80,134,120,34" ColumnSpacing="10" Height="30" Background="Transparent">
+                        <TextBlock Classes="code" Text="{Binding TitleId}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding FileName}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding FileName}" />
+                        <TextBlock Grid.Column="2" Classes="dim" Text="{Binding SizeText}" VerticalAlignment="Center" />
+                        <Panel Grid.Column="3" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding StateText}" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsLoaded}" />
+                          <TextBlock Text="{Binding StateText}" Foreground="{DynamicResource Bad}" IsVisible="{Binding IsFailed}" />
+                          <TextBlock Classes="dim" Text="{Binding StateText}"><TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="!IsLoaded" /><Binding Path="!IsFailed" /></MultiBinding></TextBlock.IsVisible></TextBlock>
+                        </Panel>
+                        <TextBlock Grid.Column="4" Classes="dim" Text="{Binding MergeText}" VerticalAlignment="Center" />
+                        <Button Grid.Column="5" Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding CanLoad}" ToolTip.Tip="{lang:T 'Download'}" VerticalAlignment="Center" Command="{Binding #Root.((n:UpdatesTool)DataContext).DownloadItemCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Download}" Size="15" /></Button>
+                      </Grid>
+                    </DataTemplate>
+                  </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Classes="dim" Margin="24" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center" LineHeight="20" IsVisible="{Binding !HasItems}"
+                           Text="{lang:T 'No packages yet. Click the download buttons on the site, or copy their addresses from your browser. Update packages in your download folder are listed here as well.'}" />
+              </Panel>
+            </DockPanel>
+          </Border>
+        </DockPanel>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

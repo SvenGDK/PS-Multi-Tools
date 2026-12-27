@@ -1,0 +1,11 @@
+--- a/zlib.c
++++ b/zlib.c
+@@ -82,7 +82,7 @@ s32 Zlib_Deflate(u8 *source, u32 inlen, u8 *dest, u32 *outlen)
+ 		return ret;
+ 
+ 	/* Deflate data */
+-	ret = deflate(&strm, Z_NO_FLUSH);
++	ret = deflate(&strm, Z_FINISH);
+ 
+ 	/* Output size */
+ 	*outlen -= strm.avail_out;

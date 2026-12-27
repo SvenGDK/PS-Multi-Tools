@@ -1,0 +1,202 @@
+{
+ "skip": "Skip to the content",
+ "home": "Home page",
+ "menu": "Menu",
+ "language": "Language",
+ "tools": "Tools",
+ "download": "Download",
+ "docs": "Documentation",
+ "offer": "This page is also available in English.",
+ "offerLink": "Read in English",
+ "close": "Close",
+ "start": {
+  "title": "PS Multi Tools: one toolbox for PS1 to PS5, PSP and PS Vita",
+  "description": "Free program for PS1, PS2, PSX, PS3, PS4, PS5, PSP and PS Vita. Manage backups, build and convert files and work with your console on Windows, Linux, macOS and FreeBSD.",
+  "heading": "One toolbox for eight consoles",
+  "text": "Manage your backups, build and convert files, and work with your console over the network. Free and open source.",
+  "version": "Version",
+  "license": "License",
+  "languages": "Languages",
+  "systems": "Systems",
+  "downloadFor": "Download for {system}",
+  "otherSystems": "Other systems",
+  "consoles": "Consoles",
+  "window": "One window for everything",
+  "windowText": "Every console has its own page with your games, tools and downloads.",
+  "picture": "The PS5 library of PS Multi Tools with covers of games",
+  "library": "A library with covers",
+  "libraryText": "Choose the folders with your backups. Games, updates and add-ons appear with their covers. A click shows version, size and all other details.",
+  "filter": "Search and filter",
+  "filterText": "Show only games, updates or add-ons, or type a title or an ID.",
+  "actions": "Everything for the chosen game",
+  "actionsText": "Read and change its data, rename it, copy it to the console or start it there.",
+  "drop": "Drop a file and see what you can do with it",
+  "dropText": "The program recognizes files by their content and offers the tools that fit. You do not have to know the names of the tools.",
+  "connection": "Connected to your console",
+  "connectionText": "Send payloads, copy files, read the kernel log, start homebrew and mount games over your home network. The functions depend on the console.",
+  "downloads": "Downloads in one place",
+  "downloadsText": "Homebrew, payloads and system software in the newest version, directly from their authors and from Sony wherever possible. Interrupted downloads continue.",
+  "ready": "Ready after extracting",
+  "readyText": "On Windows and macOS you extract the archive and start the program. The .NET runtime is part of it.",
+  "systemsHeading": "Runs on your system",
+  "free": "Free and open source",
+  "freeText": "PS Multi Tools has no ads, no account and no tracking. The source code is on GitHub under the AGPL-3.0 license.",
+  "source": "Source code",
+  "credits": "Programs and people behind it",
+  "report": "Report a problem",
+  "questions": "Questions and answers"
+ },
+ "requirements": {
+  "windows": "Windows 10 or 11, 64-bit",
+  "linux": "64-bit PC, distribution from 2019 or later",
+  "macos": "macOS 14 or later, Apple Silicon or Intel",
+  "freebsd": "FreeBSD 14 or later with the Linux compatibility layer"
+ },
+ "questions": [
+  [
+   "Is PS Multi Tools free?",
+   "Yes. It is free and open source, without ads and without an account."
+  ],
+  [
+   "Do I need a modified console?",
+   "Not for files on your computer: disc images, packages, saved games and PARAM.SFO. The functions that talk to a console need homebrew on it, for example webMAN MOD on the PS3, GoldHEN on the PS4 or an ELF loader on the PS5."
+  ],
+  [
+   "Does it contain games?",
+   "No. You use your own backups."
+  ],
+  [
+   "Why does my system warn me about the program?",
+   "The program has no paid certificate, so Windows and macOS do not know its author. With the SHA-256 value on the download page you can check that your file is the original."
+  ],
+  [
+   "How do I get new versions?",
+   "The program looks for new versions and installs them when you agree. This also works from version 16 to version 17, and your settings stay."
+  ],
+  [
+   "Which languages does it speak?",
+   "18 languages. It starts in the language of your system, and you can choose another one in the settings."
+  ]
+ ],
+ "tasks": {
+  "heading": "What do you want to do?",
+  "search": "Search all tools",
+  "example": "For example ISO or payload",
+  "button": "Search",
+  "all": "Show all tools"
+ },
+ "toolsPage": {
+  "title": "All tools of PS Multi Tools for PS1 to PS5, PSP and PS Vita",
+  "description": "Every tool of PS Multi Tools with a short description: packages, disc images, memory cards, payloads, param.json, PARAM.SFO and more. Search and filter by console.",
+  "heading": "All tools",
+  "text": "Type a word or choose a console.",
+  "allConsoles": "All consoles",
+  "found": "Found: {count}",
+  "none": "Nothing found. Try another word or another console."
+ },
+ "consolePage": {
+  "released": "Year",
+  "size": "Size",
+  "downloads": "Available downloads",
+  "computer": "On your computer",
+  "connected": "With the console",
+  "docs": "Documentation for this console",
+  "others": "Other consoles"
+ },
+ "consoles": {
+  "ps1": [
+   "PS1 tools: convert disc images and manage backups",
+   "Convert BIN and CUE files, prepare games for POPS on the PS2, save memory cards and play your backups with an emulator."
+  ],
+  "ps2": [
+   "PS2 tools: ISO, memory cards, ESR and homebrew",
+   "Prepare DVD images for ESR, read and write memory cards, convert cheats and pack programs for the PS2."
+  ],
+  "psx": [
+   "PSX tools: install games on the internal hard disk",
+   "Connect the hard disk of the PSX directly or over the network, install PS1 and PS2 games and homebrew, and change texts and pictures of the menu."
+  ],
+  "psp": [
+   "PSP tools: ISO, CSO and PBP files",
+   "Compress disc images, convert between PBP and ISO, unpack packages and play your backups with an emulator."
+  ],
+  "ps3": [
+   "PS3 tools: ISO, PKG and webMAN MOD",
+   "Create, split and decrypt disc images, unpack packages and firmware, and control the console with webMAN MOD. The PS3 can play games from your computer."
+  ],
+  "ps-vita": [
+   "PS Vita tools: packages, PARAM.SFO and resource files",
+   "Unpack packages, decrypt game folders with your own license key, and read PARAM.SFO and resource files."
+  ],
+  "ps4": [
+   "PS4 tools: packages, payloads and PS Classics",
+   "Read and unpack packages, turn PS1, PS2 and PSP games into packages for the PS4, unpack firmware and send payloads."
+  ],
+  "ps5": [
+   "PS5 tools: packages, payloads, param.json and homebrew",
+   "Build, check and unpack packages, edit param.json, send payloads, read the kernel log and manage homebrew on the console."
+  ]
+ },
+ "downloadPage": {
+  "title": "Download PS Multi Tools for Windows, Linux, macOS and FreeBSD",
+  "description": "Download the newest version of PS Multi Tools for Windows, Linux, macOS and FreeBSD, with instructions for the first start and SHA-256 values.",
+  "heading": "Download",
+  "text": "PS Multi Tools is free. Choose your system.",
+  "github": "Open the download page on GitHub",
+  "windows": [
+   "Extract the archive into a folder you can write to, for example C:\\PS Multi Tools. Do not use C:\\Program Files.",
+   "Start PSMultiTools.exe.",
+   "If Windows shows a blue window, choose More info and then Run anyway."
+  ],
+  "linux": [
+   "Extract the archive, for example into your home folder.",
+   "Open a terminal in the extracted folder. Run the script for your distribution once. It installs the packages that the program needs and adds it to the program menu.",
+   "Start PS Multi Tools from the program menu."
+  ],
+  "macos": [
+   "Extract the archive and move PSMultiTools.app into the Applications folder.",
+   "Start it. macOS says that it could not verify the program. Press Done.",
+   "Open System Settings, Privacy & Security, scroll down and press Open Anyway. This is only needed once.",
+   "Allow the program to find devices in the local network. Otherwise it cannot reach a console."
+  ],
+  "freebsd": [
+   "Extract the archive for Linux. The program runs in the Linux compatibility layer.",
+   "Open a terminal in the extracted folder. Run the script as root. It turns on the compatibility layer and installs the packages that are needed.",
+   "Start PS Multi Tools from the program menu."
+  ],
+  "emulatorsText": "These archives are optional. They contain emulators that play your backups on this computer. Extract the archive into the folder of PS Multi Tools. On a Mac, move the emulators into the Applications folder.",
+  "check": "Check your file",
+  "checkText": "These commands show the SHA-256 value of your file. It has to be the same as in the list.",
+  "file": "File",
+  "older": "Older versions",
+  "more": "All details about the installation"
+ },
+ "privacy": {
+  "title": "Privacy at PS Multi Tools",
+  "description": "What this website and the program PS Multi Tools do with your data: no cookies, no statistics, no account.",
+  "heading": "Privacy",
+  "site": "This website",
+  "siteText": [
+   "The website sets no cookies, collects no statistics and loads nothing from other servers. Your browser only remembers which language you have chosen and whether you have closed the note about your language.",
+   "GitHub Pages hosts the website. GitHub sees the IP address of every visitor and stores it for security reasons."
+  ],
+  "siteLink": "Privacy statement of GitHub",
+  "program": "The program",
+  "programText": [
+   "PS Multi Tools has no account, no ads and no statistics. Your settings, libraries and logs stay on your computer.",
+   "The program goes online for updates, covers, game data and downloads, for pages that you open in it, and when a tool uses a service on the internet. You can turn off the search for updates and the covers in the settings."
+  ]
+ },
+ "missing": {
+  "heading": "This page does not exist",
+  "text": "The address may be old or contain a typo.",
+  "link": "Go to the home page"
+ },
+ "footer": {
+  "program": "Program",
+  "project": "Project",
+  "changes": "Changes in version 17",
+  "releases": "All versions",
+  "independent": "PS Multi Tools is an independent project and has no connection to Sony Interactive Entertainment. PlayStation, PS1, PS2, PS3, PS4, PS5, PSP and PS Vita are trademarks of Sony Interactive Entertainment."
+ }
+}

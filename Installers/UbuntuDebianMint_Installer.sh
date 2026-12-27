@@ -1,126 +1,115 @@
 #!/bin/sh
+#
+# Installs what PS Multi Tools needs on Debian, Ubuntu, Linux Mint and related systems and adds it to the program menu.
+#
+#   sudo ./UbuntuDebianMint_Installer.sh              everything
+#   sudo ./UbuntuDebianMint_Installer.sh --minimal    only what the program needs to start
+#   ./UbuntuDebianMint_Installer.sh --dry-run         shows the commands and changes nothing
+#
+# It belongs into the folder of PS Multi Tools or into its subfolder "Installers".
+# The .NET runtime is part of the program and does not have to be installed.
 
-set -euo pipefail
+set -eu
 
-if [ "$(id -u)" -ne 0 ]; then
-  echo "Run this script as root or with sudo."
+MINIMAL=no
+DRY_RUN=no
+for option in "$@"; do
+  case "$option" in
+    --minimal) MINIMAL=yes ;;
+    --dry-run) DRY_RUN=yes ;;
+    -h|--help) sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option: $option" >&2; exit 2 ;;
+  esac
+done
+
+FOLDER=$(cd "$(dirname "$0")" && pwd)
+[ -f "$FOLDER/PSMultiTools" ] || FOLDER=$(dirname "$FOLDER")
+FAILED=""
+
+run() {
+  if [ "$DRY_RUN" = yes ]; then echo "  $*"; else "$@"; fi
+}
+
+if [ "$DRY_RUN" = no ] && [ "$(id -u)" -ne 0 ]; then
+  echo "Run this script with sudo or as root." >&2
+  exit 1
+fi
+
+# Packages of one kind. A package that does not exist in this release must not stop the others.
+packages() {
+  echo "$1"
+  shift
+  for package in "$@"; do
+    run apt-get install -y --no-install-recommends "$package" || FAILED="$FAILED $package"
+  done
+}
+
+if ! command -v apt-get >/dev/null 2>&1; then
+  echo "This script is for systems with apt-get. See the folder Installers for others." >&2
   exit 1
 fi
 
 export DEBIAN_FRONTEND=noninteractive
+run apt-get update
 
-echo "Updating package lists..."
-apt-get update -y
+# The name of the ICU package contains its version, for example libicu76.
+ICU=$(apt-cache search --names-only '^libicu[0-9]+$' | sort -V | tail -n 1 | cut -d ' ' -f 1)
 
-echo "Installing prerequisites..."
-apt-get install -y --no-install-recommends \
-  curl gnupg wget ca-certificates lsb-release software-properties-common
+packages "Needed to start" ca-certificates "${ICU:-libicu-dev}" libx11-6 libice6 libsm6 libxext6 libxrandr2 libxi6 libxcursor1 libfontconfig1 libgl1 xdg-utils
+if [ "$MINIMAL" = no ]; then
+  packages "Sound and video" libvlc5 vlc-plugin-base
+  packages "Web pages inside of the program" libwebkit2gtk-4.1-0
+  packages "Burning discs" xorriso
+  packages "Memory card adaptor of the PS3" libusb-0.1-4 libusb-1.0-0
+  packages "Drive of the PSX" libfuse2 nbd-client pkexec
+  packages "Disc images as drives" udisks2
+  packages "Decrypting content of the PS Vita" libcurl4
+  packages "Emulators from the archive of the release" fuse3 libopengl0
+  packages "Windows programs such as at9tool and the publishing tools" wine winetricks
+fi
 
-echo "Enabling 32-bit architecture..."
-dpkg --add-architecture i386 || true
-
-echo "Adding WineHQ GPG key..."
-mkdir -p /usr/share/keyrings
-wget -qO- https://dl.winehq.org/wine-builds/winehq.key | gpg --dearmor > /usr/share/keyrings/winehq-archive.gpg
-
-CODENAME=$(lsb_release -cs)
-echo "Detected distro codename: $CODENAME"
-
-echo "Adding WineHQ repository for $CODENAME..."
-echo "deb [signed-by=/usr/share/keyrings/winehq-archive.gpg] https://dl.winehq.org/wine-builds/ubuntu/ $CODENAME main" \
-  > /etc/apt/sources.list.d/winehq.list
-
-echo "Updating package lists after adding WineHQ..."
-apt-get update -y
-
-echo "Installing requested packages and WineHQ stable..."
-apt-get install -y --install-recommends \
-  curl gnupg wget libice6 libsm6 libx11-6 libfontconfig1 xorriso libusb-1.0-0 \
-  winehq-stable winetricks
-
-DOTNET_NAMES="dotnet-runtime-9.0 dotnet-runtime"
-DOTNET_INSTALLED=false
-
-echo "Attempting to install .NET runtime (dotnet-runtime-9.0 preferred)..."
-for name in $DOTNET_NAMES; do
-  echo "Trying to install $name ..."
-  if apt-get update -y && apt-get install -y --no-install-recommends "$name"; then
-    echo "Installed $name via apt."
-    DOTNET_INSTALLED=true
-    break
-  else
-    echo "Failed to install $name from current apt sources; trying next option if available..."
+# The program menu entry and the rights belong to the user who started sudo or doas. After su it is the owner of the folder.
+if [ -f "$FOLDER/PSMultiTools" ]; then
+  echo "Preparing the program folder"
+  OWNER=${SUDO_USER:-${DOAS_USER:-$(stat -L -c %U "$FOLDER")}}
+  id "$OWNER" >/dev/null 2>&1 || OWNER=$(id -un)
+  run chown -R "$OWNER" "$FOLDER"
+  run chmod -R u+rwX "$FOLDER"
+  run chmod +x "$FOLDER/PSMultiTools"
+  if [ -d "$FOLDER/Tools" ]; then
+    # Only programs get the execute permission: ELF files and scripts.
+    find "$FOLDER/Tools" -type f | while IFS= read -r file; do
+      case "$(head -c 4 "$file" | od -An -tx1 | tr -d ' \n')" in
+        7f454c46|2321*) run chmod +x "$file" ;;
+      esac
+    done
   fi
-done
 
-if [ "$DOTNET_INSTALLED" = false ]; then
-  echo "dotnet runtime not found in enabled repos. Attempting to add Microsoft's package repository..."
-  MS_DEB_URL="https://packages.microsoft.com/config/ubuntu/$(lsb_release -rs)/packages-microsoft-prod.deb"
-  TMP_MS_DEB="/tmp/packages-microsoft-prod.deb"
-
-  if curl -fsSL "$MS_DEB_URL" -o "$TMP_MS_DEB"; then
-    if dpkg -i "$TMP_MS_DEB"; then
-      echo "Microsoft package repository added (Ubuntu release path). Refreshing metadata..."
-      apt-get update -y
-      for name in $DOTNET_NAMES; do
-        echo "Retrying install of $name ..."
-        if apt-get install -y --no-install-recommends "$name"; then
-          echo "Installed $name via apt (Microsoft repo)."
-          DOTNET_INSTALLED=true
-          break
-        else
-          echo "Failed to install $name from Microsoft repo."
-        fi
+  HOME_FOLDER=$(getent passwd "$OWNER" | cut -d: -f6)
+  if [ -n "$HOME_FOLDER" ] && [ -f "$FOLDER/ps-multi-tools.desktop" ]; then
+    echo "Adding PS Multi Tools to the program menu"
+    DATA="$HOME_FOLDER/.local/share"
+    ENTRY="$DATA/applications/ps-multi-tools.desktop"
+    if [ "$DRY_RUN" = yes ]; then
+      echo "  creates $ENTRY"
+    else
+      for part in "$HOME_FOLDER/.local" "$DATA" "$DATA/applications" "$DATA/icons" "$DATA/icons/hicolor" "$DATA/icons/hicolor/256x256" "$DATA/icons/hicolor/256x256/apps"; do
+        [ -d "$part" ] || { mkdir "$part"; chown "$OWNER" "$part"; }
       done
-    else
-      echo "Failed to install Microsoft packages DEB from $TMP_MS_DEB."
-    fi
-    rm -f "$TMP_MS_DEB"
-  else
-    MS_DEB_URL2="https://packages.microsoft.com/config/ubuntu/${CODENAME}/packages-microsoft-prod.deb"
-    if curl -fsSL "$MS_DEB_URL2" -o "$TMP_MS_DEB"; then
-      if dpkg -i "$TMP_MS_DEB"; then
-        echo "Microsoft package repository added (codename path). Refreshing metadata..."
-        apt-get update -y
-        for name in $DOTNET_NAMES; do
-          echo "Retrying install of $name ..."
-          if apt-get install -y --no-install-recommends "$name"; then
-            echo "Installed $name via apt (Microsoft repo)."
-            DOTNET_INSTALLED=true
-            break
-          else
-            echo "Failed to install $name from Microsoft repo."
-          fi
-        done
-      else
-        echo "Failed to install Microsoft packages DEB from $TMP_MS_DEB."
-      fi
-      rm -f "$TMP_MS_DEB"
-    else
-      echo "Failed to download Microsoft package repository DEB from both release and codename URLs."
+      [ -f "$FOLDER/ps-multi-tools.png" ] && cp "$FOLDER/ps-multi-tools.png" "$DATA/icons/hicolor/256x256/apps/ps-multi-tools.png"
+      # The entry of the package has its description in all languages and a mark at the place of the folder.
+      sed "s|@FOLDER@|$(printf '%s' "$FOLDER" | sed 's/[&|\\]/\\&/g')|" "$FOLDER/ps-multi-tools.desktop" > "$ENTRY"
+      chown "$OWNER" "$ENTRY"
     fi
   fi
-fi
-
-if [ "$DOTNET_INSTALLED" = false ]; then
-  echo "Failed to install dotnet runtime (tried: $DOTNET_NAMES). Please install it manually."
-fi
-
-echo "Verifying wine installation..."
-if command -v wine >/dev/null 2>&1; then
-  wine --version || true
 else
-  echo "wine not found or failed to run"
+  echo "The program PSMultiTools was not found. Copy this script into its folder and run it again to add the menu entry."
 fi
 
-echo "Verifying dotnet installation..."
-if command -v dotnet >/dev/null 2>&1; then
-  dotnet --list-runtimes || true
-else
-  echo "dotnet not found or failed to run"
+if [ -n "$FAILED" ]; then
+  echo
+  echo "Not installed:$FAILED"
+  echo "PS Multi Tools starts without them. Only the functions named above are not available."
 fi
-
-echo "Applying permissions to current directory..."
-chmod -R a+wx *
-
-echo "Done! You can now run ./PSMultiTools"
+echo
+if [ -f "$FOLDER/PSMultiTools" ]; then echo "Finished. Start the program with: $FOLDER/PSMultiTools"; else echo "Finished."; fi

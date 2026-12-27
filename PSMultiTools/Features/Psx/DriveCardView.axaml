@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.DriveCardView" x:DataType="p:DriveCard" x:Name="Root">
+  <Border Classes="card" Padding="16,13">
+    <StackPanel Spacing="11">
+      <!-- A drive is connected -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding Session.IsConnected}">
+        <c:Icon Data="{DynamicResource Icon.HardDrive}" Size="26" Foreground="{DynamicResource Accent.Text}" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><TextBlock Classes="label" Text="{Binding Model}" /><TextBlock Grid.Column="1" Classes="dim" Text="{Binding Details}" TextTrimming="CharacterEllipsis" /></Grid>
+          <ProgressBar Value="{Binding UsedPercent}" />
+          <TextBlock Classes="muted" Text="{Binding Space}" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Content="{lang:T 'Partitions'}" Command="{Binding ShowPartitionsCommand}" IsVisible="{Binding #Root.ShowLinks}" />
+          <Button Classes="icon" Command="{Binding RefreshCommand}" ToolTip.Tip="{lang:T 'Read the partitions again'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="16" /></Button>
+          <Button Content="{lang:T 'Disconnect'}" Command="{Binding DisconnectCommand}" />
+        </StackPanel>
+      </Grid>
+
+      <!-- No drive -->
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" IsVisible="{Binding IsDisconnected}">
+        <c:Icon Data="{DynamicResource Icon.HardDrive}" Size="26" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Center" />
+        <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+          <TextBlock Classes="label" Text="{lang:T 'No drive connected'}" TextWrapping="Wrap" />
+          <TextBlock Classes="muted" Text="{lang:T 'Connect the PSX over the network, or its drive directly to this computer.'}" TextWrapping="Wrap" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <TextBox Classes="path" Width="150" Text="{Binding Address}" PlaceholderText="{lang:T 'IP address'}" IsVisible="{Binding HasNetwork}"><TextBox.KeyBindings><KeyBinding Gesture="Enter" Command="{Binding ConnectCommand}" /></TextBox.KeyBindings></TextBox>
+          <Button Content="{lang:T 'Connect'}" Command="{Binding ConnectCommand}" IsVisible="{Binding HasNetwork}" />
+          <Button Content="{lang:T 'Find drives'}" Command="{Binding FindCommand}" ToolTip.Tip="{lang:T 'Lists the drives of this computer'}" />
+        </StackPanel>
+      </Grid>
+
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" IsVisible="{Binding IsWorking}">
+        <StackPanel Spacing="7" VerticalAlignment="Center"><TextBlock Text="{Binding Status}" TextTrimming="CharacterEllipsis" /><ProgressBar IsIndeterminate="True" /></StackPanel>
+        <Button Grid.Column="1" Classes="small" Content="{lang:T 'Cancel'}" Command="{Binding CancelCommand}" VerticalAlignment="Center" />
+      </Grid>
+      <TextBlock Classes="muted" Text="{Binding Job}" IsVisible="{Binding Job, Converter={x:Static ObjectConverters.IsNotNull}}" TextTrimming="CharacterEllipsis" />
+
+      <Border Classes="banner warn" IsVisible="{Binding HasOpened}">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.FolderOpen}" Size="18" /><TextBlock Grid.Column="1" Text="{Binding Opened}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="2" Classes="small" Content="{lang:T 'Show files'}" Command="{Binding ShowPartitionCommand}" /><Button Grid.Column="3" Classes="small" Content="{lang:T 'Close partition'}" Command="{Binding ClosePartitionCommand}" /></Grid>
+      </Border>
+      <Border Classes="banner warn" IsVisible="{Binding HasLooseConnection}">
+        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.Network}" Size="18" /><TextBlock Grid.Column="1" Text="{Binding LooseConnection}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="2" Classes="small" Content="{lang:T 'Use this drive'}" Command="{Binding UseConnectionCommand}" /><Button Grid.Column="3" Classes="small" Content="{lang:T 'Disconnect'}" Command="{Binding DisconnectCommand}" /></Grid>
+      </Border>
+      <Border Classes="banner bad" IsVisible="{Binding HasProblem}">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.CircleExclamationPoint}" Size="18" VerticalAlignment="Top" /><SelectableTextBlock Grid.Column="1" Text="{Binding Problem}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="2" Classes="ghost" Padding="4" MinHeight="0" Command="{Binding ClearProblemCommand}" ToolTip.Tip="{lang:T 'Hide'}" VerticalAlignment="Top"><c:Icon Data="{DynamicResource Icon.X}" Size="15" /></Button></Grid>
+      </Border>
+
+      <!-- Drivers -->
+      <WrapPanel ItemSpacing="18" LineSpacing="6" IsVisible="{Binding IsDisconnected}">
+        <StackPanel Orientation="Horizontal" Spacing="7" IsVisible="{Binding HasNetwork}" ToolTip.Tip="{lang:T 'Needed for the connection over the network'}">
+          <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="15" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsNetworkDriverReady}" /><c:Icon Data="{DynamicResource Icon.CircleX}" Size="15" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !IsNetworkDriverReady}" />
+          <TextBlock Classes="muted" Text="{Binding NetworkDriver, StringFormat={lang:T 'NBD driver: {0}'}}" VerticalAlignment="Center" />
+          <Button Classes="link" Content="{Binding InstallLabel}" Command="{Binding InstallNetworkDriverCommand}" IsVisible="{Binding CanInstallNetworkDriver}" />
+          <Button Classes="link" Content="{lang:T 'Website'}" Command="{Binding OpenNetworkDriverPageCommand}" />
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" Spacing="7" IsVisible="{Binding HasDokan}" ToolTip.Tip="{lang:T 'Needed to show a partition as a drive on the computer'}">
+          <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="15" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsDokanReady}" /><c:Icon Data="{DynamicResource Icon.CircleX}" Size="15" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !IsDokanReady}" />
+          <TextBlock Classes="muted" Text="{Binding DokanDriver, StringFormat={lang:T 'Dokan: {0}'}}" VerticalAlignment="Center" />
+          <Button Classes="link" Content="{lang:T 'Website'}" Command="{Binding OpenDokanPageCommand}" />
+        </StackPanel>
+        <Button Classes="link" Content="{lang:T 'Check again'}" Command="{Binding CheckDriversCommand}" />
+      </WrapPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

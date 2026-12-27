@@ -1,104 +1,109 @@
 #!/bin/sh
+#
+# Installs what PS Multi Tools needs on Fedora and adds it to the program menu.
+#
+#   sudo ./Fedora_Installer.sh              everything
+#   sudo ./Fedora_Installer.sh --minimal    only what the program needs to start
+#   ./Fedora_Installer.sh --dry-run         shows the commands and changes nothing
+#
+# It belongs into the folder of PS Multi Tools or into its subfolder "Installers".
+# The .NET runtime is part of the program and does not have to be installed.
 
-set -euo pipefail
+set -eu
 
-if [ "$(id -u)" -ne 0 ]; then
-  echo "This script must be run as root. Use sudo or switch to root."
+MINIMAL=no
+DRY_RUN=no
+for option in "$@"; do
+  case "$option" in
+    --minimal) MINIMAL=yes ;;
+    --dry-run) DRY_RUN=yes ;;
+    -h|--help) sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option: $option" >&2; exit 2 ;;
+  esac
+done
+
+FOLDER=$(cd "$(dirname "$0")" && pwd)
+[ -f "$FOLDER/PSMultiTools" ] || FOLDER=$(dirname "$FOLDER")
+FAILED=""
+
+run() {
+  if [ "$DRY_RUN" = yes ]; then echo "  $*"; else "$@"; fi
+}
+
+if [ "$DRY_RUN" = no ] && [ "$(id -u)" -ne 0 ]; then
+  echo "Run this script with sudo or as root." >&2
   exit 1
 fi
 
-echo "Updating system packages..."
-dnf -y update
+# Packages of one kind. A package that does not exist in this release must not stop the others.
+packages() {
+  echo "$1"
+  shift
+  for package in "$@"; do
+    run dnf install -y "$package" || FAILED="$FAILED $package"
+  done
+}
 
-echo "Installing prerequisites..."
-dnf -y install dnf-plugins-core curl wget gnupg2
-
-FEDORA_VER=$(rpm -E %fedora)
-echo "Detected Fedora version: $FEDORA_VER"
-
-echo "Adding WineHQ repository for Fedora $FEDORA_VER..."
-REPO_URL="https://dl.winehq.org/wine-builds/fedora/${FEDORA_VER}/winehq.repo"
-if ! dnf config-manager --add-repo "$REPO_URL"; then
-  echo "Failed to add WineHQ repo $REPO_URL. Please verify the URL exists for your Fedora version."
-  exit 2
+if ! command -v dnf >/dev/null 2>&1; then
+  echo "This script is for systems with dnf. See the folder Installers for others." >&2
+  exit 1
 fi
 
-echo "Importing WineHQ GPG key..."
-if ! rpm --import https://dl.winehq.org/wine-builds/winehq.key; then
-  echo "Failed to import WineHQ GPG key."
-  exit 3
+packages "Needed to start" ca-certificates libicu libX11 libICE libSM libXext libXrandr libXi libXcursor fontconfig mesa-libGL xdg-utils
+if [ "$MINIMAL" = no ]; then
+  packages "Sound and video" vlc-libs vlc-plugins-base vlc-plugin-ffmpeg
+  packages "Web pages inside of the program" webkit2gtk4.1
+  packages "Burning discs" xorriso
+  packages "Memory card adaptor of the PS3" libusb-compat-0.1 libusb1
+  packages "Drive of the PSX" fuse-libs nbd polkit
+  packages "Disc images as drives" udisks2
+  packages "Decrypting content of the PS Vita" libcurl
+  packages "Emulators from the archive of the release" fuse3 libglvnd-opengl
+  packages "Windows programs such as at9tool and the publishing tools" wine winetricks
 fi
 
-echo "Refreshing repository metadata..."
-dnf -y makecache
-
-echo "Installing requested packages from Fedora and WineHQ..."
-dnf -y install \
-  curl gpg wget libICE libSM libX11 fontconfig freetype xorriso libusb1 \
-  wine winetricks
-
-DOTNET_NAMES="dotnet-runtime-9.0 dotnet-runtime"
-DOTNET_INSTALLED=false
-
-echo "Attempting to install .NET runtime (dotnet-runtime-9.0 preferred)..."
-for name in $DOTNET_NAMES; do
-  echo "Trying to install $name ..."
-  if dnf -y install "$name"; then
-    echo "Installed $name via dnf."
-    DOTNET_INSTALLED=true
-    break
-  else
-    echo "Failed to install $name via dnf, trying next option if available..."
+# The program menu entry and the rights belong to the user who started sudo or doas. After su it is the owner of the folder.
+if [ -f "$FOLDER/PSMultiTools" ]; then
+  echo "Preparing the program folder"
+  OWNER=${SUDO_USER:-${DOAS_USER:-$(stat -L -c %U "$FOLDER")}}
+  id "$OWNER" >/dev/null 2>&1 || OWNER=$(id -un)
+  run chown -R "$OWNER" "$FOLDER"
+  run chmod -R u+rwX "$FOLDER"
+  run chmod +x "$FOLDER/PSMultiTools"
+  if [ -d "$FOLDER/Tools" ]; then
+    # Only programs get the execute permission: ELF files and scripts.
+    find "$FOLDER/Tools" -type f | while IFS= read -r file; do
+      case "$(head -c 4 "$file" | od -An -tx1 | tr -d ' \n')" in
+        7f454c46|2321*) run chmod +x "$file" ;;
+      esac
+    done
   fi
-done
 
-if [ "$DOTNET_INSTALLED" = false ]; then
-  echo "dotnet runtime not found in enabled repos. Attempting to add Microsoft's package repository for Fedora ${FEDORA_VER}..."
-  MS_RPM_URL="https://packages.microsoft.com/config/fedora/${FEDORA_VER}/packages-microsoft-prod.rpm"
-  TMP_MS_RPM="/tmp/packages-microsoft-prod.rpm"
-
-  if curl -fsSL "$MS_RPM_URL" -o "$TMP_MS_RPM"; then
-    if dnf -y install "$TMP_MS_RPM"; then
-      echo "Microsoft package repository added. Refreshing metadata..."
-      dnf -y makecache
-      for name in $DOTNET_NAMES; do
-        echo "Retrying install of $name ..."
-        if dnf -y install "$name"; then
-          echo "Installed $name via dnf (Microsoft repo)."
-          DOTNET_INSTALLED=true
-          break
-        else
-          echo "Failed to install $name from Microsoft repo."
-        fi
-      done
+  HOME_FOLDER=$(getent passwd "$OWNER" | cut -d: -f6)
+  if [ -n "$HOME_FOLDER" ] && [ -f "$FOLDER/ps-multi-tools.desktop" ]; then
+    echo "Adding PS Multi Tools to the program menu"
+    DATA="$HOME_FOLDER/.local/share"
+    ENTRY="$DATA/applications/ps-multi-tools.desktop"
+    if [ "$DRY_RUN" = yes ]; then
+      echo "  creates $ENTRY"
     else
-      echo "Failed to install Microsoft packages RPM."
+      for part in "$HOME_FOLDER/.local" "$DATA" "$DATA/applications" "$DATA/icons" "$DATA/icons/hicolor" "$DATA/icons/hicolor/256x256" "$DATA/icons/hicolor/256x256/apps"; do
+        [ -d "$part" ] || { mkdir "$part"; chown "$OWNER" "$part"; }
+      done
+      [ -f "$FOLDER/ps-multi-tools.png" ] && cp "$FOLDER/ps-multi-tools.png" "$DATA/icons/hicolor/256x256/apps/ps-multi-tools.png"
+      # The entry of the package has its description in all languages and a mark at the place of the folder.
+      sed "s|@FOLDER@|$(printf '%s' "$FOLDER" | sed 's/[&|\\]/\\&/g')|" "$FOLDER/ps-multi-tools.desktop" > "$ENTRY"
+      chown "$OWNER" "$ENTRY"
     fi
-    rm -f "$TMP_MS_RPM"
-  else
-    echo "Failed to download Microsoft package repository RPM from $MS_RPM_URL."
   fi
-fi
-
-if [ "$DOTNET_INSTALLED" = false ]; then
-  echo "Failed to install dotnet runtime (tried: $DOTNET_NAMES). Please install it manually."
-fi
-
-echo "Verifying wine installation..."
-if command -v wine >/dev/null 2>&1; then
-  wine --version || true
 else
-  echo "Warning: wine command not found after installation."
+  echo "The program PSMultiTools was not found. Copy this script into its folder and run it again to add the menu entry."
 fi
 
-echo "Verifying dotnet installation..."
-if command -v dotnet >/dev/null 2>&1; then
-  dotnet --list-runtimes || true
-else
-  echo "Warning: dotnet command not found after installation."
+if [ -n "$FAILED" ]; then
+  echo
+  echo "Not installed:$FAILED"
+  echo "PS Multi Tools starts without them. Only the functions named above are not available."
 fi
-
-echo "Applying permissions to current directory..."
-chmod -R a+wx *
-
-echo "Done! You can now run ./PSMultiTools"
+echo
+if [ -f "$FOLDER/PSMultiTools" ]; then echo "Finished. Start the program with: $FOLDER/PSMultiTools"; else echo "Finished."; fi

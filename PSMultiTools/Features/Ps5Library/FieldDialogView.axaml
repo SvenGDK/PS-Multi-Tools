@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:l="using:PSMultiTools.Features.Ps5Library" xmlns:f="using:PSMultiTools.Tools.Fields"
+             x:Class="PSMultiTools.Features.Ps5Library.FieldDialogView" x:DataType="l:FieldDialog">
+  <UserControl.Styles>
+    <Style Selector="f|FormSections Border.card"><Setter Property="Background" Value="Transparent" /><Setter Property="BorderThickness" Value="0" /><Setter Property="Padding" Value="0" /></Style>
+  </UserControl.Styles>
+  <DockPanel>
+    <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,18,0,0">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{Binding ConfirmLabel}" Command="{Binding ConfirmCommand}" />
+    </StackPanel>
+    <ScrollViewer MaxHeight="430" HorizontalScrollBarVisibility="Disabled"><f:FormSections Sections="{Binding Sections}" Margin="0,4,12,0" /></ScrollViewer>
+  </DockPanel>
+</UserControl>

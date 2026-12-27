@@ -1,0 +1,21 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:k="using:PSMultiTools.Features.Classics"
+             x:Class="PSMultiTools.Features.Classics.PictureFieldView" x:DataType="k:PictureField" DragDrop.AllowDrop="True">
+  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+    <Border Width="{Binding PreviewWidth}" Height="110" CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Bg.Sunken}" BorderBrush="{DynamicResource Line}" BorderThickness="1" VerticalAlignment="Top">
+      <Panel>
+        <c:Icon Data="{DynamicResource Icon.Image}" Size="26" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !HasPreview}" />
+        <Image Source="{Binding Preview}" Stretch="Fill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+      </Panel>
+    </Border>
+    <StackPanel Grid.Column="1" Spacing="6">
+      <TextBlock Classes="label" Text="{Binding Label}" />
+      <TextBlock Classes="muted" Text="{Binding SourceText}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding SourceText}" />
+      <WrapPanel ItemSpacing="7" LineSpacing="7" Margin="0,3,0,0">
+        <Button Classes="small" Content="{lang:T 'Choose picture'}" Command="{Binding BrowseCommand}" />
+        <Button Classes="small" Content="{lang:T 'Remove'}" Command="{Binding RemoveCommand}" IsVisible="{Binding HasOwn}" />
+      </WrapPanel>
+      <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+    </StackPanel>
+  </Grid>
+</UserControl>

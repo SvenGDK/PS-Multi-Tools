@@ -1,0 +1,236 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Packages" xmlns:t="using:PSMultiTools.Tools" xmlns:core="using:PSMultiTools.Core.Packages" xmlns:lib="using:PSMultiTools.Core.Library" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Packages.PackageInfoView" x:DataType="p:PackageInfoTool" x:Name="Root" TextElement.FontFeatures="-calt">
+  <UserControl.Styles><StyleInclude Source="/Features/Packages/TableStyles.axaml" /></UserControl.Styles>
+  <UserControl.DataTemplates>
+    <DataTemplate x:DataType="p:DetailsTab">
+      <ScrollViewer Classes="page">
+        <Border Classes="card" Padding="14,8" VerticalAlignment="Top">
+          <ItemsControl x:Name="DetailRows" ItemsSource="{Binding Rows}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="400" MaxColumns="2" Spacing="0" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="lib:DetailRow">
+                <Grid Classes="copyrow" ColumnDefinitions="140,*,Auto" ColumnSpacing="10" MinHeight="32" Background="Transparent" Margin="4,0">
+                  <TextBlock Classes="dim" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Top" Margin="0,7" />
+                  <SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" VerticalAlignment="Top" Margin="0,7" />
+                  <Button Grid.Column="2" Classes="ghost copy" Padding="5" MinHeight="0" VerticalAlignment="Top" Margin="0,4,0,0" ToolTip.Tip="{lang:T 'Copy'}" Command="{Binding $parent[ItemsControl].((p:DetailsTab)DataContext).CopyCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Copy}" Size="14" /></Button>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </Border>
+      </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:FilesTab">
+      <DockPanel>
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8" Margin="0,0,0,8">
+          <TextBox Text="{Binding Filter}" PlaceholderText="{lang:T 'Filter by name'}" Width="260" HorizontalAlignment="Left" />
+          <TextBlock Grid.Column="1" Classes="muted" Text="{Binding CountText}" VerticalAlignment="Center" Margin="4,0" />
+          <Button Grid.Column="2" Content="{lang:T 'Save selected'}" Command="{Binding SaveSelectedCommand}" IsEnabled="{Binding $parent[UserControl].((p:PackageInfoTool)DataContext).IsIdle, FallbackValue=True}" />
+          <Button Grid.Column="3" Content="{lang:T 'Save all'}" Command="{Binding SaveAllCommand}" IsEnabled="{Binding $parent[UserControl].((p:PackageInfoTool)DataContext).IsIdle, FallbackValue=True}" />
+        </Grid>
+        <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding Note}" TextWrapping="Wrap" IsVisible="{Binding HasNote}" Margin="2,6,0,0" />
+        <Border Classes="card" Padding="6,2">
+          <TableView Classes="table" ItemsSource="{Binding Visible}" SelectionMode="Multiple" SelectionChanged="OnFilesSelected">
+            <TableView.Columns>
+              <TableViewColumn Header="{lang:T 'Name'}" Width="*">
+                <TableViewColumn.CellTemplate>
+                  <DataTemplate x:DataType="core:PackageFile">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                      <Panel><c:Icon Data="{DynamicResource Icon.Folder}" Size="15" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding IsFolder}" /><c:Icon Data="{DynamicResource Icon.File}" Size="15" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !IsFolder}" /></Panel>
+                      <TextBlock Grid.Column="1" Text="{Binding Name}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Name}" VerticalAlignment="Center" />
+                      <Border Grid.Column="2" Classes="chip" Padding="6,1" IsVisible="{Binding IsEncrypted}"><TextBlock Text="{lang:T 'Encrypted'}" /></Border>
+                    </Grid>
+                  </DataTemplate>
+                </TableViewColumn.CellTemplate>
+              </TableViewColumn>
+              <TableViewColumn Header="{lang:T 'Size'}" Width="110" HorizontalContentAlignment="Right"><TableViewColumn.CellTemplate><DataTemplate x:DataType="core:PackageFile"><TextBlock Text="{Binding Size, Converter={x:Static p:PackageConverters.Size}}" IsVisible="{Binding !IsFolder}" /></DataTemplate></TableViewColumn.CellTemplate></TableViewColumn>
+            </TableView.Columns>
+          </TableView>
+        </Border>
+      </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:ParametersTab">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8">
+          <Button Content="{Binding EditLabel}" Command="{Binding EditCommand}" ToolTip.Tip="{lang:T 'Opens the PARAM.SFO editor'}" />
+          <Button Content="{lang:T 'Save PARAM.SFO'}" Command="{Binding SaveCommand}" />
+          <Button Content="{lang:T 'Copy'}" Command="{Binding CopyCommand}" ToolTip.Tip="{lang:T 'Copies the selected parameter, or all'}" />
+        </StackPanel>
+        <Border Classes="card" Padding="6,2">
+          <TableView Classes="table" p:ResponsiveTable.IsEnabled="True" ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}">
+            <TableView.Columns>
+              <TableViewColumn Header="{lang:T 'Parameter'}" Width="190" Binding="{Binding Key, DataType=p:ParameterRow}" />
+              <TableViewColumn Header="{lang:T 'Value'}" Width="1.2*"><TableViewColumn.CellTemplate><DataTemplate x:DataType="p:ParameterRow"><TextBlock Text="{Binding Value}" ToolTip.Tip="{Binding Value}" /></DataTemplate></TableViewColumn.CellTemplate></TableViewColumn>
+              <TableViewColumn Header="{lang:T 'Meaning'}" Width="*"><TableViewColumn.CellTemplate><DataTemplate x:DataType="p:ParameterRow"><TextBlock Classes="dim" Text="{Binding Meaning}" ToolTip.Tip="{Binding Meaning}" /></DataTemplate></TableViewColumn.CellTemplate></TableViewColumn>
+              <TableViewColumn Header="{lang:T 'Bytes'}" Width="84" p:ResponsiveTable.From="760" Binding="{Binding Size, DataType=p:ParameterRow}" />
+            </TableView.Columns>
+          </TableView>
+        </Border>
+      </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:JsonTab">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Spacing="8" Margin="0,0,0,8"><Button Content="{lang:T 'Save param.json'}" Command="{Binding SaveCommand}" /><Button Content="{lang:T 'Copy'}" Command="{Binding CopyCommand}" /></StackPanel>
+        <Border Classes="card" Padding="0" Background="{DynamicResource Bg.Sunken}" ClipToBounds="True"><ScrollViewer><SelectableTextBlock Classes="code" Text="{Binding Text}" TextWrapping="Wrap" Margin="14,10" /></ScrollViewer></Border>
+      </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:PicturesTab">
+      <DockPanel>
+        <Button DockPanel.Dock="Top" HorizontalAlignment="Left" Content="{lang:T 'Save all as PNG'}" Command="{Binding SaveAllCommand}" IsEnabled="{Binding $parent[UserControl].((p:PackageInfoTool)DataContext).IsIdle, FallbackValue=True}" Margin="0,0,0,8" />
+        <ListBox ItemsSource="{Binding Items}" Padding="0,0,6,8" Margin="-7,0,-13,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><c:VirtualizingGridPanel MinItemWidth="210" ItemHeight="176" Spacing="8" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="7" /><Setter Property="CornerRadius" Value="11" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style></ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="p:PictureItem">
+              <DockPanel>
+                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="*,Auto" Margin="2,6,0,0">
+                  <StackPanel Spacing="1"><TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="Medium" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Name}" /><TextBlock Classes="muted" FontSize="11.5" Text="{Binding Details}" /></StackPanel>
+                  <Button Grid.Column="1" Classes="ghost icon" ToolTip.Tip="{lang:T 'Save as PNG'}" Command="{Binding $parent[ListBox].((p:PicturesTab)DataContext).SaveCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Save}" Size="16" /></Button>
+                </Grid>
+                <Border CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Plate}"><Image Source="{Binding Picture}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:TrophiesTab">
+      <Panel>
+        <TextBlock Classes="dim" Text="{lang:T 'The trophy files cannot be read. They are encrypted or damaged.'}" IsVisible="{Binding IsUnreadable}" Margin="4,10" />
+        <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" IsVisible="{Binding IsLoading}" />
+        <ListBox ItemsSource="{Binding Rows}" Padding="0,0,8,8" Margin="-8,0,-16,0">
+          <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,6" /></Style></ListBox.Styles>
+          <ListBox.DataTemplates>
+            <DataTemplate x:DataType="p:TrophySetHeader">
+              <Border Classes="card" Padding="14,12" Margin="0,2">
+                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                  <Border CornerRadius="7" ClipToBounds="True" Width="84" Height="48" Background="{DynamicResource Plate}"><Image Source="{Binding Picture}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+                  <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center"><TextBlock Classes="h2" Text="{Binding Title}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Subtitle}" TextWrapping="Wrap" /><TextBlock Classes="muted" Text="{Binding Problem}" IsVisible="{Binding HasProblem}" /></StackPanel>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" IsVisible="{Binding HasGrades}">
+                    <Border Classes="chip"><TextBlock Text="{Binding Platinum, StringFormat={lang:T 'Platinum: {0}'}}" /></Border><Border Classes="chip"><TextBlock Text="{Binding Gold, StringFormat={lang:T 'Gold: {0}'}}" /></Border><Border Classes="chip"><TextBlock Text="{Binding Silver, StringFormat={lang:T 'Silver: {0}'}}" /></Border><Border Classes="chip"><TextBlock Text="{Binding Bronze, StringFormat={lang:T 'Bronze: {0}'}}" /></Border>
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+            <DataTemplate x:DataType="p:TrophyRow">
+              <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                <Border CornerRadius="6" ClipToBounds="True" Width="42" Height="42" Background="{DynamicResource Plate}"><Image Source="{Binding Picture}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+                <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center"><TextBlock Text="{Binding Name}" FontWeight="Medium" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" Text="{Binding Detail}" TextWrapping="Wrap" IsVisible="{Binding HasDetail}" /></StackPanel>
+                <Border Grid.Column="2" Classes="chip" VerticalAlignment="Center" IsVisible="{Binding IsHidden}"><TextBlock Text="{lang:T 'Hidden'}" /></Border>
+                <Border Grid.Column="3" Classes="chip" VerticalAlignment="Center" IsVisible="{Binding HasGrade}"><TextBlock Text="{Binding Grade}" /></Border>
+              </Grid>
+            </DataTemplate>
+          </ListBox.DataTemplates>
+        </ListBox>
+      </Panel>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:ChangesTab">
+      <ScrollViewer Classes="page">
+        <ItemsControl ItemsSource="{Binding Notes}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate><DataTemplate x:DataType="core:VersionNote"><Border Classes="card" Padding="16,12"><StackPanel Spacing="6"><TextBlock Classes="h2" Text="{Binding Version, StringFormat={lang:T 'Version {0}'}}" /><SelectableTextBlock Text="{Binding Text}" TextWrapping="Wrap" LineHeight="19" /></StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ScrollViewer>
+    </DataTemplate>
+
+    <DataTemplate x:DataType="p:ChecksumsTab">
+      <ScrollViewer Classes="page">
+        <StackPanel Spacing="12">
+          <Border Classes="card">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="dim" Text="{lang:T 'Reads the complete file. Packages of PS3, PSP and PS Vita are also compared with the checksum at their end.'}" TextWrapping="Wrap" />
+              <Button Classes="primary" Content="{lang:T 'Calculate'}" Command="{Binding CalculateCommand}" IsEnabled="{Binding $parent[UserControl].((p:PackageInfoTool)DataContext).IsIdle, FallbackValue=True}" />
+              <ItemsControl ItemsSource="{Binding Rows}" IsVisible="{Binding HasRows}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="lib:DetailRow">
+                    <Grid Classes="copyrow" ColumnDefinitions="150,*,Auto" ColumnSpacing="10" MinHeight="32" Background="Transparent">
+                      <TextBlock Classes="dim" Text="{Binding Label}" TextWrapping="Wrap" VerticalAlignment="Center" /><SelectableTextBlock Grid.Column="1" Classes="code" Text="{Binding Value}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                      <Button Grid.Column="2" Classes="ghost copy" Padding="5" MinHeight="0" ToolTip.Tip="{lang:T 'Copy'}" Command="{Binding $parent[ItemsControl].((p:ChecksumsTab)DataContext).CopyCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Copy}" Size="14" /></Button>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="8">
+              <TextBlock Classes="label" Text="{lang:T 'Compare with'}" />
+              <TextBox Classes="code" Text="{Binding Expected}" PlaceholderText="{lang:T 'Paste a CRC-32, MD5, SHA-1 or SHA-256 value'}" />
+              <StackPanel Orientation="Horizontal" Spacing="7" IsVisible="{Binding HasComparison}">
+                <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="15" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsMatch}" /><c:Icon Data="{DynamicResource Icon.CircleX}" Size="15" Foreground="{DynamicResource Bad}" IsVisible="{Binding !IsMatch}" />
+                <TextBlock Text="{Binding ComparisonText}" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </ScrollViewer>
+    </DataTemplate>
+  </UserControl.DataTemplates>
+
+  <c:ToolFrame IsWide="True">
+    <Panel>
+      <!-- Nothing open yet -->
+      <StackPanel IsVisible="{Binding IsEmpty}" Spacing="12" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,40">
+        <c:Icon Data="{DynamicResource Icon.PackageSearch}" Size="42" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+        <TextBlock Classes="h2" Text="{lang:T 'Open a package'}" HorizontalAlignment="Center" />
+        <TextBlock Classes="dim" Text="{lang:T 'PKG files of PS3, PS4, PS5, PSP and PS Vita, EBOOT.PBP, PARAM.SFO and folders with games. You can also drop them on this window.'}" TextWrapping="Wrap" TextAlignment="Center" />
+        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0,4,0,0"><Button Content="{lang:T 'Open folder'}" Command="{Binding ChooseFolderCommand}" /><Button Classes="primary" Content="{lang:T 'Open file'}" Command="{Binding ChooseFileCommand}" /></StackPanel>
+      </StackPanel>
+      <ProgressBar IsIndeterminate="True" VerticalAlignment="Top" IsVisible="{Binding IsLoading}" ZIndex="1" />
+
+      <DockPanel IsVisible="{Binding HasPackage}">
+        <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto" ColumnSpacing="8" Margin="0,4,0,12">
+          <Button Classes="primary" Content="{lang:T 'Open file'}" Command="{Binding ChooseFileCommand}" IsEnabled="{Binding IsIdle}" />
+          <Button Grid.Column="1" Content="{lang:T 'Open folder'}" Command="{Binding ChooseFolderCommand}" IsEnabled="{Binding IsIdle}" />
+          <Button Grid.Column="2" Classes="link" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0" Command="{Binding ShowInFolderCommand}" ToolTip.Tip="{Binding Package?.Path, FallbackValue=''}"><TextBlock Text="{Binding Package?.Path, FallbackValue=''}" TextTrimming="PathSegmentEllipsis" FontWeight="Normal" /></Button>
+          <Button Grid.Column="3" Classes="icon" Command="{Binding ToggleMusicCommand}" IsVisible="{Binding HasMusic}" ToolTip.Tip="{lang:T 'Play or stop the music'}"><Panel><c:Icon Data="{DynamicResource Icon.Volume2}" Size="16" IsVisible="{Binding !IsMusicPlaying}" /><c:Icon Data="{DynamicResource Icon.Square}" Size="16" IsVisible="{Binding IsMusicPlaying}" /></Panel></Button>
+          <Button Grid.Column="4" Classes="icon" IsVisible="{Binding HasPictures}" ToolTip.Tip="{lang:T 'Save pictures'}"><c:Icon Data="{DynamicResource Icon.FileImage}" Size="16" /><Button.Flyout><MenuFlyout Placement="BottomEdgeAlignedRight"><MenuItem Header="{lang:T 'Save icon'}" Command="{Binding SaveIconCommand}" IsEnabled="{Binding HasIcon}" /><MenuItem Header="{lang:T 'Save background'}" Command="{Binding SaveBackgroundCommand}" IsEnabled="{Binding HasBackground}" /></MenuFlyout></Button.Flyout></Button>
+          <Button Grid.Column="5" Classes="icon" Command="{Binding CopyAllCommand}" ToolTip.Tip="{lang:T 'Copy all details'}"><c:Icon Data="{DynamicResource Icon.Copy}" Size="16" /></Button>
+          <Button Grid.Column="6" IsVisible="{Binding HasOtherTools}">
+            <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Open with'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
+            <Button.Flyout>
+              <Flyout Placement="BottomEdgeAlignedRight">
+                <ItemsControl ItemsSource="{Binding OtherTools}" MinWidth="230">
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="t:ToolInfo"><Button Classes="nav" Command="{Binding #Root.((p:PackageInfoTool)DataContext).OpenWithCommand}" CommandParameter="{Binding}"><StackPanel Orientation="Horizontal" Spacing="10"><c:Icon Key="{Binding Icon}" Size="16" /><TextBlock Text="{Binding Title}" /></StackPanel></Button></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </Flyout>
+            </Button.Flyout>
+          </Button>
+        </Grid>
+
+        <!-- Title with picture -->
+        <Border DockPanel.Dock="Top" Classes="card" Padding="0" ClipToBounds="True" Height="124">
+          <Panel>
+            <Image Source="{Binding Background}" Stretch="UniformToFill" IsVisible="{Binding HasBackground}" Opacity="0.75">
+              <Image.OpacityMask><LinearGradientBrush StartPoint="0%,0%" EndPoint="100%,0%"><GradientStop Offset="0.12" Color="#00000000" /><GradientStop Offset="0.55" Color="#40000000" /><GradientStop Offset="1" Color="#FF000000" /></LinearGradientBrush></Image.OpacityMask>
+            </Image>
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="18" Margin="16,14">
+              <Border CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Plate}" MinWidth="96" Height="96" VerticalAlignment="Center">
+                <Panel><c:Icon Data="{DynamicResource Icon.Package}" Size="34" Weight="1.4" Foreground="{DynamicResource Fg}" Opacity="0.4" IsVisible="{Binding !HasIcon}" /><Image Source="{Binding Icon}" Stretch="Uniform" MaxWidth="172" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel>
+              </Border>
+              <StackPanel Grid.Column="1" Spacing="5" VerticalAlignment="Center">
+                <SelectableTextBlock Text="{Binding Package?.Title, FallbackValue=''}" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                <SelectableTextBlock Text="{Binding Subtitle}" Foreground="{DynamicResource Fg.Dim}" TextTrimming="CharacterEllipsis" MaxLines="1" />
+                <ItemsControl ItemsSource="{Binding Chips}" Margin="0,4,0,0">
+                  <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="6" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="s:String"><Border Classes="chip"><TextBlock Text="{Binding}" /></Border></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Grid>
+          </Panel>
+        </Border>
+        <Border DockPanel.Dock="Top" Classes="banner warn" IsVisible="{Binding HasNotice}" Margin="0,10,0,0"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.TriangleExclamationPoint}" Size="17" VerticalAlignment="Top" /><TextBlock Grid.Column="1" Text="{Binding Notice}" TextWrapping="Wrap" /></Grid></Border>
+
+        <ListBox DockPanel.Dock="Top" Classes="tabs" ItemsSource="{Binding Tabs}" SelectedItem="{Binding SelectedTab}" Margin="2,6,0,10"><ListBox.ItemTemplate><DataTemplate x:DataType="p:InfoTab"><TextBlock Text="{Binding Title}" /></DataTemplate></ListBox.ItemTemplate></ListBox>
+        <ContentControl Content="{Binding SelectedTab}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" />
+      </DockPanel>
+    </Panel>
+  </c:ToolFrame>
+</UserControl>

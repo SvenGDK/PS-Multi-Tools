@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:k="using:PSMultiTools.Catalog" xmlns:r="using:PSMultiTools.Features.Files" xmlns:core="using:PSMultiTools.Core.Files"
+             x:Class="PSMultiTools.Features.Files.RenameView" x:DataType="r:RenameTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="12">
+      <c:AdaptiveGrid MinItemWidth="320" MaxColumns="2" Spacing="12" IsEnabled="{Binding IsIdle}">
+        <Border Classes="card" Padding="16,13">
+          <StackPanel Spacing="9">
+            <TextBlock Classes="label" Text="{lang:T 'Folder with backups'}" />
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+              <TextBox Classes="path" Text="{Binding Folder}" PlaceholderText="{lang:T 'Choose a folder or drop files here'}" />
+              <Button Grid.Column="1" Content="{lang:T 'Choose folder'}" Command="{Binding ChooseFolderCommand}" />
+              <Button Grid.Column="2" Classes="icon" Command="{Binding ReadCommand}" ToolTip.Tip="{lang:T 'Read the folder'}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="16" /></Button>
+            </Grid>
+            <WrapPanel ItemSpacing="14" LineSpacing="0">
+              <CheckBox Content="{lang:T 'Folders'}" IsChecked="{Binding WithFolders}" ToolTip.Tip="{lang:T 'Unpacked backups, for example PS3 folders with PS3_GAME'}" />
+              <CheckBox Content="{lang:T 'Packages'}" IsChecked="{Binding WithPackages}" ToolTip.Tip="{lang:T 'PKG files of PS3, PS4, PS5, PSP and PS Vita'}" />
+              <CheckBox Content="{lang:T 'Disc images'}" IsChecked="{Binding WithImages}" ToolTip.Tip="{lang:T 'ISO, CSO, ZSO, BIN and CUE'}" />
+              <CheckBox Content="{lang:T 'Subfolders'}" IsChecked="{Binding WithSubFolders}" />
+            </WrapPanel>
+          </StackPanel>
+        </Border>
+        <Border Classes="card" Padding="16,13">
+          <StackPanel Spacing="9">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><TextBlock Classes="label" Text="{lang:T 'New name'}" VerticalAlignment="Center" /><TextBlock Grid.Column="1" Classes="muted" Text="{lang:T 'The extension is always kept.'}" TextWrapping="Wrap" TextAlignment="End" VerticalAlignment="Center" /></Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+              <ComboBox ItemsSource="{Binding Patterns}" SelectedItem="{Binding SelectedPattern}" HorizontalAlignment="Stretch"><ComboBox.ItemTemplate><DataTemplate x:DataType="r:PatternChoice"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /></DataTemplate></ComboBox.ItemTemplate></ComboBox>
+              <TextBox x:Name="PatternBox" Grid.Column="1" Classes="code" Text="{Binding Pattern}" />
+            </Grid>
+            <TextBlock Classes="error" Text="{Binding PatternError}" IsVisible="{Binding HasPatternError}" />
+            <ItemsControl ItemsSource="{Binding Fields}">
+              <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="5" LineSpacing="5" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+              <ItemsControl.ItemTemplate><DataTemplate x:DataType="core:PatternField"><Button Classes="small" Padding="7,2" MinHeight="22" Content="{Binding Name}" ToolTip.Tip="{Binding Description}" Click="OnFieldClick" /></DataTemplate></ItemsControl.ItemTemplate>
+            </ItemsControl>
+          </StackPanel>
+        </Border>
+      </c:AdaptiveGrid>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12" IsVisible="{Binding HasRows}">
+        <ItemsControl ItemsSource="{Binding Filters}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="7" LineSpacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate><DataTemplate x:DataType="k:FilterOption"><Button Classes="filter" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((r:RenameTool)DataContext).SelectFilterCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <CheckBox Grid.Column="1" Content="{lang:T 'Rename covers and keys too'}" IsChecked="{Binding WithCompanions}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" ToolTip.Tip="{lang:T 'Other files with the same name get the new name as well: covers, keys, checksums'}" />
+        <Button Grid.Column="2" Classes="small" Content="{lang:T 'Select all or none'}" Command="{Binding ToggleAllCommand}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Center" />
+      </Grid>
+
+      <Panel Grid.Row="2">
+        <ListBox ItemsSource="{Binding Visible}" Classes="boxed" IsVisible="{Binding HasRows}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem"><Setter Property="Padding" Value="0" /></Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="r:RenameRow">
+              <Grid ColumnDefinitions="26,18,52,*,210" ColumnSpacing="9" Margin="8,5" MinHeight="36" ToolTip.Tip="{Binding Path}">
+                <CheckBox IsChecked="{Binding IsIncluded}" IsVisible="{Binding CanChoose}" MinWidth="0" VerticalAlignment="Center" />
+                <c:Icon Grid.Column="1" Key="{Binding Icon}" Size="16" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Center" />
+                <TextBlock Grid.Column="2" Classes="dim" Text="{Binding ConsoleName}" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="3" Spacing="1" VerticalAlignment="Center">
+                  <TextBlock Text="{Binding Headline}" TextTrimming="CharacterEllipsis" Classes.dim="{Binding IsQuiet}" />
+                  <TextBlock Classes="muted" Text="{Binding OldName}" TextTrimming="CharacterEllipsis" IsVisible="{Binding HasOldName}" />
+                </StackPanel>
+                <Panel Grid.Column="4" VerticalAlignment="Center" ToolTip.Tip="{Binding Note}">
+                  <TextBlock Classes="muted" Text="{Binding Note}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsPlain}" />
+                  <TextBlock Text="{Binding Note}" FontSize="12" Foreground="{DynamicResource Warn}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsConflict}" />
+                  <TextBlock Text="{Binding Note}" FontSize="12" Foreground="{DynamicResource Bad}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" IsVisible="{Binding IsFailed}" />
+                  <TextBlock Text="{Binding Note}" FontSize="12" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsDone}" />
+                </Panel>
+              </Grid>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <StackPanel IsVisible="{Binding IsEmpty}" Spacing="10" MaxWidth="430" HorizontalAlignment="Center" VerticalAlignment="Center">
+          <c:Icon Data="{DynamicResource Icon.TextCursorInput}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{Binding EmptyText}" TextWrapping="Wrap" TextAlignment="Center" />
+        </StackPanel>
+      </Panel>
+
+      <StackPanel Grid.Row="3" Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsIdle}">
+        <Button Classes="primary" MinWidth="110" Content="{Binding RenameLabel}" Command="{Binding RenameCommand}" HotKey="{x:Static c:Shortcuts.Start}" />
+        <Button Content="{Binding UndoLabel}" Command="{Binding UndoCommand}" ToolTip.Tip="{lang:T 'Gives the entries of the last run their old names again'}" />
+      </StackPanel>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

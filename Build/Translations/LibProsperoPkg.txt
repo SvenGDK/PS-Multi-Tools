@@ -1,0 +1,278 @@
+# Messages of LibProsperoPkg, written by this program: dotnet run --project Build/Translations -- library <folder>
+'{0}' and '{1}' cannot be packed together. Upper and lower case are the same in a package.
+'{0}' cannot be in the archive. Names can only have printable ASCII characters.
+'{0}' cannot be in the archive. Names have at most {1} characters.
+'{0}' cannot be packed. The names in a package can only have printable ASCII characters.
+'{0}' cannot be written to this computer. The name is not allowed.
+'{0}' got smaller during the build.
+'{0}' is no value for applicationDrmType.
+'{0}' is no value for intentType.
+'{0}' is not the path of a file.
+'{0}' is one of the files to read. Choose another name for the new file.
+'{0}' is there twice.
+0x{0}. Other packages have it at 0x{1}.
+A file for the archive has no name.
+A packed block is damaged.
+A part in app.json has no name.
+A project can only have files and folders.
+All parts together have {0} bytes, but the package needs {1}. app.json is not complete.
+All {0} blocks are right.
+All {0} entries are right.
+All {0} files are right.
+An entitlement key has {0} bytes, not {1}.
+An entitlement key has {0} hexadecimal digits, not {1}.
+Block {0} in the table of the compression container is damaged.
+Block {0} is damaged ({1}).
+Block {0} is not complete.
+Block {0} is outside of the image.
+Block {0} of the image is damaged.
+Checking the package...
+Complete package
+Container
+Content
+Content ID
+Damaged: {0}.
+Data of the image
+Done: {0} ({1} bytes).
+Encrypting the image...
+Entries of the container
+Fake-signed image
+Fake-signed {0} ({1} -> {2} bytes).
+First block
+Format version
+Image
+Image key
+Installation data
+It has another content ID: {0}.
+It has no content ID.
+It has the content ID of the package.
+License
+License {0}: {1}
+Opening the image. It is encrypted.
+Opening the image. It is not encrypted (fake-signed package).
+Opening the image. It is not encrypted.
+Opening the inner image (in a PFSC container).
+Opening the inner image (not packed).
+Packed {0} % of the files.
+Packing the files...
+Packing the image...
+Place of the image
+Reading the files with {0}.
+Reading the files...
+The ELF file is damaged. Its program headers have {0} instead of {1} bytes.
+The ELF file is damaged. Segment {0} goes beyond its end.
+The ELF file is not complete.
+The PNG picture has an unknown compression.
+The PNG picture has an unknown filter.
+The PNG picture has an unknown order of its lines.
+The PNG picture has no data.
+The PNG picture has no header.
+The PNG picture has no palette.
+The PNG picture has no pixels.
+The PNG picture has the unknown color type {0}.
+The PNG picture has the unknown filter {0}.
+The PNG picture has {0} bits, which is not possible for the color type {1}.
+The PNG picture is not complete.
+The PNG picture is too large.
+The archive has an unknown version.
+The archive is damaged. File {0} is not inside of it.
+The archive is damaged. Its table goes beyond its end.
+The archive is damaged. The rows of its table have an unknown size.
+The archive is not complete. It should have {0} bytes, but it has {1}.
+The backup has no app.crc.
+The backup has no app.json.
+The block table ({0}) cannot be read: {1}.
+The block {0} of the PFSC container is damaged.
+The blocks of the compression container are too large.
+The blocks of the compression container do not have all of its data.
+The compression container has no block table.
+The compression container has no more data.
+The container has the key of the image.
+The container has the unknown version {0}.
+The container of the package cannot be read.
+The container of the package is damaged. It has too many entries.
+The content ID is missing, and param.json has none.
+The content ID must have exactly 36 characters.
+The content ID {0} cannot be used. It has to look like UP9000-PPSA00000_00-PROSPERO00000000.
+The data behind the container is damaged or not complete.
+The encrypted part of the license does not belong to its content ID.
+The encrypted rights must have exactly {0} bytes.
+The entitlement key must have {0} bytes.
+The entitlement key of the project cannot be used. {0}
+The file ends in front of its container. It is not complete, or it is the first part of a split package.
+The file has an unknown version.
+The file has no communication ID.
+The file has no license.
+The file has no title ID.
+The file is damaged. A value goes beyond its end.
+The file is damaged. Its header has the size {0}.
+The file is damaged. Its signature is at the wrong place.
+The file is empty.
+The file is not complete. It has {0} of at least {1} bytes.
+The file is shorter than its header says.
+The file is too small for a UCP archive.
+The file is too small for a package.
+The file is too small for an ELF file.
+The file must have {0} bytes. It has {1}.
+The file system of the package is damaged.
+The file system of the package is damaged. It has two files with the same name.
+The file with the checksums is damaged. Its size is not a multiple of 4.
+The file with the rights is not complete. It needs {0} bytes.
+The file with the rights needs {0} bytes. It has {1}.
+The file {0} does not exist. The project needs it for {1}.
+The files are too large for a package. The limit is {0} GiB.
+The first 64 KiB of the package are damaged.
+The first 64 KiB of the package are right.
+The folder for the package is missing.
+The folder of the application does not exist.
+The folder {0} does not exist.
+The folder {0} of the project does not exist.
+The header of the PNG picture is damaged.
+The header of the compression container is damaged.
+The header of the container is damaged.
+The header of the program cannot be read. {0}
+The image has no root folder.
+The image is damaged. It has no node {0}.
+The image is damaged. The folder with the node {0} cannot be read.
+The image is encrypted for the store. Only a console can check it.
+The image is encrypted. kstuff refuses the package. Only a console for developers can install it.
+The image is not encrypted, so kstuff can read it.
+The inner image of the package cannot be opened. {0}
+The key is wrong. A package from the store needs the image key of its license.
+The key must have exactly 32 bytes. It has {0}.
+The key of the image is missing.
+The library has no key for licenses.
+The library right.sprx is missing.
+The library was built without its keys. The package has no signature.
+The license file has {0} bytes. {1} licenses need {2}.
+The license has no right content ID.
+The license has the unknown version {0}.
+The license is encrypted with a passcode that is not known.
+The license is missing.
+The license is not complete.
+The list of files has an unknown element ({0}).
+The list of the hashes is damaged.
+The new package cannot be read. {0}
+The new package does not contain the files of the source folder.
+The package comes from the store. It can only be extracted with the image key of its license.
+The package does not exist.
+The package has no checksums for its image.
+The package has no content ID.
+The package has no content ID. It is needed together with the passcode.
+The package has no file '{0}'.
+The package has no image with a block table.
+The package has no param.json.
+The package has the unknown version {0}.
+The package has the unknown version {0}. Version {1} is needed.
+The package has {0} instead of {1}.
+The package is complete and signed for debugging (0x{0}).
+The package is complete and signed for the store (0x{0}).
+The package is damaged or not complete.
+The package is encrypted. Its passcode or its image key is needed.
+The package is incomplete. {0} bytes of its image are missing.
+The package is not complete.
+The package needs no license.
+The package was built with an old version of LibProsperoPkg that did not store how its data is packed.
+The parts in app.json do not follow each other. {0} starts at {1} instead of {2}.
+The passcode can only have letters without accents, digits, - and _.
+The passcode must have exactly 32 characters.
+The passcode or the key is wrong.
+The picture has no pixels.
+The program has an older signature. It starts from a folder, but not from a package.
+The program has another signature and cannot start.
+The program has no segments with content.
+The program has no signature and cannot start.
+The program has too many segments ({0}).
+The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}.
+The program is encrypted and cannot start.
+The program is fake-signed and can start.
+The program is fake-signed, but its data is packed. kstuff cannot read it.
+The program is for another processor (machine 0x{0}). A console needs x86-64.
+The program is marked for the PS4, so kstuff gives it the rights of a PS4 program.
+The program is not complete.
+The program is too large.
+The project has the mask '{0}'. Masks are only for names, not for paths.
+The project has the path '{0}', which cannot be used in a package.
+The seed must be exactly 16 bytes.
+The signature of the program is not complete.
+The signed program is damaged. Segment {0} goes beyond its end.
+The size of a license file must be a multiple of {0} bytes.
+The source folder does not exist.
+The superblock of the image is damaged.
+The table of the segments is damaged.
+The unpacked data has {0} bytes, which is too much for one array.
+There is damaged data between the entries.
+There is no eboot.bin. A console cannot start the application.
+There is no sce_sys/param.json. The package gets a small one with the title and the IDs.
+This ELF file is not for the PS5. Its programs are little-endian.
+This ELF file is not for the PS5. Its programs have 64 bits and are little-endian.
+This ELF file is not for the PS5. Its programs have 64 bits.
+This is a plain ELF file. It starts after the package builder has signed it.
+This is a project for another console ({0}).
+This is not a GP5 project.
+This is not a GP5 project. {0}
+This is not a PFS compression container of version 2 or 3.
+This is not a PFS image.
+This is not a PNG picture.
+This is not a PS5 package.
+This is not a UCP archive.
+This is not a license.
+This is not a program.
+This is not a signed program.
+This is not a test license.
+This is not an ELF file.
+This is not an npbind.dat.
+This is not an nptitle.dat.
+This is only the container of a package. A console cannot install it.
+This is only the container of a package. It has no files of the application.
+Title ID {0}, license type 0x{1}, content type 0x{2}, flags 0x{3}, update: {4}.
+Version {0}. The console needs version {1}.
+Warning: {0}
+Writing the container and the installation data...
+app.json has no values.
+app.json names no parts.
+it has blocks with the unknown pattern {0}
+it is too short
+its header does not fit to its size
+its records do not fit to its files
+kstuff accepts the license.
+kstuff refuses the license. {0}
+manifest.json has no values.
+manifest.json is damaged. {0}
+param.json has no values.
+param.json has the content id {0}, but the package has {1}. A console can refuse it.
+param.json is damaged. {0}
+sce_sys/param.json cannot be read. {0}
+sce_sys/param.json has no values.
+sce_sys/param.json is missing. Every package needs it.
+sce_sys/{0} is not a picture that can be read, so the package has no {1}.
+sce_sys/{0} is there twice. Upper and lower case are the same in a package.
+sce_sys/{0}: {1}
+the starts of its files are not in order
+{0} belongs to another package. It has {1} checksums instead of {2}.
+{0} bytes.
+{0} cannot be read. The package was built with an old version of LibProsperoPkg that did not store how its data is packed.
+{0} could not be fake-signed. {1}
+{0} entries.
+{0} file(s) for the image, {1} bytes.
+{0} files were extracted to {1}.
+{0} is a link to a file that does not exist.
+{0} is a link to a folder that does not exist.
+{0} is damaged at 0x{1}. Copy it from the disc again.
+{0} is damaged.
+{0} is damaged. Copy it from the disc again.
+{0} is damaged. The block table points outside of the image.
+{0} is damaged. {1}
+{0} is encrypted and cannot start. The package needs a readable copy of it.
+{0} is missing.
+{0} is missing. It is on disc {1}.
+{0} is not complete. It has {1} of {2} bytes.
+{0} is not completely in the package.
+{0} is not used.
+{0} is not used. Every package gets its own.
+{0} is not used. Every package gets the one of the publishing tools.
+{0} is not used. It belongs to an installed application.
+{0} is not used. It is in the folder for the finished packages.
+{0} is not used. PS5 packages have a param.json.
+{0} of {1} blocks are damaged. The first one is at 0x{2}.
+{0} of {1} files cannot be read. The package was built with an old version of LibProsperoPkg that did not store how they are packed. All other files were extracted. Missing: {2}

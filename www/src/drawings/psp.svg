@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 176 80">
+  <rect class="b" pathLength="1" x="0" y="0" width="170" height="74" rx="35"/>
+  <path class="t n" pathLength="1" d="M34 0V74M136 0V74"/>
+  <rect class="t d" pathLength="1" x="38" y="9" width="94" height="53" rx="1.5"/>
+  <path class="t n" pathLength="1" d="M46 68H56M62 68H72M98 68H108M114 68H124"/>
+  <path class="t a" pathLength="1" d="M17 18H23V24L20 27L17 24ZM17 38H23V32L20 29L17 32ZM10 25V31H16L19 28L16 25ZM30 25V31H24L21 28L24 25Z"/>
+  <circle class="t a" pathLength="1" cx="21" cy="51" r="6"/>
+  <circle class="t a" pathLength="1" cx="151" cy="19" r="4"/><circle class="t a" pathLength="1" cx="151" cy="37" r="4"/><circle class="t a" pathLength="1" cx="142" cy="28" r="4"/><circle class="t a" pathLength="1" cx="160" cy="28" r="4"/>
+</svg>

@@ -1,0 +1,202 @@
+{
+ "skip": "Direct naar de inhoud",
+ "home": "Homepage",
+ "menu": "Menu",
+ "language": "Taal",
+ "tools": "Tools",
+ "download": "Downloaden",
+ "docs": "Documentatie",
+ "offer": "Deze pagina is er ook in het Nederlands.",
+ "offerLink": "Naar de Nederlandse versie",
+ "close": "Sluiten",
+ "start": {
+  "title": "PS Multi Tools: één toolbox voor PS1 t/m PS5, PSP en PS Vita",
+  "description": "Gratis programma voor PS1, PS2, PSX, PS3, PS4, PS5, PSP en PS Vita. Beheer back-ups, converteer bestanden en bedien je console. Voor Windows, Linux, macOS en FreeBSD.",
+  "heading": "Eén toolbox voor acht consoles",
+  "text": "Beheer je back-ups, maak en converteer bestanden en bedien je console via het netwerk. Gratis en open source.",
+  "version": "Versie",
+  "license": "Licentie",
+  "languages": "Talen",
+  "systems": "Systemen",
+  "downloadFor": "Downloaden voor {system}",
+  "otherSystems": "Andere systemen",
+  "consoles": "Consoles",
+  "window": "Alles in één venster",
+  "windowText": "Elke console heeft een eigen pagina met je games, tools en downloads.",
+  "picture": "De PS5-bibliotheek van PS Multi Tools met covers van games",
+  "library": "Bibliotheek met covers",
+  "libraryText": "Kies de mappen met je back-ups. Games, updates en add-ons verschijnen met hun cover. Eén klik toont versie, grootte en alle andere gegevens.",
+  "filter": "Zoeken en filteren",
+  "filterText": "Toon alleen games, updates of add-ons, of zoek op titel of ID.",
+  "actions": "Alles voor de geselecteerde game",
+  "actionsText": "Bekijk en wijzig de gegevens, hernoem de game, kopieer hem naar de console of start hem daar.",
+  "drop": "Sleep er een bestand in en kijk wat je ermee kunt",
+  "dropText": "Het programma herkent bestanden aan hun inhoud en toont de tools die erbij passen. De namen van de tools hoef je niet te kennen.",
+  "connection": "Verbonden met je console",
+  "connectionText": "Via je thuisnetwerk verzend je payloads, kopieer je bestanden, lees je het kernellog, start je homebrew en mount je games. Welke functies er zijn, hangt af van de console.",
+  "downloads": "Alle downloads op één plek",
+  "downloadsText": "Homebrew, payloads en systeemsoftware in de nieuwste versie, waar mogelijk rechtstreeks van de makers en van Sony. Onderbroken downloads gaan verder waar ze gebleven waren.",
+  "ready": "Uitpakken en aan de slag",
+  "readyText": "Op Windows en macOS pak je het archief uit en start je het programma. De .NET-runtime zit er al bij.",
+  "systemsHeading": "Werkt op jouw systeem",
+  "free": "Gratis en open source",
+  "freeText": "PS Multi Tools heeft geen advertenties, geen account en geen tracking. De broncode staat op GitHub, onder de AGPL-3.0-licentie.",
+  "source": "Broncode",
+  "credits": "De programma's en mensen erachter",
+  "report": "Probleem melden",
+  "questions": "Vragen en antwoorden"
+ },
+ "requirements": {
+  "windows": "Windows 10 of 11, 64-bits",
+  "linux": "64-bits pc, distributie uit 2019 of later",
+  "macos": "macOS 14 of nieuwer, Apple Silicon of Intel",
+  "freebsd": "FreeBSD 14 of nieuwer met de Linux-compatibiliteitslaag"
+ },
+ "questions": [
+  [
+   "Is PS Multi Tools gratis?",
+   "Ja. Het programma is gratis en open source, zonder advertenties en zonder account."
+  ],
+  [
+   "Heb ik een gemodificeerde console nodig?",
+   "Niet voor bestanden op je computer: disc-images, pakketten, opgeslagen games en PARAM.SFO. De functies die verbinding maken met een console, werken alleen als daar homebrew op draait, bijvoorbeeld webMAN MOD op de PS3, GoldHEN op de PS4 of een ELF-loader op de PS5."
+  ],
+  [
+   "Zitten er games bij?",
+   "Nee. Je gebruikt je eigen back-ups."
+  ],
+  [
+   "Waarom waarschuwt mijn systeem voor het programma?",
+   "Het programma heeft geen betaald certificaat, dus Windows en macOS kennen de maker niet. Met de SHA-256-waarde op de downloadpagina kun je controleren of je bestand het origineel is."
+  ],
+  [
+   "Hoe krijg ik nieuwe versies?",
+   "Het programma zoekt naar nieuwe versies en installeert ze als je dat goedkeurt. Dat werkt ook van versie 16 naar versie 17, en je instellingen blijven behouden."
+  ],
+  [
+   "Welke talen spreekt het programma?",
+   "18 talen. Het start in de taal van je systeem. In de instellingen kun je een andere taal kiezen."
+  ]
+ ],
+ "tasks": {
+  "heading": "Wat wil je doen?",
+  "search": "Alle tools doorzoeken",
+  "example": "Bijv. ISO, geheugenkaart of payload",
+  "button": "Zoeken",
+  "all": "Alle tools bekijken"
+ },
+ "toolsPage": {
+  "title": "Alle tools van PS Multi Tools voor PS1 t/m PS5, PSP en PS Vita",
+  "description": "Alle tools van PS Multi Tools met een korte uitleg: pakketten, disc-images, geheugenkaarten, payloads, param.json, PARAM.SFO en meer. Zoek en filter op console.",
+  "heading": "Alle tools",
+  "text": "Typ een woord of kies een console.",
+  "allConsoles": "Alle consoles",
+  "found": "Gevonden: {count}",
+  "none": "Niets gevonden. Probeer een ander woord of een andere console."
+ },
+ "consolePage": {
+  "released": "Uitgebracht",
+  "size": "Afmetingen",
+  "downloads": "Beschikbare downloads",
+  "computer": "Op je computer",
+  "connected": "Verbonden met de console",
+  "docs": "Documentatie over deze console (Engels)",
+  "others": "Andere consoles"
+ },
+ "consoles": {
+  "ps1": [
+   "PS1-tools: disc-images converteren en back-ups beheren",
+   "Converteer BIN- en CUE-bestanden, maak games klaar voor POPS op de PS2, sla geheugenkaarten op en speel je back-ups met een emulator."
+  ],
+  "ps2": [
+   "PS2-tools: ISO, geheugenkaarten, ESR en homebrew",
+   "Maak dvd-images klaar voor ESR, lees en beschrijf geheugenkaarten, converteer cheats en verpak programma's voor de PS2."
+  ],
+  "psx": [
+   "PSX-tools: games installeren op de interne harde schijf",
+   "Verbind de harde schijf van de PSX rechtstreeks of via het netwerk, installeer PS1- en PS2-games en homebrew, en wijzig teksten en afbeeldingen van het menu."
+  ],
+  "psp": [
+   "PSP-tools: ISO-, CSO- en PBP-bestanden",
+   "Comprimeer disc-images, converteer PBP naar ISO en omgekeerd, pak pakketten uit en speel je back-ups met een emulator."
+  ],
+  "ps3": [
+   "PS3-tools: ISO, PKG en webMAN MOD",
+   "Maak, splits en ontsleutel disc-images, pak pakketten en firmware uit en bestuur de console met webMAN MOD. De PS3 kan ook games vanaf je computer spelen."
+  ],
+  "ps-vita": [
+   "PS Vita-tools: pakketten, PARAM.SFO en resourcebestanden",
+   "Pak pakketten uit, ontsleutel gamemappen met je eigen licentiesleutel en open PARAM.SFO- en resourcebestanden."
+  ],
+  "ps4": [
+   "PS4-tools: PKG-bestanden, payloads en PS Classics",
+   "Bekijk pakketten en pak ze uit, maak van PS1-, PS2- en PSP-games pakketten voor de PS4, pak firmware uit en verzend payloads."
+  ],
+  "ps5": [
+   "PS5-tools: PKG-bestanden, payloads, param.json en homebrew",
+   "Maak en controleer pakketten, pak ze uit, bewerk param.json, verzend payloads, lees het kernellog en beheer homebrew op de PS5."
+  ]
+ },
+ "downloadPage": {
+  "title": "PS Multi Tools downloaden voor Windows, Linux, macOS en FreeBSD",
+  "description": "Download de nieuwste versie van PS Multi Tools voor Windows, Linux, macOS en FreeBSD. Met instructies voor de eerste start en SHA-256-waarden.",
+  "heading": "Downloaden",
+  "text": "PS Multi Tools is gratis. Kies je systeem.",
+  "github": "Downloadpagina op GitHub openen",
+  "windows": [
+   "Pak het archief uit in een map waarin je mag schrijven, bijvoorbeeld C:\\PS Multi Tools. Gebruik niet C:\\Program Files.",
+   "Start PSMultiTools.exe.",
+   "Toont Windows een blauw venster? Kies dan “Meer informatie” en daarna “Toch uitvoeren”."
+  ],
+  "linux": [
+   "Pak het archief uit, bijvoorbeeld in je persoonlijke map.",
+   "Open een terminal in de uitgepakte map. Voer het script voor je distributie één keer uit. Het installeert de pakketten die het programma nodig heeft en zet PS Multi Tools in het programmamenu.",
+   "Start PS Multi Tools vanuit het programmamenu."
+  ],
+  "macos": [
+   "Pak het archief uit en verplaats PSMultiTools.app naar de map Apps.",
+   "Start het programma. macOS meldt dat het niet kon worden gecontroleerd. Klik op “Gereed”.",
+   "Open Systeeminstellingen, kies “Privacy en beveiliging”, scrol omlaag en klik op “Open toch”. Dit is maar één keer nodig.",
+   "Geef het programma toestemming om apparaten in je lokale netwerk te zoeken. Anders kan het geen console bereiken."
+  ],
+  "freebsd": [
+   "Pak het archief voor Linux uit. Het programma draait in de Linux-compatibiliteitslaag.",
+   "Open een terminal in de uitgepakte map. Voer het script uit als root. Het schakelt de compatibiliteitslaag in en installeert de pakketten die nodig zijn.",
+   "Start PS Multi Tools vanuit het programmamenu."
+  ],
+  "emulatorsText": "Deze archieven zijn optioneel. Ze bevatten emulators waarmee je je back-ups op deze computer speelt. Pak het archief uit in de map van PS Multi Tools. Op een Mac verplaats je de emulators naar de map Apps.",
+  "check": "Controleer je bestand",
+  "checkText": "Deze opdrachten tonen de SHA-256-waarde van je bestand. Die moet gelijk zijn aan de waarde in de lijst.",
+  "file": "Bestand",
+  "older": "Oudere versies",
+  "more": "Alles over de installatie (Engels)"
+ },
+ "privacy": {
+  "title": "Privacy bij PS Multi Tools",
+  "description": "Wat deze website en het programma PS Multi Tools met je gegevens doen: geen cookies, geen statistieken, geen account.",
+  "heading": "Privacy",
+  "site": "Deze website",
+  "siteText": [
+   "De website plaatst geen cookies, houdt geen statistieken bij en laadt niets van andere servers. Je browser onthoudt alleen welke taal je kiest en of je de melding over je taal sluit.",
+   "De website staat op GitHub Pages. GitHub ziet het IP-adres van elke bezoeker en bewaart dat om veiligheidsredenen."
+  ],
+  "siteLink": "Privacyverklaring van GitHub",
+  "program": "Het programma",
+  "programText": [
+   "PS Multi Tools heeft geen account nodig, toont geen advertenties en houdt geen statistieken bij. Je instellingen, bibliotheken en logboeken blijven op je computer.",
+   "Het programma gebruikt internet voor updates, covers, gamegegevens en downloads, voor webpagina's die je erin opent, en als een tool een dienst op internet nodig heeft. Het zoeken naar updates en het downloaden van covers kun je uitschakelen in de instellingen."
+  ]
+ },
+ "missing": {
+  "heading": "Deze pagina bestaat niet",
+  "text": "Misschien is het adres verouderd of zit er een typefout in.",
+  "link": "Naar de homepage"
+ },
+ "footer": {
+  "program": "Programma",
+  "project": "Project",
+  "changes": "Wijzigingen in versie 17",
+  "releases": "Alle versies",
+  "independent": "PS Multi Tools is een onafhankelijk project en is niet verbonden aan Sony Interactive Entertainment. PlayStation, PS1, PS2, PS3, PS4, PS5, PSP en PS Vita zijn handelsmerken van Sony Interactive Entertainment."
+ }
+}

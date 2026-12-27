@@ -1,0 +1,34 @@
+---
+import { getImage } from 'astro:assets';
+
+interface Props {
+  code: string;
+  /** Pictures are named "library.de.dark.avif". */
+  name: string;
+  alt: string;
+  /** Letters that stand on the picture and in the list next to it. */
+  marks: string[];
+}
+
+const { code, name, alt, marks } = Astro.props;
+const pictures = import.meta.glob<{ default: ImageMetadata }>('../pictures/*.avif', { eager: true });
+const widths = [640, 960, 1280, 1920];
+const sizes = '(min-width: 1240px) 820px, (min-width: 980px) 66vw, 100vw';
+const versions = await Promise.all(
+  ['dark', 'light'].map(async (theme) => {
+    const src = pictures[`../pictures/${name}.${code}.${theme}.avif`]!.default;
+    return { theme, src, avif: await getImage({ src, widths, format: 'avif', quality: 55 }), webp: await getImage({ src, widths, format: 'webp', quality: 80 }) };
+  }),
+);
+const [dark, light] = versions as [(typeof versions)[0], (typeof versions)[0]];
+---
+
+<figure class={`screenshot ${name}`}>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" type="image/avif" srcset={dark.avif.srcSet.attribute} sizes={sizes} />
+    <source media="(prefers-color-scheme: dark)" type="image/webp" srcset={dark.webp.srcSet.attribute} sizes={sizes} />
+    <source type="image/avif" srcset={light.avif.srcSet.attribute} sizes={sizes} />
+    <img src={light.webp.src} srcset={light.webp.srcSet.attribute} sizes={sizes} width={1280} height={Math.round((1280 * light.src.height) / light.src.width)} alt={alt} loading="lazy" decoding="async" />
+  </picture>
+  {marks.map((mark) => <span class={`mark ${mark}`} aria-hidden="true">{mark.toUpperCase()}</span>)}
+</figure>

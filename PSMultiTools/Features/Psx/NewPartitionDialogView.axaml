@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Psx.NewPartitionDialogView" x:DataType="p:NewPartitionDialog">
+  <StackPanel Spacing="14">
+    <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Name'}" /><TextBox Classes="code" Text="{Binding Name}" PlaceholderText="PP.MY_PARTITION" MaxLength="31" /><TextBlock Classes="error" Text="{Binding NameError}" IsVisible="{Binding NameError, Converter={x:Static ObjectConverters.IsNotNull}}" /><TextBlock Classes="muted" Text="{lang:T 'Partitions that start with PP. appear in the menu of the PSX.'}" TextWrapping="Wrap" /></StackPanel>
+    <StackPanel Spacing="6"><TextBlock Classes="label" Text="{lang:T 'Size in MB'}" /><NumericUpDown Value="{Binding Size}" Minimum="{Binding Minimum}" Maximum="{Binding Maximum}" Increment="{Binding Increment}" FormatString="0" HorizontalAlignment="Left" MinWidth="170" /><TextBlock Classes="error" Text="{Binding SizeError}" IsVisible="{Binding SizeError, Converter={x:Static ObjectConverters.IsNotNull}}" /><TextBlock Classes="muted" Text="{Binding Free}" TextWrapping="Wrap" /></StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{lang:T 'Continue'}" Command="{Binding CreateCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

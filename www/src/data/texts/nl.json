@@ -1,0 +1,335 @@
+{
+ "consoles": {
+  "ps1": "Back-ups, tools voor disc-images en homebrew",
+  "ps2": "Back-ups, tools voor disc-images, geheugenkaarten en homebrew",
+  "psx": "Games en homebrew installeren op de interne schijf",
+  "psp": "Back-ups, CSO- en PBP-tools, homebrew",
+  "ps3": "Back-ups, ISO- en pakkettools, webMAN MOD",
+  "ps-vita": "Back-ups, pakketten en homebrew",
+  "ps4": "Pakketten, payloads en homebrew",
+  "ps5": "Back-ups, pakketten, payloads en consoletools"
+ },
+ "groups": {
+  "Packages": "Pakketten",
+  "DiscImages": "Disc-images",
+  "Editors": "Editors",
+  "Files": "Bestanden",
+  "Sound": "Geluid en afbeeldingen",
+  "Drives": "Schijven en geheugenkaarten",
+  "Connection": "Verbinding met console",
+  "System": "Systeembestanden"
+ },
+ "tools": {
+  "pkg-info": [
+   "Pakketinfo",
+   "Toont titel, versies, afbeeldingen, bestanden, parameters en trofeeën van een pakket."
+  ],
+  "ps2-elf": [
+   "KELF-wrapper",
+   "Plaatst een PS2-programma in een KELF-container, voor de harde schijf van de PS2 en het menu van de PSX."
+  ],
+  "ps2-pak": [
+   "PAK-archieven",
+   "Toont en maakt de PAK-archieven van Utility Discs van de PS2 en updatediscs van de PSX en pakt ze uit."
+  ],
+  "ps2-star": [
+   "STAR-pakketten",
+   "Toont en maakt pakketten van de pakketbeheerder van de PSX en pakt ze uit."
+  ],
+  "ps3-pkg": [
+   "PS3- en PSP-pakketten uitpakken",
+   "Pakt alle bestanden van een pakket voor PS3 of PSP uit."
+  ],
+  "ps4-pkg": [
+   "PS4-pakketten uitpakken",
+   "Pakt de bestanden uit van een fake pakket, of van een retailpakket met de bijbehorende toegangscode."
+  ],
+  "ps4-psn-info": [
+   "Store-gegevens",
+   "Toont de PlayStation Store-pagina van een pakket op basis van de content-ID."
+  ],
+  "ps5-patches": [
+   "Game-updates",
+   "Zoekt en downloadt officiële game-updates van prosperopatches.com."
+  ],
+  "ps5-pkg-viewer": [
+   "PS5-pakketviewer",
+   "Toont titel, afbeeldingen, param.json, tabellen en bestanden van PS5-pakketten en slaat losse onderdelen op."
+  ],
+  "ps5-pkg-extractor": [
+   "PS5-pakket uitpakken",
+   "Pakt fake ondertekende pakketten uit, en andere pakketten met hun toegangscode. Haalt afbeeldingen en gegevens uit Store-pakketten."
+  ],
+  "ps5-pkg-builder": [
+   "PS5-pakket maken",
+   "Verpakt de map van een app of een GP5-project in een fake ondertekend pakket en ondertekent de programma's erin."
+  ],
+  "ps5-pkg-check": [
+   "PS5-pakket controleren",
+   "Toont of kstuff een pakket accepteert, of de app erin kan starten en of het bestand beschadigd is."
+  ],
+  "ps5-app-check": [
+   "PS5-app controleren",
+   "Toont of de app of game in een map kan starten, en wat het starten verhindert."
+  ],
+  "ps5-disc": [
+   "Back-up van PS5-disc",
+   "Voegt de delen van een PS5-disc samen tot één pakket en controleert ze met de checksums van de disc."
+  ],
+  "ps5-shortcut": [
+   "Snelkoppeling op beginscherm",
+   "Maakt een kleine PS5-app die een webpagina, een homebrew-app of een systeempagina opent."
+  ],
+  "pkg-merger": [
+   "Gesplitste pakketten samenvoegen",
+   "Voegt de delen van PS4- en PS5-games en -updates samen tot één pakket."
+  ],
+  "psp-pbp": [
+   "PBP in- en uitpakken",
+   "Pakt een PBP-bestand uit in losse delen en maakt een PBP van losse bestanden."
+  ],
+  "psp-pbp-iso": [
+   "PBP- en ISO-converter",
+   "Verpakt een disc-image in een ondertekende EBOOT.PBP, of haalt het image er weer uit."
+  ],
+  "vita-pkg": [
+   "PS Vita-pakketten uitpakken",
+   "Pakt een pakket uit met pkg2zip. De zRIF-sleutel voer je zelf in."
+  ],
+  "fpkg-classics": [
+   "PS Classics-pakketten",
+   "Verpakt PS1-, PS2- en PSP-games samen met een emulator in pakketten voor PS4 en PS5."
+  ],
+  "disc-convert": [
+   "BIN/CUE-converter",
+   "Zet cd-images om in ISO- en WAV-bestanden, voegt tracks samen of splitst ze en maakt TOC-bestanden voor de PS4."
+  ],
+  "ps1-pops": [
+   "POPS-converter",
+   "Converteert PS1-disc-images naar VCD-bestanden voor POPS op de PS2 en PSX, en terug naar BIN/CUE."
+  ],
+  "ps2-esr": [
+   "ESR-patcher",
+   "Bereidt PS2-dvd-images voor, zodat een gebrande disc met ESR start. Kan de patch ook weer verwijderen."
+  ],
+  "ps3-iso": [
+   "PS3-ISO-tools",
+   "Maakt, patcht, splitst en ontsleutelt PS3-disc-images, pakt ze uit en voegt gesplitste delen weer samen."
+  ],
+  "disc-cso": [
+   "CSO-converter",
+   "Comprimeert PSP-disc-images naar CSO of ZSO en pakt ze weer uit naar ISO."
+  ],
+  "disc-burner": [
+   "Discs branden",
+   "Brandt ISO-images op blu-raydiscs, dvd's en cd's, controleert ze en wist herschrijfbare discs."
+  ],
+  "sfo-editor": [
+   "PARAM.SFO-editor",
+   "Maakt en bewerkt PARAM.SFO-bestanden met titel, ID's, versies en kenmerken."
+  ],
+  "ps2-pnach": [
+   "Cheatconverter",
+   "Converteert PNACH-cheats van PCSX2 naar RAW-codes voor Open PS2 Loader, en terug."
+  ],
+  "ps5-param": [
+   "param.json-editor",
+   "Maakt en bewerkt de param.json van PS5-apps: titels, versies, leeftijdsgrenzen en alle andere waarden."
+  ],
+  "ps5-manifest": [
+   "manifest.json-editor",
+   "Maakt en bewerkt de manifest.json van PS5-systeemapps."
+  ],
+  "ps5-gp5": [
+   "Pakketprojecteditor",
+   "Maakt en bewerkt GP5-projecten: bestanden, mappen, chunks en toegangscode van een PS5-pakket."
+  ],
+  "psx-ps2-project": [
+   "PS2-gameproject",
+   "Bereidt een PS2-game voor met teksten en afbeeldingen voor het menu van de PSX."
+  ],
+  "psx-ps1-project": [
+   "PS1-gameproject",
+   "Bereidt een PS1-game in VCD-indeling voor met teksten en afbeeldingen voor het menu van de PSX."
+  ],
+  "psx-app-project": [
+   "Homebrewproject",
+   "Verpakt een PS2-programma met teksten en een cover voor het menu van de PSX."
+  ],
+  "psx-xmb": [
+   "Menuteksten",
+   "Bewerkt XML- en DIC-bestanden van het PSX-menu en vertaalt de teksten erin."
+  ],
+  "emulators": [
+   "Emulators",
+   "Bepaalt met welke programma's back-ups op deze computer worden gespeeld."
+  ],
+  "ps5-assets": [
+   "Gamemedia",
+   "Toont de video's, geluiden, afbeeldingen en lettertypen van een gamemap."
+  ],
+  "files-rename": [
+   "Back-ups hernoemen",
+   "Hernoemt mappen, pakketten en disc-images op basis van titel, ID, regio of versie. Je ziet vooraf een voorbeeld en kunt alles ongedaan maken."
+  ],
+  "sound-at9": [
+   "AT9-converter",
+   "Speelt AT9-geluiden af, slaat ze op als WAV en maakt AT9-bestanden met at9tool."
+  ],
+  "psx-assets": [
+   "Menubestanden",
+   "Toont afbeeldingen, video's, geluiden, lettertypen en teksten van een gekopieerd PSX-menu en vervangt ze."
+  ],
+  "psx-xmb-graphics": [
+   "Kleuren van afbeeldingen",
+   "Vervangt kleuren in afbeeldingen van het PSX-menu."
+  ],
+  "ps2-memorycard": [
+   "Geheugenkaarten",
+   "Leest, beschrijft en formatteert PS2-geheugenkaarten in de adapter van de PS3 en kaartimages. Slaat PS1-kaarten op als image."
+  ],
+  "drive-writer": [
+   "USB-station beschrijven",
+   "Schrijft een image naar een USB-station en controleert het. Voor exploits via USB, zoals exfathax."
+  ],
+  "psx-install": [
+   "Project installeren",
+   "Installeert voorbereide games en programma's op de schijf van de PSX, werkt ze bij en verwijdert ze."
+  ],
+  "psx-partitions": [
+   "Schijfpartities",
+   "Toont partities, games en bestanden op de schijf van de PSX en wijzigt ze."
+  ],
+  "ftp-browser": [
+   "FTP-browser",
+   "Kopieert, hernoemt en verwijdert bestanden op een console via FTP."
+  ],
+  "ps3-webman": [
+   "webMAN MOD",
+   "Bestuurt de PS3 met de opdrachten en de webinterface van webMAN MOD."
+  ],
+  "ps3-netsrv": [
+   "Delen met de PS3",
+   "Speelt back-ups via het netwerk vanaf deze computer, met ps3netsrv."
+  ],
+  "ps3-folders": [
+   "Maplijsten voor ps3netsrv",
+   "Voegt mappen van verschillende stations samen tot één map voor de PS3."
+  ],
+  "payload-sender": [
+   "Payloads verzenden",
+   "Verzendt payloads naar een PS4 of PS5, één of meer achter elkaar, en PS2-games naar de mast1c0re-loader."
+  ],
+  "ps5-log": [
+   "Kernellog",
+   "Toont het kernellog van de PS5 live, met gekleurde woorden en filters."
+  ],
+  "ps5-pkg-sender": [
+   "PKG's verzenden",
+   "Installeert via etaHEN pakketten op de PS5, vanaf deze computer of vanaf een internetadres."
+  ],
+  "ps5-websrv": [
+   "Homebrewbeheer",
+   "Installeert en bewerkt de homebrew van de websrv-payload."
+  ],
+  "ps5-ftp-dump": [
+   "FTP-dump",
+   "Kopieert de actieve game, een disc, een willekeurige map of de systeembibliotheken van de PS5 naar deze computer."
+  ],
+  "ps5-notifications": [
+   "Meldingenbeheer",
+   "Voegt snelkoppelingen toe aan de meldingenlijst van de PS5, bijvoorbeeld naar de debuginstellingen of de webbrowser."
+  ],
+  "ps5-etahen": [
+   "etaHEN-instellingen",
+   "Wijzigt de instellingen van etaHEN op de PS5."
+  ],
+  "ps5-app-database": [
+   "App-updates blokkeren",
+   "Voorkomt dat de PS5 om app-updates vraagt, bijvoorbeeld voor YouTube."
+  ],
+  "ps5-youtube": [
+   "YouTube-toolbox",
+   "Tools voor de YouTube-app met Y2JB: databestand, USB-update, nieuwe installatie en payloads."
+  ],
+  "ps5-browser-app": [
+   "Webbrowser installeren",
+   "Zet de webbrowser van de PS5 op het beginscherm."
+  ],
+  "ps5-status": [
+   "Console-info en snelle acties",
+   "Leest model, versies, temperaturen en discgegevens, schakelt kstuff uit en in, en wist de foutgeschiedenis."
+  ],
+  "ps5-ports": [
+   "Poortcontrole",
+   "Toont welke services van de PS5 antwoorden."
+  ],
+  "ps5-self": [
+   "SELF-decrypter",
+   "Verzendt een decrypter- of dumper-payload naar de PS5 en toont de uitvoer."
+  ],
+  "ps5-payload-builder": [
+   "Payloads bouwen",
+   "Bouwt “SELF-decrypter” en “App-titels” met jouw instellingen op GitHub en zet de originele pictogrammen weer terug."
+  ],
+  "ps3-coreos": [
+   "CoreOS-tools",
+   "Kan het CoreOS van de PS3-firmware ontsleutelen, uitpakken, inpakken en versleutelen."
+  ],
+  "ps3-fix-tar": [
+   "TAR-archieven repareren",
+   "Zet in TAR-archieven de eigenaargegevens die de updater van de PS3 verwacht."
+  ],
+  "ps3-pup": [
+   "PS3-firmware uitpakken",
+   "Pakt een PS3UPDAT.PUP uit, met alle archieven erin."
+  ],
+  "ps3-rco": [
+   "PS3- en PSP-resourcebestanden",
+   "Haalt RCO-bestanden met menu's, afbeeldingen, geluiden en teksten uit elkaar en bouwt ze weer op."
+  ],
+  "ps3-self": [
+   "SELF-lezer",
+   "Toont de header van ondertekende PS3-programma's."
+  ],
+  "ps4-pppwn": [
+   "PPPwn",
+   "Voert via een netwerkkabel een exploit uit op een PS4 met firmware 7.50 tot en met 11.00."
+  ],
+  "pup-extractor": [
+   "PUP-bestanden uitpakken",
+   "Splitst een ontsleutelde PS4- of PS5-update in de afzonderlijke delen."
+  ],
+  "rco-extractor": [
+   "Resourcebestanden (RCO)",
+   "Toont afbeeldingen, geluiden en teksten uit systeemapps van PS Vita, PS4 en PS5 en pakt ze uit."
+  ],
+  "ps5-bps": [
+   "Bibliotheken patchen",
+   "Maakt BPS-patches voor ontsleutelde PRX-bibliotheken en past ze toe, en patcht libc voor firmware 6.xx."
+  ],
+  "ps5-backporter": [
+   "Backport",
+   "Verlaagt de SDK-versie van ontsleutelde games, zodat ze op oudere firmware starten."
+  ],
+  "ps5-fself": [
+   "Programma's fake ondertekenen",
+   "Voorziet alle ontsleutelde ELF-, PRX- en SPRX-bestanden van een game van een fake handtekening. Kan de originelen ook weer terugzetten."
+  ],
+  "vita-pfs": [
+   "PFS-inhoud ontsleutelen",
+   "Ontsleutelt de beveiligde bestanden van een Vita-gamemap met psvpfsparser."
+  ]
+ },
+ "toolCounts": {
+  "ps1": "6 tools",
+  "ps2": "12 tools",
+  "psx": "12 tools",
+  "psp": "10 tools",
+  "ps3": "16 tools",
+  "ps-vita": "7 tools",
+  "ps4": "16 tools",
+  "ps5": "39 tools",
+  "all": "75 tools"
+ }
+}

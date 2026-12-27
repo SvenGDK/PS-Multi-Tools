@@ -1,0 +1,29 @@
+---
+import Page from '../layouts/Page.astro';
+import Drawing from '../components/Drawing.astro';
+import { addressOf, languages, textsOf } from '../lib/site';
+
+const { missing } = textsOf('en');
+---
+
+<Page code="en" page="404" title={missing.heading} description={missing.text} onlyEnglish>
+  <div class="wide lost">
+    {languages.map((l) => {
+      const t = textsOf(l.code).missing;
+      return (
+        <section lang={l.code} dir={l.isRightToLeft ? 'rtl' : 'ltr'} data-start={addressOf(l.code)} hidden={l.code !== 'en'}>
+          <h1>{t.heading}</h1>
+          <p class="lead">{t.text}</p>
+          <a class="button" href={addressOf(l.code)}><span>{t.link}</span></a>
+        </section>
+      );
+    })}
+    <div class="stand"><Drawing id="psx" /></div>
+  </div>
+  <script>
+    // GitHub Pages shows this page for all wrong addresses. The start of the address tells the language.
+    const sections = [...document.querySelectorAll<HTMLElement>('.lost section')];
+    const own = sections.find((s) => s.dataset['start'] !== '/' && location.pathname.toLowerCase().startsWith(s.dataset['start']!));
+    if (own) for (const section of sections) section.hidden = section !== own;
+  </script>
+</Page>

@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:lib="using:PSMultiTools.Library" xmlns:k="using:PSMultiTools.Catalog" xmlns:core="using:PSMultiTools.Core.Library" xmlns:s="using:System"
+             x:Class="PSMultiTools.Library.LibraryView" x:DataType="lib:LibraryViewModel" x:Name="Root">
+  <Grid ColumnDefinitions="*,Auto">
+    <DockPanel Margin="32,16,14,0">
+      <!-- Buttons and filters. In a small window the filters get their own line, see the code of this view. -->
+      <Grid x:Name="Toolbar" DockPanel.Dock="Top" ColumnDefinitions="Auto,Auto,Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" Margin="0,0,6,10">
+        <Button Classes="primary" Command="{Binding AddFolderCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.FolderPlus}" Size="16" /><TextBlock Text="{lang:T 'Add folder'}" /></StackPanel></Button>
+        <Button x:Name="LoadButton" Grid.Column="1" Command="{Binding LoadFromConsoleCommand}" IsVisible="{Binding CanLoadFromConsole}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Wifi}" Size="16" /><TextBlock x:Name="LoadLabel" Text="{lang:T 'Load from console'}" /></StackPanel></Button>
+        <Button Grid.Column="2" Classes="icon" ToolTip.Tip="{lang:T 'Folders, covers and list'}">
+          <c:Icon Data="{DynamicResource Icon.ListFilter}" Size="16" />
+          <Button.Flyout>
+            <Flyout Placement="BottomEdgeAlignedLeft">
+              <StackPanel Width="420" Spacing="10">
+                <TextBlock Classes="h2" Text="{lang:T 'Folders'}" />
+                <ItemsControl ItemsSource="{Binding Folders}">
+                  <ItemsControl.ItemTemplate><DataTemplate x:DataType="s:String"><Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" Margin="0,2"><TextBlock Text="{Binding}" TextTrimming="PathSegmentEllipsis" VerticalAlignment="Center" ToolTip.Tip="{Binding}" /><Button Grid.Column="1" Classes="small" Content="{lang:T 'Remove'}" Command="{Binding #Root.((lib:LibraryViewModel)DataContext).RemoveFolderCommand}" CommandParameter="{Binding}" /></Grid></DataTemplate></ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Orientation="Horizontal" Spacing="8"><Button Classes="small" Content="{lang:T 'Read again'}" Command="{Binding ReloadCommand}" /><Button Classes="small" Content="{lang:T 'Clear library'}" Command="{Binding ClearCommand}" ToolTip.Tip="{lang:T 'Removes the list. No file is deleted.'}" /></StackPanel>
+                <Separator IsVisible="{Binding HasEntries}" />
+                <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasEntries}"><Button Classes="small" Content="{lang:T 'Save covers'}" Command="{Binding SaveCoversCommand}" ToolTip.Tip="{lang:T 'Saves the covers of the visible entries as pictures'}" /><Button Classes="small" Content="{lang:T 'Save list'}" Command="{Binding SaveListCommand}" ToolTip.Tip="{lang:T 'Saves the visible entries as a table (CSV)'}" /></StackPanel>
+              </StackPanel>
+            </Flyout>
+          </Button.Flyout>
+        </Button>
+        <Grid x:Name="Filters" Grid.Column="3" ColumnDefinitions="160,220" ColumnSpacing="8" HorizontalAlignment="Right">
+          <ComboBox ItemsSource="{Binding SortOptions}" SelectedItem="{Binding Sort}" HorizontalAlignment="Stretch" ToolTip.Tip="{lang:T 'Sort'}" />
+          <TextBox Grid.Column="1" Text="{Binding Search}" PlaceholderText="{lang:T 'Filter by title or ID'}" />
+        </Grid>
+      </Grid>
+
+      <ItemsControl DockPanel.Dock="Top" ItemsSource="{Binding Groups}" IsVisible="{Binding HasEntries}" Margin="0,0,0,10">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="7" LineSpacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate x:DataType="k:FilterOption"><Button Classes="filter" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((lib:LibraryViewModel)DataContext).SelectGroupCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border DockPanel.Dock="Top" Classes="card" Padding="14,11" Margin="0,0,6,12" IsVisible="{Binding IsScanning}">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14"><StackPanel Spacing="7" VerticalAlignment="Center"><TextBlock Text="{Binding ScanStatus}" TextTrimming="CharacterEllipsis" /><ProgressBar Value="{Binding ScanPercent}" IsIndeterminate="{Binding IsScanIndeterminate}" /></StackPanel><Button Grid.Column="1" Classes="small" Content="{lang:T 'Stop'}" Command="{Binding CancelScanCommand}" /></Grid>
+      </Border>
+      <Button DockPanel.Dock="Bottom" Classes="link" HorizontalAlignment="Left" Margin="2,8,0,12" Content="{Binding SkippedText}" IsVisible="{Binding HasSkipped}" Command="{Binding ShowSkippedCommand}" />
+
+      <Panel>
+        <ListBox x:Name="Tiles" ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}" Padding="0,2,6,24" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><c:VirtualizingGridPanel MinItemWidth="150" ItemHeight="{Binding #Root.((lib:LibraryViewModel)DataContext).TileHeight}" Spacing="8" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="7" /><Setter Property="CornerRadius" Value="11" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style></ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="lib:LibraryEntry">
+              <DockPanel>
+                <StackPanel DockPanel.Dock="Bottom" Spacing="1" Margin="2,6,2,0">
+                  <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="12.5" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding Title}" />
+                  <TextBlock Classes="muted" FontSize="11.5" Text="{Binding Subtitle}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Border CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Plate}">
+                  <Panel>
+                    <TextBlock Text="{Binding Initials}" FontSize="28" FontWeight="SemiBold" Foreground="{DynamicResource Fg}" Opacity="0.35" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" />
+                    <Image Source="{Binding Cover}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    <Border Background="#B3000000" CornerRadius="5" Padding="6,2" Margin="6" HorizontalAlignment="Right" VerticalAlignment="Top"><TextBlock Text="{Binding Format}" FontSize="10.5" FontWeight="Medium" Foreground="White" /></Border>
+                  </Panel>
+                </Border>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="dim" Text="{lang:T 'Nothing matches the filter.'}" IsVisible="{Binding HasNoHits}" Margin="4,16" />
+        <StackPanel IsVisible="{Binding IsEmpty}" Spacing="10" MaxWidth="430" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,60">
+          <c:Icon Data="{DynamicResource Icon.FolderPlus}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="h2" Text="{lang:T 'Add a folder with backups'}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{Binding EmptyText}" TextWrapping="Wrap" TextAlignment="Center" />
+          <Button Classes="primary" Content="{lang:T 'Add folder'}" Command="{Binding AddFolderCommand}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+        </StackPanel>
+      </Panel>
+    </DockPanel>
+
+    <!-- Details of the selected entry. The parts are templates, so nothing is bound while no entry is selected. -->
+    <Border Grid.Column="1" Width="320" BorderBrush="{DynamicResource Line}" BorderThickness="1,0,0,0" IsVisible="{Binding HasSelection}">
+      <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Spacing="7" Margin="20,12,20,18">
+          <ContentControl Content="{Binding PrimaryAction}" HorizontalContentAlignment="Stretch" IsVisible="{Binding PrimaryAction, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <ContentControl.DataTemplates>
+              <DataTemplate x:DataType="lib:LibraryAction"><Button Classes="primary" HorizontalAlignment="Stretch" Content="{Binding Label}" Command="{Binding #Root.((lib:LibraryViewModel)DataContext).RunActionCommand}" CommandParameter="{Binding}" /></DataTemplate>
+            </ContentControl.DataTemplates>
+          </ContentControl>
+          <ItemsControl ItemsSource="{Binding ButtonActions}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="lib:LibraryAction"><Button HorizontalAlignment="Stretch" Content="{Binding Label}" Command="{Binding #Root.((lib:LibraryViewModel)DataContext).RunActionCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+          <Button x:Name="MoreButton" HorizontalAlignment="Stretch"><StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'More actions'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel></Button>
+        </StackPanel>
+        <ScrollViewer x:Name="DetailsScroll" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel>
+            <Panel Height="176">
+              <Image Source="{Binding Background}" Stretch="UniformToFill" IsVisible="{Binding HasBackground}" Opacity="0.55" />
+              <Border Background="{DynamicResource Plate}" IsVisible="{Binding !HasBackground}" />
+              <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+                <ContentControl.DataTemplates>
+                  <DataTemplate x:DataType="lib:LibraryEntry">
+                    <Panel>
+                      <TextBlock Text="{Binding Initials}" FontSize="40" FontWeight="SemiBold" Foreground="{DynamicResource Fg}" Opacity="0.35" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" />
+                      <Image Source="{Binding Cover}" Stretch="Uniform" Margin="22,16" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    </Panel>
+                  </DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+            </Panel>
+            <StackPanel Margin="20,16,20,8" Spacing="14">
+              <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch">
+                <ContentControl.DataTemplates>
+                  <DataTemplate x:DataType="lib:LibraryEntry">
+                    <StackPanel Spacing="14">
+                      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                        <StackPanel Spacing="2"><SelectableTextBlock Text="{Binding Title}" FontSize="17" FontWeight="SemiBold" TextWrapping="Wrap" /><SelectableTextBlock Classes="muted" Foreground="{DynamicResource Fg.Muted}" Text="{Binding Id}" /></StackPanel>
+                        <Button Grid.Column="1" Classes="icon" VerticalAlignment="Top" IsVisible="{Binding #Root.((lib:LibraryViewModel)DataContext).HasMusic}" Command="{Binding #Root.((lib:LibraryViewModel)DataContext).ToggleMusicCommand}" ToolTip.Tip="{lang:T 'Play or stop the music'}">
+                          <Panel><c:Icon Data="{DynamicResource Icon.Volume2}" Size="16" IsVisible="{Binding !#Root.((lib:LibraryViewModel)DataContext).IsMusicPlaying}" /><c:Icon Data="{DynamicResource Icon.Square}" Size="16" IsVisible="{Binding #Root.((lib:LibraryViewModel)DataContext).IsMusicPlaying}" /></Panel>
+                        </Button>
+                      </Grid>
+                      <Border Classes="banner warn" IsVisible="{Binding Note, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"><TextBlock Text="{Binding Note}" TextWrapping="Wrap" /></Border>
+                    </StackPanel>
+                  </DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+              <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsLoadingDetails}" />
+              <ItemsControl ItemsSource="{Binding Details}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="core:DetailRow"><Grid ColumnDefinitions="104,*" ColumnSpacing="10" Margin="0,3"><TextBlock Classes="dim" Text="{Binding Label}" TextWrapping="Wrap" /><SelectableTextBlock Grid.Column="1" Text="{Binding Value}" TextWrapping="Wrap" /></Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+              <ContentControl Content="{Binding Selected}" HorizontalContentAlignment="Stretch">
+                <ContentControl.DataTemplates>
+                  <DataTemplate x:DataType="lib:LibraryEntry"><SelectableTextBlock Foreground="{DynamicResource Fg.Dim}" Text="{Binding Description}" TextWrapping="Wrap" LineHeight="18" IsVisible="{Binding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" /></DataTemplate>
+                </ContentControl.DataTemplates>
+              </ContentControl>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</UserControl>

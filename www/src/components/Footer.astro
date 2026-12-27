@@ -1,0 +1,48 @@
+---
+import { addressOf, consoles, languages, repository, textsOf } from '../lib/site';
+import { releasesPage } from '../lib/release';
+
+interface Props {
+  code: string;
+  page: string;
+  onlyEnglish: boolean;
+}
+
+const { code, page, onlyEnglish } = Astro.props;
+const t = textsOf(code);
+---
+
+<footer>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wide columns">
+    <nav aria-label={t.start.consoles}>
+      <h2>{t.start.consoles}</h2>
+      <ul class="two">{consoles.map((c) => <li><a href={addressOf(code, c.id)}>{c.name}</a></li>)}</ul>
+    </nav>
+    <nav aria-label={t.footer.program}>
+      <h2>{t.footer.program}</h2>
+      <ul>
+        <li><a href={addressOf(code, 'tools')}>{t.toolsPage.heading}</a></li>
+        <li><a href={addressOf(code, 'download')}>{t.download}</a></li>
+        <li><a href="/docs/">{t.docs}</a></li>
+        <li><a href="/docs/changes-in-17/">{t.footer.changes}</a></li>
+        <li><a href={releasesPage}>{t.footer.releases}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t.footer.project}>
+      <h2>{t.footer.project}</h2>
+      <ul>
+        <li><a href={repository}>{t.start.source}</a></li>
+        <li><a href={`${repository}#credits`}>{t.start.credits}</a></li>
+        <li><a href={`${repository}/issues`}>{t.start.report}</a></li>
+        <li><a href={addressOf(code, 'privacy')}>{t.privacy.heading}</a></li>
+      </ul>
+    </nav>
+    <nav class="languages" aria-label={t.start.languages}>
+      <h2>{t.start.languages}</h2>
+      <ul>{languages.map((l) => <li><a href={onlyEnglish ? addressOf(l.code) : addressOf(l.code, page)} lang={l.code} hreflang={l.code}>{l.name}</a></li>)}</ul>
+    </nav>
+  </div>
+  <p class="wide small">{t.footer.independent}</p>
+  <p class="wide small">© SvenGDK 2011-{new Date().getFullYear()}</p>
+</footer>

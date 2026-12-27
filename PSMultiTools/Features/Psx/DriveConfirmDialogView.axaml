@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx" xmlns:s="using:System"
+             x:Class="PSMultiTools.Features.Psx.DriveConfirmDialogView" x:DataType="p:DriveConfirmDialog">
+  <StackPanel Spacing="14">
+    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{DynamicResource Fg.Dim}" />
+    <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="7" Padding="13,10">
+      <StackPanel Spacing="8">
+        <StackPanel Orientation="Horizontal" Spacing="9"><c:Icon Data="{DynamicResource Icon.HardDrive}" Size="17" /><TextBlock Classes="label" Text="{Binding Drive}" TextWrapping="Wrap" /></StackPanel>
+        <ScrollViewer MaxHeight="150"><ItemsControl ItemsSource="{Binding Items}"><ItemsControl.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Classes="code" Text="{Binding}" TextWrapping="Wrap" Margin="26,2,0,2" /></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+      </StackPanel>
+    </Border>
+    <CheckBox IsChecked="{Binding IsTicked}" IsVisible="{Binding !HasExpected}"><TextBlock Text="{Binding Consent}" TextWrapping="Wrap" /></CheckBox>
+    <StackPanel Spacing="6" IsVisible="{Binding HasExpected}"><TextBlock Text="{Binding ExpectedText}" /><TextBox Classes="code" Text="{Binding Typed}" /></StackPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="danger" Content="{Binding ConfirmLabel}" Command="{Binding ConfirmCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:d="using:PSMultiTools.Dialogs" xmlns:t="using:PSMultiTools.Tools" x:Class="PSMultiTools.Dialogs.ToolChoiceDialogView" x:DataType="d:ToolChoiceDialog" x:Name="Root">
+  <StackPanel Spacing="14">
+    <TextBlock Classes="dim" Text="{Binding Kind, StringFormat={lang:T 'What do you want to do with it? Type: {0}'}}" TextWrapping="Wrap" />
+    <ScrollViewer MaxHeight="420">
+      <ItemsControl ItemsSource="{Binding Tools}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate><DataTemplate x:DataType="t:ToolInfo"><c:ToolTile MinHeight="62" Icon="{Binding Icon}" TintKey="{Binding TintKey}" Title="{Binding Title}" Text="{Binding Description}" Command="{Binding #Root.((d:ToolChoiceDialog)DataContext).ChooseCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+    <Button Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" HorizontalAlignment="Right" MinWidth="84" />
+  </StackPanel>
+</UserControl>

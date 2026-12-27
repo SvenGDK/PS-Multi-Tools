@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -3 110 396">
+  <rect class="c" pathLength="1" x="10" y="383" width="84" height="7" rx="3"/>
+  <path class="c" pathLength="1" d="M29 22Q52 6 75 22L79 384H25Z"/>
+  <path class="s n" pathLength="1" d="M37 52L33.5 380M67 52L70.5 380"/>
+  <path class="a" pathLength="1" d="M2 9Q1 2 8 3Q31 8 33.5 46L29 384H13Q7 306 4.5 206Q2 104 2 9Z"/>
+  <path class="a" pathLength="1" d="M102 9Q103 2 96 3Q73 8 70.5 46L75 384H91Q104 372 103 330Q102 292 98 262Q102 104 102 9Z"/>
+  <path class="t n" pathLength="1" d="M88 282V366"/>
+  <path class="t b" pathLength="1" d="M48.5 236H55.5V250H48.5ZM50 262H54V268H50Z"/>
+</svg>

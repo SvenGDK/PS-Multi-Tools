@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.XmbAssetsView" x:DataType="p:XmbAssetsTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <Panel>
+      <StackPanel IsVisible="{Binding !HasFolder}" Spacing="10" MaxWidth="460" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,0,0,60">
+        <c:Icon Data="{DynamicResource Icon.FolderSearch}" Size="38" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+        <TextBlock Classes="h2" Text="{lang:T 'Open a copy of the menu'}" HorizontalAlignment="Center" />
+        <TextBlock Classes="dim" Text="{lang:T 'Choose the folder xosd or _system that you copied from the PSX, for example on the page &quot;Drive partitions&quot;. All pictures, videos, sounds, fonts and texts are listed.'}" TextWrapping="Wrap" TextAlignment="Center" />
+        <Button Classes="primary" Content="{lang:T 'Open folder'}" Command="{Binding OpenFolderCommand}" HorizontalAlignment="Center" Margin="0,4,0,0" IsEnabled="{Binding IsIdle}" />
+      </StackPanel>
+
+      <Grid x:Name="Parts" ColumnDefinitions="300,*" ColumnSpacing="16" IsVisible="{Binding HasFolder}">
+        <DockPanel IsVisible="{Binding !IsLarge}">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="7" Margin="0,0,0,8">
+            <TextBlock Text="{Binding Folder}" TextTrimming="PathSegmentEllipsis" ToolTip.Tip="{Binding Folder}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="small" Command="{Binding OpenFolderCommand}" ToolTip.Tip="{lang:T 'Open another folder'}" IsEnabled="{Binding IsIdle}"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="14" /></Button>
+            <Button Grid.Column="2" Classes="small" Command="{Binding ReloadCommand}" ToolTip.Tip="{lang:T 'Read the folder again'}" IsEnabled="{Binding IsIdle}"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="14" /></Button>
+          </Grid>
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto" ColumnSpacing="7" Margin="0,0,0,8">
+            <TextBox Text="{Binding Search}" PlaceholderText="{lang:T 'Filter by name'}" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Filters}" SelectedItem="{Binding Filter}" MinWidth="112" />
+          </Grid>
+          <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding CountText}" Margin="2,7,0,0" />
+          <ListBox x:Name="List" Classes="boxed" ItemsSource="{Binding Visible}" SelectedItem="{Binding Selected}" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+            <ListBox.ItemTemplate>
+              <DataTemplate x:DataType="p:AssetRow">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10" ToolTip.Tip="{Binding Asset.RelativePath}" Background="Transparent">
+                  <c:Icon Key="{Binding Icon}" Size="17" Foreground="{DynamicResource Accent.Text}" VerticalAlignment="Center" />
+                  <StackPanel Grid.Column="1"><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" /><TextBlock Classes="muted" FontSize="11.5" Text="{Binding Folder}" TextTrimming="PathSegmentEllipsis" /></StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ListBox.ItemTemplate>
+          </ListBox>
+        </DockPanel>
+
+        <DockPanel x:Name="Preview" Grid.Column="1">
+          <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9" Margin="0,0,0,8" MinHeight="26">
+            <Button Classes="ghost small" Command="{Binding ToggleLargeCommand}" ToolTip.Tip="{lang:T 'Show or hide the list'}"><c:Icon Data="{DynamicResource Icon.PanelLeft}" Size="16" /></Button>
+            <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Details}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="7" IsVisible="{Binding HasSelection}">
+              <Button Classes="primary small" Content="{lang:T 'Edit picture'}" Command="{Binding EditCommand}" IsVisible="{Binding CanEditPicture}" />
+              <Button Classes="primary small" Content="{lang:T 'Edit text'}" Command="{Binding EditCommand}" IsVisible="{Binding CanEditText}" />
+              <Button Classes="small" Content="{lang:T 'Replace'}" Command="{Binding ReplaceCommand}" ToolTip.Tip="{lang:T 'Replaces this file with another one'}" />
+              <Button Classes="small" Content="{lang:T 'Restore'}" Command="{Binding RestoreCommand}" IsVisible="{Binding HasBackup}" ToolTip.Tip="{lang:T 'Brings back the original file'}" />
+              <Button Classes="small" Content="{lang:T 'Show in folder'}" Command="{Binding RevealCommand}" />
+            </StackPanel>
+          </Grid>
+          <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="9" ClipToBounds="True">
+            <Panel>
+              <Image Source="{Binding Picture}" Stretch="Uniform" StretchDirection="DownOnly" Margin="16" RenderOptions.BitmapInterpolationMode="HighQuality" />
+              <ScrollViewer IsVisible="{Binding HasText}" HorizontalScrollBarVisibility="Auto"><SelectableTextBlock Classes="code" Text="{Binding Text}" Margin="16,12" /></ScrollViewer>
+              <DockPanel IsVisible="{Binding IsMedia}">
+                <Grid DockPanel.Dock="Bottom" ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="9" Margin="12,8,14,10">
+                  <Button x:Name="PlayButton" Classes="icon" ToolTip.Tip="{lang:T 'Play or pause'}"><Panel><c:Icon Data="{DynamicResource Icon.Play}" Size="16" IsVisible="{Binding !#Player.IsPlaying}" /><c:Icon Data="{DynamicResource Icon.Pause}" Size="16" IsVisible="{Binding #Player.IsPlaying}" /></Panel></Button>
+                  <Button Grid.Column="1" Classes="icon" Command="{Binding StopCommand}" ToolTip.Tip="{lang:T 'Stop'}"><c:Icon Data="{DynamicResource Icon.Square}" Size="15" /></Button>
+                  <Slider Grid.Column="2" Minimum="0" Maximum="1" Value="{Binding #Player.Position, Mode=TwoWay}" VerticalAlignment="Center" IsEnabled="{Binding !IsStopped}" />
+                  <CheckBox x:Name="Loop" Grid.Column="3" Content="{lang:T 'Repeat'}" />
+                </Grid>
+                <Panel>
+                  <c:Icon Data="{DynamicResource Icon.AudioLines}" Size="60" Weight="1.2" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding IsSound}" />
+                  <c:VideoPanel x:Name="Player" Source="{Binding Media}" IsLooping="{Binding #Loop.IsChecked}" />
+                </Panel>
+              </DockPanel>
+              <TextBlock Classes="dim" Text="{Binding Problem}" TextWrapping="Wrap" TextAlignment="Center" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Panel>
+          </Border>
+        </DockPanel>
+      </Grid>
+    </Panel>
+  </c:ToolFrame>
+</UserControl>

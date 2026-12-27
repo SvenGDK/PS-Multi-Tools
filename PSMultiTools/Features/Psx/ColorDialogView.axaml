@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:p="using:PSMultiTools.Features.Psx"
+             x:Class="PSMultiTools.Features.Psx.ColorDialogView" x:DataType="p:ColorDialog">
+  <StackPanel Spacing="14">
+    <ColorView Color="{Binding Color, Mode=TwoWay}" IsAlphaEnabled="True" IsAlphaVisible="True" IsColorPaletteVisible="False" HorizontalAlignment="Stretch" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="True" Content="{lang:T 'Use color'}" Command="{Binding ApplyCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

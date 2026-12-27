@@ -1,0 +1,57 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps4"
+             x:Class="PSMultiTools.Features.Ps4.PsnInfoView" x:DataType="p:PsnInfoTool">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="label" Text="{lang:T 'Content ID'}" />
+          <Grid ColumnDefinitions="*,220,Auto" ColumnSpacing="8">
+            <TextBox Text="{Binding ContentId}" PlaceholderText="EP0001-CUSA00001_00-0000000000000000" Classes="code" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Stores}" SelectedItem="{Binding Store}" HorizontalAlignment="Stretch" />
+            <Button Grid.Column="2" Classes="primary" Content="{lang:T 'Look up'}" Command="{Binding LoadCommand}" />
+          </Grid>
+          <TextBlock Classes="muted" Text="{lang:T 'A product is only sold in the stores of its region.'}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding IsLoading}" Padding="16,14">
+        <StackPanel Orientation="Horizontal" Spacing="12"><ProgressBar IsIndeterminate="True" Width="120" VerticalAlignment="Center" /><TextBlock Classes="dim" Text="{lang:T 'Asking the PlayStation Store'}" VerticalAlignment="Center" /></StackPanel>
+      </Border>
+
+      <Border Classes="banner warn" IsVisible="{Binding HasMessage}"><Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="11"><c:Icon Classes="kind" Key="Icon.Info" Size="18" VerticalAlignment="Top" Foreground="{DynamicResource Warn}" /><TextBlock Grid.Column="1" Text="{Binding Message}" TextWrapping="Wrap" VerticalAlignment="Center" /><Button Grid.Column="2" Classes="small" Content="{lang:T 'Open in browser'}" Command="{Binding OpenInBrowserCommand}" /></Grid></Border>
+
+      <Border Classes="card" IsVisible="{Binding HasEntry}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+          <Border Width="240" Height="240" CornerRadius="10" ClipToBounds="True" Background="{DynamicResource Plate}" VerticalAlignment="Top">
+            <Panel>
+              <c:Icon Data="{DynamicResource Icon.Image}" Size="40" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasPicture}" />
+              <Image Source="{Binding Picture}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+            </Panel>
+          </Border>
+          <StackPanel Grid.Column="1" Spacing="14">
+            <StackPanel Spacing="4">
+              <SelectableTextBlock Text="{Binding Name}" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Border Classes="chip" IsVisible="{Binding HasCategory}"><TextBlock Text="{Binding Category}" /></Border>
+                <Border Classes="chip" IsVisible="{Binding HasPrice}"><TextBlock Text="{Binding Price}" /></Border>
+              </StackPanel>
+            </StackPanel>
+            <SelectableTextBlock Foreground="{DynamicResource Fg.Dim}" Text="{Binding Description}" TextWrapping="Wrap" LineHeight="19" MaxWidth="640" HorizontalAlignment="Left" />
+            <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+              <TextBlock Classes="dim" Text="{lang:T 'Product code'}" /><SelectableTextBlock Grid.Column="1" Text="{Binding Sku}" />
+              <TextBlock Grid.Row="1" Classes="dim" Text="{lang:T 'Platforms'}" IsVisible="{Binding HasPlatforms}" /><SelectableTextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Platforms}" />
+              <TextBlock Grid.Row="2" Classes="dim" Text="{lang:T 'Release date'}" IsVisible="{Binding HasReleased}" /><SelectableTextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Released}" />
+              <TextBlock Grid.Row="3" Classes="dim" Text="{lang:T 'Publisher'}" IsVisible="{Binding HasPublisher}" /><SelectableTextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Publisher}" TextWrapping="Wrap" />
+              <TextBlock Grid.Row="4" Classes="dim" Text="{lang:T 'Genres'}" IsVisible="{Binding HasGenres}" /><SelectableTextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Genres}" TextWrapping="Wrap" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Button Content="{lang:T 'Copy product code'}" Command="{Binding CopyCodeCommand}" />
+              <Button Content="{lang:T 'Open in browser'}" Command="{Binding OpenInBrowserCommand}" />
+            </StackPanel>
+          </StackPanel>
+        </Grid>
+      </Border>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

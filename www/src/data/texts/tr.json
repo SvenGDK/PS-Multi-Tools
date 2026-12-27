@@ -1,0 +1,335 @@
+{
+ "consoles": {
+  "ps1": "Yedekler, disk görüntüsü araçları ve homebrew",
+  "ps2": "Yedekler, disk görüntüsü araçları, hafıza kartları ve homebrew",
+  "psx": "Oyunları ve homebrew uygulamalarını dahili sürücüye kurma",
+  "psp": "Yedekler, CSO ve PBP araçları, homebrew",
+  "ps3": "Yedekler, ISO ve paket araçları, webMAN MOD",
+  "ps-vita": "Yedekler, paketler ve homebrew",
+  "ps4": "Paketler, payload'lar ve homebrew",
+  "ps5": "Yedekler, paketler, payload'lar ve konsol araçları"
+ },
+ "groups": {
+  "Packages": "Paketler",
+  "DiscImages": "Disk görüntüleri",
+  "Editors": "Düzenleyiciler",
+  "Files": "Dosyalar",
+  "Sound": "Ses ve resimler",
+  "Drives": "Sürücüler ve hafıza kartları",
+  "Connection": "Konsol bağlantısı",
+  "System": "Sistem dosyaları"
+ },
+ "tools": {
+  "pkg-info": [
+   "Paket bilgileri",
+   "Bir paketin başlığını, sürümlerini, resimlerini, dosyalarını, parametrelerini ve kupalarını gösterir."
+  ],
+  "ps2-elf": [
+   "KELF paketleyici",
+   "Bir PS2 programını, PS2 sabit diski ve PSX menüsü için bir KELF kapsayıcısına yerleştirir."
+  ],
+  "ps2-pak": [
+   "PAK arşivleri",
+   "PS2 yardımcı program disklerinin ve PSX güncelleme disklerinin PAK arşivlerini gösterir, ayıklar ve oluşturur."
+  ],
+  "ps2-star": [
+   "STAR paketleri",
+   "PSX paket yöneticisinin paketlerini gösterir, ayıklar ve oluşturur."
+  ],
+  "ps3-pkg": [
+   "PS3 ve PSP paket ayıklayıcı",
+   "Bir PS3 veya PSP paketindeki tüm dosyaları ayıklar."
+  ],
+  "ps4-pkg": [
+   "PS4 paket ayıklayıcı",
+   "Sahte imzalı bir paketin veya geçiş kodu bilinen bir retail paketin dosyalarını ayıklar."
+  ],
+  "ps4-psn-info": [
+   "Store bilgileri",
+   "Bir paketin PlayStation Store'daki bilgilerini içerik kimliğine göre gösterir."
+  ],
+  "ps5-patches": [
+   "Oyun güncellemeleri",
+   "Resmî oyun güncellemelerini prosperopatches.com sitesinde bulur ve indirir."
+  ],
+  "ps5-pkg-viewer": [
+   "PS5 paket görüntüleyici",
+   "PS5 paketlerinin başlığını, resimlerini, param.json dosyasını, tablolarını ve dosyalarını gösterir ve parçalarını tek tek kaydeder."
+  ],
+  "ps5-pkg-extractor": [
+   "PS5 paketini ayıkla",
+   "Sahte imzalı paketleri, geçiş kodu bilinen diğer paketleri ve mağaza paketlerinin resimlerini ve ayrıntılarını ayıklar."
+  ],
+  "ps5-pkg-builder": [
+   "PS5 paketi oluştur",
+   "Bir uygulama klasöründen veya GP5 projesinden sahte imzalı bir paket oluşturur ve programlarını imzalar."
+  ],
+  "ps5-pkg-check": [
+   "PS5 paketini kontrol et",
+   "kstuff'ın bir paketi kabul edip etmediğini, paketteki uygulamanın başlayıp başlayamayacağını ve dosyanın bozuk olup olmadığını gösterir."
+  ],
+  "ps5-app-check": [
+   "PS5 uygulamasını kontrol et",
+   "Bir klasördeki uygulamanın veya oyunun başlayıp başlayamayacağını ve neyin buna engel olduğunu gösterir."
+  ],
+  "ps5-disc": [
+   "PS5 disk yedeği",
+   "Bir PS5 diskinin parçalarını tek pakette birleştirir ve diskin sağlama toplamlarıyla kontrol eder."
+  ],
+  "ps5-shortcut": [
+   "Ana ekran kısayolu",
+   "Bir web sayfasını, homebrew uygulamasını veya sistem sayfasını açan küçük bir PS5 uygulaması oluşturur."
+  ],
+  "pkg-merger": [
+   "Bölünmüş paketleri birleştir",
+   "PS4 ve PS5 oyunlarının ve güncellemelerinin parçalarını tek pakette birleştirir."
+  ],
+  "psp-pbp": [
+   "PBP paketleyici",
+   "Bir PBP dosyasını parçalarına ayırır ve tek tek dosyalardan PBP oluşturur."
+  ],
+  "psp-pbp-iso": [
+   "PBP ve ISO dönüştürücü",
+   "Bir disk görüntüsünü imzalı bir EBOOT.PBP dosyasına paketler veya görüntüyü böyle bir dosyadan ayıklar."
+  ],
+  "vita-pkg": [
+   "PS Vita paket ayıklayıcı",
+   "Bir paketi pkg2zip ile ayıklar. zRIF anahtarını kendiniz girersiniz."
+  ],
+  "fpkg-classics": [
+   "PS Classics paketleri",
+   "PS1, PS2 ve PSP oyunlarını bir emülatörle birlikte PS4 ve PS5 için paketler."
+  ],
+  "disc-convert": [
+   "BIN/CUE dönüştürücü",
+   "CD görüntülerini ISO ve WAV dosyalarına dönüştürür, izlerini birleştirir veya böler ve PS4 için TOC dosyaları oluşturur."
+  ],
+  "ps1-pops": [
+   "POPS dönüştürücü",
+   "PS1 disk görüntülerini PS2 ve PSX'teki POPS için VCD dosyalarına, VCD dosyalarını da yeniden BIN/CUE biçimine dönüştürür."
+  ],
+  "ps2-esr": [
+   "ESR yamalayıcı",
+   "PS2 DVD görüntülerini, yazılan diskin ESR ile başlaması için hazırlar. İstenirse yamayı sonradan kaldırır."
+  ],
+  "ps3-iso": [
+   "PS3 ISO araçları",
+   "PS3 disk görüntülerini oluşturur, ayıklar, yamalar, böler, birleştirir ve şifrelerini çözer."
+  ],
+  "disc-cso": [
+   "CSO dönüştürücü",
+   "PSP disk görüntülerini CSO veya ZSO olarak sıkıştırır ve yeniden ISO'ya dönüştürür."
+  ],
+  "disc-burner": [
+   "Disk yazma",
+   "ISO görüntülerini Blu-ray disklere, DVD'lere ve CD'lere yazar, diskleri kontrol eder ve yeniden yazılabilir diskleri siler."
+  ],
+  "sfo-editor": [
+   "PARAM.SFO düzenleyici",
+   "Başlık, kimlik, sürüm ve öznitelik içeren PARAM.SFO dosyalarını oluşturur ve düzenler."
+  ],
+  "ps2-pnach": [
+   "Hile dönüştürücü",
+   "PCSX2'nin PNACH hilelerini Open PS2 Loader için RAW kodlarına, RAW kodlarını da PNACH hilelerine dönüştürür."
+  ],
+  "ps5-param": [
+   "param.json düzenleyici",
+   "PS5 uygulamalarının param.json dosyasını oluşturur ve düzenler: başlıklar, sürümler, yaş sınırları ve diğer tüm değerler."
+  ],
+  "ps5-manifest": [
+   "manifest.json düzenleyici",
+   "PS5 sistem uygulamalarının manifest.json dosyasını oluşturur ve düzenler."
+  ],
+  "ps5-gp5": [
+   "Paket projesi düzenleyici",
+   "GP5 projeleri oluşturur ve düzenler: bir PS5 paketinin dosyaları, klasörleri, chunk'ları ve geçiş kodu."
+  ],
+  "psx-ps2-project": [
+   "PS2 oyun projesi",
+   "Bir PS2 oyununu metinler ve resimlerle birlikte PSX menüsü için hazırlar."
+  ],
+  "psx-ps1-project": [
+   "PS1 oyun projesi",
+   "VCD biçimindeki bir PS1 oyununu metinler ve resimlerle birlikte PSX menüsü için hazırlar."
+  ],
+  "psx-app-project": [
+   "Homebrew projesi",
+   "Bir PS2 programını metinler ve bir kapakla birlikte PSX menüsü için paketler."
+  ],
+  "psx-xmb": [
+   "Menü metinleri",
+   "PSX menüsünün XML ve DIC dosyalarını düzenler ve metinlerini çevirir."
+  ],
+  "emulators": [
+   "Emülatörler",
+   "Yedekleri bu bilgisayarda çalıştıracak programları seçmenizi sağlar."
+  ],
+  "ps5-assets": [
+   "Oyun medyası",
+   "Bir oyun klasöründeki videoları, sesleri, resimleri ve yazı tiplerini gösterir."
+  ],
+  "files-rename": [
+   "Yedekleri yeniden adlandır",
+   "Klasörleri, paketleri ve disk görüntülerini başlık, kimlik, bölge veya sürüme göre yeniden adlandırır. Değişiklikleri önizleyebilir ve geri alabilirsiniz."
+  ],
+  "sound-at9": [
+   "AT9 dönüştürücü",
+   "AT9 seslerini çalar, WAV olarak kaydeder ve at9tool ile AT9 dosyaları oluşturur."
+  ],
+  "psx-assets": [
+   "Menü dosyaları",
+   "Kopyalanmış bir PSX menüsünün resimlerini, videolarını, seslerini, yazı tiplerini ve metinlerini gösterir ve bunları değiştirir."
+  ],
+  "psx-xmb-graphics": [
+   "Resim renkleri",
+   "PSX menüsünün resimlerindeki renkleri değiştirir."
+  ],
+  "ps2-memorycard": [
+   "Hafıza kartları",
+   "PS3 adaptöründeki PS2 hafıza kartlarını ve kart görüntülerini okur, yazar ve biçimlendirir. PS1 kartlarını görüntü olarak kaydeder."
+  ],
+  "drive-writer": [
+   "USB sürücüsüne yazma",
+   "Bir görüntüyü USB sürücüsüne yazar ve kontrol eder. exfathax gibi exploit sürücüleri için."
+  ],
+  "psx-install": [
+   "Projeyi kur",
+   "Hazırlanmış oyunları ve programları PSX'in sürücüsüne kurar, günceller ve kaldırır."
+  ],
+  "psx-partitions": [
+   "Sürücü bölümleri",
+   "PSX'in sürücüsündeki bölümleri, oyunları ve dosyaları gösterir ve değiştirir."
+  ],
+  "ftp-browser": [
+   "FTP gezgini",
+   "Konsoldaki dosyaları FTP üzerinden kopyalar, yeniden adlandırır ve siler."
+  ],
+  "ps3-webman": [
+   "webMAN MOD",
+   "PS3'ü webMAN MOD'un komutları ve web arayüzüyle yönetir."
+  ],
+  "ps3-netsrv": [
+   "PS3 ile paylaş",
+   "Bu bilgisayardaki yedekleri ps3netsrv ile ağ üzerinden çalıştırır."
+  ],
+  "ps3-folders": [
+   "ps3netsrv klasör listeleri",
+   "Birkaç sürücüdeki klasörleri PS3 için tek bir klasörde birleştirir."
+  ],
+  "payload-sender": [
+   "Payload gönderici",
+   "PS4 veya PS5'e bir ya da art arda birkaç payload, mast1c0re yükleyicisine de PS2 oyunları gönderir."
+  ],
+  "ps5-log": [
+   "Çekirdek günlüğü",
+   "PS5'in çekirdek günlüğünü renkli sözcükler ve filtrelerle canlı olarak gösterir."
+  ],
+  "ps5-pkg-sender": [
+   "PKG gönderici",
+   "Paketleri bu bilgisayardan veya bir internet adresinden etaHEN aracılığıyla PS5'e kurar."
+  ],
+  "ps5-websrv": [
+   "Homebrew yöneticisi",
+   "websrv payload'unun homebrew uygulamalarını kurar ve düzenler."
+  ],
+  "ps5-ftp-dump": [
+   "FTP dökümü",
+   "Çalışan oyunu, bir diski, herhangi bir klasörü veya sistem kütüphanelerini PS5'ten bu bilgisayara kopyalar."
+  ],
+  "ps5-notifications": [
+   "Bildirim yöneticisi",
+   "PS5'in bildirim listesine, örneğin debug ayarlarını veya web tarayıcısını açan kısayollar ekler."
+  ],
+  "ps5-etahen": [
+   "etaHEN ayarları",
+   "PS5'teki etaHEN ayarlarını değiştirir."
+  ],
+  "ps5-app-database": [
+   "Uygulama güncellemelerini engelle",
+   "PS5'in YouTube gibi uygulamalar için güncelleme istemesini engeller."
+  ],
+  "ps5-youtube": [
+   "YouTube araç kutusu",
+   "Y2JB'li YouTube uygulaması için araçlar: veri dosyası, USB güncellemesi, yeniden kurulum ve payload'lar."
+  ],
+  "ps5-browser-app": [
+   "Web tarayıcısı kurulumu",
+   "PS5'in web tarayıcısını konsolun ana ekranına ekler."
+  ],
+  "ps5-status": [
+   "Konsol bilgileri ve hızlı işlemler",
+   "Modeli, sürümleri, sıcaklıkları ve disk verilerini okur, kstuff'ı kapatıp açar ve hata geçmişini temizler."
+  ],
+  "ps5-ports": [
+   "Port kontrolü",
+   "PS5'in hangi hizmetlerinin yanıt verdiğini gösterir."
+  ],
+  "ps5-self": [
+   "SELF şifre çözücü",
+   "PS5'e bir şifre çözücü veya dumper payload'u gönderir ve çıktısını gösterir."
+  ],
+  "ps5-payload-builder": [
+   "Payload derleyici",
+   "“SELF şifre çözücü” ve “Uygulama adları” payload'larını sizin ayarlarınızla GitHub'da derler ve değiştirilmiş simgeleri geri yükler."
+  ],
+  "ps3-coreos": [
+   "CoreOS araçları",
+   "PS3 firmware'inin CoreOS bölümünün şifresini çözer, bu bölümü ayıklar, paketler ve şifreler."
+  ],
+  "ps3-fix-tar": [
+   "TAR düzeltici",
+   "PS3 güncelleyicisinin beklediği sahip bilgilerini TAR arşivlerine yazar."
+  ],
+  "ps3-pup": [
+   "PS3 firmware ayıklayıcı",
+   "Bir PS3UPDAT.PUP dosyasını, içindeki tüm arşivlerle birlikte ayıklar."
+  ],
+  "ps3-rco": [
+   "PS3 ve PSP kaynak dosyaları",
+   "Menü, resim, ses ve metin içeren RCO dosyalarını parçalarına ayırır ve yeniden oluşturur."
+  ],
+  "ps3-self": [
+   "SELF okuyucu",
+   "İmzalı PS3 programlarının üst bilgisini gösterir."
+  ],
+  "ps4-pppwn": [
+   "PPPwn",
+   "Firmware sürümü 7.50 ila 11.00 olan bir PS4'te ağ kablosu üzerinden exploit çalıştırır."
+  ],
+  "pup-extractor": [
+   "PUP ayıklayıcı",
+   "Şifresi çözülmüş bir PS4 veya PS5 güncellemesini parçalarına ayırır."
+  ],
+  "rco-extractor": [
+   "Kaynak dosyaları (RCO)",
+   "PS Vita, PS4 ve PS5 sistem uygulamalarının resimlerini, seslerini ve metinlerini gösterir ve ayıklar."
+  ],
+  "ps5-bps": [
+   "Kütüphane yamalayıcı",
+   "Şifresi çözülmüş PRX kütüphaneleri için BPS yamaları uygular ve oluşturur, libc'yi 6.xx firmware'i için yamalar."
+  ],
+  "ps5-backporter": [
+   "Backport",
+   "Şifresi çözülmüş oyunların SDK sürümünü düşürür. Böylece oyunlar daha eski firmware sürümlerinde başlar."
+  ],
+  "ps5-fself": [
+   "Programları sahte imzala",
+   "Bir oyunun şifresi çözülmüş tüm ELF, PRX ve SPRX dosyalarına sahte imza ekler ve özgün dosyaları geri yükler."
+  ],
+  "vita-pfs": [
+   "PFS içeriğinin şifresini çöz",
+   "Bir Vita oyun klasöründeki korumalı dosyaların şifresini psvpfsparser ile çözer."
+  ]
+ },
+ "toolCounts": {
+  "ps1": "6 araç",
+  "ps2": "12 araç",
+  "psx": "12 araç",
+  "psp": "10 araç",
+  "ps3": "16 araç",
+  "ps-vita": "7 araç",
+  "ps4": "16 araç",
+  "ps5": "39 araç",
+  "all": "75 araç"
+ }
+}

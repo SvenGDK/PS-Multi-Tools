@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:k="using:PSMultiTools.Catalog"
+             x:Class="PSMultiTools.Catalog.GuidesView" x:DataType="k:GuidesViewModel" x:Name="Root">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <ItemsControl ItemsSource="{Binding Sections}" Margin="32,20,32,32" MaxWidth="1000">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="16" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="k:GuideSection">
+          <Border Classes="card" Padding="18,14,18,8">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="h2" Text="{Binding Name}" />
+              <ItemsControl ItemsSource="{Binding Entries}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="k:GuideItem">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,8">
+                      <StackPanel Spacing="2" VerticalAlignment="Center"><TextBlock Text="{Binding Title}" FontWeight="Medium" /><TextBlock Classes="muted" Text="{Binding Text}" TextWrapping="Wrap" IsVisible="{Binding Text, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" /><SelectableTextBlock Classes="code" Text="{Binding Value}" TextWrapping="Wrap" Foreground="{DynamicResource Fg.Dim}" IsVisible="{Binding Value, Converter={x:Static ObjectConverters.IsNotNull}}" /></StackPanel>
+                      <Button Grid.Column="1" Classes="small" Content="{lang:T 'Copy'}" VerticalAlignment="Center" IsVisible="{Binding Value, Converter={x:Static ObjectConverters.IsNotNull}}" Command="{Binding #Root.((k:GuidesViewModel)DataContext).CopyCommand}" CommandParameter="{Binding}" />
+                      <Button Grid.Column="2" Classes="small" Content="{lang:T 'Open page'}" VerticalAlignment="Center" IsVisible="{Binding Url, Converter={x:Static ObjectConverters.IsNotNull}}" Command="{Binding #Root.((k:GuidesViewModel)DataContext).OpenCommand}" CommandParameter="{Binding}" />
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </ScrollViewer>
+</UserControl>

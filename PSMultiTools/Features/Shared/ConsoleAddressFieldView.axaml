@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:sh="using:PSMultiTools.Features.Shared"
+             x:Class="PSMultiTools.Features.Shared.ConsoleAddressFieldView" x:DataType="sh:ConsoleAddressField">
+  <StackPanel Spacing="6">
+    <Grid ColumnDefinitions="*,Auto,Auto">
+      <StackPanel Spacing="6"><TextBlock Classes="label" Text="{Binding Label}" /><TextBox Classes="path" Text="{Binding Host}" PlaceholderText="192.168.0.20" MinWidth="130" /></StackPanel>
+      <StackPanel Grid.Column="1" Spacing="6" Margin="10,0,0,0" IsVisible="{Binding HasPort}"><TextBlock Classes="label" Text="{Binding PortLabel}" /><TextBox Classes="path" Text="{Binding Port}" MaxLength="5" Width="104" /></StackPanel>
+      <Button Grid.Column="2" Content="{lang:T 'Test'}" Command="{Binding TestCommand}" VerticalAlignment="Bottom" MinHeight="34" Margin="10,0,0,0" IsVisible="{Binding HasPort}" ToolTip.Tip="{lang:T 'Checks whether the console answers on this port'}" />
+    </Grid>
+    <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />
+    <StackPanel Orientation="Horizontal" Spacing="7" IsVisible="{Binding HasState}">
+      <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="14" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsReachable}" />
+      <TextBlock Classes="muted" Text="{Binding State}" />
+    </StackPanel>
+    <TextBlock Classes="muted" Text="{Binding Help}" IsVisible="{Binding HasHelp}" TextWrapping="Wrap" />
+  </StackPanel>
+</UserControl>

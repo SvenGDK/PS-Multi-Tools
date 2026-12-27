@@ -1,74 +1,63 @@
 #!/usr/bin/env bash
+#
+# Updates PS Multi Tools on Linux, macOS and FreeBSD.
+# Versions before 17 start this script. Version 17 and later update from inside the program (About > Check for updates).
+# It can also be started by hand in the folder of the program.
+
 set -euo pipefail
 
-URL_LINUX="https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/LinuxUpdate.zip"
-URL_MAC="https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/macOSUpdate.zip"
-URL_FREEBSD="https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/FreeBSDUpdate.zip"
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SOURCE="${PSMT_UPDATE_SOURCE:-https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main}"
+FOLDER="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROGRAM="$FOLDER/PSMultiTools"
 
-OS="$(uname -s)"
-case "$OS" in
-  Linux) PLATFORM="linux" ;;
-  Darwin) PLATFORM="macos" ;;
-  FreeBSD) PLATFORM="freebsd" ;;
-  *) PLATFORM="unknown" ;;
+fail() {
+  echo "The update failed: $1" >&2
+  echo "Load the newest version from https://github.com/SvenGDK/PS-Multi-Tools/releases" >&2
+  exit 1
+}
+
+case "$(uname -s)" in
+  Linux) PACKAGE="LinuxUpdate.zip" ;;
+  FreeBSD) PACKAGE="FreeBSDUpdate.zip" ;;
+  Darwin) if [ "$(uname -m)" = arm64 ]; then PACKAGE="macOSArm64Update.zip"; else PACKAGE="macOSUpdate.zip"; fi ;;
+  *) fail "this system is not supported." ;;
 esac
 
-if [ "$PLATFORM" = "macos" ]; then
-  URL="$URL_MAC"
-elif [ "$PLATFORM" = "freebsd" ]; then
-  URL="$URL_FREEBSD"
-else
-  URL="$URL_LINUX"
-fi
+command -v unzip >/dev/null 2>&1 || fail "unzip is not installed."
 
-if [ "$PLATFORM" = "linux" ]; then
-  TMP_ZIP="$(mktemp --tmpdir linuxupdate.XXXXXX)"
-elif [ "$PLATFORM" = "macos" ] || [ "$PLATFORM" = "freebsd" ]; then
-  TMP_ZIP="$(mktemp -t linuxupdate)"
-else
-  TMP_ZIP="$(mktemp)"
-fi
-
-cleanup() {
-  rm -f "$TMP_ZIP"
+download() {
+  if command -v curl >/dev/null 2>&1; then curl -fL --retry 3 --retry-delay 2 -o "$2" "$1"
+  elif command -v wget >/dev/null 2>&1; then wget -O "$2" "$1"
+  elif command -v fetch >/dev/null 2>&1; then fetch -o "$2" "$1"
+  else fail "curl, wget and fetch are not installed."
+  fi
 }
-trap cleanup EXIT
 
-if ! command -v unzip >/dev/null 2>&1; then
-  if [ "$PLATFORM" = "linux" ]; then
-    echo "Error: unzip is not installed. Install it (e.g., sudo apt install unzip) and retry." >&2
-  elif [ "$PLATFORM" = "macos" ]; then
-    echo "Error: unzip is not available. On macOS install via Homebrew if needed: brew install unzip" >&2
-  elif [ "$PLATFORM" = "freebsd" ]; then
-    echo "Error: unzip is not installed. Install it with: sudo pkg install unzip" >&2
-  else
-    echo "Error: unzip is not installed. Please install unzip and retry." >&2
+checksum() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d ' ' -f 1
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d ' ' -f 1
+  else sha256 -q "$1"
   fi
-  exit 1
-fi
+}
 
-echo "Platform detected: $PLATFORM"
-echo "Downloading $URL ..."
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK"' EXIT
 
-if command -v curl >/dev/null 2>&1; then
-  curl -fL --retry 3 --retry-delay 2 -o "$TMP_ZIP" "$URL"
-elif command -v wget >/dev/null 2>&1; then
-  wget -q -O "$TMP_ZIP" "$URL"
-elif [ "$PLATFORM" = "freebsd" ] && command -v fetch >/dev/null 2>&1; then
-  fetch -o "$TMP_ZIP" "$URL"
-else
-  echo "Error: neither curl nor wget (nor fetch on FreeBSD) is available. Install one and retry." >&2
-  exit 1
-fi
+echo "Loading $PACKAGE"
+download "$SOURCE/LatestBuild.json" "$WORK/version.json" || fail "the version information could not be loaded."
+download "$SOURCE/$PACKAGE" "$WORK/update.zip" || fail "the package could not be loaded."
+grep -qi "$(checksum "$WORK/update.zip")" "$WORK/version.json" || fail "the checksum of the package is wrong. Try again later."
 
-if command -v file >/dev/null 2>&1; then
-  if ! file -b --mime-type "$TMP_ZIP" | grep -qi 'zip'; then
-    echo "Warning: downloaded file does not appear to be a ZIP archive." >&2
-  fi
-fi
+# The old version starts this script and then closes.
+for _ in $(seq 1 60); do
+  pgrep -f "^$PROGRAM" >/dev/null 2>&1 || break
+  sleep 0.5
+done
 
-echo "Extracting into $SCRIPT_DIR ..."
-unzip -o "$TMP_ZIP" -d "$SCRIPT_DIR"
+echo "Installing into $FOLDER"
+unzip -oq "$WORK/update.zip" -d "$FOLDER" || fail "the package could not be extracted into $FOLDER."
+chmod +x "$PROGRAM"
+if [ "$(uname -s)" = Darwin ]; then xattr -dr com.apple.quarantine "$FOLDER" 2>/dev/null || true; fi
 
-echo "Done. PS Multi Tools has been updated!"
+echo "PS Multi Tools is updated and starts now."
+nohup "$PROGRAM" >/dev/null 2>&1 &

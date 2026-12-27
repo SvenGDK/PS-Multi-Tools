@@ -1,81 +1,112 @@
 #!/bin/sh
+#
+# Installs what PS Multi Tools needs on Arch Linux, Manjaro, CachyOS and related systems and adds it to the program menu.
+#
+#   sudo ./Arch_Installer.sh              everything
+#   sudo ./Arch_Installer.sh --minimal    only what the program needs to start
+#   ./Arch_Installer.sh --dry-run         shows the commands and changes nothing
+#
+# It belongs into the folder of PS Multi Tools or into its subfolder "Installers".
+# The .NET runtime is part of the program and does not have to be installed.
 
-set -u
+set -eu
 
-if [ "$(id -u)" -ne 0 ]; then
-  echo "This script must be run as root. Use sudo or switch to root."
+MINIMAL=no
+DRY_RUN=no
+for option in "$@"; do
+  case "$option" in
+    --minimal) MINIMAL=yes ;;
+    --dry-run) DRY_RUN=yes ;;
+    -h|--help) sed -n '3,10p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    *) echo "Unknown option: $option" >&2; exit 2 ;;
+  esac
+done
+
+FOLDER=$(cd "$(dirname "$0")" && pwd)
+[ -f "$FOLDER/PSMultiTools" ] || FOLDER=$(dirname "$FOLDER")
+FAILED=""
+
+run() {
+  if [ "$DRY_RUN" = yes ]; then echo "  $*"; else "$@"; fi
+}
+
+if [ "$DRY_RUN" = no ] && [ "$(id -u)" -ne 0 ]; then
+  echo "Run this script with sudo or as root." >&2
   exit 1
 fi
 
-PKGS="awk wget libice libsm libx11 fontconfig freetype2 ttf-dejavu libglvnd libisoburn libusb wine wine-gecko wine-mono winetricks dotnet-runtime-9.0"
-
-echo "Refreshing package databases..."
-pacman -Sy --noconfirm
-
-for p in $PKGS; do
-  echo "Installing $p ..."
-
-  if [ "$p" = "dotnet-runtime-9.0" ]; then
-    NAMES="dotnet-runtime-9.0 dotnet-runtime"
-  else
-    NAMES="$p"
-  fi
-
-  INSTALLED=false
-
-  for name in $NAMES; do
-    if pacman -Qi "$name" >/dev/null 2>&1; then
-      echo "$name already installed, skipping."
-      INSTALLED=true
-      break
-    fi
-
-    if pacman -S --noconfirm --needed "$name" >/dev/null 2>&1; then
-      echo "Installed $name via pacman."
-      INSTALLED=true
-      break
-    fi
-
-    # If pacman failed, try yay then paru
-    if command -v yay >/dev/null 2>&1; then
-      echo "pacman failed for $name; attempting to install via yay..."
-      if yay -S --noconfirm "$name"; then
-        echo "Installed $name via yay."
-        INSTALLED=true
-        break
-      fi
-    fi
-
-    if command -v paru >/dev/null 2>&1; then
-      echo "pacman failed for $name; attempting to install via paru..."
-      if paru -S --noconfirm "$name"; then
-        echo "Installed $name via paru."
-        INSTALLED=true
-        break
-      fi
-    fi
+# Packages of one kind. A package that does not exist in this release must not stop the others.
+packages() {
+  echo "$1"
+  shift
+  for package in "$@"; do
+    run pacman -S --needed --noconfirm "$package" || FAILED="$FAILED $package"
   done
+}
 
-  if [ "$INSTALLED" = false ]; then
-    echo "Failed to install $p (tried: $NAMES) with pacman or available AUR helpers. Please install it manually."
+if ! command -v pacman >/dev/null 2>&1; then
+  echo "This script is for systems with pacman. See the folder Installers for others." >&2
+  exit 1
+fi
+
+# Arch Linux does not support installing packages without updating the system.
+run pacman -Syu --noconfirm
+
+packages "Needed to start" ca-certificates icu libx11 libice libsm libxext libxrandr libxi libxcursor fontconfig libglvnd xdg-utils
+if [ "$MINIMAL" = no ]; then
+  packages "Sound and video" vlc
+  packages "Web pages inside of the program" webkit2gtk-4.1
+  packages "Burning discs" libisoburn
+  packages "Memory card adaptor of the PS3" libusb-compat libusb
+  packages "Drive of the PSX" fuse2 nbd polkit
+  packages "Disc images as drives" udisks2
+  packages "Decrypting content of the PS Vita" curl
+  packages "Emulators from the archive of the release" fuse3
+  packages "Windows programs such as at9tool and the publishing tools" wine wine-gecko wine-mono winetricks
+fi
+
+# The program menu entry and the rights belong to the user who started sudo or doas. After su it is the owner of the folder.
+if [ -f "$FOLDER/PSMultiTools" ]; then
+  echo "Preparing the program folder"
+  OWNER=${SUDO_USER:-${DOAS_USER:-$(stat -L -c %U "$FOLDER")}}
+  id "$OWNER" >/dev/null 2>&1 || OWNER=$(id -un)
+  run chown -R "$OWNER" "$FOLDER"
+  run chmod -R u+rwX "$FOLDER"
+  run chmod +x "$FOLDER/PSMultiTools"
+  if [ -d "$FOLDER/Tools" ]; then
+    # Only programs get the execute permission: ELF files and scripts.
+    find "$FOLDER/Tools" -type f | while IFS= read -r file; do
+      case "$(head -c 4 "$file" | od -An -tx1 | tr -d ' \n')" in
+        7f454c46|2321*) run chmod +x "$file" ;;
+      esac
+    done
   fi
-done
 
-echo "Verifying wine installation..."
-if command -v wine >/dev/null 2>&1; then
-  wine --version || true
+  HOME_FOLDER=$(getent passwd "$OWNER" | cut -d: -f6)
+  if [ -n "$HOME_FOLDER" ] && [ -f "$FOLDER/ps-multi-tools.desktop" ]; then
+    echo "Adding PS Multi Tools to the program menu"
+    DATA="$HOME_FOLDER/.local/share"
+    ENTRY="$DATA/applications/ps-multi-tools.desktop"
+    if [ "$DRY_RUN" = yes ]; then
+      echo "  creates $ENTRY"
+    else
+      for part in "$HOME_FOLDER/.local" "$DATA" "$DATA/applications" "$DATA/icons" "$DATA/icons/hicolor" "$DATA/icons/hicolor/256x256" "$DATA/icons/hicolor/256x256/apps"; do
+        [ -d "$part" ] || { mkdir "$part"; chown "$OWNER" "$part"; }
+      done
+      [ -f "$FOLDER/ps-multi-tools.png" ] && cp "$FOLDER/ps-multi-tools.png" "$DATA/icons/hicolor/256x256/apps/ps-multi-tools.png"
+      # The entry of the package has its description in all languages and a mark at the place of the folder.
+      sed "s|@FOLDER@|$(printf '%s' "$FOLDER" | sed 's/[&|\\]/\\&/g')|" "$FOLDER/ps-multi-tools.desktop" > "$ENTRY"
+      chown "$OWNER" "$ENTRY"
+    fi
+  fi
 else
-  echo "wine not found after installation."
+  echo "The program PSMultiTools was not found. Copy this script into its folder and run it again to add the menu entry."
 fi
 
-echo "Verifying dotnet installation..."
-if command -v dotnet >/dev/null 2>&1; then
-  dotnet --list-runtimes || true
-else
-  echo "dotnet not found after installation."
+if [ -n "$FAILED" ]; then
+  echo
+  echo "Not installed:$FAILED"
+  echo "PS Multi Tools starts without them. Only the functions named above are not available."
 fi
-
-echo "Applying permissions..."
-chmod -R a+wx *
-
-echo "Done! You can now run ./PSMultiTools"
+echo
+if [ -f "$FOLDER/PSMultiTools" ]; then echo "Finished. Start the program with: $FOLDER/PSMultiTools"; else echo "Finished."; fi

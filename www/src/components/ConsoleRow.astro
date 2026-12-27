@@ -1,0 +1,28 @@
+---
+import Drawing from './Drawing.astro';
+import { addressOf, consoleFacts, consoles, programTextsOf } from '../lib/site';
+
+interface Props {
+  code: string;
+  /** A console that is left out, because the page is about it. */
+  without?: string;
+}
+
+const { code, without } = Astro.props;
+const { toolCounts } = programTextsOf(code);
+const number = new Intl.NumberFormat(code, { numberingSystem: 'latn' });
+---
+
+<ul class:list={['row', without && 'others']}>
+  {consoles.filter((c) => c.id !== without).map((c) => (
+    <li class={`of-${c.id}`}>
+      <a href={addressOf(code, c.id)}>
+        <span class="stand"><Drawing id={c.id} /></span>
+        <span class="measure" aria-hidden="true"><span>{number.format(consoleFacts[c.id][1])}</span></span>
+        <strong>{c.name}</strong>
+        <span class="small">{consoleFacts[c.id][0]}</span>
+        <span class="small">{toolCounts[c.id]}</span>
+      </a>
+    </li>
+  ))}
+</ul>

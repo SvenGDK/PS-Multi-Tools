@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Features.Ps1Ps2"
+             x:Class="PSMultiTools.Features.Ps1Ps2.PnachView" x:DataType="p:PnachTool">
+  <c:ToolFrame IsWide="True">
+    <Grid RowDefinitions="Auto,*,Auto" RowSpacing="12">
+      <Border Classes="card" Padding="14,10">
+        <WrapPanel ItemSpacing="18" LineSpacing="8">
+          <ListBox ItemsSource="{Binding Directions}" SelectedItem="{Binding Direction}" SelectionMode="AlwaysSelected" Classes="boxed" Padding="3" VerticalAlignment="Center">
+            <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+            <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+          </ListBox>
+          <ComboBox ItemsSource="{Binding LetterChoices}" SelectedItem="{Binding Letters}" VerticalAlignment="Center" MinWidth="165" />
+          <CheckBox Content="{lang:T 'Skip blank lines'}" IsChecked="{Binding SkipBlankLines}" VerticalAlignment="Center" />
+          <CheckBox Content="{lang:T 'Skip the title'}" IsChecked="{Binding SkipTitle}" IsVisible="{Binding IsToRaw}" VerticalAlignment="Center" />
+          <CheckBox Content="{lang:T 'Names as switches for PCSX2'}" IsChecked="{Binding NamesAsGroups}" IsVisible="{Binding !IsToRaw}" VerticalAlignment="Center" ToolTip.Tip="{lang:T 'A name between the codes becomes a group, so each cheat can be turned on in PCSX2 2.0 and newer.'}" />
+          <TextBox Text="{Binding GameTitle}" PlaceholderText="{lang:T 'Title of the game'}" IsVisible="{Binding !IsToRaw}" VerticalAlignment="Center" Width="210" />
+        </WrapPanel>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="14" RowDefinitions="Auto,*" RowSpacing="7">
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Classes="h2" Text="{Binding SourceTitle}" VerticalAlignment="Center" />
+          <Button Grid.Column="1" Classes="small" Content="{lang:T 'Open file'}" Command="{Binding OpenFileCommand}" />
+        </Grid>
+        <TextBox Grid.Row="1" Classes="code multiline" TextWrapping="NoWrap" Text="{Binding Source}" PlaceholderText="{lang:T 'Open a file or paste the cheats here'}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+        <Grid Grid.Column="1" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
+          <TextBlock Classes="h2" Text="{Binding ResultTitle}" VerticalAlignment="Center" />
+          <TextBlock Grid.Column="1" Classes="dim" Text="{Binding CountText}" VerticalAlignment="Center" />
+          <Button Grid.Column="2" Classes="small" Content="{lang:T 'Copy'}" Command="{Binding CopyCommand}" IsEnabled="{Binding HasConverted}" />
+        </Grid>
+        <TextBox Grid.Row="1" Grid.Column="1" Classes="code multiline" TextWrapping="NoWrap" IsReadOnly="True" Text="{Binding Converted, Mode=OneWay}" ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" />
+      </Grid>
+
+      <Grid Grid.Row="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+        <Button Classes="primary" Content="{lang:T 'Save as'}" MinWidth="110" Command="{Binding SaveCommand}" IsEnabled="{Binding HasConverted}" />
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <TextBlock Classes="muted" Text="{lang:T 'File name'}" />
+          <TextBlock Text="{Binding TargetName}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+        <Button Grid.Column="2" Content="{lang:T 'Get name from game'}" Command="{Binding ReadGameCommand}" ToolTip.Tip="{lang:T 'Reads the ID and the CRC from a disc image. PCSX2 and Open PS2 Loader find the cheats by this name.'}" />
+      </Grid>
+    </Grid>
+  </c:ToolFrame>
+</UserControl>

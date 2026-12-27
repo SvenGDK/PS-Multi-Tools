@@ -1,0 +1,18 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:ps3="using:PSMultiTools.Features.Ps3"
+             x:Class="PSMultiTools.Features.Ps3.GameCardFieldView" x:DataType="ps3:GameCardField">
+  <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="10" Padding="12">
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Border Width="128" Height="71" CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Plate}">
+        <Panel>
+          <c:Icon Data="{DynamicResource Icon.Disc3}" Size="26" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasCover}" />
+          <Image Source="{Binding Cover}" Stretch="Uniform" RenderOptions.BitmapInterpolationMode="HighQuality" />
+        </Panel>
+      </Border>
+      <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+        <SelectableTextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap" />
+        <TextBlock Classes="dim" Classes.error="{Binding IsProblem}" Text="{Binding Description}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Grid>
+  </Border>
+</UserControl>

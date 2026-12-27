@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:ps3="using:PSMultiTools.Features.Ps3"
+             x:Class="PSMultiTools.Features.Ps3.Ps3ConsolePanelView" x:DataType="ps3:Ps3ConsolePanel" x:Name="Root">
+  <StackPanel Spacing="14">
+    <Border Classes="card">
+      <StackPanel Spacing="10">
+        <TextBlock Classes="h2" Text="{lang:T 'Quick commands'}" />
+        <ItemsControl ItemsSource="{Binding Buttons}" IsEnabled="{Binding CanSend}">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="180" Spacing="8" MaxColumns="3" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="ps3:WebManButton">
+              <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" ToolTip.Tip="{Binding Description}" Command="{Binding #Root.((ps3:Ps3ConsolePanel)DataContext).RunCommand}" CommandParameter="{Binding}">
+                <StackPanel Orientation="Horizontal" Spacing="8"><c:Icon Key="{Binding Icon}" Size="16" /><TextBlock Text="{Binding Label}" /></StackPanel>
+              </Button>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </StackPanel>
+    </Border>
+    <Border Classes="card" IsVisible="{Binding Server.IsRunning}">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+        <c:Icon Data="{DynamicResource Icon.Server}" Size="20" Foreground="{DynamicResource Ok}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Text="{lang:T 'Folders of this computer are shared with the PS3.'}" VerticalAlignment="Center" TextWrapping="Wrap" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"><Button Classes="small" Content="{lang:T 'Details'}" Command="{Binding OpenServerCommand}" /><Button Classes="small" Content="{lang:T 'Stop sharing'}" Command="{Binding StopServerCommand}" /></StackPanel>
+      </Grid>
+    </Border>
+  </StackPanel>
+</UserControl>

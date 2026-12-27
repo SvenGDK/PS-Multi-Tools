@@ -1,0 +1,63 @@
+---
+import Page from '../../layouts/Page.astro';
+import ConsoleRow from '../../components/ConsoleRow.astro';
+import Drawing from '../../components/Drawing.astro';
+import ToolList from '../../components/ToolList.astro';
+import { addressOf, consoleFacts, consoles, inAllLanguages, textsOf, tools } from '../../lib/site';
+
+export const getStaticPaths = () => inAllLanguages().flatMap((l) => consoles.map((console) => ({ params: { ...l.params, console: console.id }, props: { ...l.props, console } })));
+
+const { code, console } = Astro.props;
+const t = textsOf(code), p = t.consolePage;
+const [title, text] = t.consoles[console.id] as [string, string];
+const [year, width, height, depth] = consoleFacts[console.id];
+const number = new Intl.NumberFormat(code, { numberingSystem: 'latn' }), millimetres = new Intl.NumberFormat(code, { style: 'unit', unit: 'millimeter', numberingSystem: 'latn' });
+const own = tools.filter((x) => x.consoles.includes(console.id));
+const connected = own.filter((x) => x.group === 'Connection').map((x) => x.id), local = own.filter((x) => x.group !== 'Connection').map((x) => x.id);
+const path = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [{ '@type': 'ListItem', position: 1, name: 'PS Multi Tools', item: new URL(addressOf(code), Astro.site).href }, { '@type': 'ListItem', position: 2, name: console.name, item: new URL(addressOf(code, console.id), Astro.site).href }],
+};
+---
+
+<Page code={code} page={console.id} title={title} description={text} data={[path]}>
+  <section class={`wide sheet of-${console.id}`}>
+    <div class="words">
+      <h1>{console.name}<span>{console.fullName}</span></h1>
+      <p class="lead">{text}</p>
+      <div class="block">
+        <dl>
+          <div><dt>{p.released}</dt><dd>{year}</dd></div>
+          <div><dt>{p.size}</dt><dd>{number.format(width)} × {number.format(height)} × {millimetres.format(depth)}</dd></div>
+          <div><dt>{t.tools}</dt><dd>{number.format(console.tools)}</dd></div>
+          <div><dt>{p.downloads}</dt><dd>{number.format(console.downloads)}</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="view" aria-hidden="true">
+      <span class="measure up"><span>{number.format(height)}</span></span>
+      <span class="stand"><Drawing id={console.id} /></span>
+      <span class="measure"><span>{number.format(width)}</span></span>
+    </div>
+  </section>
+
+  <section class="wide">
+    <h2>{connected.length > 0 ? p.computer : t.tools}</h2>
+    <ToolList code={code} ids={local} />
+  </section>
+  {connected.length > 0 && (
+    <section class="wide">
+      <h2>{p.connected}</h2>
+      <ToolList code={code} ids={connected} />
+    </section>
+  )}
+  <section class="wide more-links">
+    <a class="button" href={addressOf(code, 'download')} data-system-link><span>{t.download}</span></a>
+    <a class="more" href={`/docs/${console.id}/`} hreflang="en">{p.docs}</a>
+  </section>
+  <section class="wide plan">
+    <h2>{p.others}</h2>
+    <ConsoleRow code={code} without={console.id} />
+  </section>
+  <script src="../../scripts/system.ts"></script>
+</Page>

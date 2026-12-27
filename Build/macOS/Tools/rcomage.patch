@@ -1,0 +1,11 @@
+--- a/src/vsmx.c
++++ b/src/vsmx.c
+@@ -1401,7 +1401,7 @@
+ 	    prev = VsmxDecompileStackPop (&stack);
+ 	    if (j) {
+ 	      wchar_t tmp[MAX_TEXT_LEN];
+-	      swprintf (tmp, L" %ls,", prev->str);
++	      swprintf (tmp, MAX_TEXT_LEN, L" %ls,", prev->str);
+ 	      wcsprecat (item.str, tmp, MAX_TEXT_LEN);
+ 	      // SWPRINTF_ITEM (" %ls,%ls", prev->str, item.str);
+ 	    } else

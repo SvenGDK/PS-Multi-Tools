@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages"
+             x:Class="PSMultiTools.Pages.ConsoleAddressView" x:DataType="p:ConsoleAddressViewModel" x:Name="Root">
+  <StackPanel Spacing="5">
+    <!-- Long names of the fields take two lines, the fields stay in one row. -->
+    <Grid ColumnDefinitions="Auto,*,78,Auto,100,116" ColumnSpacing="8">
+      <StackPanel Orientation="Horizontal" Spacing="10" Width="80" VerticalAlignment="Bottom" Margin="0,0,0,3" IsVisible="{Binding #Root.ShowName}">
+        <Border Width="38" Height="28" CornerRadius="6" Background="{DynamicResource Plate}"><Image Source="{Binding Console.Picture}" Width="30" Height="22" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+        <TextBlock Text="{Binding Console.Name}" FontWeight="Medium" VerticalAlignment="Center" />
+      </StackPanel>
+      <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Bottom"><TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'IP address'}" /><TextBox Classes="path" Text="{Binding Host}" PlaceholderText="192.168.0.20" /></StackPanel>
+      <StackPanel Grid.Column="2" Spacing="4" VerticalAlignment="Bottom"><TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'FTP port'}" /><TextBox Classes="path" Text="{Binding FtpPort, UpdateSourceTrigger=LostFocus}" /></StackPanel>
+      <StackPanel Grid.Column="3" Spacing="4" Width="78" VerticalAlignment="Bottom" IsVisible="{Binding HasPayload}"><TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'Payload port'}" /><TextBox Classes="path" Text="{Binding PayloadPort, UpdateSourceTrigger=LostFocus}" /></StackPanel>
+      <StackPanel Grid.Column="4" Spacing="4" VerticalAlignment="Bottom"><TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'FTP user'}" /><TextBox Classes="path" Text="{Binding FtpUser}" /></StackPanel>
+      <StackPanel Grid.Column="5" Spacing="4" VerticalAlignment="Bottom"><TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'FTP password'}" /><TextBox Text="{Binding FtpPassword}" PasswordChar="*" Classes="path revealPasswordButton" /></StackPanel>
+    </Grid>
+    <TextBlock Classes="error" Text="{Binding HostError}" IsVisible="{Binding HasHostError}" />
+  </StackPanel>
+</UserControl>

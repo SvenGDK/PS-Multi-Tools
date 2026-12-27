@@ -1,0 +1,110 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:p="using:PSMultiTools.Pages" xmlns:th="using:PSMultiTools.Theme"
+             x:Class="PSMultiTools.Pages.SettingsPageView" x:DataType="p:SettingsPageViewModel" x:Name="Root">
+  <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+    <StackPanel Margin="32,26,32,32" Spacing="16" MaxWidth="920">
+      <StackPanel Spacing="4"><TextBlock Classes="h1" Text="{lang:T 'Settings'}" /><TextBlock Classes="dim" Text="{lang:T 'Changes are saved immediately.'}" /></StackPanel>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <TextBlock Classes="h2" Text="{lang:T 'Appearance and system'}" />
+          <ItemsControl ItemsSource="{Binding Themes}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><c:AdaptiveGrid MinItemWidth="190" MaxColumns="4" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="p:ThemeOption">
+                <Button Classes="tile" Padding="10" Command="{Binding #Root.((p:SettingsPageViewModel)DataContext).ChooseThemeCommand}" CommandParameter="{Binding}">
+                  <StackPanel Spacing="9">
+                    <c:ThemePreview Variant="{Binding Choice.Variant}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                      <TextBlock Text="{Binding Choice.Name}" FontWeight="SemiBold" />
+                      <c:Icon Grid.Column="1" Data="{DynamicResource Icon.CircleCheck}" Size="17" Foreground="{DynamicResource Accent.Text}" IsVisible="{Binding IsSelected}" />
+                    </Grid>
+                    <TextBlock Classes="muted" Text="{Binding Choice.Description}" TextWrapping="Wrap" />
+                  </StackPanel>
+                </Button>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Grid ColumnDefinitions="Auto,300,Auto" ColumnSpacing="12">
+            <TextBlock Classes="label" Text="{lang:T 'Language'}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding SelectedLanguage}" HorizontalAlignment="Stretch" MaxDropDownHeight="560" AutomationProperties.Name="{lang:T 'Language'}" />
+            <Button Grid.Column="2" Classes="ghost" Content="{lang:T 'Improve the translation'}" Command="{Binding OpenTranslationsCommand}" />
+          </Grid>
+          <CheckBox Content="{lang:T 'Use the light theme while the system is set to light'}" IsChecked="{Binding FollowSystemTheme}" />
+          <CheckBox Content="{lang:T 'Open .pkg files with PS Multi Tools'}" IsChecked="{Binding OpensPackages}" IsVisible="{Binding CanOpenPackages}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="14">
+          <StackPanel Spacing="3"><TextBlock Classes="h2" Text="{lang:T 'Console addresses'}" /><TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'Used by all tools that connect to a console. The IP address is shown in the network settings of the console.'}" /></StackPanel>
+          <ItemsControl ItemsSource="{Binding Addresses}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate><DataTemplate x:DataType="p:ConsoleAddressViewModel"><p:ConsoleAddressView ShowName="True" /></DataTemplate></ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{lang:T 'Downloads'}" />
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+            <TextBox Classes="path" Text="{Binding DownloadFolder, Mode=OneWay}" IsReadOnly="True" />
+            <Button Grid.Column="1" Content="{lang:T 'Choose folder'}" Command="{Binding ChooseDownloadFolderCommand}" />
+            <Button Grid.Column="2" Content="{lang:T 'Reset'}" Command="{Binding ResetDownloadFolderCommand}" IsVisible="{Binding HasOwnDownloadFolder}" />
+            <Button Grid.Column="3" Classes="icon" Command="{Binding OpenDownloadFolderCommand}" ToolTip.Tip="{lang:T 'Open folder'}"><c:Icon Data="{DynamicResource Icon.FolderOpen}" Size="16" /></Button>
+          </Grid>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{lang:T 'Download server'}" />
+            <TextBox Classes="path" Text="{Binding Mirror}" PlaceholderText="{Binding MirrorPlaceholder}" />
+            <TextBlock Classes="error" Text="{Binding MirrorError}" IsVisible="{Binding MirrorError, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <TextBlock Classes="muted" TextWrapping="Wrap" Text="{lang:T 'Used for older firmware and files that have no official page. Leave it empty to use the server of this build.'}" />
+          </StackPanel>
+          <CheckBox Content="{lang:T 'Check for new versions of PS Multi Tools at startup'}" IsChecked="{Binding CheckForUpdates}" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="h2" Text="{lang:T 'Libraries'}" Margin="0,0,0,4" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+            <StackPanel Spacing="4">
+              <CheckBox Content="{lang:T 'Play the music of the selected game'}" IsChecked="{Binding PlayMusic}" />
+              <CheckBox Content="{lang:T 'Download missing covers from the internet'}" IsChecked="{Binding DownloadCovers}" />
+            </StackPanel>
+            <Grid Grid.Column="1" ColumnDefinitions="110,*" VerticalAlignment="Top"><TextBlock Text="{lang:T 'Volume'}" VerticalAlignment="Center" /><Slider Grid.Column="1" Minimum="0" Maximum="100" Value="{Binding SoundVolume}" /></Grid>
+          </Grid>
+          <Separator Margin="0,6" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="24">
+            <StackPanel Spacing="4">
+              <TextBlock Classes="label" Text="{lang:T 'PS5 backups on this computer'}" Margin="0,0,0,2" />
+              <CheckBox Content="{lang:T 'Load icons'}" IsChecked="{Binding LoadIcons}" />
+              <CheckBox Content="{lang:T 'Load background pictures'}" IsChecked="{Binding LoadBackgrounds}" />
+              <CheckBox Content="{lang:T 'Check which files a backup contains'}" IsChecked="{Binding CheckFiles}" />
+              <Grid ColumnDefinitions="Auto,112" ColumnSpacing="12" Margin="0,4,0,0"><TextBlock Text="{lang:T 'Folders to read at the same time'}" VerticalAlignment="Center" /><NumericUpDown Grid.Column="1" Minimum="1" Maximum="64" Increment="1" FormatString="0" Value="{Binding ScanThreads}" /></Grid>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="4">
+              <TextBlock Classes="label" Text="{lang:T 'PS5 backups on the console'}" Margin="0,0,0,2" />
+              <CheckBox Content="{lang:T 'Load icons'}" IsChecked="{Binding FtpLoadIcons}" />
+              <CheckBox Content="{lang:T 'Load background pictures'}" IsChecked="{Binding FtpLoadBackgrounds}" />
+              <CheckBox Content="{lang:T 'Search usb2 to usb7'}" IsChecked="{Binding FtpScanAllUsb}" />
+              <CheckBox Content="{lang:T 'Search the extended storage ext0'}" IsChecked="{Binding FtpScanExt0}" />
+              <CheckBox Content="{lang:T 'Search the extended storage ext1'}" IsChecked="{Binding FtpScanExt1}" />
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h2" Text="{lang:T 'Storage space'}" />
+          <TextBlock Classes="dim" Text="{Binding CacheSize, StringFormat={lang:T 'Covers and temporary files: {0}'}}" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="{lang:T 'Delete temporary files'}" Command="{Binding ClearCacheCommand}" />
+            <Button Content="{lang:T 'Open settings folder'}" Command="{Binding OpenSettingsFolderCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

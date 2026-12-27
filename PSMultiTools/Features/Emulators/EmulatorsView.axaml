@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:e="using:PSMultiTools.Features.Emulators"
+             x:Class="PSMultiTools.Features.Emulators.EmulatorsView" x:DataType="e:EmulatorsTool">
+  <c:ToolFrame>
+    <ItemsControl ItemsSource="{Binding Groups}">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="e:EmulatorGroup">
+          <Border Classes="card" Padding="16,14">
+            <Grid ColumnDefinitions="92,*" ColumnSpacing="18">
+              <StackPanel Spacing="6" VerticalAlignment="Top">
+                <Border Width="92" Height="58" CornerRadius="9" Background="{DynamicResource Plate}"><Image Source="{Binding Console.Picture}" MaxWidth="74" MaxHeight="44" RenderOptions.BitmapInterpolationMode="HighQuality" /></Border>
+                <TextBlock Classes="dim" Text="{Binding Console.Name}" HorizontalAlignment="Center" />
+              </StackPanel>
+              <ItemsControl Grid.Column="1" ItemsSource="{Binding Rows}" VerticalAlignment="Center">
+                <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="16" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="e:EmulatorRow">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14" RowDefinitions="Auto,Auto" RowSpacing="9">
+                      <StackPanel Spacing="3" VerticalAlignment="Center">
+                        <StackPanel Orientation="Horizontal" Spacing="9">
+                          <TextBlock Classes="h2" Text="{Binding Emulator.Name}" />
+                          <Border Classes="chip" Padding="7,1" IsVisible="{Binding IsInUse}" VerticalAlignment="Center"><TextBlock Text="{lang:T 'Plays the backups'}" /></Border>
+                        </StackPanel>
+                        <TextBlock Classes="muted" Text="{Binding Location}" TextWrapping="Wrap" />
+                      </StackPanel>
+                      <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                        <Button Classes="small" Content="{lang:T 'Play backups with it'}" IsVisible="{Binding CanUse}" Command="{Binding UseCommand}" />
+                        <Button Classes="small" Content="{lang:T 'Start emulator'}" IsVisible="{Binding IsAvailable}" Command="{Binding StartCommand}" />
+                        <Button Classes="small" Content="{lang:T 'Choose program'}" Command="{Binding ChooseCommand}" />
+                        <Button Classes="ghost icon" ToolTip.Tip="{lang:T 'Website of the emulator'}" Command="{Binding OpenPageCommand}"><c:Icon Data="{DynamicResource Icon.ExternalLink}" Size="16" /></Button>
+                        <Button Classes="ghost icon" ToolTip.Tip="{lang:T 'Forget the chosen program'}" IsVisible="{Binding IsChosen}" Command="{Binding ForgetCommand}"><c:Icon Data="{DynamicResource Icon.X}" Size="16" /></Button>
+                      </StackPanel>
+                      <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9" IsVisible="{Binding HasBios}">
+                        <c:Icon Data="{DynamicResource Icon.Microchip}" Size="16" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Classes="dim" Text="{Binding Bios}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <Button Grid.Column="2" Classes="small" Content="{lang:T 'Add BIOS file'}" Command="{Binding AddBiosCommand}" />
+                      </Grid>
+                    </Grid>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </Grid>
+          </Border>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+  </c:ToolFrame>
+</UserControl>
