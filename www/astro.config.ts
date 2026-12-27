@@ -1,9 +1,9 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import program from './src/data/program.json' with { type: 'json' };
+import { hashOf, relativeAddresses } from './src/lib/relative.ts';
 import { transitions } from './src/lib/transitions.ts';
 
 const packages = createRequire(import.meta.url);
@@ -31,6 +31,7 @@ export default defineConfig({
         return { ...item, links: [...program.languages.map((l) => ({ lang: l.code, url: new URL(l.code === 'en' ? page : `/${l.code.toLowerCase()}${page}`, item.url).href })), { lang: 'x-default', url: new URL(page, item.url).href }] };
       },
     }),
+    relativeAddresses(),
   ],
   fonts: [
     {
@@ -65,7 +66,7 @@ export default defineConfig({
   security: {
     csp: {
       directives: ["default-src 'self'", "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'"],
-      styleDirective: { resources: ["'self'"], hashes: [`sha256-${createHash('sha256').update(transitions).digest('base64')}`] },
+      styleDirective: { resources: ["'self'"], hashes: [hashOf(transitions)] },
     },
   },
 });

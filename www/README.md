@@ -1,6 +1,6 @@
 # Website
 
-The website [psmulti.tools](https://psmulti.tools) in 18 languages, made with [Astro](https://astro.build). A push to `main` builds and publishes it with GitHub Pages, see `.github/workflows/website.yml`.
+The website [psmulti.tools](https://psmulti.tools) in 18 languages, made with [Astro](https://astro.build). A push to `main` builds and publishes it with GitHub Pages, see `.github/workflows/website.yml`. All addresses in the finished pages are relative, so the website also works at `svengdk.github.io/PS-Multi-Tools` when no domain is set.
 
 ## Change something
 

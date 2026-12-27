@@ -21,20 +21,20 @@ function codeFor(wanted: string, codes: string[]): string | undefined {
 const note = document.querySelector<HTMLElement>('#offer');
 const source = document.querySelector('#offers');
 if (note && source && !read()) {
-  const offers = JSON.parse(source.textContent!) as Record<string, [text: string, link: string, address: string, direction: string, close: string]>;
+  const offers = JSON.parse(source.textContent!) as Record<string, [text: string, link: string, direction: string, close: string]>;
   const own = document.documentElement.lang;
   for (const wanted of navigator.languages) {
     let code: string | undefined;
     try { code = codeFor(wanted, [own, ...Object.keys(offers)]); } catch { continue; }
     if (!code) continue;
     if (code === own) break;
-    const [text, label, address, direction, close] = offers[code]!;
+    const [text, label, direction, close] = offers[code]!;
     const link = note.querySelector('a')!;
     note.lang = code;
     note.dir = direction;
     note.querySelector('p')!.textContent = text;
     link.textContent = label;
-    link.href = address;
+    link.href = document.querySelector<HTMLAnchorElement>(`#languages a[hreflang="${code}"]`)!.href;
     const button = note.querySelector('button')!;
     button.ariaLabel = close;
     button.addEventListener('click', () => { remember(own); note.remove(); });

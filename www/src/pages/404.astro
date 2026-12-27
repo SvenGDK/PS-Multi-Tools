@@ -23,7 +23,10 @@ const { missing } = textsOf('en');
   <script>
     // GitHub Pages shows this page for all wrong addresses. The start of the address tells the language.
     const sections = [...document.querySelectorAll<HTMLElement>('.lost section')];
-    const own = sections.find((s) => s.dataset['start'] !== '/' && location.pathname.toLowerCase().startsWith(s.dataset['start']!));
+    const wrong = `/${location.pathname.slice(new URL(document.baseURI).pathname.length).toLowerCase()}`;
+    const own = sections.find((s) => s.dataset['start'] !== '/' && wrong.startsWith(s.dataset['start']!));
     if (own) for (const section of sections) section.hidden = section !== own;
+    // All links of this page start at the start page, but this one stays here.
+    document.querySelector<HTMLAnchorElement>('.skip')!.href = `${location.pathname}#content`;
   </script>
 </Page>

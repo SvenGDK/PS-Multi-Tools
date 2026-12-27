@@ -4,6 +4,7 @@ import { Font, fontData } from 'astro:assets';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { addressOf, languageOf, languages, textsOf } from '../lib/site';
+import { findStart, hashOf } from '../lib/relative';
 import { transitions } from '../lib/transitions';
 
 interface Props {
@@ -26,7 +27,8 @@ const address = absolute(addressOf(code, page));
 // Search engines cut long titles, and they show the name of the website anyway.
 const fullTitle = title.includes('PS Multi Tools') || title.length > 55 ? title : `${title} - PS Multi Tools`;
 const isLost = page === '404';
-const offers = Object.fromEntries(languages.filter((l) => l.code !== code).map((l) => [l.code, [textsOf(l.code).offer, textsOf(l.code).offerLink, addressOf(l.code, page), l.isRightToLeft ? 'rtl' : 'ltr', textsOf(l.code).close]]));
+if (isLost) Astro.csp?.insertScriptHash(hashOf(findStart));
+const offers = Object.fromEntries(languages.filter((l) => l.code !== code).map((l) => [l.code, [textsOf(l.code).offer, textsOf(l.code).offerLink, l.isRightToLeft ? 'rtl' : 'ltr', textsOf(l.code).close]]));
 // The parts of the fonts that the first lines of the page need: Latin, Cyrillic or Arabic letters.
 const [cyrillic, , latin] = fontData['--font-latin'], [arabic] = fontData['--font-arabic'];
 const fonts = (language.isRightToLeft ? [arabic, latin] : code === 'ru' ? [cyrillic, latin] : [latin]).map((f) => f!.src[0]!.url);
@@ -37,6 +39,7 @@ const fonts = (language.isRightToLeft ? [arabic, latin] : code === 'ru' ? [cyril
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {isLost && <base href="/" /><script is:inline set:html={findStart} />}
     <style is:inline set:html={transitions} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
