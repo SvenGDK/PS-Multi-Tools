@@ -1467,7 +1467,7 @@ msgstr "O patch foi aplicado a {0}. Grave a imagem num DVD e inicie-a com o ESR.
 
 #: PSMultiTools/Features/Ps1Ps2/KelfTool.cs
 #: PSMultiTools/Features/Ps3/Ps3WebManTool.cs
-#: PSMultiTools/Features/Ps5Network/PayloadTool.cs
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
 msgid "Console"
 msgstr "Consola"
 
@@ -1684,7 +1684,7 @@ msgstr "Não é possível usar o adaptador no FreeBSD, porque a sua camada Linux
 
 #: PSMultiTools/Features/Ps1Ps2/MemoryCardView.axaml
 #: PSMultiTools/Features/Ps5Network/PayloadView.axaml
-#: PSMultiTools/Features/Ps5Network/WebsrvView.axaml
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
 msgid "Add files"
 msgstr "Adicionar ficheiros"
 
@@ -2810,6 +2810,12 @@ msgstr "Não há nenhum cabo ligado."
 msgid "Add a folder with PS4 packages (.pkg) or extracted apps. Games, updates and add-ons are listed separately."
 msgstr "Adicione uma pasta com pacotes de PS4 (.pkg) ou aplicações extraídas. Os jogos, as atualizações e as expansões são listados separadamente."
 
+#: PSMultiTools/Features/Ps4/Ps4Library.cs
+#: PSMultiTools/Features/Ps5Library/Ps5Links.cs
+#: PSMultiTools/Features/Ps5Packages/DiscBackupTool.cs
+msgid "Send to console"
+msgstr "Enviar para a consola"
+
 #: PSMultiTools/Features/Ps4/Ps4Module.cs
 msgid "Exploits a PS4 with firmware 7.50 to 11.00 over a network cable."
 msgstr "Executa o exploit numa PS4 com firmware 7.50 a 11.00 por cabo de rede."
@@ -3062,11 +3068,12 @@ msgid "Enter a JSON value: \"text\", 12, true, [ ... ] or { ... }."
 msgstr "Introduza um valor JSON: \"text\", 12, true, [ ... ] ou { ... }."
 
 #. {0} = Path
+#. {0} = capture.Path
 #. {0} = remote
 #. {0} = remotePath
 #: PSMultiTools/Features/Ps5Library/JsonSource.cs
+#: PSMultiTools.Core/Net/ConsoleCaptures.cs
 #: PSMultiTools.Core/Net/ConsoleFtp.cs
-#: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
 #, csharp-format
 msgid "{0} does not exist on the console."
 msgstr "{0} não existe na consola."
@@ -3211,10 +3218,6 @@ msgstr "O PS Multi Tools encontra pastas com sce_sys/param.json, homebrew e paco
 msgid "Browse pictures, videos and music"
 msgstr "Explorar imagens, vídeos e música"
 
-#: PSMultiTools/Features/Ps5Library/Ps5Links.cs
-msgid "Send to console"
-msgstr "Enviar para a consola"
-
 #: PSMultiTools/Features/Ps5Network/AppDatabaseTool.cs
 msgid "Restart the PS5 now: press the PS button, choose Power and Restart PS5."
 msgstr "Reinicie a PS5 agora: prima o botão PS, escolha Energia e depois Reiniciar PS5."
@@ -3310,6 +3313,7 @@ msgid "Fonts"
 msgstr "Tipos de letra"
 
 #: PSMultiTools/Features/Ps5Network/AssetsTool.cs
+#: PSMultiTools.Core/Imaging/JpegXrImage.cs
 msgid "The picture is too large to be shown."
 msgstr "A imagem é demasiado grande para ser mostrada."
 
@@ -3494,6 +3498,79 @@ msgstr "Transfira a versão mais recente de github.com/{0} ou escolha o ficheiro
 msgid "The file {0} does not exist. It was part of PS Multi Tools 16."
 msgstr "O ficheiro {0} não existe. Fazia parte do PS Multi Tools 16."
 
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "Screenshots"
+msgstr "Capturas de ecrã"
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "Save HDR screenshots as JPG"
+msgstr "Guardar as capturas HDR como JPG"
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "The PS5 saves HDR screenshots as JPEG XR files, which most programs cannot open."
+msgstr "A PS5 guarda as capturas HDR como ficheiros JPEG XR, que a maioria dos programas não consegue abrir."
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "This console has no screenshots and no videos."
+msgstr "Esta consola não tem capturas de ecrã nem vídeos."
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "Start an FTP server on the console, for example GoldHEN, etaHEN or the ftpsrv payload. The files on the console stay as they are."
+msgstr "Inicie um servidor FTP na consola, por exemplo o do GoldHEN, o do etaHEN ou o payload ftpsrv. Os ficheiros na consola permanecem como estão."
+
+#. {0} = chosen.Count
+#. {1} = size
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+#, csharp-format
+msgid "Copy {0} file ({1})"
+msgid_plural "Copy {0} files ({1})"
+msgstr[0] "Copiar {0} ficheiro ({1})"
+msgstr[1] "Copiar {0} ficheiros ({1})"
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+#: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
+msgid "Reading the file list"
+msgstr "A ler a lista de ficheiros"
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "Reading the names of the games"
+msgstr "A ler os nomes dos jogos"
+
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+msgid "Copying screenshots and videos"
+msgstr "A copiar capturas de ecrã e vídeos"
+
+#. {0} = copy.Files.Count
+#. {0} = result.Files
+#. {1} = ByteSize.Format(result.Bytes)
+#. {1} = size
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#, csharp-format
+msgid "{0} file was copied ({1})."
+msgid_plural "{0} files were copied ({1})."
+msgstr[0] "{0} ficheiro foi copiado ({1})."
+msgstr[1] "{0} ficheiros foram copiados ({1})."
+
+#. {0} = copy.Existing
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+#, csharp-format
+msgid "{0} file was in the folder already."
+msgid_plural "{0} files were in the folder already."
+msgstr[0] "{0} ficheiro já estava na pasta."
+msgstr[1] "{0} ficheiros já estavam na pasta."
+
+#. {0} = failures.Count
+#. {1} = failed
+#. {1} = names
+#: PSMultiTools/Features/Ps5Network/CapturesTool.cs
+#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
+#, csharp-format
+msgid "{0} file could not be copied: {1}. The log shows the reason."
+msgid_plural "{0} files could not be copied: {1}. The log shows the reasons."
+msgstr[0] "Não foi possível copiar {0} ficheiro: {1}. O registo mostra o motivo."
+msgstr[1] "Não foi possível copiar {0} ficheiros: {1}. O registo mostra os motivos."
+
 #: PSMultiTools/Features/Ps5Network/Checks.cs
 #: PSMultiTools/Features/Ps5Packages/ShortcutTool.cs
 #: PSMultiTools/Pages/SettingsPageViewModel.cs
@@ -3668,15 +3745,6 @@ msgstr "O ficheiro {0} foi guardado ({1})."
 msgid "The connection was lost before the archive was complete. The received part was saved as {0} ({1})."
 msgstr "A ligação foi perdida antes de o ficheiro TAR estar completo. A parte recebida foi guardada como {0} ({1})."
 
-#. {0} = result.Files
-#. {1} = ByteSize.Format(result.Bytes)
-#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
-#, csharp-format
-msgid "{0} file was copied ({1})."
-msgid_plural "{0} files were copied ({1})."
-msgstr[0] "{0} ficheiro foi copiado ({1})."
-msgstr[1] "{0} ficheiros foram copiados ({1})."
-
 #. {0} = result.Skipped
 #: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
 #, csharp-format
@@ -3684,15 +3752,6 @@ msgid "{0} file was already complete."
 msgid_plural "{0} files were already complete."
 msgstr[0] "{0} ficheiro já estava completo."
 msgstr[1] "{0} ficheiros já estavam completos."
-
-#. {0} = failures.Count
-#. {1} = names
-#: PSMultiTools/Features/Ps5Network/FtpDumpTool.cs
-#, csharp-format
-msgid "{0} file could not be copied: {1}. The log shows the reason."
-msgid_plural "{0} files could not be copied: {1}. The log shows the reasons."
-msgstr[0] "Não foi possível copiar {0} ficheiro: {1}. O registo mostra o motivo."
-msgstr[1] "Não foi possível copiar {0} ficheiros: {1}. O registo mostra os motivos."
 
 #: PSMultiTools/Features/Ps5Network/KernelLogTool.cs
 msgid "Log port"
@@ -3970,7 +4029,7 @@ msgstr "websrv no browser"
 
 #: PSMultiTools/Features/Ps5Network/PayloadView.axaml
 #: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
-#: PSMultiTools.Core/Ps5/ServicePorts.cs
+#: PSMultiTools.Core/Net/ConsoleFinder.cs
 msgid "Kernel log"
 msgstr "Registo do kernel"
 
@@ -3981,12 +4040,66 @@ msgid "SELF decrypter"
 msgstr "Desencriptador de SELF"
 
 #: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+msgid "Asking the console to install the package"
+msgstr "A pedir à consola que instale o pacote"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Paused"
+msgstr "Em pausa"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
 msgid "The console downloads the package from a small web server in this program."
 msgstr "A consola transfere o pacote a partir de um pequeno servidor web deste programa."
 
 #: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Download packages from the internet through this device"
+msgstr "Transferir pacotes da internet através deste dispositivo"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "For consoles without access to the internet. It applies to addresses that you add from now on."
+msgstr "Para consolas sem acesso à internet. Aplica-se aos endereços que adicionar a partir de agora."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
 msgid "The address in the network of the console."
 msgstr "O endereço na rede da consola."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "The first installer that answers on the PS5"
+msgstr "O primeiro que responder na PS5"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Add a web address"
+msgstr "Adicionar um endereço web"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "The console loads the package from this address."
+msgstr "A consola transfere o pacote a partir deste endereço."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Enter an address."
+msgstr "Introduza um endereço."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "The console can still try to download the package."
+msgstr "Mesmo assim, a consola pode tentar transferir o pacote."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "A test of GoldHEN is not possible, because it turns its BinLoader off after every connection."
+msgstr "Não é possível testar o GoldHEN, porque este desativa o BinLoader depois de cada ligação."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Searching for an installer"
+msgstr "A procurar um instalador"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "No installer answers on the PS5."
+msgstr "Nenhum instalador responde na PS5."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "No installer answers on the PS4."
+msgstr "Nenhum instalador responde na PS4."
 
 #. {0} = host
 #: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
@@ -3994,9 +4107,40 @@ msgstr "O endereço na rede da consola."
 msgid "There is no network connection to {0}. Choose the address of this computer yourself."
 msgstr "Não há ligação de rede a {0}. Escolha manualmente o endereço deste computador."
 
+#. {0} = Path.GetFileName(payload)
+#. {0} = name
+#. {0} = waiting[0].Content.Title
 #: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-msgid "The console is downloading the package now. Keep this program open until it is finished."
-msgstr "A consola está a transferir o pacote. Mantenha este programa aberto até a transferência terminar."
+#: PSMultiTools.Core/Net/PayloadSender.cs
+#: PSMultiTools.Core/Net/PayloadSession.cs
+#, csharp-format
+msgid "Sending {0}"
+msgstr "A enviar {0}"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Sending packages"
+msgstr "A enviar pacotes"
+
+#. {0} = done
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#, csharp-format
+msgid "The console has received {0} package. Its notifications show the end of the installation."
+msgid_plural "The console has received {0} packages. Its notifications show the end of each installation."
+msgstr[0] "A consola recebeu {0} pacote e mostrará uma notificação quando a instalação terminar."
+msgstr[1] "A consola recebeu {0} pacotes e mostrará uma notificação quando cada instalação terminar."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "Start the receiver?"
+msgstr "Iniciar o recetor?"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+msgid "No installer answers on the PS5, but its ELF loader does. PS Multi Tools can start the receiver of the project pkg-sender there. It runs until you restart the PS5."
+msgstr "Nenhum instalador responde na PS5, mas o loader de ELF responde. O PS Multi Tools pode iniciar na consola o recetor do projeto pkg-sender. O recetor fica ativo até a PS5 ser reiniciada."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
+#: PSMultiTools.Core/Install/ReceiverStarter.cs
+msgid "Starting the receiver on the PS5"
+msgstr "A iniciar o recetor na PS5"
 
 #: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
 msgid "The system will ask for administrator rights."
@@ -4018,62 +4162,21 @@ msgstr "Alterar a firewall"
 msgid "The console can reach this computer now."
 msgstr "Agora a consola consegue aceder a este computador."
 
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-msgid "Enter an address."
-msgstr "Introduza um endereço."
-
-#. {0} = problem
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "{0} The PS5 can still try to download it."
-msgstr "{0} Mesmo assim, a PS5 pode tentar transferir o pacote."
-
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-msgid "The console is downloading the package now. Its download list shows the progress."
-msgstr "A consola está a transferir o pacote. O progresso aparece na respetiva lista de transferências."
-
-#. {0} = file.Name
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "{0} to the PS5"
-msgstr "{0} para a PS5"
-
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-msgid "Web server for the console"
-msgstr "Servidor web para a consola"
-
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-msgid "Waiting for the console"
-msgstr "A aguardar a consola"
-
-#. {0} = file.Name
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "The console has downloaded {0} completely."
-msgstr "A consola transferiu {0} por completo."
-
-#. {0} = file.Name
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "The console has downloaded {0}."
-msgstr "A consola transferiu {0}."
-
-#. {0} = item.Status
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "Loaded by the console: {0}"
-msgstr "Transferido pela consola: {0}"
-
-#. {0} = file.Name
-#. {1} = server?.Port
-#: PSMultiTools/Features/Ps5Network/PkgSenderTool.cs
-#, csharp-format
-msgid "{0} is offered on port {1}. The console has not asked for it yet."
-msgstr "{0} está disponível na porta {1}. A consola ainda não pediu o ficheiro."
+#: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
+msgid "Asks the console which installers answer. This sends no package."
+msgstr "Verifica que instaladores respondem na consola, sem enviar nenhum pacote."
 
 #: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
-msgid "File on this computer"
-msgstr "Ficheiro neste computador"
+msgid "Sends the receiver of the project pkg-sender to the ELF loader of the PS5. With it, the PS5 installs packages without etaHEN."
+msgstr "Envia o recetor do projeto pkg-sender para o loader de ELF da PS5. Com ele, a PS5 instala pacotes sem o etaHEN."
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
+msgid "Start the receiver"
+msgstr "Iniciar o recetor"
+
+#: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
+msgid "You can also drop files and folders on this page. PS Multi Tools sorts the game, its update and its add-ons for you."
+msgstr "Também pode largar ficheiros e pastas nesta página. O PS Multi Tools coloca o jogo, a atualização e as expansões na ordem certa."
 
 #: PSMultiTools/Features/Ps5Network/PkgSenderView.axaml
 msgid "If the console does not download the package, the firewall of this computer may be blocking it. Allow the program when the system asks, or here."
@@ -4098,8 +4201,26 @@ msgid "Shows the kernel log of the PS5 live, with colored words and filters."
 msgstr "Mostra o registo do kernel da PS5 em tempo real, com palavras coloridas e filtros."
 
 #: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
-msgid "Installs packages on the PS5 through etaHEN, from this computer or from an internet address."
-msgstr "Instala pacotes na PS5 através do etaHEN, a partir deste computador ou de um endereço da internet."
+msgid "Installs packages on a PS4 or PS5 over the network, one or several in a row. Web addresses work, too."
+msgstr "Instala pacotes numa PS4 ou PS5 através da rede, um ou vários seguidos. Também aceita endereços web."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+#: PSMultiTools/Features/Shared/ConsoleAddressFieldView.axaml
+#: PSMultiTools/Features/Shared/ConsoleSearch.cs
+msgid "Find consoles"
+msgstr "Procurar consolas"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Searches your network for a PS3, PS4 or PS5 and saves the address for all tools."
+msgstr "Procura uma PS3, PS4 ou PS5 na sua rede e guarda o endereço para todas as ferramentas."
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Screenshots and videos"
+msgstr "Capturas de ecrã e vídeos"
+
+#: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
+msgid "Copies the screenshots and videos of a PS4 or PS5 to this device."
+msgstr "Copia as capturas de ecrã e os vídeos de uma PS4 ou PS5 para este dispositivo."
 
 #: PSMultiTools/Features/Ps5Network/Ps5NetworkModule.cs
 msgid "Homebrew manager"
@@ -6605,6 +6726,35 @@ msgstr "Definições, Rede, Ver estado da ligação"
 msgid "Settings, Network, Connection Status, View Connection Status"
 msgstr "Definições, Rede, Estado da ligação, Ver estado da ligação"
 
+#: PSMultiTools/Features/Shared/ConsoleSearch.cs
+msgid "Searching your network. This takes a few seconds."
+msgstr "A procurar na sua rede. Demora alguns segundos."
+
+#: PSMultiTools/Features/Shared/ConsoleSearch.cs
+msgid "This device and the consoles have to use the same network."
+msgstr "Este dispositivo e as consolas têm de estar na mesma rede."
+
+#: PSMultiTools/Features/Shared/ConsoleSearch.cs
+msgid "No console has answered. Turn the console on, start its FTP server or etaHEN, GoldHEN or webMAN MOD, and check that this device and the console use the same network."
+msgstr "Nenhuma consola respondeu. Ligue a consola, inicie o respetivo servidor FTP, o etaHEN, o GoldHEN ou o webMAN MOD e verifique se este dispositivo e a consola estão na mesma rede."
+
+#. {0} = line.Found.Address
+#: PSMultiTools/Features/Shared/FindConsolesTool.cs
+#, csharp-format
+msgid "Which console is {0}?"
+msgstr "Que consola é {0}?"
+
+#. {0} = line.Found.Address
+#. {1} = ConsoleInfo.Of(console).Name
+#: PSMultiTools/Features/Shared/FindConsolesTool.cs
+#, csharp-format
+msgid "{0} is the address of your {1} now."
+msgstr "{0} é agora o endereço da sua {1}."
+
+#: PSMultiTools/Features/Shared/FindConsolesView.axaml
+msgid "Saved address"
+msgstr "Endereço guardado"
+
 #: PSMultiTools/Features/Vita/VitaLibrary.cs
 msgid "Add a folder with PS Vita backups: game folders, packages (.pkg) or homebrew (.vpk). Covers are downloaded from the internet."
 msgstr "Adicione uma pasta com backups de PS Vita: pastas de jogos, pacotes (.pkg) ou homebrew (.vpk). As capas são transferidas da internet."
@@ -7455,7 +7605,6 @@ msgstr "{0} tem demasiados links."
 #. {0} = file
 #. {0} = local
 #. {0} = name
-#. {0} = path
 #: PSMultiTools.Core/Common/UserException.cs
 #: PSMultiTools.Core/Net/ConsoleFtp.cs
 #: PSMultiTools.Core/Ps5/ConsoleDatabase.cs
@@ -7472,6 +7621,8 @@ msgid "Access denied. Check the write protection and your permissions for this f
 msgstr "Acesso negado. Verifique a proteção contra escrita e as suas permissões para este ficheiro ou pasta."
 
 #: PSMultiTools.Core/Common/UserException.cs
+#: PSMultiTools.Core/Imaging/JpegXrContainer.cs
+#: PSMultiTools.Core/Imaging/JpegXrHeader.cs
 msgid "The file ends too early. It is damaged or incomplete."
 msgstr "O ficheiro termina demasiado cedo. Está danificado ou incompleto."
 
@@ -8535,6 +8686,244 @@ msgstr "Aplicação de PS Vita"
 msgid "DDS pictures with {0} bits per pixel cannot be read."
 msgstr "Não é possível ler imagens DDS com {0} bits por píxel."
 
+#: PSMultiTools.Core/Install/ConsoleRequest.cs
+msgid "The console did not answer. Look at its messages."
+msgstr "A consola não respondeu. Veja as mensagens na consola."
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+msgid "etaHEN did not answer in time. Look at the download list of the console."
+msgstr "O etaHEN não respondeu a tempo. Veja a lista de transferências da consola."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Turn on the Direct Package Installer V2 in the etaHEN toolbox under Services."
+msgstr "Sem ligação a {0}:{1}. Ative o Direct Package Installer V2 na toolbox do etaHEN, em Services."
+
+#. {0} = ServiceAnswer.Shorten(answer)
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#, csharp-format
+msgid "The console did not install the package. etaHEN: {0}"
+msgstr "A consola não instalou o pacote. etaHEN: {0}"
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+msgid "The console did not install the package and gave no reason."
+msgstr "A consola não instalou o pacote e não indicou o motivo."
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+msgid "The address is too long for version 1 of the installer. Use version 2."
+msgstr "O endereço é demasiado longo para a versão 1 do instalador. Use a versão 2."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Turn on the Direct Package Installer in the etaHEN toolbox under Services."
+msgstr "Sem ligação a {0}:{1}. Ative o Direct Package Installer na toolbox do etaHEN, em Services."
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+msgid "etaHEN closed the connection without an answer. Look at the messages on the console."
+msgstr "O etaHEN encerrou a ligação sem responder. Veja as mensagens na consola."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Start the package installer of ezRemote on the PS5."
+msgstr "Sem ligação a {0}:{1}. Inicie o instalador de pacotes do ezRemote na PS5."
+
+#. {0} = ServiceAnswer.Shorten(answer)
+#. {0} = Shorten(answer)
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+#, csharp-format
+msgid "The console sent an unknown answer: {0}"
+msgstr "A consola enviou uma resposta desconhecida: {0}"
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+msgid "The console closed the connection without an answer. Look at its messages."
+msgstr "A consola encerrou a ligação sem responder. Veja as mensagens na consola."
+
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+msgid "The receiver on the PS5 did not answer in time. Look at the messages on the console."
+msgstr "O recetor na PS5 não respondeu a tempo. Veja as mensagens na consola."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Install/DirectInstallers.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Start pkg-receiver.elf on the PS5."
+msgstr "Sem ligação a {0}:{1}. Inicie o pkg-receiver.elf na PS5."
+
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+msgid "The PS4 ended the connection. Look at its messages."
+msgstr "A PS4 encerrou a ligação. Veja as mensagens na consola."
+
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+msgid "The PS4 did not start the download. Look at its messages."
+msgstr "A PS4 não iniciou a transferência. Veja as mensagens na consola."
+
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+msgid "Starting the installer on the PS4"
+msgstr "A iniciar o instalador na PS4"
+
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+msgid "The PS4 did not connect to this device. Both devices need the same network. Look at the messages of the PS4."
+msgstr "A PS4 não se ligou a este dispositivo. Ambos têm de estar na mesma rede. Veja as mensagens da PS4."
+
+#. {0} = port
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+#, csharp-format
+msgid "The PS4 has received the installer on port {0}."
+msgstr "A PS4 recebeu o instalador na porta {0}."
+
+#. {0} = host
+#: PSMultiTools.Core/Install/GoldHenInstaller.cs
+#, csharp-format
+msgid "GoldHEN does not answer at {0}. Turn on \"BinLoader Server\" in its settings."
+msgstr "O GoldHEN não responde em {0}. Ative “BinLoader Server” nas respetivas definições."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "pkg-sender receiver"
+msgstr "Recetor do pkg-sender"
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "Open the app Remote Package Installer on the PS4 and keep it open."
+msgstr "Abra a aplicação Remote Package Installer na PS4 e deixe-a aberta."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "Turn on \"BinLoader Server\" in the settings of GoldHEN."
+msgstr "Ative “BinLoader Server” nas definições do GoldHEN."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "Start pkg-receiver.elf on the PS5."
+msgstr "Inicie o pkg-receiver.elf na PS5."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "Start the package installer of ezRemote on the PS5."
+msgstr "Inicie o instalador de pacotes do ezRemote na PS5."
+
+#. {0} = code
+#. {1} = unchecked((uint)code)
+#: PSMultiTools.Core/Install/Installers.cs
+#, csharp-format
+msgid "The console did not install the package, error {0} (0x{1})."
+msgstr "A consola não instalou o pacote, erro {0} (0x{1})."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The console could not load the package. It has to be in the same network as this device."
+msgstr "A consola não conseguiu transferir o pacote. Tem de estar na mesma rede que este dispositivo."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "An older download of this package is still in the list of the console. Delete it there first."
+msgstr "A lista de transferências da consola ainda contém uma transferência anterior deste pacote. Elimine-a primeiro dessa lista."
+
+#: PSMultiTools.Core/Install/Installers.cs
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+msgid "The console has this package already."
+msgstr "A consola já tem este pacote."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The installer on the console does not support this package."
+msgstr "O instalador da consola não suporta este pacote."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The console does not have enough free space."
+msgstr "A consola não tem espaço livre suficiente."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The console does not accept this kind of package."
+msgstr "A consola não aceita este tipo de pacote."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The game is running. Close it on the console first."
+msgstr "O jogo está em execução. Feche-o primeiro na consola."
+
+#: PSMultiTools.Core/Install/Installers.cs
+msgid "The console is installing something else. Wait until it finishes."
+msgstr "A consola está a instalar outra coisa. Espere até a instalação terminar."
+
+#: PSMultiTools.Core/Install/PackageQueue.cs
+msgid "The console has loaded everything. The web server stops in a moment."
+msgstr "A consola já transferiu tudo. O servidor web vai parar dentro de momentos."
+
+#. {0} = content.Title
+#: PSMultiTools.Core/Install/PackageQueue.cs
+#, csharp-format
+msgid "The console has accepted {0}."
+msgstr "A consola aceitou {0}."
+
+#: PSMultiTools.Core/Install/PackageQueue.cs
+msgid "The console loads the package itself. Its download list shows the progress."
+msgstr "A própria consola transfere o pacote e mostra o progresso na lista de transferências."
+
+#: PSMultiTools.Core/Install/PackageQueue.cs
+msgid "The console has not asked for the package yet. Look at its messages and its download list."
+msgstr "A consola ainda não pediu o pacote. Veja as mensagens e a lista de transferências da consola."
+
+#. {0} = ByteSize.FormatTime(quiet)
+#: PSMultiTools.Core/Install/PackageQueue.cs
+#, csharp-format
+msgid "The console has not loaded anything for {0}. Look at its download list."
+msgstr "A consola não transfere nada há {0}. Veja a lista de transferências da consola."
+
+#: PSMultiTools.Core/Install/PackageQueue.cs
+msgid "Delete the unfinished download on the console, too."
+msgstr "Elimine também a transferência incompleta na consola."
+
+#. {0} = name
+#: PSMultiTools.Core/Install/PackageReader.cs
+#, csharp-format
+msgid "{0} only contains the details of a PS5 package. Merge the parts of the package first."
+msgstr "{0} só contém os detalhes de um pacote de PS5. Una primeiro as partes do pacote."
+
+#. {0} = name
+#. {1} = ByteSize.Format(package.ExpectedSize - package.Size)
+#: PSMultiTools.Core/Install/PackageReader.cs
+#, csharp-format
+msgid "{0} is incomplete: {1} is missing at the end. Download it again, or merge its parts first."
+msgstr "{0} está incompleto: faltam {1} no fim. Transfira-o novamente ou una primeiro as respetivas partes."
+
+#. {0} = port
+#: PSMultiTools.Core/Install/PkgServer.cs
+#, csharp-format
+msgid "Port {0} is in use by another program. Choose another port."
+msgstr "A porta {0} está a ser usada por outro programa. Escolha outra porta."
+
+#. {0} = client
+#. {1} = file.Name
+#: PSMultiTools.Core/Install/PkgServer.cs
+#, csharp-format
+msgid "{0}: {1}, header only"
+msgstr "{0}: {1}, só cabeçalho"
+
+#: PSMultiTools.Core/Install/PkgServer.cs
+msgid "No file is offered."
+msgstr "Não há nenhum ficheiro disponível."
+
+#: PSMultiTools.Core/Install/ReceiverStarter.cs
+msgid "The receiver does not answer after its start. Look at the messages on the PS5 and try again."
+msgstr "O recetor não responde depois de iniciado. Veja as mensagens na PS5 e tente novamente."
+
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+msgid "The app on the PS4 did not answer in time. Look at the messages on the console."
+msgstr "A aplicação na PS4 não respondeu a tempo. Veja as mensagens na consola."
+
+#. {0} = host
+#. {1} = port
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+#, csharp-format
+msgid "No connection to {0}:{1}. Open the app Remote Package Installer on the PS4 and keep it open."
+msgstr "Sem ligação a {0}:{1}. Abra a aplicação Remote Package Installer na PS4 e deixe-a aberta."
+
+#. {0} = reason
+#: PSMultiTools.Core/Install/RemoteInstaller.cs
+#, csharp-format
+msgid "The console did not install the package. Its reason: {0}"
+msgstr "A consola não instalou o pacote. Motivo: {0}"
+
 #: PSMultiTools.Core/Library/BackupWalk.cs
 #: PSMultiTools.Core/Library/Ps1Ps2Scanner.cs
 msgid "Searching for backups"
@@ -8607,6 +8996,10 @@ msgstr "Estado da ISO"
 #: PSMultiTools.Core/Library/Ps3LibraryItem.cs
 msgid "Decrypted"
 msgstr "Desencriptado"
+
+#: PSMultiTools.Core/Library/Ps4LibraryScanner.cs
+msgid "This package consists of several files. The PKG sender joins them while it sends. Merge the parts before you extract the package."
+msgstr "Este pacote é composto por vários ficheiros. O “Envio de PKG” une os ficheiros durante o envio. Una as partes antes de extrair o pacote."
 
 #: PSMultiTools.Core/Library/Ps4LibraryScanner.cs
 msgid "The program file eboot.bin is missing."
@@ -8907,6 +9300,14 @@ msgstr "{0} é maior do que o cartão de memória."
 msgid "Reading the PS1 memory card. This takes about two minutes."
 msgstr "A ler o cartão de memória de PS1. Demora cerca de dois minutos."
 
+#: PSMultiTools.Core/Net/ConsoleCaptures.cs
+msgid "Looking for screenshots and videos"
+msgstr "A procurar capturas de ecrã e vídeos"
+
+#: PSMultiTools.Core/Net/ConsoleFinder.cs
+msgid "Looking for consoles"
+msgstr "A procurar consolas"
+
 #. {0} = address.Host
 #. {1} = ListOf(ports.Select(p => p.ToString(CultureInfo.InvariantCulture)))
 #: PSMultiTools.Core/Net/ConsoleFtp.cs
@@ -9080,20 +9481,20 @@ msgstr "Não foi possível transferir {0}."
 msgid "The file at {0} is too large."
 msgstr "O ficheiro em {0} é demasiado grande."
 
+#: PSMultiTools.Core/Net/HttpRangeStream.cs
+msgid "The server cannot send a part of a file. Download the package first."
+msgstr "O servidor não consegue enviar partes de um ficheiro. Transfira primeiro o pacote."
+
+#: PSMultiTools.Core/Net/HttpRangeStream.cs
+msgid "The file on the server has changed. Start again."
+msgstr "O ficheiro no servidor mudou. Comece novamente."
+
 #. {0} = host
 #. {1} = port
 #: PSMultiTools.Core/Net/PayloadSender.cs
 #, csharp-format
 msgid "No connection to {0}:{1}. Check the address and that the service on the console is running."
 msgstr "Sem ligação a {0}:{1}. Verifique o endereço e se o serviço está em execução na consola."
-
-#. {0} = Path.GetFileName(payload)
-#. {0} = name
-#: PSMultiTools.Core/Net/PayloadSender.cs
-#: PSMultiTools.Core/Net/PayloadSession.cs
-#, csharp-format
-msgid "Sending {0}"
-msgstr "A enviar {0}"
 
 #. {0} = host
 #. {1} = port
@@ -9989,10 +10390,6 @@ msgid "Moving the image to {0}"
 msgstr "A mover a imagem para {0}"
 
 #: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
-msgid "Reading the file list"
-msgstr "A ler a lista de ficheiros"
-
-#: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
 msgid "The image is encrypted. Decrypt it first, then change the firmware version."
 msgstr "A imagem está encriptada. Primeiro desencripte-a e depois altere a versão do firmware."
 
@@ -10407,57 +10804,6 @@ msgstr "A base de dados está danificada."
 msgid "This is not an SQLite database."
 msgstr "Esta não é uma base de dados SQLite."
 
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "Asking the console to install the package"
-msgstr "A pedir à consola que instale o pacote"
-
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "etaHEN did not answer in time. Look at the download list of the console."
-msgstr "O etaHEN não respondeu a tempo. Veja a lista de transferências da consola."
-
-#. {0} = answer
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-#, csharp-format
-msgid "The console did not install the package. etaHEN: {0}"
-msgstr "A consola não instalou o pacote. etaHEN: {0}"
-
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "The console did not install the package and gave no reason."
-msgstr "A consola não instalou o pacote e não indicou o motivo."
-
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "The address is too long for version 1 of the installer. Use version 2."
-msgstr "O endereço é demasiado longo para a versão 1 do instalador. Use a versão 2."
-
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "etaHEN did not answer. Look at the messages on the console."
-msgstr "O etaHEN não respondeu. Veja as mensagens na consola."
-
-#. {0} = code
-#. {1} = unchecked((uint)code).ToString("X8", CultureInfo.InvariantCulture)
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-#, csharp-format
-msgid "The console did not install the package, error {0} (0x{1})."
-msgstr "A consola não instalou o pacote, erro {0} (0x{1})."
-
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-msgid "etaHEN closed the connection without an answer. Look at the messages on the console."
-msgstr "O etaHEN encerrou a ligação sem responder. Veja as mensagens na consola."
-
-#. {0} = host
-#. {1} = port
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-#, csharp-format
-msgid "No connection to {0}:{1}. Turn on the Direct Package Installer V2 in the etaHEN toolbox under Services."
-msgstr "Sem ligação a {0}:{1}. Ative o Direct Package Installer V2 na toolbox do etaHEN, em Services."
-
-#. {0} = host
-#. {1} = port
-#: PSMultiTools.Core/Ps5/DirectInstaller.cs
-#, csharp-format
-msgid "No connection to {0}:{1}. Turn on the Direct Package Installer in the etaHEN toolbox under Services."
-msgstr "Sem ligação a {0}:{1}. Ative o Direct Package Installer na toolbox do etaHEN, em Services."
-
 #: PSMultiTools.Core/Ps5/DiscInfo.cs
 msgid "There is no PS5 game disc in the drive, or the console has not read it yet."
 msgstr "Não há nenhum disco de jogo de PS5 na unidade ou a consola ainda não o leu."
@@ -10576,20 +10922,20 @@ msgstr "{0}: introduza um número de {1} a {2}."
 msgid "PS Multi Tools will be added to the allowed programs of the macOS firewall."
 msgstr "O PS Multi Tools será adicionado aos programas permitidos da firewall do macOS."
 
-#. {0} = port
+#. {0} = Range(first, last)
 #. {1} = Name
 #: PSMultiTools.Core/Ps5/FirewallRule.cs
 #, csharp-format
 msgid "Incoming connections to TCP port {0} will be allowed with the rule \"{1}\" in the Windows firewall."
 msgstr "As ligações de entrada na porta TCP {0} serão permitidas com a regra “{1}” na firewall do Windows."
 
-#. {0} = port
+#. {0} = Range(first, last)
 #: PSMultiTools.Core/Ps5/FirewallRule.cs
 #, csharp-format
 msgid "Incoming connections to TCP port {0} will be allowed."
 msgstr "As ligações de entrada na porta TCP {0} serão permitidas."
 
-#. {0} = number
+#. {0} = numbers
 #: PSMultiTools.Core/Ps5/FirewallRule.cs
 #, csharp-format
 msgid "No known firewall program (ufw, firewalld) was found. If a firewall is running on this computer, allow incoming connections to TCP port {0} in its settings."
@@ -10960,23 +11306,6 @@ msgstr "A transferir {0}, {1} de {2}"
 #, csharp-format
 msgid "Downloading {0}, {1}"
 msgstr "A transferir {0}, {1}"
-
-#. {0} = port
-#: PSMultiTools.Core/Ps5/PkgServer.cs
-#, csharp-format
-msgid "Port {0} is in use by another program. Choose another port."
-msgstr "A porta {0} está a ser usada por outro programa. Escolha outra porta."
-
-#. {0} = client
-#. {1} = file.Name
-#: PSMultiTools.Core/Ps5/PkgServer.cs
-#, csharp-format
-msgid "{0}: {1}, header only"
-msgstr "{0}: {1}, só cabeçalho"
-
-#: PSMultiTools.Core/Ps5/PkgServer.cs
-msgid "No file is offered."
-msgstr "Não há nenhum ficheiro disponível."
 
 #: PSMultiTools.Core/Ps5/ServicePorts.cs
 msgid "Payload manager"
@@ -11631,6 +11960,1781 @@ msgstr "Não tem permissão para alterar a pasta {0}. Mova o programa para a sua
 msgid "Downloading the update"
 msgstr "A transferir a atualização"
 
+#. LibProsperoPkg
+#. {0} = entry.file!!.source.path
+#. {0} = file.path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "'{0}' got smaller during the build."
+msgstr "“{0}” ficou mais pequeno durante a criação do pacote."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
+msgid "The files in sce_sys are too large for a package."
+msgstr "Os ficheiros em sce_sys são demasiado grandes para um pacote."
+
+#. LibProsperoPkg
+#. {0} = path
+#. {1} = other
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "'{0}' and '{1}' cannot be packed together. Upper and lower case are the same in a package."
+msgstr "“{0}” e “{1}” não podem ser empacotados em conjunto. Um pacote não distingue maiúsculas de minúsculas."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "'{0}' cannot be packed. The names in a package can only have printable ASCII characters."
+msgstr "“{0}” não pode ser empacotado. Os nomes num pacote só podem ter caracteres ASCII imprimíveis."
+
+#. LibProsperoPkg
+#. {0} = OuterTables.MOST_BLOCKS * BLOCK_SIZE shr 30
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageOutput.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The files are too large for a package. The limit is {0} GiB."
+msgstr "Os ficheiros são demasiado grandes para um pacote. O limite é de {0} GiB."
+
+#. LibProsperoPkg
+#. {0} = tenth++ * 10
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "Packed {0} % of the files."
+msgstr "{0}% dos ficheiros foram empacotados."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The passcode must have exactly 32 characters."
+msgstr "O código de acesso tem de ter exatamente 32 caracteres."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Reading the files..."
+msgstr "A ler os ficheiros..."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "There is no eboot.bin. A console cannot start the application."
+msgstr "Não há eboot.bin. Uma consola não consegue iniciar a aplicação."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is encrypted and cannot start. The package needs a readable copy of it."
+msgstr "{0} está encriptado e não pode ser iniciado. O pacote precisa de uma cópia legível dele."
+
+#. LibProsperoPkg
+#. {0} = count
+#. {1} = Texts.number(layout.data.sumOf { it.size })
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} file(s) for the image, {1} bytes."
+msgstr "Ficheiros para a imagem: {0}, {1} bytes."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Checking the package..."
+msgstr "A verificar o pacote..."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Packing the files..."
+msgstr "A empacotar os ficheiros..."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Writing the container and the installation data..."
+msgstr "A gravar o contentor e os dados de instalação..."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The new package does not contain the files of the source folder."
+msgstr "O novo pacote não contém os ficheiros da pasta de origem."
+
+#. LibProsperoPkg
+#. {0} = name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "sce_sys/{0} is there twice. Upper and lower case are the same in a package."
+msgstr "sce_sys/{0} aparece duas vezes. Um pacote não distingue maiúsculas de minúsculas."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is not used. It belongs to an installed application."
+msgstr "{0} não é usado. Pertence a uma aplicação instalada."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is not used. PS5 packages have a param.json."
+msgstr "{0} não é usado. Os pacotes de PS5 têm um param.json."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "sce_sys/param.json is missing. Every package needs it."
+msgstr "Falta sce_sys/param.json. Todos os pacotes precisam deste ficheiro."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The PNG picture has no pixels."
+msgstr "A imagem PNG não tem píxeis."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The PNG picture is too large."
+msgstr "A imagem PNG é demasiado grande."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The PNG picture has an unknown compression."
+msgstr "A imagem PNG tem uma compressão desconhecida."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This is not an ELF file."
+msgstr "Este não é um ficheiro ELF."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This ELF file is not for the PS5. Its programs have 64 bits and are little-endian."
+msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits e são little-endian."
+
+#. LibProsperoPkg
+#. {0} = size
+#. {1} = PROGRAM_HEADER_SIZE
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The ELF file is damaged. Its program headers have {0} instead of {1} bytes."
+msgstr "O ficheiro ELF está danificado. Os seus cabeçalhos de programa têm {0} em vez de {1} bytes."
+
+#. LibProsperoPkg
+#. {0} = "40"
+#. {1} = java.lang.Long.toHexString(table).uppercase()
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}."
+msgstr "Os cabeçalhos de programa do ficheiro ELF têm de estar em 0x{0}. Estão em 0x{1}."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The ELF file is not complete."
+msgstr "O ficheiro ELF não está completo."
+
+#. LibProsperoPkg
+#. {0} = i
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The ELF file is damaged. Segment {0} goes beyond its end."
+msgstr "O ficheiro ELF está danificado. O segmento {0} ultrapassa o fim do ficheiro."
+
+#. LibProsperoPkg
+#. {0} = number
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The signed program is damaged. Segment {0} goes beyond its end."
+msgstr "O programa assinado está danificado. O segmento {0} ultrapassa o seu fim."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This ELF file is not for the PS5. Its programs have 64 bits."
+msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This ELF file is not for the PS5. Its programs are little-endian."
+msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 são little-endian."
+
+#. LibProsperoPkg
+#. {0} = machine.toString(16).uppercase().padStart(4, '0')
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The program is for another processor (machine 0x{0}). A console needs x86-64."
+msgstr "O programa é para outro processador (máquina 0x{0}). Uma consola precisa de x86-64."
+
+#. LibProsperoPkg
+#. {0} = segments.size
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The program has too many segments ({0})."
+msgstr "O programa tem demasiados segmentos ({0})."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The program is too large."
+msgstr "O programa é demasiado grande."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file has an unknown version."
+msgstr "O ficheiro tem uma versão desconhecida."
+
+#. LibProsperoPkg
+#. {0} = size
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The file is damaged. Its header has the size {0}."
+msgstr "O ficheiro está danificado. O seu cabeçalho tem o tamanho {0}."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file is damaged. A value goes beyond its end."
+msgstr "O ficheiro está danificado. Um valor ultrapassa o fim do ficheiro."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file has no communication ID."
+msgstr "O ficheiro não tem ID de comunicação."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file is damaged. Its signature is at the wrong place."
+msgstr "O ficheiro está danificado. A sua assinatura está no lugar errado."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file has no title ID."
+msgstr "O ficheiro não tem ID do título."
+
+#. LibProsperoPkg
+#. {0} = expected
+#. {1} = size
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The file must have {0} bytes. It has {1}."
+msgstr "O ficheiro tem de ter {0} bytes. Tem {1}."
+
+#. {0} = name
+#. {0} = near.name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/discs/Neighbours.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscParts.kt
+#, csharp-format
+msgid "The app cannot see the files next to {0}. Choose its folder, or choose all files that belong together."
+msgstr "A aplicação não consegue ver os outros ficheiros na pasta de {0}. Escolha a pasta ou todos os ficheiros que fazem parte do conjunto."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/downloads/FileDownload.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/net/HttpSource.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/net/Web.kt
+msgid "The address has to start with http:// or https://."
+msgstr "O endereço tem de começar por http:// ou https://."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "it is too short"
+msgstr "é demasiado curta"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "its header does not fit to its size"
+msgstr "o seu cabeçalho não corresponde ao seu tamanho"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "the starts of its files are not in order"
+msgstr "os inícios dos seus ficheiros não estão por ordem"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "its records do not fit to its files"
+msgstr "os seus registos não correspondem aos seus ficheiros"
+
+#. LibProsperoPkg
+#. {0} = pattern
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "it has blocks with the unknown pattern {0}"
+msgstr "tem blocos com o padrão desconhecido {0}"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+msgctxt "LibProsperoPkg"
+msgid "The file system of the package is damaged."
+msgstr "O sistema de ficheiros do pacote está danificado."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
+msgstr "O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como os dados são comprimidos."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "A packed block is damaged."
+msgstr "Um bloco comprimido está danificado."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InstallationData.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The data behind the container is damaged or not complete."
+msgstr "Os dados depois do contentor estão danificados ou incompletos."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This is not a PFS compression container of version 2 or 3."
+msgstr "Este não é um contentor de compressão PFS da versão 2 ou 3."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The compression container has no block table."
+msgstr "O contentor de compressão não tem uma tabela de blocos."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The blocks of the compression container are too large."
+msgstr "Os blocos do contentor de compressão são demasiado grandes."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The blocks of the compression container do not have all of its data."
+msgstr "Os blocos do contentor de compressão não têm todos os seus dados."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The header of the compression container is damaged."
+msgstr "O cabeçalho do contentor de compressão está danificado."
+
+#. LibProsperoPkg
+#. {0} = number
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "Block {0} in the table of the compression container is damaged."
+msgstr "O bloco {0} na tabela do contentor de compressão está danificado."
+
+#. LibProsperoPkg
+#. {0} = Integer.toUnsignedString(node)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The image is damaged. It has no node {0}."
+msgstr "A imagem está danificada. Não tem o nó {0}."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Container.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Container.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The container of the package is damaged. It has too many entries."
+msgstr "O contentor do pacote está danificado. Tem demasiadas entradas."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file system of the package is damaged. It has two files with the same name."
+msgstr "O sistema de ficheiros do pacote está danificado. Tem dois ficheiros com o mesmo nome."
+
+#. LibProsperoPkg
+#. {0} = extraction.unreadable.size
+#. {1} = chosen.size
+#. {2} = extraction.unreadable.joinToString(", ")
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} of {1} files cannot be read. The package was built with an old version of LibProsperoPkg that did not store how they are packed. All other files were extracted. Missing: {2}"
+msgstr "Não é possível ler {0} de {1} ficheiros. O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como estes são comprimidos. Todos os outros ficheiros foram extraídos. Faltam: {2}"
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/formats/BpsPatch.kt
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/formats/RcoDocument.kt
+msgid "The file is too large."
+msgstr "O ficheiro é demasiado grande."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The package has no file '{0}'."
+msgstr "O pacote não tem o ficheiro “{0}”."
+
+#. LibProsperoPkg
+#. {0} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} cannot be read. The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
+msgstr "Não é possível ler {0}. O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como os dados são comprimidos."
+
+#. LibProsperoPkg
+#. {0} = Texts.number(place.size - available)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The package is incomplete. {0} bytes of its image are missing."
+msgstr "O pacote está incompleto. Faltam {0} bytes da sua imagem."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Opening the image. It is not encrypted (fake-signed package)."
+msgstr "A abrir a imagem. Não está encriptada (pacote com assinatura fake)."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Opening the image. It is not encrypted."
+msgstr "A abrir a imagem. Não está encriptada."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Opening the image. It is encrypted."
+msgstr "A abrir a imagem. Está encriptada."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The package has no content ID. It is needed together with the passcode."
+msgstr "O pacote não tem ID do conteúdo, que é necessário juntamente com o código de acesso."
+
+#. LibProsperoPkg
+#. {0} = BlockTable.FILE_NAME
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "Reading the files with {0}."
+msgstr "A ler os ficheiros com {0}."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Opening the inner image (in a PFSC container)."
+msgstr "A abrir a imagem interna (num contentor PFSC)."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Opening the inner image (not packed)."
+msgstr "A abrir a imagem interna (não comprimida)."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PasscodeField.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The package is encrypted. Its passcode or its image key is needed."
+msgstr "O pacote está encriptado. É necessário o código de acesso ou a chave da imagem."
+
+#. LibProsperoPkg
+#. {0} = index
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The block {0} of the PFSC container is damaged."
+msgstr "O bloco {0} do contentor PFSC está danificado."
+
+#. {0} = RedumpTitles.FILE_NAME
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/NamePattern.kt
+#, csharp-format
+msgid "The table with the Redump names is missing. Choose the file {0} first."
+msgstr "Falta a tabela com os nomes Redump. Escolha primeiro o ficheiro {0}."
+
+#. {0} = file.name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/install/PackageReader.kt
+#, csharp-format
+msgid "{0} is one part of a split package. Add all of its parts at once."
+msgstr "{0} é uma parte de um pacote dividido. Adicione todas as partes de uma só vez."
+
+#. {0} = name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#, csharp-format
+msgid "{0} belongs to another app or to an earlier installation of this one, so the app cannot replace it. Use another name, or delete the file first."
+msgstr "{0} pertence a outra aplicação ou a uma instalação anterior desta, por isso a aplicação não o consegue substituir. Use outro nome ou elimine primeiro o ficheiro."
+
+#. {0} = final.name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#, csharp-format
+msgid "The app could not save {0}."
+msgstr "A aplicação não conseguiu guardar {0}."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/UserException.kt
+msgid "This device does not have enough free memory for this file."
+msgstr "Este dispositivo não tem memória livre suficiente para este ficheiro."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "The name of a key needs quotes."
+msgstr "O nome de uma chave tem de estar entre aspas."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "Write \\\\ for a single \\ in a text."
+msgstr "Para incluir uma única \\ num texto, escreva \\\\."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "A text must not contain tabs or other control characters."
+msgstr "Um texto não pode conter tabulações nem outros caracteres de controlo."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "The closing bracket does not match the opening one."
+msgstr "O parêntese reto ou a chaveta de fecho não corresponde ao de abertura."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "There is more text after the last bracket."
+msgstr "Há mais texto depois do último parêntese reto ou da última chaveta."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+msgid "Too many brackets are inside each other."
+msgstr "Há demasiados níveis de parênteses retos e chavetas."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5ChunkChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file with the checksums is damaged. Its size is not a multiple of 4."
+msgstr "O ficheiro com os checksums está danificado. O seu tamanho não é um múltiplo de 4."
+
+#. LibProsperoPkg
+#. {0} = parts[piece].name
+#. {1} = place.toString(16).uppercase()
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is damaged at 0x{1}. Copy it from the disc again."
+msgstr "{0} está danificado em 0x{1}. Copie-o novamente do disco."
+
+#. LibProsperoPkg
+#. {0} = file.name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is damaged. Copy it from the disc again."
+msgstr "{0} está danificado. Copie-o novamente do disco."
+
+#. LibProsperoPkg
+#. {0} = file.name
+#. {1} = Texts.number(checksums.size.toLong())
+#. {2} = Texts.number(needed)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} belongs to another package. It has {1} checksums instead of {2}."
+msgstr "{0} pertence a outro pacote. Tem {1} checksums em vez de {2}."
+
+#. LibProsperoPkg
+#. {0} = piece.name
+#. {1} = Texts.number(length)
+#. {2} = Texts.number(size)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is not complete. It has {1} of {2} bytes."
+msgstr "{0} não está completo. Tem {1} de {2} bytes."
+
+#. LibProsperoPkg
+#. {0} = piece.name
+#. {1} = piece.disc + 1
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "{0} is missing. It is on disc {1}."
+msgstr "Falta {0}. Está no disco {1}."
+
+#. {0} = name
+#. {1} = last
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Package.kt
+#, csharp-format
+msgid "{0} is incomplete. Its details are in {1}. Open that file."
+msgstr "{0} está incompleto. Os seus detalhes estão em {1}. Abra esse ficheiro."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Entries of the container"
+msgstr "Entradas do contentor"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The header of the container is damaged."
+msgstr "O cabeçalho do contentor está danificado."
+
+#. LibProsperoPkg
+#. {0} = archive.items.size
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "All {0} files are right."
+msgstr "Todos os {0} ficheiros estão corretos."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The image is encrypted for the store. Only a console can check it."
+msgstr "A imagem está encriptada para a loja. Só uma consola a pode verificar."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The package has no checksums for its image."
+msgstr "O pacote não tem checksums para a sua imagem."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This is only the container of a package. A console cannot install it."
+msgstr "Este é apenas o contentor de um pacote. Uma consola não consegue instalá-lo."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The file ends in front of its container. It is not complete, or it is the first part of a split package."
+msgstr "O ficheiro termina antes do seu contentor. Não está completo ou é a primeira parte de um pacote dividido."
+
+#. LibProsperoPkg
+#. {0} = Texts.number(container.length)
+#. {1} = Texts.number(container.end)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "The file is not complete. It has {0} of at least {1} bytes."
+msgstr "O ficheiro não está completo. Tem {0} de pelo menos {1} bytes."
+
+#. LibProsperoPkg
+#. {0} = first.formatVersion
+#. {1} = Ps5FirstBlock.REQUIRED_VERSION
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "Version {0}. The console needs version {1}."
+msgstr "Versão {0}. A consola precisa da versão {1}."
+
+#. LibProsperoPkg
+#. {0} = hex(first.imageOffset)
+#. {1} = hex(Ps5FirstBlock.SIZE.toLong())
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+#, csharp-format
+msgctxt "LibProsperoPkg"
+msgid "0x{0}. Other packages have it at 0x{1}."
+msgstr "0x{0}. Noutros pacotes, está em 0x{1}."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The image is not encrypted, so kstuff can read it."
+msgstr "A imagem não está encriptada, por isso o kstuff consegue lê-la."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The image is encrypted. kstuff refuses the package. Only a console for developers can install it."
+msgstr "A imagem está encriptada. O kstuff recusa o pacote. Só uma consola para programadores o pode instalar."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "Container"
+msgstr "Contentor"
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The container of the package cannot be read."
+msgstr "Não é possível ler o contentor do pacote."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The container has the key of the image."
+msgstr "O contentor tem a chave da imagem."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The license is encrypted with a passcode that is not known."
+msgstr "A licença está encriptada com um código de acesso desconhecido."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The encrypted part of the license does not belong to its content ID."
+msgstr "A parte encriptada da licença não pertence ao seu ID do conteúdo."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "This is a plain ELF file. It starts after the package builder has signed it."
+msgstr "Este é um ficheiro ELF simples. Só inicia depois de ser assinado na criação do pacote."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The program is encrypted and cannot start."
+msgstr "O programa está encriptado e não pode ser iniciado."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The program is fake-signed, but its data is packed. kstuff cannot read it."
+msgstr "O programa tem assinatura fake, mas os seus dados estão comprimidos. O kstuff não consegue lê-lo."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The program is marked for the PS4, so kstuff gives it the rights of a PS4 program."
+msgstr "O programa está marcado para a PS4, por isso o kstuff dá-lhe os direitos de um programa de PS4."
+
+#. LibProsperoPkg
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: Build/Translations/LibProsperoPkg.txt
+msgctxt "LibProsperoPkg"
+msgid "The program has an older signature. It starts from a folder, but not from a package."
+msgstr "O programa tem uma assinatura mais antiga. Inicia a partir de uma pasta, mas não de um pacote."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+msgid "The package has no files for the PS Vita."
+msgstr "O pacote não tem ficheiros para a PS Vita."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+msgid "This package is for the PS3. Use the tool \"PS3 and PSP package extractor\"."
+msgstr "Este pacote é da PS3. Use a ferramenta “Extrator de pacotes de PS3 e PSP”."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps2/PakArchive.kt
+msgid "Some names in the manifest begin with \"..\". Choose the folder that contains all files."
+msgstr "Alguns nomes no manifesto começam por “..”. Escolha a pasta que contém todos os ficheiros."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/FolderDisc.kt
+msgid "The folder is too large for a disc image."
+msgstr "A pasta é demasiado grande para uma imagem de disco."
+
+#. {0} = address
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#, csharp-format
+msgid "{0} tried to connect, but has no permission."
+msgstr "{0} tentou ligar-se, mas não tem permissão."
+
+#. {0} = address
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#, csharp-format
+msgid "{0} has connected."
+msgstr "{0} estabeleceu ligação."
+
+#. {0} = connection.address
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#, csharp-format
+msgid "{0} has disconnected."
+msgstr "{0} encerrou a ligação."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+msgid "Start sharing to play backups from this device."
+msgstr "Comece a partilhar para jogar os backups deste dispositivo."
+
+#. {0} = address
+#. {1} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#, csharp-format
+msgid "{0}: {1} is outside of the shared folders"
+msgstr "{0}: {1} está fora das pastas partilhadas"
+
+#. {0} = address
+#. {1} = entries.size
+#. {2} = count
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#, csharp-format
+msgid "{0}: The folder has {1} entries. The console sees only the first {2}."
+msgstr "{0}: a pasta tem {1} itens. A consola só vê os primeiros {2}."
+
+#. {0} = address
+#. {1} = path
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#, csharp-format
+msgid "{0}: {1} stays as it is, because the console may only read"
+msgstr "{0}: {1} permanece como está, porque a consola só tem permissão de leitura"
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/Ps3IsoDecryption.kt
+msgid "The image has no list of encrypted regions. It is not a complete copy of a PS3 disc."
+msgstr "A imagem não tem uma lista de regiões encriptadas. Não é uma cópia completa de um disco de PS3."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/WebManClient.kt
+msgid "webMAN MOD does not allow connections from this device. Allow remote access in its setup."
+msgstr "O webMAN MOD não permite ligações a partir deste dispositivo. Permita o acesso remoto na respetiva configuração."
+
+#. {0} = name
+#. {1} = id
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/BrowserInstaller.kt
+#, csharp-format
+msgid "The file {0} is missing. It is part of PS Multi Tools 16. Choose its folder {1}."
+msgstr "Falta o ficheiro {0}. Faz parte do PS Multi Tools 16. Escolha a pasta {1} dessa versão."
+
+#. {0} = files[0].location
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#, csharp-format
+msgid "This deletes {0} from this device."
+msgstr "Esta ação elimina {0} deste dispositivo."
+
+#. {0} = files.size
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#, csharp-format
+msgid "This deletes {0} file from this device."
+msgid_plural "This deletes {0} files from this device."
+msgstr[0] "Esta ação elimina {0} ficheiro deste dispositivo."
+msgstr[1] "Esta ação elimina {0} ficheiros deste dispositivo."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/YouTubeToolbox.kt
+msgid "The ELF loader that the Y2JB autoloader starts only takes payloads from the PS5 itself. To send from this device, add your own elfldr.elf to its autoload.txt."
+msgstr "O loader de ELF iniciado pelo Y2JB autoloader só aceita payloads da própria PS5. Para enviar a partir deste dispositivo, adicione o seu próprio elfldr.elf ao autoload.txt do autoloader."
+
+#. {0} = drive.name
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/usb/DriveWriter.kt
+#, csharp-format
+msgid "{0} is a hard disk or SSD. The app only writes to USB sticks and memory cards."
+msgstr "{0} é um disco rígido ou SSD. A aplicação só grava em pens USB e cartões de memória."
+
+#. {0} = sense
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/usb/ScsiUnit.kt
+#, csharp-format
+msgid "The drive reports the error {0}. It may be defective. Use another one."
+msgstr "A unidade indica o erro {0}. Pode estar avariada. Use outra."
+
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/usb/ScsiUnit.kt
+msgid "The drive is write-protected. Look for a switch on its side. Drives without a switch protect themselves when they are worn out. Use another one then."
+msgstr "A unidade está protegida contra escrita. Procure um interruptor na parte lateral. As unidades sem interruptor protegem-se sozinhas quando estão gastas. Nesse caso, use outra."
+
+#. {0} = name.ifEmpty { t("USB drive") }
+#. {0} = titleOf(device)
+#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/usb/UsbStorage.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/usb/UsbDrives.kt
+#, csharp-format
+msgid "This tool cannot talk to the device \"{0}\". Use another USB drive."
+msgstr "Esta ferramenta não consegue comunicar com o dispositivo “{0}”. Use outra unidade USB."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/jobs/JobService.kt
+msgid "Android stops this kind of work after six hours in the background. Open the app and start it again."
+msgstr "O Android interrompe este tipo de tarefa depois de seis horas em segundo plano. Abra a aplicação e inicie a tarefa novamente."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/net/HomeNetwork.kt
+msgid "Android has to allow the app to talk to devices in your local network. Try again and choose \"Allow\"."
+msgstr "A aplicação precisa da permissão do Android para comunicar com os dispositivos da sua rede local. Tente novamente e escolha “Permitir”."
+
+#. button
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/AboutPage.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/KernelLogTool.kt
+msgctxt "button"
+msgid "Share"
+msgstr "Partilhar"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/HomePage.kt
+msgid "Open a file or folder"
+msgstr "Abrir um ficheiro ou uma pasta"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+msgid "About PS Multi Tools"
+msgstr "Acerca do PS Multi Tools"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+msgid "Opens the page of this app in the Android settings"
+msgstr "Abre a página desta aplicação nas definições do Android"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+msgid "Ports and sign-in"
+msgstr "Portas e início de sessão"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/ConsoleSearch.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "This device has no network connection. Connect it to the Wi-Fi network that the console uses."
+msgstr "Este dispositivo não tem ligação de rede. Ligue-o à rede Wi-Fi que a consola usa."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/FileOpener.kt
+msgid "The shared text has no web address."
+msgstr "O texto partilhado não contém nenhum endereço web."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+msgid "Install games and updates on a PS4 or PS5"
+msgstr "Instalar jogos e atualizações numa PS4 ou PS5"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+msgid "Start homebrew on a PS4 or PS5"
+msgstr "Iniciar homebrew numa PS4 ou PS5"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+msgid "Console files"
+msgstr "Ficheiros da consola"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+msgid "Share games"
+msgstr "Partilhar jogos"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+msgid "Play games of this device on a PS3"
+msgstr "Jogar os jogos deste dispositivo numa PS3"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+msgid "Names of PS3 discs from the Redump database and their disc keys"
+msgstr "Nomes de discos de PS3 da base de dados Redump, com as chaves de disco"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+msgid "The app has no access to this file anymore. Choose it again."
+msgstr "A aplicação já não tem acesso a este ficheiro. Escolha-o novamente."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+msgid "The app has no access to this folder anymore. Choose it again."
+msgstr "A aplicação já não tem acesso a esta pasta. Escolha-a novamente."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+msgid "The folder does not exist anymore."
+msgstr "A pasta já não existe."
+
+#. {0} = name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app that offers {0} does not allow changes. Copy the file to this device first."
+msgstr "A aplicação que disponibiliza {0} não permite alterações. Copie primeiro o ficheiro para este dispositivo."
+
+#. {0} = name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app cannot change {0}. The file or its drive is write-protected."
+msgstr "A aplicação não consegue alterar {0}. O ficheiro ou a unidade tem proteção contra escrita."
+
+#. {0} = name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app has no access to {0} anymore. Choose it again."
+msgstr "A aplicação já não tem acesso a {0}. Escolha-o novamente."
+
+#. {0} = name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app that offers {0} does not allow quick access to large files. Copy the file to this device first."
+msgstr "A aplicação que disponibiliza {0} não permite o acesso rápido a ficheiros grandes. Copie primeiro o ficheiro para este dispositivo."
+
+#. {0} = location
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app could not read the folder {0}."
+msgstr "A aplicação não conseguiu ler a pasta {0}."
+
+#. {0} = name
+#. {1} = location
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DocumentStorage.kt
+#, csharp-format
+msgid "The app could not create {0} in {1}. Check whether the drive is write-protected."
+msgstr "A aplicação não conseguiu criar {0} em {1}. Verifique se a unidade está protegida contra escrita."
+
+#. {0} = FileActions.MOST_SHARED
+#. {0} = MOST_SHARED
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/FileActions.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTool.kt
+#, csharp-format
+msgid "You can share up to {0} files at once."
+msgstr "Pode partilhar até {0} ficheiros de uma só vez."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/FileActions.kt
+msgid "The text is too long for the clipboard."
+msgstr "O texto é demasiado longo para a área de transferência."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/FileActions.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/PickerHost.kt
+msgid "No app on this device can open this."
+msgstr "Nenhuma aplicação neste dispositivo consegue abrir este item."
+
+#. {0} = label
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/OutputFolder.kt
+#, csharp-format
+msgid "Android does not allow the app to write into the folder {0}. Allow it in the settings of Android or choose another output folder in the settings of the app."
+msgstr "O Android não permite que a aplicação escreva na pasta {0}. Permita o acesso nas definições do Android ou escolha outra pasta de saída nas definições da aplicação."
+
+#. {0} = PACKAGES
+#. {0} = target
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#, csharp-format
+msgid "The files go into the folder {0}."
+msgstr "Os ficheiros vão para a pasta {0}."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTools.kt
+msgid "Packs the folder of an app or game into a fake-signed package and signs its programs."
+msgstr "Transforma a pasta de uma aplicação ou de um jogo num pacote com assinatura fake e assina os seus programas."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
+msgid "An AT9 file such as snd0.at9 in the folder sce_sys of a game. It plays on the home screen."
+msgstr "Um ficheiro AT9, como o snd0.at9 da pasta sce_sys de um jogo. É reproduzido no ecrã principal."
+
+#. {0} = copy.copied
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#, csharp-format
+msgid "The folder has {0} new file."
+msgid_plural "The folder has {0} new files."
+msgstr[0] "A pasta tem {0} novo ficheiro."
+msgstr[1] "A pasta tem {0} novos ficheiros."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+msgid "Copy and share"
+msgstr "Copiar e partilhar"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/ConnectionTools.kt
+msgid "Copies the running game, a disc, any folder or the system libraries from the PS5 to this device."
+msgstr "Copia o jogo em execução, um disco, qualquer pasta ou as bibliotecas do sistema da PS5 para este dispositivo."
+
+#. {0} = size
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#, csharp-format
+msgid "The file is {0} large. The app downloads it completely and deletes its copy at the next start."
+msgstr "O ficheiro tem {0}. A aplicação transfere o ficheiro completo e elimina a cópia no próximo arranque."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+msgid "Another app"
+msgstr "Outra aplicação"
+
+#. {0} = format.name
+#. {1} = letter
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#, csharp-format
+msgid "The file uses {0}, which does not include the character \"{1}\". Save it as UTF-8 instead?"
+msgstr "O ficheiro usa {0}, que não inclui o carácter “{1}”. Guardar como UTF-8?"
+
+#. {0} = path
+#. {1} = backups
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#, csharp-format
+msgid "This replaces {0} on the console. The app saves the original in the folder {1} on this device first."
+msgstr "Esta ação substitui {0} na consola. Antes disso, a aplicação guarda o original na pasta {1} deste dispositivo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/KernelLogStyle.kt
+msgid "Wrap lines"
+msgstr "Moldar linhas"
+
+#. {0} = folder
+#. {1} = console.console.label
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#, csharp-format
+msgid "The folder {0} has no payloads. The download list for the {1} offers some."
+msgstr "A pasta {0} não tem payloads. A lista de transferências da {1} oferece alguns."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+msgid "This option applies to payloads that you send individually."
+msgstr "Aplica-se aos payloads que envia separadamente."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+msgid "ELF, BIN, JAR, JS or LUA. The app keeps the list for the next time."
+msgstr "ELF, BIN, JAR, JS ou LUA. A aplicação guarda a lista para a próxima vez."
+
+#. the messages of a tool
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SelfDecrypterTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/JobPanel.kt
+msgctxt "the messages of a tool"
+msgid "Log"
+msgstr "Registo"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+msgid "Add .pkg files from this device, a USB drive or a network folder. The app sorts the game, its update and its add-ons for you."
+msgstr "Adicione ficheiros .pkg deste dispositivo, de uma unidade USB ou de uma pasta de rede. A aplicação coloca o jogo, a atualização e as expansões na ordem certa."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+msgid "Changes the files over FTP. The app saves the originals on this device first."
+msgstr "Altera os ficheiros por FTP. Antes disso, a aplicação guarda os originais neste dispositivo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+msgid "Changes copies of appinfo.db, app.db and param.json on this device. The app skips missing files."
+msgstr "Altera cópias de appinfo.db, app.db e param.json neste dispositivo. A aplicação ignora os ficheiros em falta."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+msgid "The files of the browser are not in this folder."
+msgstr "Os ficheiros do browser não estão nesta pasta."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+msgid "They are part of PS Multi Tools 16: copy its folder Tools to this device and choose it here."
+msgstr "Fazem parte do PS Multi Tools 16: copie a pasta Tools dessa versão para este dispositivo e escolha-a aqui."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+msgid "Files of the browser"
+msgstr "Ficheiros do browser"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+msgid "The check changes nothing on the console."
+msgstr "A verificação não altera nada na consola."
+
+#. {0} = changed.size
+#. {1} = address.host
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/EtaHenTool.kt
+#, csharp-format
+msgid "This changes {0} setting on the PS5 at {1}:"
+msgid_plural "This changes {0} settings on the PS5 at {1}:"
+msgstr[0] "Esta ação altera {0} definição na PS5 ({1}):"
+msgstr[1] "Esta ação altera {0} definições na PS5 ({1}):"
+
+#. {0} = path
+#. {1} = host
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#, csharp-format
+msgid "This replaces {0} on the PS5 at {1}. The app saves the original on this device first."
+msgstr "Esta ação substitui {0} na PS5 ({1}). Antes disso, a aplicação guarda o original neste dispositivo."
+
+#. {0} = Homebrew.MAIN_FOLDER
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#, csharp-format
+msgid "This copies the folder to {0} on the PS5."
+msgstr "Esta ação copia a pasta para {0} na PS5."
+
+#. {0} = files.size
+#. {1} = size
+#. {2} = folder
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#, csharp-format
+msgid "This copies {0} file ({1}) to {2} on the PS5."
+msgid_plural "This copies {0} files ({1}) to {2} on the PS5."
+msgstr[0] "Esta ação copia {0} ficheiro ({1}) para {2} na PS5."
+msgstr[1] "Esta ação copia {0} ficheiros ({1}) para {2} na PS5."
+
+#. {0} = file.name
+#. {1} = rom.name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#, csharp-format
+msgid "{0} will be the picture of {1} on the PS5."
+msgstr "{0} será a imagem de {1} na PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+msgid "The app saves the old picture on this device first."
+msgstr "Antes disso, a aplicação guarda a imagem antiga neste dispositivo."
+
+#. {0} = rom.name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#, csharp-format
+msgid "The PS5 has the new picture of {0}."
+msgstr "A PS5 já tem a nova imagem de {0}."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+msgid "Its settings and files appear here."
+msgstr "As definições e os ficheiros do homebrew aparecem aqui."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+msgid "The script of this homebrew starts it on the start page of websrv."
+msgstr "O script deste homebrew inicia-o na página inicial do websrv."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+msgid "This homebrew.js has no values that you can change here."
+msgstr "Este homebrew.js não tem valores que possa alterar aqui."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+msgid "Add files from this device."
+msgstr "Adicione ficheiros deste dispositivo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "Start an FTP server on the console, for example etaHEN or the ftpsrv payload. Nothing changes before you write the new list."
+msgstr "Inicie um servidor FTP na consola, por exemplo o do etaHEN ou o payload ftpsrv. Nada muda antes de gravar a nova lista."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "Shortcuts are entries of the notification list that open a page of the PS5."
+msgstr "Os atalhos são itens da lista de notificações que abrem uma página da PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "Opens another page of the system or a web page."
+msgstr "Abre outra página do sistema ou uma página web."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "Adds a notification that opens the web browser of the PS5 with these pages."
+msgstr "Adiciona uma notificação que abre o browser da PS5 com estas páginas."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "This console has no notifications."
+msgstr "Esta consola não tem notificações."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+msgid "Add a shortcut and write it to the console."
+msgstr "Adicione um atalho e grave-o na consola."
+
+#. {0} = item.fileName
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#, csharp-format
+msgid "{0} is already on this device. Delete it first if you want another version."
+msgstr "{0} já está neste dispositivo. Elimine-o primeiro se quiser outra versão."
+
+#. {0} = added.size
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#, csharp-format
+msgid "{0} package is in the Downloads list now."
+msgid_plural "{0} packages are in the Downloads list now."
+msgstr[0] "{0} pacote está agora na lista Transferências."
+msgstr[1] "{0} pacotes estão agora na lista Transferências."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+msgid "For download links that you have copied in your browser"
+msgstr "Para links de transferência que copiou no browser"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+msgid "Addresses of .pkg files"
+msgstr "Endereços de ficheiros .pkg"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+msgid "Download all"
+msgstr "Transferir tudo"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+msgid "Delete parts"
+msgstr "Eliminar partes"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "This file was part of PS Multi Tools 16. Choose your copy once. The app remembers it."
+msgstr "Este ficheiro fazia parte do PS Multi Tools 16. Escolha a sua cópia uma única vez. A aplicação memoriza a escolha."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Close YouTube on the PS5 and start an FTP server, for example etaHEN or the ftpsrv payload."
+msgstr "Feche o YouTube na PS5 e inicie um servidor FTP, por exemplo o do etaHEN ou o payload ftpsrv."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Choose the new data file and replace the old one."
+msgstr "Escolha o novo ficheiro de dados e substitua o antigo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Start YouTube on the PS5."
+msgstr "Inicie o YouTube na PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Connect a USB drive to this device and choose it."
+msgstr "Ligue uma unidade USB a este dispositivo e escolha-a."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Save the newest update of the Y2JB autoloader to the drive."
+msgstr "Guarde na unidade a atualização mais recente do Y2JB autoloader."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Put the drive into the PS5 and start YouTube, which installs the update."
+msgstr "Ligue a unidade à PS5 e inicie o YouTube, que instala a atualização."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Install the package. The PS5 downloads it by itself."
+msgstr "Instale o pacote. A própria PS5 faz a transferência."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Start YouTube with Y2JB on the PS5."
+msgstr "Inicie o YouTube com Y2JB na PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Wait until YouTube shows that it is waiting for a payload, and on which port."
+msgstr "Espere até o YouTube mostrar que está a aguardar um payload e em que porta."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Enter this port and send Lapse."
+msgstr "Introduza esta porta e envie o Lapse."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Start the ELF loader on the PS5."
+msgstr "Inicie o loader de ELF na PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+msgid "Send etaHEN. The newest version comes from GitHub, and the app keeps it for the next time."
+msgstr "Envie o etaHEN. A aplicação transfere a versão mais recente do GitHub e guarda-a para a próxima vez."
+
+#. {0} = folder.location
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+#, csharp-format
+msgid "{0} contains no CUE sheets or BIN files."
+msgstr "{0} não contém ficheiros CUE nem BIN."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+msgid "Choose CUE sheets together with their BIN files, or the folder with them. A BIN file without a CUE sheet counts as one data track."
+msgstr "Escolha os ficheiros CUE juntamente com os ficheiros BIN correspondentes ou a pasta que os contém. Um ficheiro BIN sem ficheiro CUE conta como uma única faixa de dados."
+
+#. {0} = refused
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscParts.kt
+#, csharp-format
+msgid "Android does not let apps read the whole folder {0}. Add the files instead. A long press in the list of files lets you choose several."
+msgstr "O Android não permite que as aplicações leiam toda a pasta {0}. Em alternativa, adicione os ficheiros. Mantenha premido um ficheiro da lista para escolher vários."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/Ps3IsoParts.kt
+#: PSMultiTools.Core/Data/downloads.json
+msgid "Keys (.dkey files)"
+msgstr "Chaves (ficheiros .dkey)"
+
+#. {0} = file.name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+#, csharp-format
+msgid "{0} is an archive. Extract it first, then choose the image from it."
+msgstr "{0} é um ficheiro comprimido. Extraia-o primeiro e depois escolha a imagem extraída."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "Unplug the drive now. Do not connect it to this device again before you use it, because Android could change its content."
+msgstr "Desligue agora a unidade. Não volte a ligá-la a este dispositivo antes de a usar, porque o Android pode alterar o respetivo conteúdo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "Android has to allow the app to use the drive. Try again and confirm the request."
+msgstr "A aplicação precisa da permissão do Android para usar a unidade. Tente novamente e aceite o pedido."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "USB sticks and memory cards. The app refuses hard disks and SSDs, so you cannot erase one by mistake."
+msgstr "Pens USB e cartões de memória. A aplicação recusa discos rígidos e SSD para que não apague nenhum por engano."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "Do not unplug the drive. If writing stops too early, the drive has no usable content."
+msgstr "Não desligue a unidade. Se a gravação for interrompida antes do fim, a unidade ficará sem conteúdo utilizável."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "No USB drive connected"
+msgstr "Nenhuma unidade USB ligada"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/drives/DriveWriterTool.kt
+msgid "Connect a USB drive to this device, with an adapter if the plug does not fit. It appears here at once."
+msgstr "Ligue uma unidade USB a este dispositivo, com um adaptador se a ficha não encaixar. Aparecerá aqui imediatamente."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+msgid "Choose the file, the folder of a backup or a PS5 package."
+msgstr "Escolha o ficheiro, a pasta de um backup ou um pacote de PS5."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+msgid "Choose the file or the folder of an app."
+msgstr "Escolha o ficheiro ou a pasta de uma aplicação."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+msgid "Reads and saves the file over FTP."
+msgstr "Lê e guarda o ficheiro por FTP."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+msgid "You see the new names before the app renames anything."
+msgstr "A aplicação mostra os novos nomes antes de renomear qualquer item."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+msgid "What the app looks for"
+msgstr "O que a aplicação procura"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+msgid "Other files with the same name get the new name, too."
+msgstr "Outros ficheiros com o mesmo nome também recebem o novo nome."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/SfoEditorTool.kt
+msgid "Choose the file or the folder of a game."
+msgstr "Escolha o ficheiro ou a pasta de um jogo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/StoreTool.kt
+msgid "Every PS4 package has one."
+msgstr "Todos os pacotes de PS4 têm um."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+msgid "The app finds games, packages and disc images of all consoles in it, also in subfolders."
+msgstr "A aplicação encontra nela jogos, pacotes e imagens de disco de todas as consolas, também em subpastas."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+msgid "A folder that you remove only leaves this list. The app deletes no files."
+msgstr "As pastas que remove só saem desta lista. A aplicação não elimina nenhum ficheiro."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+msgid "The app found no backups and no packages."
+msgstr "A aplicação não encontrou backups nem pacotes."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+msgid "All consoles"
+msgstr "Todas as consolas"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+msgid "Another app on this device, for example an emulator."
+msgstr "Outra aplicação neste dispositivo, por exemplo um emulador."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+msgid "Choose the folder of a decrypted PS5 or PS4 game."
+msgstr "Escolha a pasta de um jogo desencriptado de PS5 ou PS4."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+msgid "Save textures as PNG"
+msgstr "Guardar as texturas como PNG"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+msgid "Other apps cannot open DDS textures."
+msgstr "Outras aplicações não conseguem abrir texturas DDS."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+msgid "Save AT9 sounds as WAV"
+msgstr "Guardar os sons AT9 como WAV"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+msgid "Other apps cannot play AT9 sounds."
+msgstr "Outras aplicações não conseguem reproduzir sons AT9."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+msgid "Afterwards the programs start on this version and on newer ones."
+msgstr "Depois disso, os programas iniciam nesta versão e nas mais recentes."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+msgid "The console loads these libraries instead of its own."
+msgstr "A consola carrega estas bibliotecas em vez das próprias."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+msgid "The app changes the decrypted programs in this folder. The originals stay next to them with the extension .bak."
+msgstr "A aplicação altera os programas desencriptados desta pasta. Os originais ficam ao lado com a extensão .bak."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+msgid "The app changes the decrypted programs in this folder. Without backups you cannot undo this."
+msgstr "A aplicação altera os programas desencriptados desta pasta. Sem cópias de segurança, não consegue anular isto."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+msgid "Save as WAV"
+msgstr "Guardar como WAV"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTools.kt
+msgid "Plays AT9 and WAV sounds and saves AT9 sounds as WAV."
+msgstr "Reproduz sons AT9 e WAV e guarda sons AT9 como WAV."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+msgid "Full screen"
+msgstr "Ecrã inteiro"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+msgid "Show or hide the controls"
+msgstr "Mostrar ou ocultar os controlos"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/Player.kt
+msgid "Another app uses the loudspeaker. Try again when it has finished."
+msgstr "Outra aplicação está a usar o altifalante. Tente novamente quando ela terminar."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+msgid "Previous file"
+msgstr "Ficheiro anterior"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+msgid "Next file"
+msgstr "Ficheiro seguinte"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SelfDecrypterTool.kt
+msgid "The payload may still run on the console."
+msgstr "O payload talvez ainda esteja em execução na consola."
+
+#. {0} = folder.name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#, csharp-format
+msgid "There are no AT9 or WAV files in {0}."
+msgstr "Não há ficheiros AT9 nem WAV em {0}."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+msgid "Open AT9 or WAV files"
+msgstr "Abra ficheiros AT9 ou WAV"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+msgid "AT9 is the sound format of the PS Vita, PS4 and PS5. The file snd0.at9 of a game is its music on the home screen."
+msgstr "AT9 é o formato de som da PS Vita, da PS4 e da PS5. O ficheiro snd0.at9 de um jogo é a sua música no ecrã principal."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+msgid "16-bit plays everywhere. The other formats keep more detail for editing."
+msgstr "O formato de 16 bits funciona em qualquer leitor. Os outros formatos mantêm mais detalhe para edição."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+msgid "There is no app.json with the parts of a package among these files."
+msgstr "Não há entre estes ficheiros um app.json com as partes de um pacote."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+msgid "The drive with the disc, the copy of a complete disc, or the folder with app.json, app_0.pkg and app_sc.pkg. You can also choose all of these files together."
+msgstr "A unidade com o disco, a cópia de um disco completo ou a pasta com app.json, app_0.pkg e app_sc.pkg. Também pode escolher todos estes ficheiros em conjunto."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+msgid "Reads all parts and compares them with the checksums of the disc. This writes no files."
+msgstr "Lê todas as partes e compara-as com os checksums do disco, sem gravar nenhum ficheiro."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+msgid "A split package has several files. Choose all of them, or their folder."
+msgstr "Um pacote dividido tem vários ficheiros. Escolha-os todos ou a pasta que os contém."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
+msgid "Select the files that you need. Without a selection the app extracts everything."
+msgstr "Selecione os ficheiros de que precisa. Sem seleção, a aplicação extrai tudo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+msgid "Choose the missing files as well. The app keeps the other parts."
+msgstr "Escolha também os ficheiros em falta. A aplicação mantém as outras partes."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+msgid "Tap a picture to see it in full size."
+msgstr "Toque numa imagem para a ver em tamanho real."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+msgid "The app reads the parts as one file."
+msgstr "A aplicação lê as partes como um único ficheiro."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+msgid "The app only reads the first part."
+msgstr "A aplicação só lê a primeira parte."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoTool.kt
+msgid "PKG files of PS3, PS4, PS5, PSP and PS Vita, EBOOT.PBP, PARAM.SFO and folders with games."
+msgstr "Ficheiros PKG de PS3, PS4, PS5, PSP e PS Vita, EBOOT.PBP, PARAM.SFO e pastas com jogos."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+msgid "These files are not parts of a split package. The names of parts end with _0.pkg, _1.pkg and _sc.pkg."
+msgstr "Estes ficheiros não são partes de um pacote dividido. Os nomes das partes terminam em _0.pkg, _1.pkg e _sc.pkg."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+msgid "Games and updates from the store come as name_0.pkg, name_1.pkg and name_sc.pkg. Choose all parts of a package, or their folder. You do not have to rename any file."
+msgstr "Os jogos e as atualizações da loja vêm como nome_0.pkg, nome_1.pkg e nome_sc.pkg. Escolha todas as partes de um pacote ou a pasta que as contém. Não é preciso renomear nenhum ficheiro."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+msgid "A console does not need the merged package. The PKG sender passes the parts on as one file."
+msgstr "A consola não precisa do pacote unido. O “Envio de PKG” transmite as partes como um único ficheiro."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageTools.kt
+msgid "Extracts games, updates, add-ons and themes for the PS Vita, and PSP and PS1 games for its emulator."
+msgstr "Extrai jogos, atualizações, expansões e temas para a PS Vita, bem como jogos de PSP e PS1 para o respetivo emulador."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+msgid "There is no file with the name of a part in this folder."
+msgstr "Não há nesta pasta nenhum ficheiro com o nome de uma parte."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+msgid "Choose the files one by one, or a folder that has them with the names of the parts."
+msgstr "Escolha os ficheiros um a um ou uma pasta que os contenha com os nomes das partes."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ExtractorTool.kt
+msgid "Fake-signed packages only need it for their network files and licenses. If you enter nothing, the app uses 32 zeros, like most packages."
+msgstr "Os pacotes com assinatura fake só precisam dele para os ficheiros de rede e as licenças. Se o campo ficar vazio, a aplicação usa 32 zeros, como a maioria dos pacotes."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ViewerTool.kt
+msgid "The creator of a package chooses its passcode. Most packages use 32 zeros, and the app tries those first."
+msgstr "O criador de um pacote escolhe o respetivo código de acesso. A maioria dos pacotes usa 32 zeros, por isso a aplicação testa primeiro esse código."
+
+#. {0} = FOLDER
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/VitaPackageTool.kt
+#, csharp-format
+msgid "Copy the content of the folder {0} to ux0: of the console, for example with VitaShell. Then choose \"Refresh livearea\" there."
+msgstr "Copie o conteúdo da pasta {0} para ux0: na consola, por exemplo com o VitaShell. Depois escolha “Refresh livearea” no VitaShell."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+msgid "Image files of PCSX2, the PS3 and Open PS2 Loader, for example Mcd001.ps2."
+msgstr "Ficheiros de imagem do PCSX2, da PS3 e do Open PS2 Loader, por exemplo Mcd001.ps2."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+msgid "Add the files of a saved game."
+msgstr "Adicione os ficheiros dos dados guardados de um jogo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+msgid "Add the folder of a saved game, for example BASLUS-20062."
+msgstr "Adicione a pasta dos dados guardados de um jogo, por exemplo BASLUS-20062."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "This folder has none of these subfolders yet. Create them and copy your backups into them."
+msgstr "Esta pasta ainda não tem nenhuma destas subpastas. Crie-as e copie para elas os seus backups."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "The subfolders are still empty. Copy your backups into them."
+msgstr "As subpastas ainda estão vazias. Copie para elas os seus backups."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "The PS3 may change files"
+msgstr "A PS3 pode alterar ficheiros"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "Programs on the PS3 can copy files into the shared folders and delete them."
+msgstr "Os programas na PS3 podem copiar ficheiros para as pastas partilhadas e eliminá-los."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "With these lists, folders from different drives appear as one folder on the PS3. The files stay where they are."
+msgstr "Com estas listas, pastas de unidades diferentes aparecem como uma única pasta na PS3. Os ficheiros ficam onde estão."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "You can turn off the screen or use other apps. Sharing goes on until you stop it."
+msgstr "Pode desligar o ecrã ou usar outras aplicações. A partilha continua até que a pare."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "Keep the screen on"
+msgstr "Manter o ecrã ligado"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "With the screen off, Android saves power on Wi-Fi. When games stutter, turn this on and leave this page open."
+msgstr "Com o ecrã desligado, o Android poupa energia no Wi-Fi. Se os jogos não correrem de forma fluida, ative esta opção e deixe esta página aberta."
+
+#. {0} = setup.name
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#, csharp-format
+msgid "webMAN MOD on the PS3 knows this device as {0}. After a scan for games the backups are on the XMB."
+msgstr "O webMAN MOD na PS3 conhece este dispositivo como {0}. Depois de uma procura de jogos, os backups aparecem no XMB."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "With the address of the PS3 you can open the setup on this device and paste the address of the server."
+msgstr "Com o endereço da PS3, pode abrir a configuração neste dispositivo e colar o endereço do servidor."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+msgid "webMAN MOD answers, but this device is not in its setup yet."
+msgstr "O webMAN MOD responde, mas este dispositivo ainda não está na respetiva configuração."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+msgid "Plays backups from this device on the PS3 over the network."
+msgstr "Permite jogar na PS3, através da rede, os backups deste dispositivo."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+msgid "Opens, creates and formats images of PS2 memory cards and copies saved games to and from them."
+msgstr "Abre, cria e formata imagens de cartões de memória de PS2. Também copia dados guardados para elas ou a partir delas."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+msgid "Control the PS3 from here"
+msgstr "Controle a PS3 a partir daqui"
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+msgid "Start games, eject discs, read temperatures and turn the console off. webMAN MOD has to be running on the PS3."
+msgstr "Inicie jogos, ejete discos, consulte as temperaturas e desligue a consola. O webMAN MOD tem de estar em execução na PS3."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+msgid "The PS3 turns off or restarts. The page connects again when it is back."
+msgstr "A PS3 está a desligar-se ou a reiniciar. A página volta a ligar-se quando a consola estiver novamente disponível."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+msgid "Some tools show more when they have these files. They belong to other developers."
+msgstr "Algumas ferramentas mostram mais informações com estes ficheiros, que são de outros programadores."
+
+#: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+msgid "The app deletes its copy. Your own file stays."
+msgstr "A aplicação elimina a cópia que criou. O seu ficheiro original é mantido."
+
 #. About tonyhax
 #: PSMultiTools.Core/Data/downloads.json
 msgid "Loader for backups, started from a memory card or a saved game."
@@ -11788,10 +13892,6 @@ msgstr "Chaves (ficheiros .key)"
 #: PSMultiTools.Core/Data/downloads.json
 msgid "For the tool \"PS3 ISO tools\"."
 msgstr "Para as “Ferramentas de ISO da PS3”."
-
-#: PSMultiTools.Core/Data/downloads.json
-msgid "Keys (.dkey files)"
-msgstr "Chaves (ficheiros .dkey)"
 
 #. About GoldHEN
 #: PSMultiTools.Core/Data/downloads.json
@@ -12086,12 +14186,6 @@ msgstr "O PS Multi Tools liga-se à consola na sua rede doméstica."
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
-msgid "'{0}' and '{1}' cannot be packed together. Upper and lower case are the same in a package."
-msgstr "“{0}” e “{1}” não podem ser empacotados em conjunto. Um pacote não distingue maiúsculas de minúsculas."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
 msgid "'{0}' cannot be in the archive. Names can only have printable ASCII characters."
 msgstr "“{0}” não pode estar no ficheiro UCP. Os nomes só podem ter caracteres ASCII imprimíveis."
 
@@ -12100,18 +14194,6 @@ msgstr "“{0}” não pode estar no ficheiro UCP. Os nomes só podem ter caract
 msgctxt "LibProsperoPkg"
 msgid "'{0}' cannot be in the archive. Names have at most {1} characters."
 msgstr "“{0}” não pode estar no ficheiro UCP. Os nomes têm no máximo {1} caracteres."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "'{0}' cannot be packed. The names in a package can only have printable ASCII characters."
-msgstr "“{0}” não pode ser empacotado. Os nomes num pacote só podem ter caracteres ASCII imprimíveis."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "'{0}' got smaller during the build."
-msgstr "“{0}” ficou mais pequeno durante a criação do pacote."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12126,47 +14208,14 @@ msgid "'{0}' is one of the files to read. Choose another name for the new file."
 msgstr "“{0}” é um dos ficheiros a ler. Escolha outro nome para o novo ficheiro."
 
 #: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "0x{0}. Other packages have it at 0x{1}."
-msgstr "0x{0}. Noutros pacotes, está em 0x{1}."
-
-#: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "A file for the archive has no name."
 msgstr "Um dos ficheiros a incluir no ficheiro UCP não tem nome."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "A packed block is damaged."
-msgstr "Um bloco comprimido está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "A project can only have files and folders."
 msgstr "Um projeto só pode ter ficheiros e pastas."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "All {0} files are right."
-msgstr "Todos os {0} ficheiros estão corretos."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "Block {0} in the table of the compression container is damaged."
-msgstr "O bloco {0} na tabela do contentor de compressão está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Checking the package..."
-msgstr "A verificar o pacote..."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Container"
-msgstr "Contentor"
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12175,92 +14224,8 @@ msgstr "A encriptar a imagem..."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "Entries of the container"
-msgstr "Entradas do contentor"
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Opening the image. It is encrypted."
-msgstr "A abrir a imagem. Está encriptada."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Opening the image. It is not encrypted (fake-signed package)."
-msgstr "A abrir a imagem. Não está encriptada (pacote com assinatura fake)."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Opening the image. It is not encrypted."
-msgstr "A abrir a imagem. Não está encriptada."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Opening the inner image (in a PFSC container)."
-msgstr "A abrir a imagem interna (num contentor PFSC)."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Opening the inner image (not packed)."
-msgstr "A abrir a imagem interna (não comprimida)."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "Packed {0} % of the files."
-msgstr "{0}% dos ficheiros foram empacotados."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Packing the files..."
-msgstr "A empacotar os ficheiros..."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "Packing the image..."
 msgstr "A comprimir a imagem..."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "Reading the files with {0}."
-msgstr "A ler os ficheiros com {0}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Reading the files..."
-msgstr "A ler os ficheiros..."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The ELF file is damaged. Its program headers have {0} instead of {1} bytes."
-msgstr "O ficheiro ELF está danificado. Os seus cabeçalhos de programa têm {0} em vez de {1} bytes."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The ELF file is damaged. Segment {0} goes beyond its end."
-msgstr "O ficheiro ELF está danificado. O segmento {0} ultrapassa o fim do ficheiro."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The ELF file is not complete."
-msgstr "O ficheiro ELF não está completo."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The PNG picture has an unknown compression."
-msgstr "A imagem PNG tem uma compressão desconhecida."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The PNG picture has no pixels."
-msgstr "A imagem PNG não tem píxeis."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The PNG picture is too large."
-msgstr "A imagem PNG é demasiado grande."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12290,35 +14255,9 @@ msgid "The archive is not complete. It should have {0} bytes, but it has {1}."
 msgstr "O ficheiro UCP não está completo. Deveria ter {0} bytes, mas tem {1}."
 
 #: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The block {0} of the PFSC container is damaged."
-msgstr "O bloco {0} do contentor PFSC está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The blocks of the compression container are too large."
-msgstr "Os blocos do contentor de compressão são demasiado grandes."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The blocks of the compression container do not have all of its data."
-msgstr "Os blocos do contentor de compressão não têm todos os seus dados."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The compression container has no block table."
-msgstr "O contentor de compressão não tem uma tabela de blocos."
-
-#: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The compression container has no more data."
 msgstr "O contentor de compressão não tem mais dados."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The container has the key of the image."
-msgstr "O contentor tem a chave da imagem."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12328,28 +14267,8 @@ msgstr "O contentor tem a versão desconhecida {0}."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "The container of the package cannot be read."
-msgstr "Não é possível ler o contentor do pacote."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The container of the package is damaged. It has too many entries."
-msgstr "O contentor do pacote está danificado. Tem demasiadas entradas."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "The content ID must have exactly 36 characters."
 msgstr "O ID do conteúdo tem de ter exatamente 36 caracteres."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The data behind the container is damaged or not complete."
-msgstr "Os dados depois do contentor estão danificados ou incompletos."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The encrypted part of the license does not belong to its content ID."
-msgstr "A parte encriptada da licença não pertence ao seu ID do conteúdo."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12365,55 +14284,13 @@ msgstr "A chave de expansão (entitlement key) tem de ter {0} bytes."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "The file ends in front of its container. It is not complete, or it is the first part of a split package."
-msgstr "O ficheiro termina antes do seu contentor. Não está completo ou é a primeira parte de um pacote dividido."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file has an unknown version."
-msgstr "O ficheiro tem uma versão desconhecida."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file has no communication ID."
-msgstr "O ficheiro não tem ID de comunicação."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "The file has no license."
 msgstr "O ficheiro não tem licença."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "The file has no title ID."
-msgstr "O ficheiro não tem ID do título."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file is damaged. A value goes beyond its end."
-msgstr "O ficheiro está danificado. Um valor ultrapassa o fim do ficheiro."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The file is damaged. Its header has the size {0}."
-msgstr "O ficheiro está danificado. O seu cabeçalho tem o tamanho {0}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file is damaged. Its signature is at the wrong place."
-msgstr "O ficheiro está danificado. A sua assinatura está no lugar errado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "The file is empty."
 msgstr "O ficheiro está vazio."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The file is not complete. It has {0} of at least {1} bytes."
-msgstr "O ficheiro não está completo. Tem {0} de pelo menos {1} bytes."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12438,27 +14315,6 @@ msgstr "O ficheiro é demasiado pequeno para um ficheiro ELF."
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
-msgid "The file must have {0} bytes. It has {1}."
-msgstr "O ficheiro tem de ter {0} bytes. Tem {1}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file system of the package is damaged."
-msgstr "O sistema de ficheiros do pacote está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file system of the package is damaged. It has two files with the same name."
-msgstr "O sistema de ficheiros do pacote está danificado. Tem dois ficheiros com o mesmo nome."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The file with the checksums is damaged. Its size is not a multiple of 4."
-msgstr "O ficheiro com os checksums está danificado. O seu tamanho não é um múltiplo de 4."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
 msgid "The file with the rights is not complete. It needs {0} bytes."
 msgstr "O ficheiro com os direitos não está completo. Precisa de {0} bytes."
 
@@ -12475,46 +14331,9 @@ msgid "The file {0} does not exist. The project needs it for {1}."
 msgstr "O ficheiro {0} não existe. O projeto precisa dele para {1}."
 
 #: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The files are too large for a package. The limit is {0} GiB."
-msgstr "Os ficheiros são demasiado grandes para um pacote. O limite é de {0} GiB."
-
-#: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The folder of the application does not exist."
 msgstr "A pasta da aplicação não existe."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The header of the compression container is damaged."
-msgstr "O cabeçalho do contentor de compressão está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The header of the container is damaged."
-msgstr "O cabeçalho do contentor está danificado."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The image is damaged. It has no node {0}."
-msgstr "A imagem está danificada. Não tem o nó {0}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The image is encrypted for the store. Only a console can check it."
-msgstr "A imagem está encriptada para a loja. Só uma consola a pode verificar."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The image is encrypted. kstuff refuses the package. Only a console for developers can install it."
-msgstr "A imagem está encriptada. O kstuff recusa o pacote. Só uma consola para programadores o pode instalar."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The image is not encrypted, so kstuff can read it."
-msgstr "A imagem não está encriptada, por isso o kstuff consegue lê-la."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12539,20 +14358,10 @@ msgid "The license file has {0} bytes. {1} licenses need {2}."
 msgstr "O ficheiro de licença tem {0} bytes. Para o número de licenças ({1}), tem de ter {2}."
 
 #: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The license is encrypted with a passcode that is not known."
-msgstr "A licença está encriptada com um código de acesso desconhecido."
-
-#: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The list of files has an unknown element ({0})."
 msgstr "A lista de ficheiros tem um elemento desconhecido ({0})."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The new package does not contain the files of the source folder."
-msgstr "O novo pacote não contém os ficheiros da pasta de origem."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12561,88 +14370,8 @@ msgstr "O pacote vem da loja. Só é possível extraí-lo com a chave da imagem 
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "The package has no checksums for its image."
-msgstr "O pacote não tem checksums para a sua imagem."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The package has no content ID. It is needed together with the passcode."
-msgstr "O pacote não tem ID do conteúdo, que é necessário juntamente com o código de acesso."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The package has no file '{0}'."
-msgstr "O pacote não tem o ficheiro “{0}”."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The package is encrypted. Its passcode or its image key is needed."
-msgstr "O pacote está encriptado. É necessário o código de acesso ou a chave da imagem."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The package is incomplete. {0} bytes of its image are missing."
-msgstr "O pacote está incompleto. Faltam {0} bytes da sua imagem."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
-msgstr "O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como os dados são comprimidos."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The passcode must have exactly 32 characters."
-msgstr "O código de acesso tem de ter exatamente 32 caracteres."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "The picture has no pixels."
 msgstr "A imagem não tem píxeis."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The program has an older signature. It starts from a folder, but not from a package."
-msgstr "O programa tem uma assinatura mais antiga. Inicia a partir de uma pasta, mas não de um pacote."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The program has too many segments ({0})."
-msgstr "O programa tem demasiados segmentos ({0})."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}."
-msgstr "Os cabeçalhos de programa do ficheiro ELF têm de estar em 0x{0}. Estão em 0x{1}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The program is encrypted and cannot start."
-msgstr "O programa está encriptado e não pode ser iniciado."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The program is fake-signed, but its data is packed. kstuff cannot read it."
-msgstr "O programa tem assinatura fake, mas os seus dados estão comprimidos. O kstuff não consegue lê-lo."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "The program is for another processor (machine 0x{0}). A console needs x86-64."
-msgstr "O programa é para outro processador (máquina 0x{0}). Uma consola precisa de x86-64."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The program is marked for the PS4, so kstuff gives it the rights of a PS4 program."
-msgstr "O programa está marcado para a PS4, por isso o kstuff dá-lhe os direitos de um programa de PS4."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "The program is too large."
-msgstr "O programa é demasiado grande."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12664,12 +14393,6 @@ msgstr "A semente (seed) tem de ter exatamente 16 bytes."
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
-msgid "The signed program is damaged. Segment {0} goes beyond its end."
-msgstr "O programa assinado está danificado. O segmento {0} ultrapassa o seu fim."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
 msgid "The size of a license file must be a multiple of {0} bytes."
 msgstr "O tamanho de um ficheiro de licença tem de ser um múltiplo de {0} bytes."
 
@@ -12681,33 +14404,8 @@ msgstr "Os dados descomprimidos têm {0} bytes, o que é demasiado para uma úni
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "There is no eboot.bin. A console cannot start the application."
-msgstr "Não há eboot.bin. Uma consola não consegue iniciar a aplicação."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "There is no sce_sys/param.json. The package gets a small one with the title and the IDs."
 msgstr "Não há sce_sys/param.json. O pacote recebe um ficheiro simples com o título e os IDs."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This ELF file is not for the PS5. Its programs are little-endian."
-msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 são little-endian."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This ELF file is not for the PS5. Its programs have 64 bits and are little-endian."
-msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits e são little-endian."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This ELF file is not for the PS5. Its programs have 64 bits."
-msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This is a plain ELF file. It starts after the package builder has signed it."
-msgstr "Este é um ficheiro ELF simples. Só inicia depois de ser assinado na criação do pacote."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12717,23 +14415,8 @@ msgstr "Este é um projeto para outra consola ({0})."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
-msgid "This is not a PFS compression container of version 2 or 3."
-msgstr "Este não é um contentor de compressão PFS da versão 2 ou 3."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
 msgid "This is not a UCP archive."
 msgstr "Este não é um ficheiro UCP."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This is not an ELF file."
-msgstr "Este não é um ficheiro ELF."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "This is only the container of a package. A console cannot install it."
-msgstr "Este é apenas o contentor de um pacote. Uma consola não consegue instalá-lo."
 
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
@@ -12743,74 +14426,8 @@ msgstr "Este é apenas o contentor de um pacote. Não tem ficheiros da aplicaç�
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
-msgid "Version {0}. The console needs version {1}."
-msgstr "Versão {0}. A consola precisa da versão {1}."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "Writing the container and the installation data..."
-msgstr "A gravar o contentor e os dados de instalação..."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "it has blocks with the unknown pattern {0}"
-msgstr "tem blocos com o padrão desconhecido {0}"
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "it is too short"
-msgstr "é demasiado curta"
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "its header does not fit to its size"
-msgstr "o seu cabeçalho não corresponde ao seu tamanho"
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "its records do not fit to its files"
-msgstr "os seus registos não correspondem aos seus ficheiros"
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
 msgid "param.json has the content id {0}, but the package has {1}. A console can refuse it."
 msgstr "O param.json tem o ID do conteúdo {0}, mas o pacote tem {1}. Uma consola pode recusá-lo."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "sce_sys/param.json is missing. Every package needs it."
-msgstr "Falta sce_sys/param.json. Todos os pacotes precisam deste ficheiro."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "sce_sys/{0} is there twice. Upper and lower case are the same in a package."
-msgstr "sce_sys/{0} aparece duas vezes. Um pacote não distingue maiúsculas de minúsculas."
-
-#: Build/Translations/LibProsperoPkg.txt
-msgctxt "LibProsperoPkg"
-msgid "the starts of its files are not in order"
-msgstr "os inícios dos seus ficheiros não estão por ordem"
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} belongs to another package. It has {1} checksums instead of {2}."
-msgstr "{0} pertence a outro pacote. Tem {1} checksums em vez de {2}."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} cannot be read. The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
-msgstr "Não é possível ler {0}. O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como os dados são comprimidos."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} file(s) for the image, {1} bytes."
-msgstr "Ficheiros para a imagem: {0}, {1} bytes."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
@@ -12827,53 +14444,5 @@ msgstr "{0} é um link para um ficheiro que não existe."
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
-msgid "{0} is damaged at 0x{1}. Copy it from the disc again."
-msgstr "{0} está danificado em 0x{1}. Copie-o novamente do disco."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is damaged. Copy it from the disc again."
-msgstr "{0} está danificado. Copie-o novamente do disco."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is encrypted and cannot start. The package needs a readable copy of it."
-msgstr "{0} está encriptado e não pode ser iniciado. O pacote precisa de uma cópia legível dele."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is missing. It is on disc {1}."
-msgstr "Falta {0}. Está no disco {1}."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is not complete. It has {1} of {2} bytes."
-msgstr "{0} não está completo. Tem {1} de {2} bytes."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is not used. It belongs to an installed application."
-msgstr "{0} não é usado. Pertence a uma aplicação instalada."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
 msgid "{0} is not used. It is in the folder for the finished packages."
 msgstr "{0} não é usado. Está na pasta para os pacotes prontos."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} is not used. PS5 packages have a param.json."
-msgstr "{0} não é usado. Os pacotes de PS5 têm um param.json."
-
-#: Build/Translations/LibProsperoPkg.txt
-#, csharp-format
-msgctxt "LibProsperoPkg"
-msgid "{0} of {1} files cannot be read. The package was built with an old version of LibProsperoPkg that did not store how they are packed. All other files were extracted. Missing: {2}"
-msgstr "Não é possível ler {0} de {1} ficheiros. O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como estes são comprimidos. Todos os outros ficheiros foram extraídos. Faltam: {2}"
