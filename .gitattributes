@@ -4,3 +4,13 @@
 *.dll binary
 *.zip binary
 *.pkg binary
+*.jar binary
+*.apk binary
+*.elf binary
+*.sprx binary
+*.bin binary
+*.bps binary
+gradlew text eol=lf
+gradlew.bat text eol=crlf
+# The tests compare every byte of these files.
+PSMultiTools.Android/core/src/test/resources/** -text

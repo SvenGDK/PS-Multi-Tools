@@ -86,7 +86,7 @@ public sealed class Ps5BuilderTool : FormTool
         return new ToolResult(text)
         {
             OutputPath = result.Path, IsWarning = hasNotes,
-            Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [result.Path]))],
+            Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [result.Path])), new ResultAction(T("Send to console"), () => AppHost.Navigator.OpenTool("ps5.pkg-sender", [result.Path]))],
         };
     }
 

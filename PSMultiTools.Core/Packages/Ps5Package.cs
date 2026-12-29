@@ -32,14 +32,14 @@ public sealed partial class Ps5Package : IDisposable
 
     /// <summary>An add-on without files. It only unlocks something in its game.</summary>
     private const uint KeyType = 0x22;
-    private readonly FileStream data;
+    private readonly Stream data;
     private readonly ProsperoPkg package;
     private readonly long containerOffset;
     private readonly Ps5ParamInfo? param;
 
-    private Ps5Package(string path, long size, Ps5PackageType type, FileStream data, ProsperoPkg package, ProsperoFihHeader? image, bool isFakeSigned)
+    private Ps5Package(string path, string metadataPath, long size, Ps5PackageType type, Stream data, ProsperoPkg package, ProsperoFihHeader? image, bool isFakeSigned)
     {
-        (Path, Size, Type, this.data, this.package, IsFakeSigned) = (path, size, type, data, package, isFakeSigned);
+        (Path, MetadataPath, Size, Type, this.data, this.package, IsFakeSigned) = (path, metadataPath, size, type, data, package, isFakeSigned);
         // The last part of a split package starts with the container itself.
         containerOffset = package.ContainerOffset;
         ContainerOffset = image is null ? 0 : (long)image.EmbeddedCntOffset;
@@ -53,7 +53,7 @@ public sealed partial class Ps5Package : IDisposable
     public string Path { get; }
 
     /// <summary>File with the metadata. For the first part of a split package this is the part "_sc.pkg".</summary>
-    public string MetadataPath => data.Name;
+    public string MetadataPath { get; }
 
     public Ps5PackageType Type { get; }
 
@@ -116,10 +116,13 @@ public sealed partial class Ps5Package : IDisposable
     /// <summary>
     /// Opens a package. The first part of a split package takes its details from the part "_sc.pkg" in the same folder.
     /// </summary>
-    public static Ps5Package Open(string path)
+    public static Ps5Package Open(string path) => Open(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read), System.IO.Path.GetFullPath(path));
+
+    /// <summary>Opens a package that is not a file, for example one on a web server. The stream has to support seeking and is closed with the package.</summary>
+    /// <param name="path">Full path, or only a name for messages.</param>
+    public static Ps5Package Open(Stream file, string path)
     {
         string name = System.IO.Path.GetFileName(path);
-        var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
         FileStream? metadata = null;
         try
         {
@@ -132,7 +135,7 @@ public sealed partial class Ps5Package : IDisposable
             if (package.Header is null)
             {
                 string last = SplitPart().Replace(name, "${base}_sc.pkg");
-                string expected = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(System.IO.Path.GetFullPath(path))!, last);
+                string expected = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(path) ?? "", last);
                 if (last == name || !File.Exists(expected))
                     throw new UserException(last == name ? T($"{name} is incomplete. Its details are in the missing end of the file.") : T($"{name} is incomplete. Its details are in {last}, which is not in the same folder."));
                 metadata = new FileStream(expected, FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -142,7 +145,7 @@ public sealed partial class Ps5Package : IDisposable
             if (package.Entries.All(e => e.RawId != (uint)ProsperoEntryId.ParamJson) && package.Entries.Any(e => e.RawId == (uint)ProsperoEntryId.ParamSfo))
                 throw new UserException(T($"{name} is a PS4 package."));
 
-            var result = new Ps5Package(System.IO.Path.GetFullPath(path), file.Length, kind, metadata ?? file, package, image, isFakeSigned);
+            var result = new Ps5Package(path, metadata?.Name ?? path, file.Length, kind, metadata ?? file, package, image, isFakeSigned);
             if (metadata is not null) file.Dispose();
             return result;
         }

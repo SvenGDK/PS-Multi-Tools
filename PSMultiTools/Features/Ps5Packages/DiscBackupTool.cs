@@ -55,7 +55,7 @@ public sealed class DiscBackupTool : FormTool
         return Task.FromResult<ToolResult?>(new ToolResult(Sentences(T(backup.Parts.Count, $"{backup.Parts.Count} part was joined ({ByteSize.Format(backup.Size)}).", $"{backup.Parts.Count} parts were joined ({ByteSize.Format(backup.Size)})."),
             backup.HasChecksums ? T("All of them are undamaged.") : T("They were not checked, because app.crc is missing.")))
         {
-            OutputPath = path, IsWarning = !backup.HasChecksums, Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [path]))],
+            OutputPath = path, IsWarning = !backup.HasChecksums, Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [path])), new ResultAction(T("Send to console"), () => AppHost.Navigator.OpenTool("ps5.pkg-sender", [path]))],
         });
     }
 

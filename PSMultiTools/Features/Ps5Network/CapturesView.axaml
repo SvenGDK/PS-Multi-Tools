@@ -1,0 +1,78 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:k="using:PSMultiTools.Catalog" xmlns:f="using:PSMultiTools.Tools.Fields"
+             x:Class="PSMultiTools.Features.Ps5Network.CapturesView" x:DataType="n:CapturesTool" x:Name="Root">
+  <c:ToolFrame IsWide="True">
+    <DockPanel>
+      <Border DockPanel.Dock="Top" Classes="card" Padding="18,14" Margin="0,0,0,12">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="18" IsEnabled="{Binding IsIdle}">
+          <StackPanel Spacing="6">
+            <TextBlock Classes="label" Text="{Binding ConsoleChoice.Label}" />
+            <ListBox Classes="boxed" ItemsSource="{Binding ConsoleChoice.Choices}" SelectedItem="{Binding ConsoleChoice.Selected}" SelectionMode="AlwaysSelected" Padding="3">
+              <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+              <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+            </ListBox>
+          </StackPanel>
+          <ContentControl Grid.Column="1" Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+          <Button Grid.Column="2" Classes="primary" MinHeight="34" Margin="0,23,0,0" VerticalAlignment="Top" Command="{Binding LoadCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.RefreshCw}" Size="15" /><TextBlock Text="{lang:T 'Read the list'}" /></StackPanel></Button>
+        </Grid>
+      </Border>
+
+      <Border DockPanel.Dock="Bottom" Classes="card" Padding="18,14" Margin="0,12,0,0" IsVisible="{Binding HasItems}">
+        <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+          <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
+            <TextBlock Classes="label" Text="{Binding Target.Label}" VerticalAlignment="Center" />
+            <TextBox Grid.Column="1" Classes="path" Text="{Binding Target.Path}" PlaceholderText="{Binding DefaultTarget}" />
+            <Button Grid.Column="2" Content="{Binding Target.BrowseLabel}" Command="{Binding Target.BrowseCommand}" />
+            <Button Grid.Column="3" Classes="primary" IsEnabled="{Binding !HasNoHits}" Command="{Binding CopyCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Download}" Size="15" /><TextBlock Text="{Binding CopyLabel}" /></StackPanel></Button>
+          </Grid>
+          <TextBlock Classes="error" Text="{Binding Target.Error}" IsVisible="{Binding Target.HasError}" />
+          <CheckBox IsChecked="{Binding Converts.IsChecked}" IsVisible="{Binding HasHdr}" ToolTip.Tip="{Binding Converts.Help}"><TextBlock Text="{Binding Converts.Label}" /></CheckBox>
+        </StackPanel>
+      </Border>
+
+      <Grid DockPanel.Dock="Top" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10" Margin="0,0,0,10" IsVisible="{Binding HasItems}">
+        <ItemsControl ItemsSource="{Binding Kinds}" VerticalAlignment="Center">
+          <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel ItemSpacing="7" LineSpacing="7" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate><DataTemplate x:DataType="k:FilterOption"><Button Classes="filter" Classes.selected="{Binding IsSelected}" Content="{Binding Label}" Command="{Binding #Root.((n:CapturesTool)DataContext).SelectKindCommand}" CommandParameter="{Binding}" /></DataTemplate></ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <ComboBox Grid.Column="1" ItemsSource="{Binding GameChoice.Choices}" SelectedItem="{Binding GameChoice.Selected}" MinWidth="220" MaxWidth="340" ToolTip.Tip="{Binding GameChoice.Label}" />
+        <Button Grid.Column="2" x:Name="SelectButton" Content="{lang:T 'Select all or none'}" />
+      </Grid>
+
+      <Panel>
+        <ListBox x:Name="Tiles" ItemsSource="{Binding Visible}" SelectionMode="Multiple,Toggle" IsVisible="{Binding HasItems}" Padding="0,2,6,8" Margin="-7,0,0,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          <ListBox.ItemsPanel><ItemsPanelTemplate><c:VirtualizingGridPanel MinItemWidth="200" ItemHeight="172" Spacing="6" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+          <ListBox.Styles>
+            <Style Selector="ListBoxItem"><Setter Property="Padding" Value="7" /><Setter Property="CornerRadius" Value="11" /><Setter Property="VerticalContentAlignment" Value="Stretch" /></Style>
+            <Style Selector="ListBoxItem Border.mark"><Setter Property="IsVisible" Value="False" /></Style>
+            <Style Selector="ListBoxItem:selected Border.mark"><Setter Property="IsVisible" Value="True" /></Style>
+          </ListBox.Styles>
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="n:CaptureItem">
+              <DockPanel ToolTip.Tip="{Binding Name}">
+                <StackPanel DockPanel.Dock="Bottom" Spacing="1" Margin="2,6,2,0">
+                  <TextBlock Text="{Binding Game}" FontWeight="Medium" FontSize="12.5" TextTrimming="CharacterEllipsis" />
+                  <TextBlock Classes="muted" FontSize="11.5" Text="{Binding Details}" TextTrimming="CharacterEllipsis" />
+                </StackPanel>
+                <Border CornerRadius="8" ClipToBounds="True" Background="{DynamicResource Plate}">
+                  <Panel>
+                    <c:Icon Key="{Binding Icon}" Size="30" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" VerticalAlignment="Center" IsVisible="{Binding !HasPicture}" />
+                    <Image Source="{Binding Picture}" Stretch="UniformToFill" RenderOptions.BitmapInterpolationMode="HighQuality" />
+                    <Border Background="#B3000000" CornerRadius="5" Padding="6,3" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsVisible="{Binding IsVideo}"><c:Icon Data="{DynamicResource Icon.Play}" Size="12" Foreground="White" /></Border>
+                    <Border Background="#B3000000" CornerRadius="5" Padding="6,2" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Bottom" IsVisible="{Binding IsHdr}"><TextBlock Text="HDR" FontSize="10.5" FontWeight="Medium" Foreground="White" /></Border>
+                    <Border Classes="mark" Width="22" Height="22" CornerRadius="11" Margin="6" HorizontalAlignment="Right" VerticalAlignment="Top" Background="{DynamicResource Accent}"><c:Icon Data="{DynamicResource Icon.Check}" Size="14" Weight="2.6" Foreground="{DynamicResource Fg.OnAccent}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                  </Panel>
+                </Border>
+              </DockPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Classes="dim" Text="{lang:T 'Nothing matches the filter.'}" IsVisible="{Binding HasNoHits}" Margin="4,16" />
+        <StackPanel IsVisible="{Binding HasNoItems}" Spacing="10" MaxWidth="440" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,40">
+          <c:Icon Data="{DynamicResource Icon.Images}" Size="36" Weight="1.4" Foreground="{DynamicResource Fg.Muted}" HorizontalAlignment="Center" />
+          <TextBlock Classes="dim" Text="{Binding EmptyText}" TextWrapping="Wrap" TextAlignment="Center" LineHeight="20" />
+        </StackPanel>
+      </Panel>
+    </DockPanel>
+  </c:ToolFrame>
+</UserControl>

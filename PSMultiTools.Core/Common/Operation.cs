@@ -55,4 +55,7 @@ public sealed class Operation
 
     /// <summary>A step that covers only a part of the progress bar, from 0 to 1.</summary>
     public Operation Part(double start, double end) => new(progress, log, Token, from + ((to - from) * start), from + ((to - from) * end));
+
+    /// <summary>The same progress and log, but a step that can be cancelled on its own.</summary>
+    public Operation With(CancellationToken token) => new(progress, log, token, from, to);
 }

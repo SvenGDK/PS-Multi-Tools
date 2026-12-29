@@ -16,7 +16,7 @@ public enum PictureMode
     Fill,
 }
 
-/// <summary>Reads pictures (PNG, JPG, BMP, WebP, GIF, ICO, DDS) and writes PNG.</summary>
+/// <summary>Reads pictures (PNG, JPG, JPEG XR, BMP, WebP, GIF, ICO, DDS) and writes PNG and JPG.</summary>
 public static class Pictures
 {
     private const long MaxPixels = 16384L * 16384;
@@ -24,6 +24,7 @@ public static class Pictures
     public static (int Width, int Height) SizeOf(ReadOnlySpan<byte> picture)
     {
         if (DdsImage.IsDds(picture)) return DdsImage.SizeOf(picture);
+        if (JpegXrImage.IsJpegXr(picture)) return JpegXrImage.SizeOf(picture);
         using var codec = OpenCodec(picture);
         return IsTurned(codec.EncodedOrigin) ? (codec.Info.Height, codec.Info.Width) : (codec.Info.Width, codec.Info.Height);
     }
@@ -51,10 +52,21 @@ public static class Pictures
         return Encode(bitmap);
     }
 
+    /// <summary>Any readable picture as JPG in its own size.</summary>
+    /// <param name="quality">1 to 100.</param>
+    public static byte[] ToJpg(ReadOnlySpan<byte> picture, int quality = 95)
+    {
+        using var bitmap = Decode(picture);
+        using var pixels = bitmap.PeekPixels();
+        using var jpg = pixels.Encode(new SKJpegEncoderOptions(quality)) ?? throw new UserException(T("The picture could not be written as JPG."));
+        return jpg.ToArray();
+    }
+
     /// <summary>The pixels of a picture, upright, with premultiplied alpha.</summary>
     internal static SKBitmap Decode(ReadOnlySpan<byte> picture)
     {
         if (DdsImage.IsDds(picture)) return DdsImage.Decode(picture);
+        if (JpegXrImage.IsJpegXr(picture)) return DecodeJpegXr(picture);
         using var codec = OpenCodec(picture);
         var info = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, codec.Info.AlphaType == SKAlphaType.Opaque ? SKAlphaType.Opaque : SKAlphaType.Premul);
         var bitmap = new SKBitmap(info);
@@ -67,6 +79,16 @@ public static class Pictures
         }
         if (codec.EncodedOrigin == SKEncodedOrigin.TopLeft) return bitmap;
         using (bitmap) return Upright(bitmap, codec.EncodedOrigin);
+    }
+
+    private static SKBitmap DecodeJpegXr(ReadOnlySpan<byte> picture)
+    {
+        var (width, height, pixels) = JpegXrImage.Decode(picture);
+        using var image = SKImage.FromPixelCopy(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Unpremul), pixels, width * 4);
+        var bitmap = new SKBitmap(new SKImageInfo(width, height, SKColorType.Rgba8888, SKAlphaType.Premul));
+        if (image is not null && image.ReadPixels(bitmap.Info, bitmap.GetPixels())) return bitmap;
+        bitmap.Dispose();
+        throw new UserException(T("The picture is damaged."));
     }
 
     internal static SKBitmap Resize(SKBitmap source, int width, int height, PictureMode mode, bool withoutTransparency)
@@ -116,7 +138,7 @@ public static class Pictures
     private static SKCodec OpenCodec(ReadOnlySpan<byte> picture)
     {
         using var data = SKData.CreateCopy(picture);
-        var codec = SKCodec.Create(data) ?? throw new UserException(T("The picture is damaged or has an unknown format. PNG, JPG, BMP, WebP, GIF, ICO and DDS work."));
+        var codec = SKCodec.Create(data) ?? throw new UserException(T("The picture is damaged or has an unknown format. PNG, JPG, JPEG XR, BMP, WebP, GIF, ICO and DDS work."));
         try { CheckSize(codec.Info.Width, codec.Info.Height); return codec; }
         catch (UserException) { codec.Dispose(); throw; }
     }

@@ -21,15 +21,15 @@ public sealed class Ps4Package : IDisposable
 {
     private const uint Magic = 0x7F434E54;
     private const int MaxEntries = 1 << 14;
+    private const int DigestOffset = 0xFE0;
     private readonly Lock gate = new();
-    private readonly FileStream file;
+    private readonly Stream file;
     private readonly Header header;
     private readonly Dictionary<string, Ps4Entry> byName = new(StringComparer.OrdinalIgnoreCase);
 
-    private Ps4Package(string path)
+    private Ps4Package(string path, Stream file)
     {
-        FilePath = path;
-        file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+        (FilePath, this.file) = (path, file);
         try
         {
             Size = file.Length;
@@ -99,7 +99,14 @@ public sealed class Ps4Package : IDisposable
 
     private bool IsPatch => (header.content_flags & (LibOrbisPkg.PKG.ContentFlags.FIRST_PATCH | LibOrbisPkg.PKG.ContentFlags.SUBSEQUENT_PATCH)) != 0;
 
-    public static Ps4Package Open(string path) => new(path);
+    /// <summary>Checksum of the header as hex text. Consoles ask for it when a download is registered.</summary>
+    public string Digest { get { lock (gate) return Convert.ToHexString(file.ReadAt(DigestOffset, 32)); } }
+
+    public static Ps4Package Open(string path) => Open(new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete), path);
+
+    /// <summary>Opens a package that is not a file, for example one on a web server. The stream has to support seeking and is closed with the package.</summary>
+    /// <param name="name">File name for the messages.</param>
+    public static Ps4Package Open(Stream file, string name) => new(name, file);
 
     /// <summary>The param.sfo of the package, or null when there is none.</summary>
     public SfoFile? ReadSfo() => ReadEntry("param.sfo") is { } data ? SfoFile.TryParse(data) : null;

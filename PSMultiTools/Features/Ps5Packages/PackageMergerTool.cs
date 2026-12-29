@@ -68,6 +68,7 @@ public sealed class PackageMergerTool : FormTool
         var actions = new List<ResultAction>();
         if (AppHost.Tools.Find("pkg.info") is not null) actions.Add(new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("pkg.info", [last])));
         if (FileInspector.Identify(last) == FileKind.Ps5Package) actions.Add(new ResultAction(T("Check package"), () => AppHost.Navigator.OpenTool("ps5.pkg.check", [last])));
+        actions.Add(new ResultAction(T("Send to console"), () => AppHost.Navigator.OpenTool("ps5.pkg-sender", [last])));
         return Task.FromResult<ToolResult?>(new ToolResult(text) { OutputPath = last, Actions = actions });
     }
 

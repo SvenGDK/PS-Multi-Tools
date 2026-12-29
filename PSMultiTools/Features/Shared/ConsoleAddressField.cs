@@ -111,6 +111,13 @@ public sealed partial class ConsoleAddressField : Field
         Changed?.Invoke();
     }
 
+    /// <summary>Searches the network and takes the address of the chosen console.</summary>
+    [RelayCommand]
+    private async Task FindAsync()
+    {
+        if (await ConsoleSearchDialog.AskAsync() is { } found) Host = found.Address;
+    }
+
     [RelayCommand]
     private async Task TestAsync()
     {

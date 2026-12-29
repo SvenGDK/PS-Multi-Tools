@@ -26,6 +26,7 @@ public sealed class Ps4Library() : LibraryViewModel(ConsoleId.PS4)
         {
             if (AppHost.Tools.Find("ps4.pkg") is not null) actions.Add(new LibraryAction(T("Extract package"), "Icon.PackageOpen", _ => OpenTool("ps4.pkg", backup)) { IsPrimary = true });
             if (AppHost.Tools.Find("pkg.info") is not null) actions.Add(new LibraryAction(T("Package details"), "Icon.FileSearch", _ => OpenTool("pkg.info", backup)) { IsButton = true });
+            actions.Add(new LibraryAction(T("Send to console"), "Icon.Send", _ => OpenTool("ps5.pkg-sender", backup)) { IsButton = true });
             if (backup.ContentId.Length > 0 && AppHost.Tools.Find("ps4.psn-info") is not null) actions.Add(new LibraryAction(T("Store details"), "Icon.Globe", _ => OpenTool("ps4.psn-info", backup)) { IsButton = true });
         }
         else actions.Add(new LibraryAction(T("Play with an emulator"), "Icon.Play", async e => await EmulatorLauncher.PlayAsync(ConsoleId.PS4, e.Item.Path)) { IsPrimary = true });

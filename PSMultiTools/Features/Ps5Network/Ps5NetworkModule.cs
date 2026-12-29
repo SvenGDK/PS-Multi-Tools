@@ -21,6 +21,7 @@ internal static class Ps5NetworkModule
         ViewLocator.Register<UpdatesTool, UpdatesView>();
         ViewLocator.Register<AssetsTool, AssetsView>();
         ViewLocator.Register<StatusTool, StatusView>();
+        ViewLocator.Register<CapturesTool, CapturesView>();
 
         AppHost.Tools.Add(new ToolInfo
         {
@@ -36,9 +37,21 @@ internal static class Ps5NetworkModule
         });
         AppHost.Tools.Add(new ToolInfo
         {
-            Id = "ps5.pkg-sender", Title = Mark("PKG sender"), Description = Mark("Installs packages on the PS5 through etaHEN, from this computer or from an internet address."),
-            Icon = "Icon.PackagePlus", Group = ToolGroup.Connection, Consoles = [ConsoleId.PS5], Accepts = [FileKind.Ps5Package, FileKind.Ps4Package],
-            Keywords = "direct package installer dpi etahen install web server url", Create = () => new PkgSenderTool(),
+            Id = "ps5.pkg-sender", Title = Mark("PKG sender"), Description = Mark("Installs packages on a PS4 or PS5 over the network, one or several in a row. Web addresses work, too."),
+            Icon = "Icon.PackagePlus", Group = ToolGroup.Connection, Consoles = [ConsoleId.PS4, ConsoleId.PS5], Accepts = [FileKind.Ps5Package, FileKind.Ps4Package],
+            Keywords = "remote direct package installer rpi dpi etahen goldhen ezremote install web server url queue", Create = () => new PkgSenderTool(),
+        });
+        AppHost.Tools.Add(new ToolInfo
+        {
+            Id = "net.find-consoles", Title = Mark("Find consoles"), Description = Mark("Searches your network for a PS3, PS4 or PS5 and saves the address for all tools."),
+            Icon = "Icon.SatelliteDish", Group = ToolGroup.Connection, Consoles = [ConsoleId.PS3, ConsoleId.PS4, ConsoleId.PS5],
+            Keywords = "ip address scan search discover network lan", Create = () => new FindConsolesTool(),
+        });
+        AppHost.Tools.Add(new ToolInfo
+        {
+            Id = "net.captures", Title = Mark("Screenshots and videos"), Description = Mark("Copies the screenshots and videos of a PS4 or PS5 to this device."),
+            Icon = "Icon.Images", Group = ToolGroup.Connection, Consoles = [ConsoleId.PS4, ConsoleId.PS5],
+            Keywords = "capture gallery media share pictures photos clips recordings hdr jxr webm mp4 jpg", Create = () => new CapturesTool(),
         });
         AppHost.Tools.Add(new ToolInfo
         {

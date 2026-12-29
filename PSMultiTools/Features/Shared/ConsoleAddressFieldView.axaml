@@ -3,7 +3,7 @@
              x:Class="PSMultiTools.Features.Shared.ConsoleAddressFieldView" x:DataType="sh:ConsoleAddressField">
   <StackPanel Spacing="6">
     <Grid ColumnDefinitions="*,Auto,Auto">
-      <StackPanel Spacing="6"><TextBlock Classes="label" Text="{Binding Label}" /><TextBox Classes="path" Text="{Binding Host}" PlaceholderText="192.168.0.20" MinWidth="130" /></StackPanel>
+      <StackPanel Spacing="6"><TextBlock Classes="label" Text="{Binding Label}" /><TextBox Classes="path" Text="{Binding Host}" PlaceholderText="192.168.0.20" MinWidth="130"><TextBox.InnerRightContent><Button Classes="ghost" Padding="7" MinHeight="0" Margin="0,0,2,0" Command="{Binding FindCommand}" ToolTip.Tip="{lang:T 'Find consoles'}"><c:Icon Data="{DynamicResource Icon.SatelliteDish}" Size="15" /></Button></TextBox.InnerRightContent></TextBox></StackPanel>
       <StackPanel Grid.Column="1" Spacing="6" Margin="10,0,0,0" IsVisible="{Binding HasPort}"><TextBlock Classes="label" Text="{Binding PortLabel}" /><TextBox Classes="path" Text="{Binding Port}" MaxLength="5" Width="104" /></StackPanel>
       <Button Grid.Column="2" Content="{lang:T 'Test'}" Command="{Binding TestCommand}" VerticalAlignment="Bottom" MinHeight="34" Margin="10,0,0,0" IsVisible="{Binding HasPort}" ToolTip.Tip="{lang:T 'Checks whether the console answers on this port'}" />
     </Grid>

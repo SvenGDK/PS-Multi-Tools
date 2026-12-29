@@ -1,0 +1,31 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:sh="using:PSMultiTools.Features.Shared"
+             x:Class="PSMultiTools.Features.Shared.FindConsolesView" x:DataType="sh:FindConsolesTool" x:Name="Root">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <TextBlock Classes="dim" Text="{Binding Search.Status}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Classes="primary" MinWidth="110" Content="{Binding Search.ButtonLabel}" Command="{Binding Search.ToggleCommand}" VerticalAlignment="Center" />
+          </Grid>
+          <ProgressBar Value="{Binding Search.Percent}" IsVisible="{Binding Search.IsRunning}" />
+        </StackPanel>
+      </Border>
+      <ItemsControl ItemsSource="{Binding Search.Lines}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="10" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="sh:FoundLine">
+            <Border Classes="card" Padding="14,12">
+              <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                <sh:FoundLineView />
+                <Button Grid.Column="1" VerticalAlignment="Center" IsVisible="{Binding !IsSaved}" Command="{Binding #Root.((sh:FindConsolesTool)DataContext).UseCommand}" CommandParameter="{Binding}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Save}" Size="15" /><TextBlock Text="{lang:T 'Use this address'}" /></StackPanel></Button>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" IsVisible="{Binding IsSaved}"><c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="16" Foreground="{DynamicResource Ok}" /><TextBlock Classes="dim" Text="{lang:T 'Saved address'}" /></StackPanel>
+              </Grid>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

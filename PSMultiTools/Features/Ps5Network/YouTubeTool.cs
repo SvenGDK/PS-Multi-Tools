@@ -1,6 +1,7 @@
 using PSMultiTools.Core.Common;
 using PSMultiTools.Core.Consoles;
 using PSMultiTools.Core.Downloads;
+using PSMultiTools.Core.Install;
 using PSMultiTools.Core.Net;
 using PSMultiTools.Core.Ps5;
 using PSMultiTools.Features.Shared;
@@ -117,7 +118,7 @@ public sealed class YouTubeTool : FormTool
                 return new ToolResult(T($"y2jb_update.zip {release.Version} was saved.")) { OutputPath = payloadFile };
             case Work.Reinstall:
                 var address = new Uri(package.Value.Length > 0 ? package.Value : DownloadServer.Address + PackagePath);
-                await DirectInstaller.InstallAsync(host.Host, InstallerVersion.V2, address, operation);
+                await using (var installer = PackageInstaller.Create(host.Host.Trim(), new FoundInstaller(InstallerKind.EtaHen2), "")) await installer.InstallAsync(new InstallRequest(address, "YouTube"), operation);
                 return new ToolResult(T("The PS5 is installing YouTube. The download list of the console shows the progress."));
             case Work.EtaHen:
                 string etaHen = await PayloadStore.GetAsync("etaHEN/etaHEN", "etaHEN-*.bin", operation);

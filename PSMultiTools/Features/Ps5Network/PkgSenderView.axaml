@@ -1,51 +1,97 @@
 <UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
-             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:f="using:PSMultiTools.Tools.Fields" xmlns:s="using:System"
-             x:Class="PSMultiTools.Features.Ps5Network.PkgSenderView" x:DataType="n:PkgSenderTool">
+             xmlns:n="using:PSMultiTools.Features.Ps5Network" xmlns:f="using:PSMultiTools.Tools.Fields"
+             x:Class="PSMultiTools.Features.Ps5Network.PkgSenderView" x:DataType="n:PkgSenderTool" x:Name="Root">
   <c:ToolFrame>
     <StackPanel Spacing="14">
-      <ListBox Classes="tabs" SelectedIndex="{Binding Page}" Margin="2,-8,0,0">
-        <ListBoxItem Content="{lang:T 'File on this computer'}" /><ListBoxItem Content="{lang:T 'Internet address'}" />
-      </ListBox>
       <Border Classes="card">
-        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18" IsEnabled="{Binding IsIdle}">
-          <ContentControl Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
-          <StackPanel Grid.Column="1" Spacing="6">
-            <TextBlock Classes="label" Text="{Binding Version.Label}" />
-            <ComboBox ItemsSource="{Binding Version.Choices}" SelectedItem="{Binding Version.Selected}" MinWidth="230" />
-            <TextBlock Classes="muted" Text="{Binding Version.Help}" TextWrapping="Wrap" MaxWidth="230" />
-          </StackPanel>
-        </Grid>
-      </Border>
-      <f:FormSections Sections="{Binding FileSections}" IsEnabled="{Binding IsIdle}" IsVisible="{Binding IsFilePage}" />
-      <f:FormSections Sections="{Binding AddressSections}" IsEnabled="{Binding IsIdle}" IsVisible="{Binding !IsFilePage}" />
-      <StackPanel Orientation="Horizontal" Spacing="8" IsEnabled="{Binding IsIdle}">
-        <Button Classes="primary" MinWidth="110" Content="{lang:T 'Install'}" Command="{Binding InstallCommand}" HotKey="{x:Static c:Shortcuts.Start}" />
-      </StackPanel>
-
-      <Border Classes="card" IsVisible="{Binding IsFilePage}">
-        <StackPanel Spacing="10">
-          <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
-            <StackPanel VerticalAlignment="Center" Spacing="2"><TextBlock Classes="h2" Text="{lang:T 'Web server'}" /><TextBlock Classes="dim" Text="{Binding ServerState}" TextWrapping="Wrap" /></StackPanel>
-            <Button Grid.Column="1" VerticalAlignment="Center">
-              <StackPanel Orientation="Horizontal" Spacing="7"><TextBlock Text="{lang:T 'Firewall'}" /><c:Icon Data="{DynamicResource Icon.ChevronDown}" Size="14" /></StackPanel>
-              <Button.Flyout>
-                <Flyout Placement="BottomEdgeAlignedRight">
-                  <StackPanel Width="330" Spacing="10">
-                    <TextBlock Text="{lang:T 'If the console does not download the package, the firewall of this computer may be blocking it. Allow the program when the system asks, or here.'}" TextWrapping="Wrap" />
-                    <StackPanel Orientation="Horizontal" Spacing="8"><Button Content="{lang:T 'Allow'}" Command="{Binding AllowInFirewallCommand}" /><Button Content="{lang:T 'Remove permission'}" Command="{Binding RemoveFromFirewallCommand}" /></StackPanel>
-                  </StackPanel>
-                </Flyout>
-              </Button.Flyout>
-            </Button>
-            <Button Grid.Column="2" Content="{Binding ServerLabel}" Command="{Binding ToggleServerCommand}" VerticalAlignment="Center" />
+        <StackPanel Spacing="14">
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="18" RowSpacing="14" IsEnabled="{Binding IsIdle}">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="label" Text="{Binding ConsoleChoice.Label}" />
+              <ListBox Classes="boxed" ItemsSource="{Binding ConsoleChoice.Choices}" SelectedItem="{Binding ConsoleChoice.Selected}" SelectionMode="AlwaysSelected" Padding="3">
+                <ListBox.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal" Spacing="3" /></ItemsPanelTemplate></ListBox.ItemsPanel>
+                <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="13,5" /></Style></ListBox.Styles>
+              </ListBox>
+            </StackPanel>
+            <ContentControl Grid.Column="1" Content="{Binding Address}" HorizontalContentAlignment="Stretch" />
+            <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Spacing="6">
+              <TextBlock Classes="label" Text="{Binding Installer.Label}" />
+              <WrapPanel ItemSpacing="10" LineSpacing="8">
+                <ComboBox ItemsSource="{Binding Installer.Choices}" SelectedItem="{Binding Installer.Selected}" MinWidth="300" />
+                <Button MinHeight="34" Command="{Binding CheckCommand}" ToolTip.Tip="{lang:T 'Asks the console which installers answer. This sends no package.'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.PlugZap}" Size="15" /><TextBlock Text="{lang:T 'Check the installer'}" /></StackPanel></Button>
+                <Button MinHeight="34" Command="{Binding StartReceiverCommand}" IsVisible="{Binding IsPs5}" ToolTip.Tip="{lang:T 'Sends the receiver of the project pkg-sender to the ELF loader of the PS5. With it, the PS5 installs packages without etaHEN.'}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Rocket}" Size="15" /><TextBlock Text="{lang:T 'Start the receiver'}" /></StackPanel></Button>
+              </WrapPanel>
+              <TextBlock Classes="muted" Text="{Binding Installer.Help}" TextWrapping="Wrap" />
+            </StackPanel>
           </Grid>
-          <ProgressBar Value="{Binding Loaded}" IsVisible="{Binding IsServerRunning}" />
-          <ListBox Classes="boxed" ItemsSource="{Binding Requests}" MaxHeight="180" IsVisible="{Binding HasRequests}">
-            <ListBox.Styles><Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,3" /></Style></ListBox.Styles>
-            <ListBox.ItemTemplate><DataTemplate x:DataType="s:String"><TextBlock Classes="code" Text="{Binding}" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding}" /></DataTemplate></ListBox.ItemTemplate>
-          </ListBox>
+          <Border Classes="banner" Classes.ok="{Binding IsReady}" Classes.warn="{Binding !IsReady}" IsVisible="{Binding HasState}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+              <Panel VerticalAlignment="Top"><c:Icon Classes="kind" Data="{DynamicResource Icon.CircleCheck}" Size="17" IsVisible="{Binding IsReady}" /><c:Icon Classes="kind" Data="{DynamicResource Icon.Info}" Size="17" IsVisible="{Binding !IsReady}" /></Panel>
+              <TextBlock Grid.Column="1" Text="{Binding State}" TextWrapping="Wrap" />
+            </Grid>
+          </Border>
         </StackPanel>
       </Border>
+
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8">
+            <TextBlock Classes="h2" Text="{lang:T 'Packages'}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" Content="{lang:T 'Clear finished'}" Command="{Binding ClearFinishedCommand}" IsVisible="{Binding HasFinished}" />
+            <Button Grid.Column="2" Command="{Binding AddAddressCommand}" IsEnabled="{Binding !IsReading}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Link}" Size="15" /><TextBlock Text="{lang:T 'Add address'}" /></StackPanel></Button>
+            <Button Grid.Column="3" Command="{Binding AddFilesCommand}" IsEnabled="{Binding !IsReading}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Plus}" Size="15" /><TextBlock Text="{lang:T 'Add files'}" /></StackPanel></Button>
+          </Grid>
+          <TextBlock Classes="dim" Text="{lang:T 'You can also drop files and folders on this page. PS Multi Tools sorts the game, its update and its add-ons for you.'}" TextWrapping="Wrap" IsVisible="{Binding !HasLines}" />
+          <ItemsControl ItemsSource="{Binding Lines}" IsVisible="{Binding HasLines}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="n:SendLine">
+                <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,10">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="13">
+                    <Border Width="46" Height="46" CornerRadius="7" ClipToBounds="True" Background="{DynamicResource Bg.Control}" VerticalAlignment="Top">
+                      <Panel><c:Icon Data="{DynamicResource Icon.Package}" Size="22" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !HasIcon}" /><Image Source="{Binding Icon}" RenderOptions.BitmapInterpolationMode="HighQuality" /></Panel>
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                      <TextBlock Text="{Binding Title}" FontWeight="Medium" TextTrimming="CharacterEllipsis" ToolTip.Tip="{Binding FileName}" />
+                      <TextBlock Classes="muted" Text="{Binding Details}" TextTrimming="CharacterEllipsis" />
+                      <TextBlock Classes="error" Text="{Binding Message}" TextWrapping="Wrap"><TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="HasMessage" /><Binding Path="IsFailed" /></MultiBinding></TextBlock.IsVisible></TextBlock>
+                      <TextBlock Classes="dim" Text="{Binding Message}" TextWrapping="Wrap"><TextBlock.IsVisible><MultiBinding Converter="{x:Static BoolConverters.And}"><Binding Path="HasMessage" /><Binding Path="!IsFailed" /></MultiBinding></TextBlock.IsVisible></TextBlock>
+                      <ProgressBar Value="{Binding Percent}" IsIndeterminate="{Binding IsIndeterminate}" IsVisible="{Binding IsActive}" Margin="0,4,0,0" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                      <c:Icon Data="{DynamicResource Icon.CircleCheck}" Size="19" Foreground="{DynamicResource Ok}" IsVisible="{Binding IsDone}" Margin="6,0" />
+                      <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding CanRetry}" ToolTip.Tip="{lang:T 'Try again'}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).RetryCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.RotateCw}" Size="15" /></Button>
+                      <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding CanPause}" ToolTip.Tip="{lang:T 'Pause'}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).PauseCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Pause}" Size="15" /></Button>
+                      <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding CanResume}" ToolTip.Tip="{lang:T 'Continue'}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).PauseCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.Play}" Size="15" /></Button>
+                      <StackPanel Orientation="Horizontal" Spacing="2" IsVisible="{Binding IsWaiting}">
+                        <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding #Root.((n:PkgSenderTool)DataContext).CanSort}" ToolTip.Tip="{lang:T 'Move up'}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).MoveUpCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowUp}" Size="15" /></Button>
+                        <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding #Root.((n:PkgSenderTool)DataContext).CanSort}" ToolTip.Tip="{lang:T 'Move down'}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).MoveDownCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.ArrowDown}" Size="15" /></Button>
+                      </StackPanel>
+                      <Button Classes="ghost" Padding="6" MinHeight="0" IsVisible="{Binding CanRemove}" ToolTip.Tip="{Binding RemoveLabel}" Command="{Binding #Root.((n:PkgSenderTool)DataContext).RemoveCommand}" CommandParameter="{Binding}"><c:Icon Data="{DynamicResource Icon.X}" Size="15" /></Button>
+                    </StackPanel>
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsReading}" />
+        </StackPanel>
+      </Border>
+
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+        <Button Classes="primary" MinWidth="110" Content="{Binding SendLabel}" Command="{Binding SendCommand}" HotKey="{x:Static c:Shortcuts.Start}" IsEnabled="{Binding CanSend}" />
+        <ToggleButton Grid.Column="2" IsChecked="{Binding ShowsOptions}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.SlidersHorizontal}" Size="15" /><TextBlock Text="{lang:T 'Options'}" /></StackPanel></ToggleButton>
+      </Grid>
+
+      <StackPanel Spacing="14" IsVisible="{Binding ShowsOptions}">
+        <f:FormSections Sections="{Binding Options}" IsEnabled="{Binding IsIdle}" />
+        <Border Classes="card">
+          <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
+            <TextBlock Classes="h2" Text="{lang:T 'Firewall'}" />
+            <TextBlock Classes="dim" Text="{lang:T 'If the console does not download the package, the firewall of this computer may be blocking it. Allow the program when the system asks, or here.'}" TextWrapping="Wrap" />
+            <StackPanel Orientation="Horizontal" Spacing="8"><Button Content="{lang:T 'Allow'}" Command="{Binding AllowInFirewallCommand}" /><Button Content="{lang:T 'Remove permission'}" Command="{Binding RemoveFromFirewallCommand}" /></StackPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
     </StackPanel>
   </c:ToolFrame>
 </UserControl>

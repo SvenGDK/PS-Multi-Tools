@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:c="using:PSMultiTools.Controls" xmlns:sh="using:PSMultiTools.Features.Shared"
+             x:Class="PSMultiTools.Features.Shared.FoundLineView" x:DataType="sh:FoundLine">
+  <Grid ColumnDefinitions="Auto,*" ColumnSpacing="13">
+    <Border Width="52" Height="40" CornerRadius="7" Background="{DynamicResource Plate}">
+      <Panel><Image Source="{Binding Picture}" Width="42" Height="31" RenderOptions.BitmapInterpolationMode="HighQuality" IsVisible="{Binding HasPicture}" /><c:Icon Data="{DynamicResource Icon.Router}" Size="20" Foreground="{DynamicResource Fg.Muted}" IsVisible="{Binding !HasPicture}" /></Panel>
+    </Border>
+    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+      <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+      <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="Wrap" />
+    </StackPanel>
+  </Grid>
+</UserControl>

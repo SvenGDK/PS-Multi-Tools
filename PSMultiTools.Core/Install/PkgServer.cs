@@ -1,46 +1,53 @@
+using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.Globalization;
 using System.Net;
-using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Security.Cryptography;
 using System.Text;
 using PSMultiTools.Core.App;
 using PSMultiTools.Core.Common;
 
-namespace PSMultiTools.Core.Ps5;
+namespace PSMultiTools.Core.Install;
 
-/// <summary>A file that the server offers.</summary>
+/// <summary>A package that the server offers.</summary>
 public sealed class SharedFile
 {
     private const int BlockSize = 1 << 20;
     private readonly bool[] sent;
     private int count;
+    private long lastRequest;
 
-    internal SharedFile(string path)
+    internal SharedFile(SendPackage content)
     {
-        var info = new FileInfo(path);
-        (Path, Name, Size) = (info.FullName, info.Name, info.Size);
-        Modified = info.LastWriteTimeUtc;
+        Content = content;
         // The address depends on the content, so a paused download on the console never continues with another file.
-        Id = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes($"{info.FullName}|{Size}|{Modified.Ticks}")))[..12].ToLowerInvariant();
-        sent = new bool[(Size + BlockSize - 1) / BlockSize];
+        Id = PkgServer.IdOf($"{content.Key}|{content.Size}");
+        sent = new bool[(content.Size + BlockSize - 1) / BlockSize];
     }
 
     public string Id { get; }
 
-    public string Path { get; }
+    public SendPackage Content { get; }
 
-    public string Name { get; }
+    public string Name => Content.FileName;
 
-    public long Size { get; }
+    public long Size => Content.Size;
 
-    internal DateTime Modified { get; }
+    /// <summary>Time of the last sent block (<see cref="Stopwatch.GetTimestamp"/>), 0 when the console has not loaded anything.</summary>
+    public long LastRequest => Volatile.Read(ref lastRequest);
 
     /// <summary>Part of the file that a client has loaded, 0 to 1. Repeated requests do not count twice.</summary>
     public double Progress => sent.Length == 0 ? 1 : (double)Volatile.Read(ref count) / sent.Length;
 
+    public long Loaded => (long)(Size * Progress);
+
+    /// <summary>Forgets the time of the last block, so a new try can wait for the console again.</summary>
+    internal void Restart() => Volatile.Write(ref lastRequest, 0);
+
     internal void MarkSent(long offset, int length)
     {
+        Volatile.Write(ref lastRequest, Stopwatch.GetTimestamp());
         long end = offset + length;
         // A block counts when its last byte was sent.
         for (long block = offset / BlockSize; block < sent.Length && Math.Min(Size, (block + 1) * BlockSize) <= end; block++)
@@ -60,16 +67,17 @@ public sealed class PkgServer : IDisposable
 
     private readonly TcpListener listener;
     private readonly CancellationTokenSource stop = new();
-    private readonly Dictionary<string, SharedFile> files = [];
+    private readonly ConcurrentDictionary<string, SharedFile> files = new();
+    private readonly ConcurrentDictionary<string, string> manifests = new();
     private readonly Action<string> log;
 
     private PkgServer(TcpListener listener, Action<string> log) => (this.listener, this.log) = (listener, log);
 
     public int Port => ((IPEndPoint)listener.LocalEndpoint).Port;
 
-    public IReadOnlyList<SharedFile> Files { get { lock (files) return [.. files.Values]; } }
+    public IReadOnlyList<SharedFile> Files => [.. files.Values];
 
-    /// <summary>Starts the server. The log gets one line per request, from worker threads.</summary>
+    /// <summary>Starts the server. The log gets one line per request, from worker threads. Port 0 takes any free port.</summary>
     public static PkgServer Start(int port, Action<string> log)
     {
         var listener = new TcpListener(IPAddress.Any, port);
@@ -84,44 +92,35 @@ public sealed class PkgServer : IDisposable
         return server;
     }
 
-    /// <summary>Offers a file and returns its entry.</summary>
-    public SharedFile Share(string path)
+    /// <summary>Offers a package and returns its entry. A second try keeps the parts that the console has already, except when it had the whole package.</summary>
+    public SharedFile Share(SendPackage content)
     {
-        if (!File.Exists(path)) throw new UserException(T($"The file {path} does not exist."));
-        var file = new SharedFile(path);
-        lock (files)
-        {
-            if (files.TryGetValue(file.Id, out var known)) return known;
-            files[file.Id] = file;
-        }
-        return file;
+        var file = new SharedFile(content);
+        if (files.TryGetValue(file.Id, out var known) && known.Loaded < known.Size) file = known;
+        file.Restart();
+        return files[file.Id] = file;
     }
 
-    /// <summary>The address of a file for a client that reaches this computer under <paramref name="host"/>.</summary>
-    public Uri AddressOf(SharedFile file, string host) => new($"http://{host}:{Port}/pkg/{file.Id}.pkg");
+    /// <summary>Ends the offer. A console that loads the package at this moment gets no more data.</summary>
+    public void Remove(SharedFile file) => files.TryRemove(file.Id, out _);
 
-    /// <summary>The own address on the way to a console. Nothing is sent, the system only looks up its routes. Null when there is no way.</summary>
-    public static string? AddressTowards(string host)
+    /// <summary>The address of a package for a client that reaches this computer under <paramref name="host"/>.</summary>
+    public Uri AddressOf(SharedFile file, string host) => AddressOf(host, $"{file.Id}.pkg");
+
+    public Uri? IconOf(SharedFile file, string host) => file.Content.Icon is null ? null : AddressOf(host, $"{file.Id}.png");
+
+    /// <summary>Offers the description that the installer of GoldHEN loads first, and returns its address.</summary>
+    public Uri ManifestOf(SendPackage content, Uri address, string host)
     {
-        try
-        {
-            using var socket = new Socket(AddressFamily.InterNetwork, SocketType.Dgram, ProtocolType.Udp);
-            socket.Connect(host.Trim(), 9);
-            return ((IPEndPoint)socket.LocalEndPoint!).Address.ToString();
-        }
-        catch (Exception ex) when (ex is SocketException or ArgumentException) { return null; }
+        string id = IdOf($"manifest|{address.AbsoluteUri}|{content.Size}");
+        manifests[id] = string.Create(CultureInfo.InvariantCulture, $"{{\"originalFileSize\":{content.Size},\"packageDigest\":\"{content.Digest}\",\"numberOfSplitFiles\":1,")
+            + string.Create(CultureInfo.InvariantCulture, $"\"pieces\":[{{\"url\":{ConsoleRequest.Quote(address.AbsoluteUri)},\"fileOffset\":0,\"fileSize\":{content.Size},\"hashValue\":\"{new string('0', 40)}\"}}]}}");
+        return AddressOf(host, $"{id}.json");
     }
 
-    /// <summary>All IPv4 addresses of this computer with the name of their network adapter.</summary>
-    public static IReadOnlyList<(string Address, string Adapter)> OwnAddresses()
-    {
-        try
-        {
-            return [.. NetworkInterface.GetAllNetworkInterfaces().Where(n => n.OperationalStatus == OperationalStatus.Up && n.NetworkInterfaceType != NetworkInterfaceType.Loopback)
-                .SelectMany(n => n.GetIPProperties().UnicastAddresses.Where(a => a.Address.AddressFamily == AddressFamily.InterNetwork).Select(a => (a.Address.ToString(), n.Name)))];
-        }
-        catch (NetworkInformationException ex) { AppLog.Error("The network adapters could not be read", ex); return []; }
-    }
+    internal static string IdOf(string text) => Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(text)))[..12].ToLowerInvariant();
+
+    private Uri AddressOf(string host, string name) => new($"http://{host}:{Port}/pkg/{name}");
 
     public void Dispose()
     {
@@ -137,7 +136,12 @@ public sealed class PkgServer : IDisposable
             TcpClient client;
             try { client = await listener.AcceptTcpClientAsync(stop.Token).ConfigureAwait(false); }
             catch (Exception ex) when (ex is OperationCanceledException or ObjectDisposedException) { return; }
-            catch (SocketException ex) { AppLog.Error("The web server could not take a connection", ex); continue; }
+            catch (SocketException ex)
+            {
+                AppLog.Error("The web server could not take a connection", ex);
+                await Task.Delay(200).ConfigureAwait(false);
+                continue;
+            }
             _ = Task.Run(() => ServeAsync(client));
         }
     }
@@ -172,6 +176,7 @@ public sealed class PkgServer : IDisposable
                 }
             }
             catch (Exception ex) when (ex is IOException or SocketException or OperationCanceledException or ObjectDisposedException) { /* The console closes connections at any time. */ }
+            catch (Exception ex) when (ex is HttpRequestException or UserException or TimeoutException) { log(UserException.Describe(ex)); }
         }
     }
 
@@ -186,16 +191,32 @@ public sealed class PkgServer : IDisposable
         }
         if (request.Path == "/") { await RespondAsync(stream, 200, IndexPage(), keep, head).ConfigureAwait(false); return keep; }
 
-        SharedFile? file;
-        lock (files) file = request.Path.StartsWith("/pkg/", StringComparison.Ordinal) && request.Path.EndsWith(".pkg", StringComparison.Ordinal) ? files.GetValueOrDefault(request.Path[5..^4]) : null;
-        if (file is null || !File.Exists(file.Path))
+        string name = request.Path.StartsWith("/pkg/", StringComparison.Ordinal) ? request.Path[5..] : "", id = Path.GetFileNameWithoutExtension(name);
+        var file = files.GetValueOrDefault(id);
+        switch (Path.GetExtension(name))
+        {
+            case ".png" when file?.Content.Icon is { } icon: await RespondAsync(stream, 200, icon, "image/png", keep, head).ConfigureAwait(false); return keep;
+            case ".json" when manifests.TryGetValue(id, out string? manifest):
+                log(T($"{client}: description of the package"));
+                await RespondAsync(stream, 200, Encoding.UTF8.GetBytes(manifest), "application/json", keep, head).ConfigureAwait(false);
+                return keep;
+        }
+        if (file?.Content.OpenAsync is not { } open || !name.EndsWith(".pkg", StringComparison.Ordinal))
         {
             log(T($"{client}: {request.Path} does not exist"));
             await RespondAsync(stream, 404, Page("404", $"<p>{T("There is nothing here.")}</p>"), keep, head).ConfigureAwait(false);
             return keep;
         }
 
-        await using var source = new FileStream(file.Path, FileMode.Open, FileAccess.Read, FileShare.Read, 1, FileOptions.Asynchronous | FileOptions.SequentialScan);
+        Stream opened;
+        try { opened = await open(stop.Token).ConfigureAwait(false); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or HttpRequestException or UserException)
+        {
+            log($"{client}: {UserException.Describe(ex)}");
+            await RespondAsync(stream, 404, "", keep, head).ConfigureAwait(false);
+            return keep;
+        }
+        await using var source = opened;
         string tag = $"\"{file.Id}\"";
         var (from, to, state) = request.IfRange is { } condition && condition != tag ? (0L, file.Size - 1, RangeState.None) : ParseRange(request.Range, file.Size);
         if (state == RangeState.Invalid || source.Length != file.Size)
@@ -208,7 +229,7 @@ public sealed class PkgServer : IDisposable
         log(state == RangeState.Partial ? T($"{client}: {file.Name}, bytes {from} to {to}") : head ? T($"{client}: {file.Name}, header only") : $"{client}: {file.Name}");
         var header = new StringBuilder().Append(state == RangeState.Partial ? "HTTP/1.1 206 Partial Content\r\n" : "HTTP/1.1 200 OK\r\n")
             .Append("Content-Type: application/octet-stream\r\n").Append(CultureInfo.InvariantCulture, $"Content-Length: {length}\r\n").Append("Accept-Ranges: bytes\r\n")
-            .Append($"Content-Disposition: attachment; filename*=UTF-8''{Uri.EscapeDataString(file.Name)}\r\n").Append($"ETag: {tag}\r\n").Append(CultureInfo.InvariantCulture, $"Last-Modified: {file.Modified:R}\r\n");
+            .Append($"Content-Disposition: attachment; filename*=UTF-8''{Uri.EscapeDataString(file.Name)}\r\n").Append($"ETag: {tag}\r\n");
         if (state == RangeState.Partial) header.Append(CultureInfo.InvariantCulture, $"Content-Range: bytes {from}-{to}/{file.Size}\r\n");
         header.Append(keep ? "Connection: keep-alive\r\n\r\n" : "Connection: close\r\n\r\n");
         await stream.WriteAsync(Encoding.Latin1.GetBytes(header.ToString()), stop.Token).ConfigureAwait(false);
@@ -218,8 +239,14 @@ public sealed class PkgServer : IDisposable
         byte[] buffer = new byte[1 << 18];
         for (long done = 0; done < length;)
         {
-            int read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, length - done)), stop.Token).ConfigureAwait(false);
-            if (read == 0) return false;
+            int read;
+            try { read = await source.ReadAsync(buffer.AsMemory(0, (int)Math.Min(buffer.Length, length - done)), stop.Token).ConfigureAwait(false); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                log($"{file.Name}: {UserException.Describe(ex)}");
+                return false;
+            }
+            if (read == 0 || !files.ContainsKey(file.Id)) return false;
             await stream.WriteAsync(buffer.AsMemory(0, read), stop.Token).ConfigureAwait(false);
             file.MarkSent(from + done, read);
             done += read;
@@ -244,11 +271,13 @@ public sealed class PkgServer : IDisposable
         return from >= size || from > to ? (0, 0, RangeState.Invalid) : (from, to, RangeState.Partial);
     }
 
-    private async Task RespondAsync(NetworkStream stream, int status, string html, bool keepAlive, bool headOnly, string moreHeaders = "")
+    private Task RespondAsync(NetworkStream stream, int status, string html, bool keepAlive, bool headOnly, string moreHeaders = "")
+        => RespondAsync(stream, status, Encoding.UTF8.GetBytes(html), "text/html; charset=utf-8", keepAlive, headOnly, moreHeaders);
+
+    private async Task RespondAsync(NetworkStream stream, int status, byte[] body, string type, bool keepAlive, bool headOnly, string moreHeaders = "")
     {
-        byte[] body = Encoding.UTF8.GetBytes(html);
         string reason = status switch { 200 => "OK", 400 => "Bad Request", 404 => "Not Found", 405 => "Method Not Allowed", 416 => "Range Not Satisfiable", _ => "Error" };
-        string header = string.Create(CultureInfo.InvariantCulture, $"HTTP/1.1 {status} {reason}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {body.Length}\r\n{moreHeaders}Connection: {(keepAlive ? "keep-alive" : "close")}\r\n\r\n");
+        string header = string.Create(CultureInfo.InvariantCulture, $"HTTP/1.1 {status} {reason}\r\nContent-Type: {type}\r\nContent-Length: {body.Length}\r\n{moreHeaders}Connection: {(keepAlive ? "keep-alive" : "close")}\r\n\r\n");
         await stream.WriteAsync(Encoding.Latin1.GetBytes(header), stop.Token).ConfigureAwait(false);
         if (!headOnly) await stream.WriteAsync(body, stop.Token).ConfigureAwait(false);
     }

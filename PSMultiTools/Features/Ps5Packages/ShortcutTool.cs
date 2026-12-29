@@ -189,7 +189,7 @@ public sealed partial class ShortcutTool : ToolViewModel
                 var result = PackageBuild.Run(Ps5Shortcut.ToProject(folder), target, compress: true, operation);
                 return Task.FromResult<ToolResult?>(new ToolResult(T($"The package was built ({ByteSize.Format(result.Size)}). The console needs kstuff to install it."))
                 {
-                    OutputPath = target, Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [target]))],
+                    OutputPath = target, Actions = [new ResultAction(T("Show package"), () => AppHost.Navigator.OpenTool("ps5.pkg.viewer", [target])), new ResultAction(T("Send to console"), () => AppHost.Navigator.OpenTool("ps5.pkg-sender", [target]))],
                 });
             }
             finally { if (Directory.Exists(folder)) Directory.Delete(folder, recursive: true); }

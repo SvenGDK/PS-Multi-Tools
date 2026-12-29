@@ -45,7 +45,7 @@ public static class Ps4LibraryScanner
         AddTexts(item, sfo);
         item.AddDetail(T("Package"), package.IsTheme ? T("Theme") : package.IsFake ? T("Fake package") : T("Retail package"));
         item.AddDetail(T("Folder"), Path.GetFileName(Path.GetDirectoryName(path)));
-        if (!package.IsComplete) item.Note = FirstPartOf(path) is not null ? T("This is the first part of a split package. Merge the parts before you install or extract it.") : T($"The package is incomplete. {ByteSize.Format(package.ExpectedSize - package.Size)} is missing.");
+        if (!package.IsComplete) item.Note = FirstPartOf(path) is not null ? T("This package consists of several files. The PKG sender joins them while it sends. Merge the parts before you extract the package.") : T($"The package is incomplete. {ByteSize.Format(package.ExpectedSize - package.Size)} is missing.");
 
         string? picture = new[] { "pic1.png", "pic0.png" }.FirstOrDefault(n => package.Find(n) is { IsEncrypted: false });
         if (picture is not null) item.LoadBackground = _ => Task.FromResult(ReadEntry(path, picture));

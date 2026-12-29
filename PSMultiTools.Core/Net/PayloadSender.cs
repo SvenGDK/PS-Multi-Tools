@@ -27,10 +27,11 @@ public static class PayloadSender
     }
 
     /// <summary>Sends data from memory. See <see cref="SendFileAsync"/>.</summary>
-    public static async Task<string> SendAsync(string host, int port, ReadOnlyMemory<byte> data, Operation operation, TimeSpan? waitForAnswer = null)
+    /// <param name="name">Name for the messages.</param>
+    public static async Task<string> SendAsync(string host, int port, ReadOnlyMemory<byte> data, Operation operation, TimeSpan? waitForAnswer = null, string name = "data")
     {
         using var source = new MemoryStream(data.ToArray(), writable: false);
-        return await SendAsync(host, port, default, source, "data", operation, waitForAnswer ?? DefaultWait).ConfigureAwait(false);
+        return await SendAsync(host, port, default, source, name, operation, waitForAnswer ?? DefaultWait).ConfigureAwait(false);
     }
 
     /// <summary>True when a service accepts connections. Never throws for an address that does not answer.</summary>

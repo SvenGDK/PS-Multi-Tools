@@ -162,7 +162,7 @@ public sealed class FileDownload(HttpClient? client = null)
         || error is HttpRequestException { StatusCode: null or HttpStatusCode.BadGateway or HttpStatusCode.ServiceUnavailable or HttpStatusCode.GatewayTimeout or HttpStatusCode.TooManyRequests };
 
     /// <summary>The name the server sends, else the last part of the address.</summary>
-    private static string NameOf(HttpResponseMessage response, Uri address)
+    internal static string NameOf(HttpResponseMessage response, Uri address)
     {
         var disposition = response.Content.Headers.ContentDisposition;
         string? name = disposition?.FileNameStar ?? disposition?.FileName?.Trim('"');

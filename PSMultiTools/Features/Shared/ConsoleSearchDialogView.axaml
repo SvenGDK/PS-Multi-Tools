@@ -1,0 +1,24 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:sh="using:PSMultiTools.Features.Shared"
+             x:Class="PSMultiTools.Features.Shared.ConsoleSearchDialogView" x:DataType="sh:ConsoleSearchDialog" x:Name="Root">
+  <StackPanel Spacing="14">
+    <TextBlock Classes="dim" Text="{Binding Search.Status}" TextWrapping="Wrap" />
+    <ProgressBar Value="{Binding Search.Percent}" IsVisible="{Binding Search.IsRunning}" />
+    <ScrollViewer MaxHeight="380">
+      <ItemsControl ItemsSource="{Binding Search.Lines}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="sh:FoundLine">
+            <Button Classes="tile" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="12,9" Command="{Binding #Root.((sh:ConsoleSearchDialog)DataContext).ChooseCommand}" CommandParameter="{Binding}">
+              <sh:FoundLineView />
+            </Button>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Content="{Binding Search.ButtonLabel}" Command="{Binding Search.ToggleCommand}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>
