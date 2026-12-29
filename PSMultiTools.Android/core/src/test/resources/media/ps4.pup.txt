@@ -1,0 +1,29 @@
+= False False 14 
+- unknown/200.img: part 200, 1.37 KB, compressed
+- wlan_firmware.bin: part 3, 2.79 KB, compressed
+- dev/sflash0s0x33: part 2, 1.72 KB, in blocks, compressed
+- tables/2_for_2.img: part 2, 40 B
+- dev/cd0: part 3329, 0 B, in blocks
+- torus2_firmware.bin: part 34, 5.58 KB, in blocks, compressed
+- tables/5_for_34.img: part 5, 40 B
+- update: part 769, 8.65 KB, in blocks, compressed
+- tables/7_for_769.img: part 7, 120 B, compressed
+- recovery_fs_image.img: part 9, 2.46 KB, compressed
+- test: part 15, 4.13 KB, in blocks, compressed
+- tables/10_for_15.img: part 10, 40 B
+- orbis_swu.self: part 512, 646 B, in blocks, compressed
+- tables/12_for_512.img: part 12, 40 B, compressed
++ dev/cd0 E3B0C44298FC1C149AFBF4C8996FB924
++ dev/sflash0s0x33 D8FC52BC4453872788A229E5AB051894
++ orbis_swu.self 1F570173251DF30B64D3C2A823EF94E2
++ recovery_fs_image.img F4E5A91903D6F2019F36071B0BB36F6E
++ tables/10_for_15.img 3BDE4CB787A571CE8B36F38EF12E014E
++ tables/12_for_512.img A82C76A8E1D3BEBDCCB36ED41FA39D43
++ tables/2_for_2.img 3B6F9C14DB5470B533A8010B59DF12FD
++ tables/5_for_34.img 0FE9625FF615C2564F15BC93E9276D5C
++ tables/7_for_769.img 46348A130B4660282FB4BDE70671DAA8
++ test 93C35AFFD82F6244F9EC753760FB16F2
++ torus2_firmware.bin 1CAEFF379BCC504980B71FD3C005E197
++ unknown/200.img CED9E9101A9DF370B6B3BF3E2714F19B
++ update 59F5DC1ACB4826CA87FA3CFFB44711FA
++ wlan_firmware.bin 696FE9DB4B2FB5B9F3CF6BD423A12225

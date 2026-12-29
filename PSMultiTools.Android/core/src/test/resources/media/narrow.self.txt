@@ -1,0 +1,76 @@
+= SELF header
+  elf #1 offset:  00000000_00000090
+  header len:     00000000_0000049c
+  meta offset:    00000000_0001ae52
+  phdr offset:    00000000_00000034
+  shdr offset:    00000000_000002f4
+  file size:      15e9722e_a6b8d73e
+  auth id:        6c98ca99_26317fa9
+  vendor id:      084d5621
+  info offset:    00000000_00000070
+  sinfo offset:   00000000_000001a4
+  version offset: 00000000_00000284
+  control info:   00000000_00000294 (00000000_000000f0 bytes)
+  app version:    6edd.e0ac.fdbcf115
+  SDK type:       Retail
+  app type:       isolated SPU module
+
+Control info
+  control flags:
+    2e 4a 50 37 e5 79 e7 7a 4e 44 db 03 71 72 a6 9a
+  file digest:
+    41 6b 07 3d b5 76 62 a4 0d 32 f5 a8 d6 5d 28 23 69 5a 71 94
+  NPDRM info:
+    magic: cffa018a
+    version: d8305a95
+    license type: 00000001 (network)
+    app type: 66ec47db
+    content_id: EP0001-NPEB00001_00-0123456789ABCDEF
+    digest:    a8 ea c9 2d 03 7c 86 70 de 78 57 5d 26 7f 9a 27
+    invdigest: 9b 03 3d 82 ab b5 8b ff ed 8c dd 4c 5a 04 c8 ea
+    xordigest: c4 5b e5 73 f6 1b 5a 34 35 55 93 13 a8 ed 35 6e
+
+Section header
+    offset             size              compressed unk1     unk2     encrypted
+    bd41f946_db183adf  dbf4e938_13aae083 [???]      dd72de37 e893564a [N/A]
+    0a9c84e9_ce73a020  ef8bf5a5_283c41ba [???]      3f415b4a 63c15e47 [N/A]
+    325d2d76_25f6b42d  46373f51_7c380fac [YES]      e6cb4cc9 4039850d [N/A]
+    ef3672ca_0fcb946d  9108af07_0109cd2a [???]      099ed967 116335ec [YES]
+    d9406246_c6449d86  07776bdd_1b44c836 [???]      6237f650 5c0bb8ab [N/A]
+    efc12dc1_a786636d  156f1f91_32fb4bcc [???]      4cb68aa2 4912e9bb [NO ]
+    7a82ee59_17068fe5  f7ed4cf3_17641e60 [NO ]      28e79c38 378a7794 [YES]
+
+ELF header
+  type:                                 PRX module
+  machine:                              PowerPC
+  version:                              77907571
+  phdr offset:                          1baaeb98
+  shdr offset:                          9696d4db
+  entry:                                51176714
+  flags:                                976a2622
+  header size:                          00000034
+  program header size:                  00000020
+  program headers:                      7
+  section header size:                  00000028
+  section headers:                      7
+  section header string table index:    6
+
+Program headers
+    type  offset   vaddr    paddr    memsize  filesize  PPU  SPE  RSX  align
+      DYN 5bb135d7 69d25797 3498c69e 8e83e54a 58d7193c  -w-  ---  -w-  0dda6590
+     PHDR 51a080e6 354fb85a 63028fcc 727028ab d86b35d8  ---  rwx  ---  a282c98f
+    SHLIB 2e654db7 5733073e cb8ae707 a48d1e8b 7342d9a2  rw-  -wx  r-x  772743b2
+      DYN 67909d73 1d7d803e 69e9e0c5 a827eae0 1321e45f  ---  ---  ---  55f63f2f
+      DYN 9d4ba0e3 a5668426 0cdf2223 43e4095d dd4a4356  ---  ---  rwx  9f2c1d27
+    ????? 313f27c8 8001b942 a3c3d3c9 b3e9ec0a edcd930b  ---  r-x  -w-  58474478
+     NULL 8f0df29e 227bd541 2ac7ba7b 99117455 38296ad1  rw-  r--  r--  dc977038
+
+Section headers
+  [Nr] Type      Addr     Off      Size     ES Flg Lk  Inf Al
+  [00] SHLIB     ad414225 8b83ca57 cf280473 816302247 wa  1389187904  573937541 892234084
+  [01] DYNAMIC   a3fbfd0d 77b53bfc ea8e7dc9 2584156445  a  4196130430  3621713380 3139662156
+  [02] SYMTAB    6bcbbd58 05c4023e 5623f307 883580460 wa  1508249215  2326885231 2602422369
+  [03] ????      04dbc708 94527984 be62b07e 3564639967 w e 3900563533  4217054299 1725302194
+  [04] NOBITS    30d96dd5 f3cf9274 9a2bf40a 1212093514 w   4109070126  3574936604 999954335
+  [05] NOBITS    e5a24542 2b0f7c7e 2d3cea40 868252593   e 2477893014  3268316340 3142082937
+  [06] SHLIB     c2961cd6 36b69fdd 9c94c99a 1967450467 w   2735360413  1087049322 2496314698

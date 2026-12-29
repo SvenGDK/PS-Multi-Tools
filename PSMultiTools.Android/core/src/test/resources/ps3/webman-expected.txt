@@ -1,0 +1,56 @@
+list|Sport & Fun|/net0/PS3ISO/Sport%20%26%20Fun|True|0
+list|Big Game [BLES01234].iso|/net0/PS3ISO/Big+Game+%5bBLES01234%5d.iso|False|4697882624
+list|Old Game.iso|/net0/PS3ISO/Old%20Game.iso|False|734003200
+list|Pérsia 100%.iso|/net0/PS3ISO/P%C3%A9rsia%20100%25.iso|False|1234567
+list|Café.iso|/net0/PS3ISO/Caf%E9.iso|False|12288
+list|1+1.iso|/net0/PS3ISO/1%2B1.iso|False|3221225472
+list|tiny.sfo|/net0/PS3ISO/tiny.sfo|False|868
+start|dev_hdd0|/dev_hdd0|True|0
+start|dev_usb000|/dev_usb000|True|0
+start|net0|/net0|True|0
+start|net1|/net1|True|0
+start|net0|/net0|True|0
+server|net0|192.168.1.20|38008
+server|net1|nas.local|38009
+game|/dev_hdd0/PS2ISO/Café Racer.iso|Café Racer|http://covers.example/a.jpg
+game|/net0/PS3ISO/Big Game [BLES01234].iso|Big Game & More [BLES01234]|/dev_hdd0/tmp/wmtmp/Big Game.PNG
+page|/refresh.ps3\n12 games found\nDone © <ok> &unknown; &amp; ☺ 😀|null
+page|Mount\n/dev_hdd0/PS3ISO/Big Game.iso\n→ /dev_bdvd\nUnmount|/dev_hdd0/PS3ISO/Big Game.iso → /dev_bdvd
+page|Mount\nFehler!|
+page|Mount|null
+page|ERROR: Not in XMB!|null
+page|CPU: 58°C RSX: 61°C HDD: 123 GB free|null
+page|One\nTwo\nThree\nFour\nFive\nSix|null
+page|0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123...|null
+page|one two\nthree\0four\n&#55296;&#x110000;퟿ &nbsp<\n&LT;Àà & &; &#; &#x;|null
+escape|/dev_hdd0/PS3ISO/A b+c#d?e%f&g.iso|/dev_hdd0/PS3ISO/A%20b%2Bc%23d%3Fe%25f%26g.iso|%2Fdev_hdd0%2FPS3ISO%2FA%20b%2Bc%23d%3Fe%25f%26g.iso
+escape|/net0/Größe/日本.iso|/net0/Gr%C3%B6%C3%9Fe/%E6%97%A5%E6%9C%AC.iso|%2Fnet0%2FGr%C3%B6%C3%9Fe%2F%E6%97%A5%E6%9C%AC.iso
+escape|~x-y_z.w(1)!*'[]|~x-y_z.w%281%29%21%2A%27%5B%5D|~x-y_z.w%281%29%21%2A%27%5B%5D
+unescape|/a%20b+c%2Bd%|/a b c+d%
+unescape|/%E9t%E9|/été
+unescape|/%C3%A9%zz%4|/é%zz%4
+unescape|/%e6%97%a5|/日
+command|play|Game|Start the disc|Starts the inserted disc or the mounted backup.|Send||False|False|/play.ps3
+command|unmount|Game|Unmount the backup|Takes the mounted backup out of the console.|Send||False|False|/mount.ps3/unmount
+command|eject|Game|Eject the disc|Ejects the disc from the drive.|Send||False|False|/eject.ps3
+command|insert|Game|Insert the disc|Pulls in a disc that is in the slot.|Send||False|False|/insert.ps3
+command|exit|Game|Exit to XMB|Ends the running game and shows the XMB.|Send|A running game ends without saving.|False|False|/xmb.ps3$exit
+command|reload|Game|Restart the game|Starts the running game again.|Send|A running game ends without saving.|False|False|/xmb.ps3$reloadgame
+command|record|Game|Record video|Starts or stops the recording of a running game.|Send||False|False|/videorec.ps3
+command|music|Game|Background music|Turns music during games on or off.|Send||False|False|/sysbgm.ps3
+command|refresh|Console|Scan for games|Reads all game folders again and updates the list on the XMB.|Send||False|True|/refresh.ps3?xmb
+command|info|Console|System information|Shows temperatures, firmware and free space on the TV.|Send||False|False|/popup.ps3
+command|browser|Console|Open a web page|Opens a web page in the browser of the PS3.|Open||False|False|/browser.ps3?http%3A%2F%2F192.168.1.2%3A8080%2Fa%20b.pkg%3Fx%3D1
+command|download-package|Install|Download a package|The PS3 downloads a PKG file to /dev_hdd0/packages.|Download||False|False|/xmb.ps3/download.ps3?url=http%3A%2F%2F192.168.1.2%3A8080%2Fa%20b.pkg%3Fx%3D1
+command|download-file|Install|Download a file|The PS3 downloads a file into a folder. A missing folder is created.|Download||False|False|/xmb.ps3/download.ps3?to=%2Fdev_hdd0%2Fpackages%2FA%20b.pkg&url=http%3A%2F%2F192.168.1.2%3A8080%2Fa%20b.pkg%3Fx%3D1
+command|install-address|Install|Download and install|The PS3 downloads a PKG file, installs it and deletes the file.|Install||False|False|/xmb.ps3/install.ps3?url=http%3A%2F%2F192.168.1.2%3A8080%2Fa%20b.pkg%3Fx%3D1
+command|install-package|Install|Install a package|Installs a PKG file that is on the PS3 or on a USB drive.|Install||False|True|/install.ps3/dev_hdd0/packages/A%20b.pkg
+command|install-theme|Install|Install a theme|Installs a P3T file that is on the PS3 or on a USB drive.|Install||False|True|/install.ps3/dev_hdd0/packages/A%20b.pkg
+command|shutdown|Power|Shut down|Turns the PS3 off.|Send|A running game ends without saving.|True|False|/shutdown.ps3
+command|restart|Power|Restart|Restarts the PS3 without a scan for games.|Send|A running game ends without saving.|True|False|/restart.ps3
+command|restart-scan|Power|Restart and scan|Restarts the PS3 and lets webMAN MOD scan for games.|Send|A running game ends without saving.|True|False|/restart.ps3?0
+command|restart-version|Power|Restart, show version|Restarts the PS3 and shows the lowest firmware it can be changed to.|Send|A running game ends without saving.|True|False|/restart.ps3?min
+command|reboot-hard|Power|Hard reboot|Restarts all parts of the console.|Send|A running game ends without saving.|True|False|/reboot.ps3
+command|reboot-soft|Power|Soft reboot|Restarts only the system software.|Send|A running game ends without saving.|True|False|/reboot.ps3?soft
+command|reboot-quick|Power|Quick reboot|Loads the system software again without a check of the hardware.|Send|A running game ends without saving.|True|False|/reboot.ps3?quick
+command|reboot-vsh|Power|Reboot via XMB|Restarts the way the XMB does it.|Send|A running game ends without saving.|True|False|/reboot.ps3?vsh

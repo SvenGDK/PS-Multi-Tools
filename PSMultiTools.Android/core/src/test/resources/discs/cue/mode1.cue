@@ -1,0 +1,3 @@
+FILE "mode1.img" BINARY
+  TRACK 1 MODE1/2352
+    INDEX 1 0:0:0

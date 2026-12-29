@@ -1,0 +1,275 @@
+# kind details seed count path
+[app]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+png 40:40:soft:6:8:0 1 1 sce_sys/icon0.png
+elf app:70000 1 1 eboot.bin
+text 5000 2 1 data/text.txt
+text 0 0 1 empty.bin
+[sizes]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+folder 0 0 1 Empty
+folder 0 0 1 a/b/c/d/e
+folder 0 0 1 sce_sys/trophy2
+text 1 0 1 one.bin
+random 65535 0 1 sizes/64k-1.bin
+random 65536 80000 1 sizes/64k.bin
+random 65537 160000 1 sizes/64k+1.bin
+records 131071 1 1 sizes/128k-1.bin
+records 131072 2 1 sizes/128k.bin
+records 131073 3 1 sizes/128k+1.bin
+text 262143 4 1 sizes/256k-1.bin
+text 262144 5 1 sizes/256k.bin
+text 262145 6 1 sizes/256k+1.bin
+zeros 300000 0 1 sizes/zeros.bin
+text 900 10 300 many/~/file#.txt
+text 0 0 3 many/empty#.txt
+[data]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:100000 1 1 eboot.bin
+random 1500000 1000000 1 noise.bin
+text 1800000 11 1 text.txt
+records 1600000 12 1 records.dat
+[programs]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:90000 1 1 eboot.bin
+elf prx:50000 2 1 sce_module/libc.prx
+elf stub:20000 3 1 sce_module/libStub.prx
+elf noversion:20000 4 1 sce_module/libNoVersion.sprx
+elf homebrew:30000 5 1 homebrew.elf
+elf plain:20000 6 1 plugins/plain.prx
+elf gpu:20000 7 1 shaders/gpu.elf
+elf arm:20000 8 1 other/arm.elf
+elf object:20000 9 1 other/object.o
+self app:right:30000 10 1 signed/right.prx
+self app:older:30000 11 1 signed/older.prx
+self app:type:30000 12 1 signed/type.prx
+self app:ps4:30000 13 1 signed/ps4.prx
+self prx:usual:30000 14 1 signed/usual.sprx
+self app:rights:30000 15 1 signed/rights.elf
+self app:zero:30000 16 1 signed/zero.elf
+self prx:library:30000 17 1 signed/library.prx
+self app:aligned:30000 18 1 signed/aligned.elf
+self app:noversion:30000 19 1 signed/noversion.elf
+self app:garbage:30000 20 1 signed/garbage.elf
+self app:retail:30000 21 1 wrong/retail.prx
+self app:packed:30000 22 1 wrong/packed.prx
+self app:encrypted:30000 23 1 wrong/encrypted.prx
+self app:header:30000 24 1 wrong/header.prx
+self app:table:30000 25 1 wrong/table.prx
+self app:noelf:30000 26 1 wrong/noelf.prx
+self app:cut:30000 27 1 wrong/cut.prx
+elf cutversion:20000 28 1 wrong/cutversion.elf
+elf short:20000 29 1 wrong/short.elf
+elf none:20000 30 1 wrong/none.elf
+elf big:20000 31 1 wrong/big.elf
+elf bits:20000 32 1 wrong/bits.elf
+elf headers:20000 33 1 wrong/headers.elf
+elf place:20000 34 1 wrong/place.elf
+text 5000 35 1 data.prx
+text 10 36 1 small.prx
+[elf-cut packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+elf cut:20000 2 1 wrong/cut.prx
+[elf-count packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+elf count:20000 2 1 wrong/count.prx
+[elf-many packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+elf many:20000 2 1 wrong/many.prx
+[nothing-to-start packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+text 3000 1 1 data.txt
+[main-encrypted packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+self app:encrypted:3000 1 1 eboot.bin
+[main-text packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+text 3000 1 1 eboot.bin
+[copies packed]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 0, "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "applicationDrmType": "standard", "sdkVersion": "0x0500000000000000", "requiredSystemSoftwareVersion": "0x0451000000000000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+self app:encrypted:20000 1 1 eboot.bin
+self app:encrypted:20000 2 1 Media/Plugins/lib.prx
+self prx:encrypted:20000 3 1 sce_module/libc.prx
+text 5000 2 1 Media/Plugins/other.txt
+text 5000 3 1 Media/Plugins/deep/more.txt
+text 5000 4 1 Media/data.txt
+text 5000 5 1 sce_module/note.txt
+elf app:20000 1 1 decrypted/eboot.bin
+elf prx:20000 2 1 decrypted/Media/Plugins/lib.prx
+elf prx:20000 3 1 decrypted/sce_module/libc.prx
+text 3000 9 1 encrypted/file.pkg_1
+text 100 9 1 sce_suppl/a.txt
+text 100 9 1 project.gp5
+text 100 9 1 Media/lib.prx.bak
+text 100 9 1 sce_sys/about/right.sprx
+text 100 9 1 eboot.bin.esbak
+[pictures]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+png 40:40:soft:6:8:0 1 1 sce_sys/icon0.png
+png 33:21:soft:2:8:0 1 1 sce_sys/icon0_00.png
+png 33:21:soft:0:8:0 2 1 sce_sys/icon0_01.png
+png 33:21:soft:0:1:0 3 1 sce_sys/icon0_02.png
+png 33:21:soft:0:2:0 4 1 sce_sys/icon0_03.png
+png 33:21:soft:0:4:0 5 1 sce_sys/icon0_04.png
+png 33:21:soft:0:16:0 6 1 sce_sys/icon0_05.png
+png 33:21:soft:2:16:0 7 1 sce_sys/icon0_06.png
+png 33:21:soft:3:8:0 8 1 sce_sys/icon0_07.png
+png 33:21:soft:3:4:0 9 1 sce_sys/icon0_08.png
+png 33:21:soft:3:2:0 10 1 sce_sys/icon0_09.png
+png 33:21:soft:3:1:0 11 1 sce_sys/icon0_10.png
+png 33:21:soft:4:8:0 12 1 sce_sys/icon0_11.png
+png 33:21:soft:4:16:0 13 1 sce_sys/icon0_12.png
+png 33:21:soft:6:16:0 14 1 sce_sys/icon0_13.png
+png 33:21:soft:6:8:1 15 1 sce_sys/icon0_14.png
+png 33:21:soft:3:4:1 16 1 sce_sys/icon0_15.png
+png 33:21:soft:2:16:1 17 1 sce_sys/icon0_16.png
+png 33:21:soft:6:8:0:rows 18 1 sce_sys/icon0_17.png
+png 33:21:soft:6:8:0:more 19 1 sce_sys/icon0_18.png
+png 33:21:soft:6:8:0:sum 20 1 sce_sys/icon0_19.png
+png 33:21:soft:6:8:0:end 21 1 sce_sys/icon0_20.png
+png 33:21:soft:6:8:0:half 22 1 sce_sys/icon0_21.png
+png 33:21:soft:6:8:0:zlib 23 1 sce_sys/icon0_22.png
+png 33:21:soft:6:8:0:block 24 1 sce_sys/icon0_23.png
+png 33:21:soft:6:8:0:cut 25 1 sce_sys/icon0_24.png
+png 33:21:soft:6:8:0:filter 26 1 sce_sys/icon0_25.png
+png 33:21:soft:3:8:0:palette 27 1 sce_sys/icon0_26.png
+png 33:21:soft:0:8:0:clear 28 1 sce_sys/icon0_27.png
+png 33:21:soft:2:8:0:clear 29 1 sce_sys/icon0_28.png
+png 1:1:soft:6:8:0 30 1 sce_sys/icon0_29.png
+png 3:5:soft:2:8:1 31 1 sce_sys/icon0_30.png
+png 64:36:soft:2:8:0 32 1 sce_sys/pic0.png
+png 80:45:soft:6:8:0 33 1 sce_sys/pic1.png
+png 48:27:soft:2:8:0 34 1 sce_sys/pic2.png
+png 50:20:soft:2:8:0 35 1 sce_sys/pic1_04.png
+png 50:20:soft:2:8:0 36 1 sce_sys/save_data.png
+png 50:20:soft:2:8:0 37 1 sce_sys/shareoverlayimage.png
+random 3000 38 1 sce_sys/pic2_07.dds
+random 3000 39 1 sce_sys/pic0.dds
+random 3000 40 1 sce_sys/unknown.dds
+[system]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+npbind 0 1 1 sce_sys/npbind.dat
+npbind 0 2 1 sce_sys/uds/npbind.dat
+npbind 0 3 1 sce_sys/trophy2/npbind.dat
+nptitle 128 1 1 sce_sys/nptitle.dat
+random 9000 0 1 sce_sys/snd0.at9
+ucp 9000 1 2 sce_sys/trophy2/trophy0#.ucp
+ucp 700000:right 1 1 sce_sys/uds/uds00.ucp
+ucp 95 1 1 sce_sys/uds/uds31.ucp
+text 700 1 1 sce_sys/changeinfo/changeinfo.xml
+text 700 2 1 sce_sys/changeinfo/changeinfo_30.xml
+random 700 3 1 sce_sys/keymap_rp/001.png
+random 700 4 1 sce_sys/keymap_rp/30/010.png
+random 700 5 1 sce_sys/selfinfo.dat
+text 700 6 1 sce_sys/shareparam.json
+text 700 7 1 sce_sys/pronunciation.xml
+random 700 8 1 sce_sys/pronunciation.sig
+random 700 9 1 sce_sys/target-deltainfo.dat
+random 700 10 1 sce_sys/origin-deltainfo.dat
+random 700 11 1 sce_sys/pubtoolinfo.dat
+random 700 12 1 sce_sys/psreserved.dat
+random 700 13 1 sce_sys/imageinfo.dat
+random 700 14 1 sce_sys/trophy/trophy99.trp
+random 700 15 1 sce_sys/app/playgo-chunk.dat
+random 700 16 1 sce_sys/playgo-manifest.xml
+random 700 17 1 sce_sys/playgo-chunk.sha
+random 700 18 1 sce_sys/other.dat
+random 700 19 1 sce_sys/more/other.dat
+random 96 20 1 sce_sys/keystone
+random 700 21 1 sce_sys/license.dat
+random 700 22 1 sce_sys/license.info
+random 700 23 1 sce_sys/param.sfo
+random 700 24 1 sce_sys/playgo-chunk.dat
+random 700 25 1 sce_sys/disc_info.dat
+random 700 26 1 sce_sys/imagedigs.dat
+random 700 27 1 sce_sys/about/right.sprx
+random 700 28 1 sce_sys/more/about/other.dat
+text 0 29 1 sce_sys/zero.dat
+[bad-npbind packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+npbind 1 1 1 sce_sys/npbind.dat
+[bad-npbind-size packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+random 531 1 1 sce_sys/npbind.dat
+[bad-nptitle packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+nptitle 127 1 1 sce_sys/nptitle.dat
+[bad-picture packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+text 3000 1 1 sce_sys/pic1.png
+[bad-picture-cut packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+png 512:512:soft:2:8:0:half 1 1 sce_sys/icon0.png
+[link]
+is - 0 1 sce_sys/param.json={ "applicationCategoryType": 65536, "applicationDrmType": "free", "deeplinkUri": "https://example.org/a?b=1&c=<2>", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "de-DE", "de-DE": { "titleName": "Größe & <Test> \"x\" \u00e4 😀 end" }, "en-US": { "titleName": "English" } } }
+[free packed]
+is - 0 1 sce_sys/param.json={ "applicationDrmType" :  "free", "sdkVersion": "0x00", "requiredSystemSoftwareVersion":"0x0000000000000000", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "fr-FR", "ja-JP": { "titleName": "" }, "ko-KR": { "titleName": "Second" }, "en-US": { "titleName": "Third" } } }
+elf app:3000 1 1 eboot.bin
+[demo packed]
+is - 0 1 sce_sys/param.json={ "applicationDrmType": "demo", "sdkVersion": "0x1234567890ABCDEF", "requiredSystemSoftwareVersion":"0x12345", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000" }
+elf app:3000 1 1 eboot.bin
+[upgradable packed]
+is - 0 1 sce_sys/param.json={ "applicationDrmType": "upgradable", "sdkVersion": 5, "requiredSystemSoftwareVersion": "none", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": [] }
+elf app:3000 1 1 eboot.bin
+[standard-link packed]
+is - 0 1 sce_sys/param.json={ "applicationDrmType": "standard", "deeplinkUri": "pssettings:play", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+[addon-plain addon]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+[addon-zero addon]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+text 5000 1 1 data/a.txt
+png 40:40:soft:2:8:0 1 1 sce_sys/icon0.png
+random 96 20 1 sce_sys/keystone
+random 700 27 1 sce_sys/about/right.sprx
+[addon-key addon key=00112233445566778899aabbccddeeff]
+is - 0 1 sce_sys/param.json={ "applicationDrmType": "free", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+text 500000 1 1 data/a.txt
+random 100000 1 1 data/b.bin
+elf prx:20000 2 1 data/lib.prx
+[passcode passcode=abcdefghijklmnopqrstuvwxyz-_0123]
+is - 0 1 sce_sys/param.json={ "applicationDrmType": "standard", "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+nptitle 128 1 1 sce_sys/nptitle.dat
+random 5000 1 1 sce_sys/snd0.at9
+[wrong-id packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_0-PROSPERO00000000", "contentVersion": "01.002.003" }
+elf app:3000 1 1 eboot.bin
+[other-id packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_01-PROSPERO00000000", "contentVersion": "01.002.003" }
+elf app:3000 1 1 eboot.bin
+[no-id packed]
+is - 0 1 sce_sys/param.json={ "contentVersion": "01.002.003" }
+elf app:3000 1 1 eboot.bin
+[wrong-version packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "1.02" }
+elf app:3000 1 1 eboot.bin
+[no-values packed]
+is - 0 1 sce_sys/param.json=[ 1, 2 ]
+elf app:3000 1 1 eboot.bin
+[no-param packed]
+elf app:3000 1 1 eboot.bin
+[names packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "masterVersion": "01.02", "titleId": "PPSA00000", "localizedParameters": { "defaultLanguage": "en-US", "en-US": { "titleName": "Small app" } } }
+elf app:3000 1 1 eboot.bin
+text 100 1 1 data/größe.txt
+[twice packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "contentVersion": "01.002.004" }
+elf app:3000 1 1 eboot.bin
+[twice-inside packed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003", "ageLevel": { "default": 1, "default": 2 }, "sdkVersion": "0x0000000000000000", "x": { "sdkVersion": "0x00" } }
+elf app:3000 1 1 eboot.bin
+[escapes packed]
+is - 0 1 sce_sys/param.json={ "content\u0049d": "UP9000-PPSA00000_00-PROSPERO0000000\u0030", "contentVersion": "01.002.003", "masterVersion": "1", "applicationDrmType": "", "localizedParameters": { "en-US": { "titleName": "A\tB\n\"C\" \\ \/ '&lt;' ]]> \u0001 \ud83d\ude00" } } }
+elf app:3000 1 1 eboot.bin
+[mixed]
+is - 0 1 sce_sys/param.json={ "contentId": "UP9000-PPSA00000_00-PROSPERO00000000", "contentVersion": "01.002.003" }
+elf app:3000 1 1 eboot.bin
+mixed 1200000 1000 1 mixed.bin
+mixed 90000 2000 6 more/part#.bin

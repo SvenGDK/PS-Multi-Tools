@@ -1,0 +1,17 @@
+<html><title>webMAN MOD</title><body><b>webMAN MOD 1.47.48</b><hr width="100%"><div id="content"><h2>/refresh.ps3</h2><br>12&nbsp;games   found<br><hr>Done &copy; &lt;ok&gt; &unknown; &amp;amp; &#x263A; &#128512;<br>a<br><input type="button" value="x"></div><div style="position:fixed;right:20px">footer</div></body></html>
+----
+<html><body>webMAN MOD<div id="content"><hr width="100%"><a id="mount">Mount</a><font size=3><img src="/icon.png"><hr width="100%">/dev_hdd0/PS3ISO/Big Game.iso<br>&rarr; <b>/dev_bdvd</b><hr width="100%"><a href="/mount.ps3/unmount">Unmount</a></font></div></body></html>
+----
+<html><body>webMAN MOD<div id="content"><hr width="100%"><a id="mount">Mount</a><font size=3><img src="/icon.png"><hr width="100%">Fehler!</font></div></body></html>
+----
+<html><body><a id="mount">Mount</a><img src="/icon.png"><hr>&nbsp;<hr>x</body></html>
+----
+ERROR: Not in XMB!
+----
+CPU: 58°C  RSX: 61°C HDD: 123 GB free
+----
+<html><head><style>p { color: red }</style><script>if (a<b) x();</script><noscript>none</noscript></head><body><p>One<p>Two<p>Three<p>Four<p>Five<p>Six<p>Seven<p>Eight</body></html>
+----
+<html><body>0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789 0123456789</body></html>
+----
+<b>one <i>two</b><hr><tr>three&#0;four<br>&#55296;&#x110000;&#xD7FF; &nbsp&lt;<DIV>&LT;&Agrave;&agrave; & &; &#; &#x;

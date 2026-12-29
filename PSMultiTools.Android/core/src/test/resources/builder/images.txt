@@ -1,0 +1,84 @@
+[small]
+module 70000 0 1 eboot.bin
+text 800 1 1 sce_sys/param.json
+random 96 40 1 sce_sys/keystone
+text 5000 2 1 data/text.txt
+[sizes]
+text 0 0 1 empty.bin
+text 1 0 1 one.bin
+text 255 0 1 sizes/255.bin
+text 256 0 1 sizes/256.bin
+text 257 0 1 sizes/257.bin
+text 300 0 1 sizes/300.bin
+random 65535 0 1 sizes/64k-1.bin
+random 65536 80000 1 sizes/64k.bin
+random 65537 160000 1 sizes/64k+1.bin
+records 131071 1 1 sizes/128k-1.bin
+records 131072 2 1 sizes/128k.bin
+records 131073 3 1 sizes/128k+1.bin
+text 262143 4 1 sizes/256k-1.bin
+text 262144 5 1 sizes/256k.bin
+text 262145 6 1 sizes/256k+1.bin
+records 524288 7 1 sizes/512k.bin
+zeros 1000000 0 1 sizes/zeros.bin
+zeros 262144 0 1 sizes/more zeros.bin
+random 600000 1000000 1 noise.bin
+text 700000 11 1 text.txt
+records 500000 12 1 records.dat
+[modules]
+module 70001 0 1 eboot.bin
+module 65536 100000 1 sce_module/libc.prx
+module 300001 200000 1 sce_module/libSceNpCppWebApi.prx
+module 10 0 1 plugins/small.prx
+module 10 0 1 plugins/same.prx
+text 400000 3 1 data/a.txt
+text 400000 3 1 data/same as a.txt
+random 262144 5000000 1 data/b.bin
+random 262144 5000000 1 data/z.bin
+module 262144 5000000 1 data/m.prx
+text 900 1 1 sce_sys/param.json
+random 96 40 1 sce_sys/keystone
+text 1200 2 1 sce_sys/trophy2/trophy00.ucp
+module 12752 7000000 1 sce_sys/about/right.sprx
+[folders]
+folder 0 0 1 Empty
+folder 0 0 1 a/b/c/d/e
+folder 0 0 1 a/B/other
+text 100 1 1 Resources/x.txt
+text 101 2 1 resources.assets
+text 102 3 1 resources/Y.txt
+text 103 4 1 a/b/file.txt
+text 104 5 1 A/z.txt
+text 105 6 1 a.txt
+text 106 7 1 a b.txt
+text 0 0 1 a/b/empty
+text 0 0 1 zero
+text 107 8 1 SCE_SYS/upper.txt
+text 108 9 1 sce_sysx/not system.txt
+text 109 10 1 sce_sys2.txt
+text 110 11 1 _under.txt
+text 111 12 1 ~tilde.txt
+text 112 13 1 !first.txt
+[many]
+module 200000 0 1 eboot.bin
+text 700 1 1 sce_sys/param.json
+text 90 3 5200 many/folder~/file#.txt
+random 1 7 60 bytes/byte#.bin
+text 0 0 100 nothing/empty#.bin
+folder 0 0 90 hollow/folder#
+[long]
+text 20 3 1700 long/a very long name for a file so that the list of the folder needs more than one block number #.txt
+text 20 3 700 long/x#
+folder 0 0 900 long/folder with a name that is long as well #
+[nothing]
+text 0 0 1 empty.bin
+folder 0 0 1 folder
+[bare]
+[tiny]
+zeros 1 0 1 zero.bin
+[mixed]
+records 3000000 5 1 data/records.bin
+random 2500000 9000000 1 data/noise.bin
+text 3000000 6 1 data/text.txt
+records 40000 9 40 data/parts/part#.dat
+module 1500000 20000000 1 eboot.bin

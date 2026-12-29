@@ -1,0 +1,32 @@
+<resource version="1.1" type="system">
+  <texturetable>
+    <texture id="icon_ok" type="texture/png" src="texturetable/icon_ok.png" origsize="3467" />
+    <texture id="background" src="texturetable/background.dds" src_4k="texturetable/background_4k.dds" />
+    <texture id="Icon_OK" src="texturetable/Icon_OK (2).png" />
+    <texture src="texturetable/texture1.gxt" />
+    <texture src="texturetable/texture2.gim" />
+    <texture id="a/b:c?" src="texturetable/a-b-c_.svg" />
+    <texture id="broken" src="texturetable/broken.dds" />
+    <texture id="photo" src="texturetable/photo.jpg" />
+  </texturetable>
+  <soundtable>
+    <sound id="start" src="soundtable/start.at9" />
+    <sound id="click" src="soundtable/click.wav" />
+    <sound id="old" src="soundtable/old.vag" />
+  </soundtable>
+  <stringtable>
+    <string id="en" src="stringtable/en.cxml" />
+    <string id="de" src="stringtable/de.cxml" />
+  </stringtable>
+  <filetable>
+    <file id="0xCAFE0001" src="filetable/0xCAFE0001.json" />
+    <file src="filetable/file1.mp4" />
+    <file src="filetable/file2.uibl" />
+    <file src="filetable/file3.xml" />
+    <file src="filetable/file4.bin" />
+    <empty src="filetable/group/file5.bin" />
+    <group>
+      <file src="filetable/group/file5.bin" list="1,-2,3" scale="0.1,1E-05,2.5E+10" sum="01AB" />
+    </group>
+  </filetable>
+</resource>

@@ -1,0 +1,8 @@
+regions=0-63,83-84,181-183
+encrypted=376832 F47A2F45185A8218E532D08B41031CB2DCDB7D2E
+plain=376832 81A096389A29849EA458FFB2C178439C83ED492F
+check=
+checkplain=! plain.iso is already decrypted.
+checkcut=! cut.iso is incomplete: 366 KB of 368 KB.
+checkother=! other.iso is not a PS3 disc image. It has no folder PS3_GAME.
+names=Game_decrypted.iso|Game.v1_decrypted.iso|Game_decrypted.iso

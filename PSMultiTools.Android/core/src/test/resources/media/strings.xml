@@ -1,0 +1,7 @@
+<resource version="1.5">
+  <stringtable locale="en-US">
+    <string id="msg_ok" text="OK" />
+    <string id="msg_question" text="Delete &quot;{0}&quot; &amp; more?&#xA;This cannot be undone." />
+    <string id="0x1234ABCD" text="日本語 😀" />
+  </stringtable>
+</resource>

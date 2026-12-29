@@ -1,0 +1,2 @@
+FILE "a.bin" BINARY
+PREGAP 00:02:00

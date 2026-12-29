@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+/build/
+/app/build/
+/core/build/
+/buildSrc/build/
+local.properties
+/captures/
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties

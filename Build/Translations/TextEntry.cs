@@ -37,4 +37,15 @@ internal sealed class TextList
         foreach (string note in notes) if (first.Notes.Count < 8) first.Notes.Add(note);
         if (!first.Files.Contains(file)) first.Files.Add(file);
     }
+
+    /// <summary>Adds the texts of another program. A text that both have keeps the places and notes that it has here.</summary>
+    public void AddMissing(TextList others)
+    {
+        foreach (var entry in others.Entries)
+        {
+            if (known.TryAdd(entry.Key, entry)) Entries.Add(entry);
+            else if (known[entry.Key].Plural != entry.Plural) Problems.Add($"{entry.Files[0]}: \"{entry.Id}\" is used with and without a number, or with two different texts for several things.");
+        }
+        Problems.AddRange(others.Problems);
+    }
 }

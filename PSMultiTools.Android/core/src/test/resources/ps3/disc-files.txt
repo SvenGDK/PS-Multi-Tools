@@ -1,0 +1,67 @@
+PS3_DISC.SFB|1536
+PS3_GAME/PARAM.SFO|sfo
+PS3_GAME/ICON0.PNG|5000
+PS3_GAME/LICDIR/LIC.DAT|3000
+PS3_GAME/TROPDIR/NPWR00001_00/TROPHY.TRP|2048
+PS3_GAME/USRDIR/EBOOT.BIN|10000
+PS3_GAME/USRDIR/a_file.dat|1
+PS3_GAME/USRDIR/aBc.dat|2047
+PS3_GAME/USRDIR/A-file.dat|2049
+PS3_GAME/USRDIR/empty.bin|0
+PS3_GAME/USRDIR/big.dat.66600|3000
+PS3_GAME/USRDIR/big.dat.66601|3000
+PS3_GAME/USRDIR/big.dat.66602|100
+PS3_GAME/USRDIR/image.iso.0|100
+PS3_GAME/USRDIR/data_2/x.bin|77
+PS3_GAME/USRDIR/dataA/y.bin|78
+PS3_GAME/USRDIR/zz|folder
+PS3_UPDATE/PS3UPDAT.PUP|7000
+PS3_EXTRA/deep/deeper/deepest/last.bin|4096
+PS3_EXTRA/Deutsch/Größe.txt|12
+PS3_EXTRA/zero.bin|0
+PS3_GAME/USRDIR/Data/a file with a long name number 10.dat|30
+PS3_GAME/USRDIR/Data/a file with a long name number 11.dat|33
+PS3_GAME/USRDIR/Data/a file with a long name number 12.dat|36
+PS3_GAME/USRDIR/Data/a file with a long name number 13.dat|39
+PS3_GAME/USRDIR/Data/a file with a long name number 14.dat|42
+PS3_GAME/USRDIR/Data/a file with a long name number 15.dat|45
+PS3_GAME/USRDIR/Data/a file with a long name number 16.dat|48
+PS3_GAME/USRDIR/Data/a file with a long name number 17.dat|51
+PS3_GAME/USRDIR/Data/a file with a long name number 18.dat|54
+PS3_GAME/USRDIR/Data/a file with a long name number 19.dat|57
+PS3_GAME/USRDIR/Data/a file with a long name number 20.dat|60
+PS3_GAME/USRDIR/Data/a file with a long name number 21.dat|63
+PS3_GAME/USRDIR/Data/a file with a long name number 22.dat|66
+PS3_GAME/USRDIR/Data/a file with a long name number 23.dat|69
+PS3_GAME/USRDIR/Data/a file with a long name number 24.dat|72
+PS3_GAME/USRDIR/Data/a file with a long name number 25.dat|75
+PS3_GAME/USRDIR/Data/a file with a long name number 26.dat|78
+PS3_GAME/USRDIR/Data/a file with a long name number 27.dat|81
+PS3_GAME/USRDIR/Data/a file with a long name number 28.dat|84
+PS3_GAME/USRDIR/Data/a file with a long name number 29.dat|87
+PS3_GAME/USRDIR/Data/a file with a long name number 30.dat|90
+PS3_GAME/USRDIR/Data/a file with a long name number 31.dat|93
+PS3_GAME/USRDIR/Data/a file with a long name number 32.dat|96
+PS3_GAME/USRDIR/Data/a file with a long name number 33.dat|99
+PS3_GAME/USRDIR/Data/a file with a long name number 34.dat|102
+PS3_GAME/USRDIR/Data/a file with a long name number 35.dat|105
+PS3_GAME/USRDIR/Data/a file with a long name number 36.dat|108
+PS3_GAME/USRDIR/Data/a file with a long name number 37.dat|111
+PS3_GAME/USRDIR/Data/a file with a long name number 38.dat|114
+PS3_GAME/USRDIR/Data/a file with a long name number 39.dat|117
+PS3_GAME/USRDIR/Data/a file with a long name number 40.dat|120
+PS3_GAME/USRDIR/Data/a file with a long name number 41.dat|123
+PS3_GAME/USRDIR/Data/a file with a long name number 42.dat|126
+PS3_GAME/USRDIR/Data/a file with a long name number 43.dat|129
+PS3_GAME/USRDIR/Data/a file with a long name number 44.dat|132
+PS3_GAME/USRDIR/Data/a file with a long name number 45.dat|135
+PS3_GAME/USRDIR/Data/a file with a long name number 46.dat|138
+PS3_GAME/USRDIR/Data/a file with a long name number 47.dat|141
+PS3_GAME/USRDIR/Data/a file with a long name number 48.dat|144
+PS3_GAME/USRDIR/Data/a file with a long name number 49.dat|147
+PS3_GAME/USRDIR/Data/a file with a long name number 50.dat|150
+PS3_GAME/USRDIR/Data/a file with a long name number 51.dat|153
+PS3_GAME/USRDIR/Data/a file with a long name number 52.dat|156
+PS3_GAME/USRDIR/Data/a file with a long name number 53.dat|159
+PS3_GAME/USRDIR/Data/a file with a long name number 54.dat|162
+PS3_GAME/USRDIR/Data/a file with a long name number 55.dat|165

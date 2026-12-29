@@ -1,0 +1,11 @@
+= True False 5 
+- parts/3330.bin: part 3330, 8.45 KB, compressed
+- parts/1.bin: part 1, 5.20 KB, in blocks, compressed
+- parts/8.bin: part 8, 1.45 KB, in blocks, compressed
+- parts/3328.bin: part 3328, 6.65 KB, in blocks
+- parts/3337.bin: part 3337, 7.71 KB, in blocks, compressed
++ parts/1.bin 6CE82CE32D24E08B48B07CC01A0E514A
++ parts/3328.bin 8E35F6A2CE3574F7B7AAE585813787DB
++ parts/3330.bin 99DE218F7D354CEF1E20272E6BD21369
++ parts/3337.bin DEA1B8D7B1596825C97E7F587A858621
++ parts/8.bin 52CE8441925C620A9035132A75A08BF8

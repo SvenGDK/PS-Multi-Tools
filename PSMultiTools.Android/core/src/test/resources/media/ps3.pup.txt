@@ -1,0 +1,25 @@
+= 4.92 1 4660 7
+- 100  version.txt, 5 B
+- 102  promo_flags.txt, 539 B
+- 103  update_flags.txt, 683 B
+- 200  ps3swu.self, 1.32 KB
+- 201  vsh.tar, 3.00 KB
+- 202  dots.txt, 1.00 KB
+- 300  update_files.tar, 17.5 KB
+- vsh.tar: 1 file extracted into the folder vsh
+- update_files.tar: 7 files extracted into the folder update_files
++ dots.txt 38E0282708794827BBADC72EF365B303
++ promo_flags.txt 2EC27A115255612CFED90514D146329E
++ ps3swu.self 6CA31D5E5C05F84BBDB66D9038C03B62
++ update_files.tar 9E901969CCFA44E59673182C801B8424
++ update_files/deep/ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp/file 3.txt E3B0C44298FC1C149AFBF4C8996FB924
++ update_files/file 1.txt E3B0C44298FC1C149AFBF4C8996FB924
++ update_files/file 2.txt D1A12EB01E47BF10100B38A7C3BF66D1
++ update_files/file 4.txt 142A42B3F83EFE92D577A0E00F72EFB1
++ update_files/file 5.txt CEBBFF9688A0CB70A626C5D15DD50408
++ update_files/file 6.txt 24832F247EB7C92DDCBB6C119CAF5B18
++ update_files/long/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn 65DF75796B9197A948442394353C5D48
++ update_flags.txt 8CA596EB5C9B66ABD3A8AA2972871F8F
++ version.txt CAE5335D8A9435B1E2F5B4661C1CDE9A
++ vsh.tar 7E6CEB470A4C0539B429F91927709D00
++ vsh/file 0.txt 6C478F31B9BD5AF32649FD77E8044E68

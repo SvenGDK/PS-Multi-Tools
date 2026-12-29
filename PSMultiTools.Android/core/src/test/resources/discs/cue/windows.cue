@@ -1,0 +1,4 @@
+FILE "Müsik ß.bin" BINARY
+  TRACK 01 AUDIO
+    PERFORMER "Ärzte"
+    INDEX 01 00:00:00

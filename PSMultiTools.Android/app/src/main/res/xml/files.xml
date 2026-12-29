@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path name="results" path="." />
+    <cache-path name="work" path="work/" />
+    <files-path name="logs" path="logs/" />
+</paths>

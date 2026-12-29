@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?><XMBML version="1.0"><View id="seg_wm_ps3_items"><Attributes>
+<Table key="ps3_0"><Pair key="icon"><String>/dev_hdd0/tmp/wmtmp/Big Game.PNG</String></Pair><Pair key="title"><String>Big Game &amp; More [BLES01234]</String></Pair><Pair key="info"><String>/net0/PS3ISO</String></Pair><Pair key="module_name"><String>webbrowser_plugin</String></Pair><Pair key="module_action"><String>http://127.0.0.1/mount_ps3/net0/PS3ISO/Big%20Game%20%5bBLES01234%5d.iso</String></Pair></Table>
+<T key="ps3_1"><P key="icon"><S>/dev_hdd0/x.png</S></P><P key="title"><S>Wrong tags</S></P></T>
+<T key="ps3_2"><P key="icon"><>http://covers.example/a.jpg</></P><P key="title"><>Caf&#233; Racer</></P><P key="module_action"><>http://localhost/mount_ps3/dev_hdd0/PS2ISO/Caf%C3%A9+Racer.iso</></P></T>
+<T key="ps3_3"><P key="title"><>Twice</></P><P key="module_action"><>http://localhost/MOUNT_PS3/dev_hdd0/PS2ISO/CAF%C3%89+racer.iso</></P></T>
+<T key="ps3_4"><P key="title"></></P><P key="module_action"><>http://localhost/mount_ps3/dev_hdd0/PS2ISO/Untitled.iso</></P></T>
+</Attributes></View></XMBML>

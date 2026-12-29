@@ -1,0 +1,43 @@
+# Values of a shortcut. Pictures are described as in packages.txt with the seed at the end.
+[web]
+title My app
+link https://example.org
+icon 512:512:soft:6:8:0 1
+[media]
+title Größe & <Test> "x" 'y' ä 😀 日本語 العربية
+link pssettings:play?function=debug_settings
+media
+id IV9999-NPXS10815_00-ABCDEFGHIJKLMNOP
+version 12.345.678
+firmware 9.00
+cache
+turbo
+icon 512:512:soft:2:8:0 2
+background 320:180:soft:2:8:0 3
+music 30000 4
+[homebrew]
+title Homebrew
+link homebrew /data/homebrew/My App/app.elf|-a  b=c+d/e ä*~!'()
+version 01.200.003
+firmware 0x0451
+background 64:36:colors:3:8:0 5
+[no-title]
+title  
+link https://example.org
+[no-link]
+title My app
+[wrong-link]
+title My app
+link example.org
+[wrong-id]
+title My app
+link https://example.org
+id IV9999-NPXS1234_00-XXXXXXXXXXXXXXXX
+[wrong-version]
+title My app
+link https://example.org
+version 1.0
+[wrong-music]
+title My app
+link https://example.org
+music 0 1

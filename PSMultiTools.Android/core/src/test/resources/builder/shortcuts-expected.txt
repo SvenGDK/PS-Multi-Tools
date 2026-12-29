@@ -1,0 +1,20 @@
+[web]
+file 2176306 ecba86ac0ebb90587a9d3b971c6b623cd86b1d5c35570062c5719f24ebad4386
+[media]
+note pic0.png has 320 x 180 pixels. The console expects 3840 x 2160.
+file 2176569 2740170510adca98c3072157e98455c64fd25599bea54dcd069b27af421e6ec8
+[homebrew]
+note pic0.png has 64 x 36 pixels. The console expects 3840 x 2160.
+file 931045 dcf1394630d1b53676d1f72b933f53e40d3a36f1400fd0170ca47a5194ab74ba
+[no-title]
+error Enter a title.
+[no-link]
+error Enter the address that the app opens.
+[wrong-link]
+error Enter an address that starts with its scheme, for example https://example.org or pssettings:play?function=debug_settings.
+[wrong-id]
+error Enter a content ID such as IV9999-NPXS12345_00-XXXXXXXXXXXXXXXX.
+[wrong-version]
+error Enter a version such as 01.000.000.
+[wrong-music]
+error music.at9 is not an AT9 file. Convert it first.

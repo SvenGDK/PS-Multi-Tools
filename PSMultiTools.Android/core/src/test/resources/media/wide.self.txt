@@ -1,0 +1,67 @@
+= SELF header
+  elf #1 offset:  00000000_00000090
+  header len:     00000000_00000330
+  meta offset:    00000000_000ff76d
+  phdr offset:    00000000_00000040
+  shdr offset:    00000000_000001e0
+  file size:      52b2867a_2b4fb156
+  auth id:        407aa146_b2c966a8
+  vendor id:      98de24e9
+  info offset:    00000000_00000070
+  sinfo offset:   00000000_00000140
+  version offset: 00000000_00000180
+  control info:   00000000_00000190 (00000000_000000e0 bytes)
+  app version:    2788.2786.50d91a83
+  SDK type:       Retail
+  app type:       secure loader
+
+Control info
+  file digest:
+    6e 30 7c 1a a9 70 10 1a 7c ed e6 6b 23 9f e4 a2 17 4c b5 14
+    9f 82 d1 17 f5 8c dc cf d0 d5 5e ba 2e 10 6e 54 53 b3 75 71
+  required firmware: 2.57
+  type 4:
+    00 00 00 04 00 00 00 10 94 41 49 a6 8f 2b 3c 13
+  NPDRM info:
+    magic: 2a55bdcc
+    version: 82f5ee8e
+    license type: 00000003 (free)
+    app type: 4fe8f790
+    content_id: EP0001-NPEB00001_00-0123456789ABCDEF
+    digest:    f3 3b 82 86 83 21 10 2d 51 a8 23 bf de ba 4a 01
+    invdigest: 1f 95 73 65 87 40 8a d4 81 97 a1 de 36 8a ab e3
+    xordigest: 45 3c 73 97 38 b8 ed db 87 62 57 10 54 87 ee 7a
+
+Section header
+    offset             size              compressed unk1     unk2     encrypted
+    605c3f0d_965fc7e0  33abd2e7_1ccbd677 [???]      04dfd9ba 54d13e08 [???]
+    9e7ecd3e_5cd04b32  1a3d4332_8f31461e [???]      2137f981 8284b9c4 [N/A]
+
+ELF header
+  type:                                 None
+  machine:                              PowerPC
+  version:                              1068672571
+  phdr offset:                          e4e1e89e_68cdeef8
+  shdr offset:                          ae5ca8bf_03aa9b4f
+  entry:                                89b95966_6cec5cf3
+  flags:                                66acac2e
+  header size:                          00000040
+  program header size:                  00000038
+  program headers:                      2
+  section header size:                  00000040
+  section headers:                      3
+  section header string table index:    2
+
+Program headers
+    type  offset            vaddr             paddr
+          memsize           filesize          PPU  SPE  RSX  align
+     PHDR 2f8c1ee2_09e638df 1d0900c0_402e440e dbfd9332_0b1389dd
+          ae19fe21_b724e125 9b8ada9e_e5adf658 -w-  ---  ---  fde3bd65_d000ddb6
+     NOTE 0340467f_0b99f970 12a81227_302256b7 1c6d3527_55230d9b
+          91e11d77_dd611963 ac247d2e_9a9bdde2 r--  r--  -w-  e94d5227_eeb686fe
+
+Section headers
+  [Nr] Type      Addr              Off               Size              ES Flg Lk  Inf Al
+  [00] NULL      62dabe02_32e6db59 9639012d_19c51006 e218b1dc_42e35c51 16104450385978987568     3650659442  2000347648 12841210676443894373
+  [01] STRTAB    57017ae4_a0fdef7e c64cfcc4_630f42aa 84744fc9_355191af 13728881657752657006   e 3081082282  1001923702 11251106837097910310
+  [02] STRTAB    28862840_1933f754 e3280bae_886faafe 892780bd_a2565b83 9782358186642734591  ae 4226850792  60210809 4952826541510448630

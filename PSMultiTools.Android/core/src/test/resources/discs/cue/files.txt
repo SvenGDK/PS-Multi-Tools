@@ -1,0 +1,40 @@
+single	Game.bin*600*2352
+redump	Game (Track 1).bin*310*2352|Game (Track 2).bin*200*2352|Game (Track 3).bin*99*2352
+pregap	pregap.bin*500*2352
+gaps	a.bin*200*2352
+mixed	mixed.bin*150*2352
+wave	data.iso*30*2048|song.wav#wave
+motorola	swapped.bin*50*2352
+mode1	mode1.img*40*2352
+cdg	cdg.bin*30*2448
+cdi	cdi.bin*30*2336
+form1	form1.bin*30*2048
+loose	Plain Name.bin*100*2352
+renamed	renamed.img*20*2352
+path	path.bin*20*2352
+folder	sub/one.bin*20*2352|sub/two.bin*20*2352
+windows	Müsik ß.bin*20*2352
+unicode	ゲーム.bin*20*2352
+wide	wide é.bin*20*2352
+wideback	wide.bin*20*2352
+japanese	ソフト.bin*20*2352
+many	many.bin*1000*2352
+odd	odd1.bin#odd|odd2.bin*20*2352
+oddend	oddend.bin#odd
+twice	twice.bin*20*2352
+split	split1.bin*20*2352|split2.bin*33*2352
+large	large.bin*1200*2352
+mp3	a.bin*20*2048|b.mp3*3*2352|c.aiff*3*2352
+empty	
+noindex	a.bin*20*2352
+early	
+early2	a.bin*20*2352
+badposition	a.bin*20*2352
+badindex	a.bin*20*2352
+badtype	a.bin*20*2352
+badtrack	a.bin*20*2352
+missing	b.bin*20*2352
+missing2	
+order	a.bin*20*2352
+cutoff	a.bin*20*2352
+nowave	a.wav*20*2352

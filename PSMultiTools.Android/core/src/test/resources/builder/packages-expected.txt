@@ -1,0 +1,829 @@
+[app packed]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+log Reading the files...
+log Fake-signed eboot.bin (75,212 -> 68,655 bytes).
+log 5 file(s) for the image, 86,503 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: app-packed.pkg (1,062,785 bytes).
+file 1062785 af3274d5641e486879f8b28a1130c9215d5e236731795bc5b46b0c4f830cf716
+[app stored]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+log Reading the files...
+log Fake-signed eboot.bin (75,212 -> 68,655 bytes).
+log 5 file(s) for the image, 86,503 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: app-stored.pkg (1,062,787 bytes).
+file 1062787 4adc3b5ef2125e1c734043c47ee78567d66050615064a29627379c72ff3e6de5
+[sizes packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 317 file(s) for the image, 2,040,298 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: sizes-packed.pkg (1,349,407 bytes).
+file 1349407 9b09028985a946fc28f559e2545544dfb033783da08b1b61986a3c20d686b309
+[sizes stored]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 317 file(s) for the image, 2,040,298 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: sizes-stored.pkg (3,054,830 bytes).
+file 3054830 f836280b59f8a83a274baa4c8b16f51a5db39cb61d18dacc112b49b7537c4be9
+[data packed]
+log Reading the files...
+log Fake-signed eboot.bin (103,192 -> 96,815 bytes).
+log 6 file(s) for the image, 5,009,663 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: data-packed.pkg (2,572,864 bytes).
+file 2572864 fc94f0a881dd8b9c224a2d4e2e914e2e331333d63b287bc1d031266e8b83b4cf
+[data stored]
+log Reading the files...
+log Fake-signed eboot.bin (103,192 -> 96,815 bytes).
+log 6 file(s) for the image, 5,009,663 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: data-stored.pkg (5,917,046 bytes).
+file 5917046 6feb04f875276b2522d876b10be41e14a600a5305b228878dd4b99acc3378cb4
+[programs packed]
+problem wrong/encrypted.prx, wrong/noelf.prx, wrong/packed.prx, wrong/retail.prx, wrong/table.prx cannot start. Such programs are usually still encrypted.
+note other/arm.elf could not be fake-signed. The program is for another processor (machine 0x00B7). A console needs x86-64.
+note wrong/big.elf could not be fake-signed. This ELF file is not for the PS5. Its programs have 64 bits and are little-endian.
+note wrong/bits.elf could not be fake-signed. This ELF file is not for the PS5. Its programs have 64 bits and are little-endian.
+note wrong/cut.prx could not be fake-signed. The signed program is damaged. Segment 3 goes beyond its end.
+note wrong/headers.elf could not be fake-signed. The ELF file is damaged. Its program headers have 32 instead of 56 bytes.
+note wrong/none.elf could not be fake-signed. The program has no segments with content.
+note wrong/place.elf could not be fake-signed. The program headers of the ELF file have to be at 0x40. They are at 0x80.
+note wrong/short.elf could not be fake-signed. The ELF file is not complete.
+note wrong/table.prx could not be fake-signed. The table of the segments is damaged.
+note wrong/encrypted.prx is encrypted and cannot start. The package needs a readable copy of it.
+note wrong/noelf.prx is encrypted and cannot start. The package needs a readable copy of it.
+log Reading the files...
+log Fake-signed eboot.bin (92,500 -> 87,439 bytes).
+log Fake-signed homebrew.elf (36,272 -> 29,994 bytes).
+log Fake-signed plugins/plain.prx (25,480 -> 20,595 bytes).
+log Fake-signed sce_module/libNoVersion.sprx (25,737 -> 21,203 bytes).
+log Fake-signed sce_module/libStub.prx (25,848 -> 21,695 bytes).
+log Fake-signed sce_module/libc.prx (53,828 -> 49,855 bytes).
+log Fake-signed signed/aligned.elf (98,460 -> 31,087 bytes).
+log Fake-signed signed/garbage.elf (98,454 -> 31,056 bytes).
+log Fake-signed signed/library.prx (98,447 -> 31,087 bytes).
+log Fake-signed signed/noversion.elf (98,387 -> 31,058 bytes).
+log Fake-signed signed/older.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/ps4.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/rights.elf (98,447 -> 31,087 bytes).
+log Fake-signed signed/type.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/usual.sprx (98,447 -> 31,087 bytes).
+log Fake-signed signed/zero.elf (98,447 -> 31,087 bytes).
+log Fake-signed wrong/cutversion.elf (25,793 -> 21,667 bytes).
+log Fake-signed wrong/header.prx (98,447 -> 31,087 bytes).
+log 38 file(s) for the image, 1,401,477 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: programs-packed.pkg (2,121,647 bytes).
+file 2121647 b7c64d00f5c6bb2b8cd7d4baa1f7b6d3c7ae92db1e9eb30a27c2a2f28c8691e5
+[programs stored]
+problem wrong/encrypted.prx, wrong/noelf.prx, wrong/packed.prx, wrong/retail.prx, wrong/table.prx cannot start. Such programs are usually still encrypted.
+note other/arm.elf could not be fake-signed. The program is for another processor (machine 0x00B7). A console needs x86-64.
+note wrong/big.elf could not be fake-signed. This ELF file is not for the PS5. Its programs have 64 bits and are little-endian.
+note wrong/bits.elf could not be fake-signed. This ELF file is not for the PS5. Its programs have 64 bits and are little-endian.
+note wrong/cut.prx could not be fake-signed. The signed program is damaged. Segment 3 goes beyond its end.
+note wrong/headers.elf could not be fake-signed. The ELF file is damaged. Its program headers have 32 instead of 56 bytes.
+note wrong/none.elf could not be fake-signed. The program has no segments with content.
+note wrong/place.elf could not be fake-signed. The program headers of the ELF file have to be at 0x40. They are at 0x80.
+note wrong/short.elf could not be fake-signed. The ELF file is not complete.
+note wrong/table.prx could not be fake-signed. The table of the segments is damaged.
+note wrong/encrypted.prx is encrypted and cannot start. The package needs a readable copy of it.
+note wrong/noelf.prx is encrypted and cannot start. The package needs a readable copy of it.
+log Reading the files...
+log Fake-signed eboot.bin (92,500 -> 87,439 bytes).
+log Fake-signed homebrew.elf (36,272 -> 29,994 bytes).
+log Fake-signed plugins/plain.prx (25,480 -> 20,595 bytes).
+log Fake-signed sce_module/libNoVersion.sprx (25,737 -> 21,203 bytes).
+log Fake-signed sce_module/libStub.prx (25,848 -> 21,695 bytes).
+log Fake-signed sce_module/libc.prx (53,828 -> 49,855 bytes).
+log Fake-signed signed/aligned.elf (98,460 -> 31,087 bytes).
+log Fake-signed signed/garbage.elf (98,454 -> 31,056 bytes).
+log Fake-signed signed/library.prx (98,447 -> 31,087 bytes).
+log Fake-signed signed/noversion.elf (98,387 -> 31,058 bytes).
+log Fake-signed signed/older.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/ps4.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/rights.elf (98,447 -> 31,087 bytes).
+log Fake-signed signed/type.prx (31,087 -> 31,087 bytes).
+log Fake-signed signed/usual.sprx (98,447 -> 31,087 bytes).
+log Fake-signed signed/zero.elf (98,447 -> 31,087 bytes).
+log Fake-signed wrong/cutversion.elf (25,793 -> 21,667 bytes).
+log Fake-signed wrong/header.prx (98,447 -> 31,087 bytes).
+log 38 file(s) for the image, 1,401,477 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: programs-stored.pkg (2,711,841 bytes).
+file 2711841 b92fc380a2a27ca16469952ff59fd68993828722d951ad09426e3d42ba558f99
+[elf-cut packed]
+note wrong/cut.prx could not be fake-signed. The ELF file is damaged. Segment 0 goes beyond its end.
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 4 file(s) for the image, 34,099 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: elf-cut-packed.pkg (931,206 bytes).
+file 931206 d39332b82824cc396cb9c8d690c362181793e4c3211689da7456218e8f12abf0
+[elf-count packed]
+note wrong/count.prx could not be fake-signed. The ELF file is not complete.
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 4 file(s) for the image, 44,439 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: elf-count-packed.pkg (931,209 bytes).
+file 931209 12dee4c48cfd2384fe9b1d51aa364e83b1f72d3bb58ba03289ac56a9ec751009
+[elf-many packed]
+note wrong/many.prx could not be fake-signed. The program has too many segments (700).
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 4 file(s) for the image, 69,055 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: elf-many-packed.pkg (931,210 bytes).
+file 931210 c1ea52b777c9c82eb48e63943885057de11ba3de79bf1aa6418404a81ca77ff2
+[nothing-to-start packed]
+note There is no eboot.bin. A console cannot start the application.
+log Reading the files...
+log 3 file(s) for the image, 15,848 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: nothing-to-start-packed.pkg (930,844 bytes).
+file 930844 da190b9e5a965b4cc0bb9f9271c3cd119998d2e3597e4e6607c0d14eca811012
+[main-encrypted packed]
+problem eboot.bin: The program is encrypted and cannot start.
+note eboot.bin is encrypted and cannot start. The package needs a readable copy of it.
+log Reading the files...
+log 3 file(s) for the image, 94,911 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: main-encrypted-packed.pkg (930,846 bytes).
+file 930846 cffe9d9375498b315c43ebfe001837f452cee0d57ce87ff212a787bb84472090
+[main-text packed]
+log Reading the files...
+log 3 file(s) for the image, 15,848 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: main-text-packed.pkg (930,845 bytes).
+file 930845 14d9f516daccfa2a3993591fd5a885f4a30023310de2e02c6e7eb2f00cf376d7
+[copies packed]
+replaced Media/Plugins/lib.prx
+replaced eboot.bin
+replaced sce_module/libc.prx
+log Reading the files...
+log Fake-signed Media/Plugins/lib.prx (25,848 -> 21,695 bytes).
+log Fake-signed eboot.bin (25,848 -> 21,695 bytes).
+log Fake-signed sce_module/libc.prx (25,848 -> 21,695 bytes).
+log 9 file(s) for the image, 97,933 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: copies-packed.pkg (1,195,348 bytes).
+file 1195348 a2d7eac0892804a51ea3d15683f72c1b093f5599269509cf9112494165288167
+[pictures packed]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+note icon0_00.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_01.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_02.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_03.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_04.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_05.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_06.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_07.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_08.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_09.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_10.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_11.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_12.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_13.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_14.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_15.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_16.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_17.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_18.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_19.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_20.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_21.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_22.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_23.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_24.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_25.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_26.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_27.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_28.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_29.png has 1 x 1 pixels. The console expects 512 x 512.
+note icon0_30.png has 3 x 5 pixels. The console expects 512 x 512.
+note pic0.png has 64 x 36 pixels. The console expects 3840 x 2160.
+note pic1.png has 80 x 45 pixels. The console expects 3840 x 2160.
+note pic1_04.png has 50 x 20 pixels. The console expects 3840 x 2160.
+note pic2.png has 48 x 27 pixels. The console expects 3840 x 2160.
+note sce_sys/icon0_17.png is not a picture that can be read, so the package has no icon0_17.dds.
+note sce_sys/icon0_19.png is not a picture that can be read, so the package has no icon0_19.dds.
+note sce_sys/icon0_21.png is not a picture that can be read, so the package has no icon0_21.dds.
+note sce_sys/icon0_22.png is not a picture that can be read, so the package has no icon0_22.dds.
+note sce_sys/icon0_23.png is not a picture that can be read, so the package has no icon0_23.dds.
+note sce_sys/icon0_24.png is not a picture that can be read, so the package has no icon0_24.dds.
+note sce_sys/icon0_25.png is not a picture that can be read, so the package has no icon0_25.dds.
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 4 file(s) for the image, 21,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: pictures-packed.pkg (1,067,268 bytes).
+file 1067268 55d651121d3397169727d961464bceb8e214dcb9fccbe83c0fb2237b033a7cfd
+[pictures stored]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+note icon0_00.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_01.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_02.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_03.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_04.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_05.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_06.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_07.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_08.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_09.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_10.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_11.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_12.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_13.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_14.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_15.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_16.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_17.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_18.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_19.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_20.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_21.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_22.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_23.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_24.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_25.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_26.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_27.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_28.png has 33 x 21 pixels. The console expects 512 x 512.
+note icon0_29.png has 1 x 1 pixels. The console expects 512 x 512.
+note icon0_30.png has 3 x 5 pixels. The console expects 512 x 512.
+note pic0.png has 64 x 36 pixels. The console expects 3840 x 2160.
+note pic1.png has 80 x 45 pixels. The console expects 3840 x 2160.
+note pic1_04.png has 50 x 20 pixels. The console expects 3840 x 2160.
+note pic2.png has 48 x 27 pixels. The console expects 3840 x 2160.
+note sce_sys/icon0_17.png is not a picture that can be read, so the package has no icon0_17.dds.
+note sce_sys/icon0_19.png is not a picture that can be read, so the package has no icon0_19.dds.
+note sce_sys/icon0_21.png is not a picture that can be read, so the package has no icon0_21.dds.
+note sce_sys/icon0_22.png is not a picture that can be read, so the package has no icon0_22.dds.
+note sce_sys/icon0_23.png is not a picture that can be read, so the package has no icon0_23.dds.
+note sce_sys/icon0_24.png is not a picture that can be read, so the package has no icon0_24.dds.
+note sce_sys/icon0_25.png is not a picture that can be read, so the package has no icon0_25.dds.
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 4 file(s) for the image, 21,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: pictures-stored.pkg (1,067,268 bytes).
+file 1067268 55d651121d3397169727d961464bceb8e214dcb9fccbe83c0fb2237b033a7cfd
+[system packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 6 file(s) for the image, 19,991 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: system-packed.pkg (1,656,044 bytes).
+file 1656044 b4dada821586e4667ce6d423491e0a86b2462c59e761b968f48d3c027387c356
+[system stored]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 6 file(s) for the image, 19,991 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: system-stored.pkg (1,656,044 bytes).
+file 1656044 b4dada821586e4667ce6d423491e0a86b2462c59e761b968f48d3c027387c356
+[bad-npbind packed]
+log Reading the files...
+error sce_sys/npbind.dat: The file is damaged. A value goes beyond its end.
+[bad-npbind-size packed]
+log Reading the files...
+error sce_sys/npbind.dat: The file must have 532 bytes. It has 531.
+[bad-nptitle packed]
+log Reading the files...
+error sce_sys/nptitle.dat: The file is damaged. Its signature is at the wrong place.
+[bad-picture packed]
+error sce_sys/pic1.png is not a picture that can be read. The picture is damaged or has an unknown format. PNG, JPG, JPEG XR, BMP, WebP, GIF, ICO and DDS work.
+[bad-picture-cut packed]
+note sce_sys/icon0.png is not a picture that can be read, so the package has no icon0.dds.
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: bad-picture-cut-packed.pkg (1,193,256 bytes).
+file 1193256 06606432f900f019d468d4b81c4f0240a72acaaa41cb4a686f2c70b3dd6c46cb
+[link packed]
+log Reading the files...
+log 2 file(s) for the image, 12,848 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: link-packed.pkg (864,860 bytes).
+file 864860 5161712096fa577f205ddc84ec20efbbd26b78ad036b5dae358ada826efeee63
+[link stored]
+log Reading the files...
+log 2 file(s) for the image, 12,848 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: link-stored.pkg (864,860 bytes).
+file 864860 5161712096fa577f205ddc84ec20efbbd26b78ad036b5dae358ada826efeee63
+[free packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: free-packed.pkg (865,271 bytes).
+file 865271 25bd91a312030bdb6d4d0f28fe525ba977eab6e7a2b75d08e4f027d5249b0afb
+[demo packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: demo-packed.pkg (865,246 bytes).
+file 865246 0ac23b064c49f301aa7ec1262cb7fd67bcf0e4a9c001bac6b6294d2ecf6ab4d1
+[upgradable packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: upgradable-packed.pkg (865,203 bytes).
+file 865203 9b0d1cf37925bc0e7a1d5e0e167b8c11265ab2ddd22973c5da4abfc81e39b062
+[standard-link packed]
+log Reading the files...
+log 2 file(s) for the image, 12,848 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: standard-link-packed.pkg (864,976 bytes).
+file 864976 386eb687111f34f0023e58a0f1c8bfa5c5fb607a6facd70a123c1be631cc5705
+[addon-plain packed]
+log Reading the files...
+log 0 file(s) for the image, 0 bytes.
+log Packing the files...
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-plain-packed.pkg (665,067 bytes).
+file 665067 dbf51977ed7701a6324fb434fc1b4c68d6ab2168b55be199ef085e985bc0f2b9
+[addon-plain stored]
+log Reading the files...
+log 0 file(s) for the image, 0 bytes.
+log Packing the files...
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-plain-stored.pkg (665,067 bytes).
+file 665067 dbf51977ed7701a6324fb434fc1b4c68d6ab2168b55be199ef085e985bc0f2b9
+[addon-zero packed]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+log Reading the files...
+log 1 file(s) for the image, 5,000 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-zero-packed.pkg (799,165 bytes).
+file 799165 1ed00431b19be7fb9821645c5474255e9e2c260fd9b5771ba9d2504031b782b3
+[addon-zero stored]
+note icon0.png has 40 x 40 pixels. The console expects 512 x 512.
+log Reading the files...
+log 1 file(s) for the image, 5,000 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-zero-stored.pkg (799,167 bytes).
+file 799167 5941a35ef53ac0b38b38e1aaed6c537783c3824c202f30794bba5cd86e3072b8
+[addon-key packed]
+log Reading the files...
+log Fake-signed data/lib.prx (25,848 -> 21,695 bytes).
+log 3 file(s) for the image, 621,695 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-key-packed.pkg (930,627 bytes).
+file 930627 cc367dec3ccc284c164325a6af7bbfbabd828c99529d366d373b8773bc963591
+[addon-key stored]
+log Reading the files...
+log Fake-signed data/lib.prx (25,848 -> 21,695 bytes).
+log 3 file(s) for the image, 621,695 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: addon-key-stored.pkg (1,520,761 bytes).
+file 1520761 6463a776e5bb736963ea171900a168001390fc9706eb88ac49df07170ad2958d
+[passcode packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: passcode-packed.pkg (865,624 bytes).
+file 865624 d6501d852a1297911adc354ec6ce9155874d98fe045a89494967050b6b9c8341
+[passcode stored]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: passcode-stored.pkg (865,624 bytes).
+file 865624 d6501d852a1297911adc354ec6ce9155874d98fe045a89494967050b6b9c8341
+[wrong-id packed]
+error The content ID in param.json cannot be used. It is UP9000-PPSA00000_0-PROSPERO00000000. It has to look like IV9999-NPXS12345_00-XXXXXXXXXXXXXXXX.
+[other-id packed]
+error The content ID UP9000-PPSA00000_01-PROSPERO00000000 cannot be used. It has to look like UP9000-PPSA00000_00-PROSPERO00000000.
+[no-id packed]
+error The content ID in param.json cannot be used. It is empty. It has to look like IV9999-NPXS12345_00-XXXXXXXXXXXXXXXX.
+[wrong-version packed]
+error The content version in param.json cannot be used. It is 1.02. It has to look like 01.000.000.
+[no-values packed]
+error param.json has no content.
+[no-param packed]
+error There is no sce_sys/param.json in SOURCE. Choose the folder of an app or game.
+[names packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+error 'data/größe.txt' cannot be packed. The names in a package can only have printable ASCII characters.
+[twice packed]
+error param.json is damaged.
+[twice-inside packed]
+error param.json is damaged.
+[escapes packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 3 file(s) for the image, 18,591 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: escapes-packed.pkg (865,296 bytes).
+file 865296 1e5bb1a26f1f13e58c4b4d23a03182a030d216d5a4e0cb00dcf5b3736caee6bf
+[mixed packed]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 10 file(s) for the image, 1,759,146 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: mixed-packed.pkg (1,261,177 bytes).
+file 1261177 7a1d509df7f9ee0bf364476efcdd8d49b189f3e0cc058c11d44bc8e083e6c834
+[mixed stored]
+log Reading the files...
+log Fake-signed eboot.bin (4,204 -> 5,743 bytes).
+log 10 file(s) for the image, 1,759,146 bytes.
+log Packing the files...
+log Packed 10 % of the files.
+log Packed 20 % of the files.
+log Packed 30 % of the files.
+log Packed 40 % of the files.
+log Packed 50 % of the files.
+log Packed 60 % of the files.
+log Packed 70 % of the files.
+log Packed 80 % of the files.
+log Packed 90 % of the files.
+log Writing the container and the installation data...
+log Checking the package...
+log Done: mixed-stored.pkg (2,703,755 bytes).
+file 2703755 9e50916fae8c1d5e87e5fbd15bf84a0563091ca9b4ba7c748f1b2929aaaae24c
