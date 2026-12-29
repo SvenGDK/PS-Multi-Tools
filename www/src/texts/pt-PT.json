@@ -11,7 +11,7 @@
  "close": "Fechar",
  "start": {
   "title": "PS Multi Tools: ferramentas para PS1 a PS5, PSP e PS Vita",
-  "description": "Programa grátis para PS1, PS2, PSX, PS3, PS4, PS5, PSP e PS Vita. Organize backups, crie e converta ficheiros e aceda à consola. Para Windows, Linux, macOS e FreeBSD.",
+  "description": "Programa grátis para PS1, PS2, PSX, PS3, PS4, PS5, PSP e PS Vita. Organize backups, crie e converta ficheiros e aceda à consola. Para Windows, Linux, macOS, FreeBSD e Android.",
   "heading": "Oito consolas, um só programa",
   "text": "Organize os seus backups, crie e converta ficheiros e aceda à sua consola através da rede. Gratuito e de código aberto.",
   "version": "Versão",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 ou 11 de 64 bits",
   "linux": "PC de 64 bits, distribuição de 2019 ou mais recente",
   "macos": "macOS 14 ou mais recente, Apple Silicon ou Intel",
-  "freebsd": "FreeBSD 14 ou mais recente com a camada de compatibilidade Linux"
+  "freebsd": "FreeBSD 14 ou mais recente com a camada de compatibilidade Linux",
+  "android": "Telemóvel, dobrável ou tablet com Android 8 ou mais recente"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Download do PS Multi Tools para Windows, Linux, macOS e FreeBSD",
-  "description": "Transfira a versão mais recente do PS Multi Tools para Windows, Linux, macOS e FreeBSD, com instruções para abrir o programa pela primeira vez e valores SHA-256.",
+  "title": "Download do PS Multi Tools para Windows, Linux, macOS, FreeBSD e Android",
+  "description": "Transfira a versão mais recente do PS Multi Tools para Windows, Linux, macOS, FreeBSD e Android, com instruções para abrir o programa pela primeira vez e valores SHA-256.",
   "heading": "Transferir o PS Multi Tools",
   "text": "É gratuito. Escolha o seu sistema.",
   "github": "Abrir a página de transferência no GitHub",
@@ -163,6 +164,11 @@
    "Extraia o ficheiro ZIP da versão para Linux. O programa funciona na camada de compatibilidade Linux.",
    "Abra um terminal na pasta extraída. Execute o script como root. O script ativa a camada de compatibilidade e instala os pacotes necessários.",
    "Abra o PS Multi Tools a partir do menu de aplicações."
+  ],
+  "android": [
+   "Transfira o ficheiro para o seu telemóvel ou tablet.",
+   "Abra o ficheiro. O Android pergunta se o navegador pode instalar aplicações. Permita.",
+   "Abra o PS Multi Tools. Na primeira ligação a uma consola, permita que a aplicação encontre dispositivos nas proximidades."
   ],
   "emulatorsText": "Estes ficheiros são opcionais. Contêm emuladores que executam os seus backups neste computador. Extraia o ficheiro ZIP para a pasta do PS Multi Tools. No Mac, mova os emuladores para a pasta Aplicações.",
   "check": "Verifique o seu ficheiro",

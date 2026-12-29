@@ -1,12 +1,12 @@
 ---
 import Page from '../../layouts/Page.astro';
 import { commaOf, inAllLanguages, programTextsOf, textsOf } from '../../lib/site';
-import { filesOf, newestRelease, releasesPage, systemNames, systems } from '../../lib/release';
+import { filesOf, newestRelease, releasesPage, systemNames, systemsOf } from '../../lib/release';
 
 export const getStaticPaths = inAllLanguages;
 
 const { code } = Astro.props;
-const t = textsOf(code), p = t.downloadPage, release = await newestRelease();
+const t = textsOf(code), p = t.downloadPage, release = await newestRelease(), systems = systemsOf(release);
 const megabytes = new Intl.NumberFormat(code, { style: 'unit', unit: 'megabyte', numberingSystem: 'latn', maximumFractionDigits: 0 });
 const date = release.date && new Intl.DateTimeFormat(code, { dateStyle: 'long', numberingSystem: 'latn', timeZone: 'UTC' }).format(release.date);
 const scripts = {

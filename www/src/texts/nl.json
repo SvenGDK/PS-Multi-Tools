@@ -11,7 +11,7 @@
  "close": "Sluiten",
  "start": {
   "title": "PS Multi Tools: één toolbox voor PS1 t/m PS5, PSP en PS Vita",
-  "description": "Gratis programma voor PS1, PS2, PSX, PS3, PS4, PS5, PSP en PS Vita. Beheer back-ups, converteer bestanden en bedien je console. Voor Windows, Linux, macOS en FreeBSD.",
+  "description": "Gratis programma voor PS1, PS2, PSX, PS3, PS4, PS5, PSP en PS Vita. Beheer back-ups, converteer bestanden en bedien je console. Voor Windows, Linux, macOS, FreeBSD en Android.",
   "heading": "Eén toolbox voor acht consoles",
   "text": "Beheer je back-ups, maak en converteer bestanden en bedien je console via het netwerk. Gratis en open source.",
   "version": "Versie",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 of 11, 64-bits",
   "linux": "64-bits pc, distributie uit 2019 of later",
   "macos": "macOS 14 of nieuwer, Apple Silicon of Intel",
-  "freebsd": "FreeBSD 14 of nieuwer met de Linux-compatibiliteitslaag"
+  "freebsd": "FreeBSD 14 of nieuwer met de Linux-compatibiliteitslaag",
+  "android": "Telefoon, vouwbaar toestel of tablet met Android 8 of nieuwer"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Tools downloaden voor Windows, Linux, macOS en FreeBSD",
-  "description": "Download de nieuwste versie van PS Multi Tools voor Windows, Linux, macOS en FreeBSD. Met instructies voor de eerste start en SHA-256-waarden.",
+  "title": "PS Multi Tools downloaden voor Windows, Linux, macOS, FreeBSD en Android",
+  "description": "Download de nieuwste versie van PS Multi Tools voor Windows, Linux, macOS, FreeBSD en Android. Met instructies voor de eerste start en SHA-256-waarden.",
   "heading": "Downloaden",
   "text": "PS Multi Tools is gratis. Kies je systeem.",
   "github": "Downloadpagina op GitHub openen",
@@ -163,6 +164,11 @@
    "Pak het archief voor Linux uit. Het programma draait in de Linux-compatibiliteitslaag.",
    "Open een terminal in de uitgepakte map. Voer het script uit als root. Het schakelt de compatibiliteitslaag in en installeert de pakketten die nodig zijn.",
    "Start PS Multi Tools vanuit het programmamenu."
+  ],
+  "android": [
+   "Download het bestand op je telefoon of tablet.",
+   "Open het. Android vraagt of je browser apps mag installeren. Sta dit toe.",
+   "Start PS Multi Tools. Sta de app bij de eerste verbinding met een console toe om apparaten in de buurt te vinden."
   ],
   "emulatorsText": "Deze archieven zijn optioneel. Ze bevatten emulators waarmee je je back-ups op deze computer speelt. Pak het archief uit in de map van PS Multi Tools. Op een Mac verplaats je de emulators naar de map Apps.",
   "check": "Controleer je bestand",

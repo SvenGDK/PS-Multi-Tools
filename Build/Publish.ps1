@@ -1,7 +1,7 @@
 #requires -Version 7.4
 <#
 .SYNOPSIS
-Builds PS Multi Tools for Windows, Linux and macOS and packs it.
+Builds PS Multi Tools for Windows, Linux, macOS and Android and packs it.
 
 .DESCRIPTION
 Creates in the folder "artifacts":
@@ -11,10 +11,11 @@ Creates in the folder "artifacts":
 
 With -UpdateRepository the update packages and version files in the root of the repository are replaced.
 Installed programs load them from there: Update.zip, LinuxUpdate.zip, macOSUpdate.zip, macOSArm64Update.zip, FreeBSDUpdate.zip,
-LatestBuild.json (version 17 and later), LatestBuild.txt and PSMT-Update.exe (versions before 17).
+AndroidUpdate.apk, LatestBuild.json (version 17 and later), LatestBuild.txt and PSMT-Update.exe (versions before 17).
 
 .PARAMETER Targets
-Systems to build: win-x64, linux-x64, osx-x64, osx-arm64. FreeBSD uses the Linux build.
+Systems to build: win-x64, linux-x64, osx-x64, osx-arm64, android. FreeBSD uses the Linux build.
+The app for Android needs the Android SDK and the signing key in PSMultiTools.Android/keystore.properties. Docs/Building.md describes both.
 
 .PARAMETER DataFolder
 Folder with files for "Tools" which are not part of the repository, for example emulator files for PS classics. The subfolder Common
@@ -39,8 +40,8 @@ Short text about the new version for LatestBuild.json.
 #>
 [CmdletBinding()]
 param(
-    [ValidateSet('win-x64', 'linux-x64', 'osx-x64', 'osx-arm64')]
-    [string[]] $Targets = @('win-x64', 'linux-x64', 'osx-x64', 'osx-arm64'),
+    [ValidateSet('win-x64', 'linux-x64', 'osx-x64', 'osx-arm64', 'android')]
+    [string[]] $Targets = @('win-x64', 'linux-x64', 'osx-x64', 'osx-arm64', 'android'),
     [string] $DataFolder,
     [switch] $UpdateRepository,
     [string] $PackageAddress = 'https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/',
@@ -53,7 +54,8 @@ $artifacts = Join-Path $root 'artifacts'
 $packages = Join-Path $artifacts 'packages'
 $release = Join-Path $artifacts 'release'
 $version = ([xml](Get-Content (Join-Path $root 'Directory.Build.props') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-$names = @{ 'win-x64' = 'Update.zip'; 'linux-x64' = 'LinuxUpdate.zip'; 'osx-x64' = 'macOSUpdate.zip'; 'osx-arm64' = 'macOSArm64Update.zip' }
+$android = Join-Path $root 'PSMultiTools.Android'
+$names = @{ 'win-x64' = 'Update.zip'; 'linux-x64' = 'LinuxUpdate.zip'; 'osx-x64' = 'macOSUpdate.zip'; 'osx-arm64' = 'macOSArm64Update.zip'; 'android' = 'AndroidUpdate.apk' }
 $systems = @{ 'win-x64' = 'Windows'; 'linux-x64' = 'Linux'; 'osx-x64' = 'macOS'; 'osx-arm64' = 'macOS' }
 # GitHub refuses larger files.
 $largestFile = 100MB
@@ -69,6 +71,16 @@ function Invoke-Publish([string] $project, [string] $target, [string] $folder) {
 function Invoke-MacSignature([string[]] $arguments) {
     dotnet run --project (Join-Path $PSScriptRoot 'MacSignature') -c Release -- $arguments
     if ($LASTEXITCODE -ne 0) { throw "MacSignature $($arguments[0]) has failed." }
+}
+
+# Tests, checks and builds the app. Android installs an update only when it has the signature of the installed version.
+function Invoke-AndroidBuild([string] $package) {
+    $gradle = Join-Path $android ($IsWindows ? 'gradlew.bat' : 'gradlew')
+    # An update replaces the complete app, so the package for updates needs the lists of titles as well.
+    $options = @(if ($DataFolder) { "-Plists=$(Join-Path (Resolve-Path $DataFolder) 'Common')" })
+    & $gradle --project-dir $android --console plain --quiet @options :core:test :app:lintRelease :app:assembleRelease | Write-Host
+    if ($LASTEXITCODE -ne 0) { throw 'The app for Android could not be built.' }
+    Copy-Item (Join-Path $android 'app/build/outputs/apk/release/app-release.apk') $package -Force
 }
 
 # A build without its external programs would start normally, so nobody would notice before the release.
@@ -128,6 +140,9 @@ function Copy-Package([string] $file, [string] $folder) {
 if (-not (Test-Path (Join-Path $root 'PSMultiTools.Core/Data/mirror.txt'))) {
     Write-Warning 'PSMultiTools.Core/Data/mirror.txt is missing. Downloads without an official page will not work in this build.'
 }
+if ('android' -in $Targets -and -not (Test-Path (Join-Path $android 'keystore.properties'))) {
+    throw 'The app for Android needs a signing key in PSMultiTools.Android/keystore.properties. Docs/Building.md describes how to create it. The option -Targets builds the other systems without the app.'
+}
 $null = New-Item $packages -ItemType Directory -Force
 
 Write-Host "PS Multi Tools $version"
@@ -138,14 +153,16 @@ if ($LASTEXITCODE -ne 0) { throw 'The website shows other tools than this versio
 $manifest = [ordered]@{ version = $version; notes = $Notes; packages = [ordered]@{} }
 foreach ($target in $Targets) {
     Write-Host "Building $target"
-    $program = Join-Path $artifacts $target
-    Invoke-Publish 'PSMultiTools/PSMultiTools.csproj' $target $program
-    if ($systems[$target] -eq 'macOS') { Invoke-MacSignature 'thin', $program, $target.Substring(4) }
-    Test-Tools $program $systems[$target]
-    Test-CleanUp $program
-
     $package = Join-Path $packages $names[$target]
-    New-Package $program $package
+    if ($target -eq 'android') { Invoke-AndroidBuild $package }
+    else {
+        $program = Join-Path $artifacts $target
+        Invoke-Publish 'PSMultiTools/PSMultiTools.csproj' $target $program
+        if ($systems[$target] -eq 'macOS') { Invoke-MacSignature 'thin', $program, $target.Substring(4) }
+        Test-Tools $program $systems[$target]
+        Test-CleanUp $program
+        New-Package $program $package
+    }
     $file = Get-Item $package
     if ($file.Length -ge $largestFile) { throw "$($file.Name) has $([Math]::Round($file.Length / 1MB)) MB. GitHub accepts files up to 100 MB." }
     $manifest.packages[$target] = [ordered]@{ url = "$($PackageAddress.TrimEnd('/'))/$($file.Name)"; sha256 = (Get-FileHash $package -Algorithm SHA256).Hash.ToLowerInvariant(); size = $file.Length }
@@ -171,6 +188,10 @@ if ($DataFolder) {
     $null = New-Item $release -ItemType Directory -Force
     foreach ($target in $Targets) {
         Write-Host "Packing the complete release for $target"
+        if ($target -eq 'android') {
+            Copy-Item (Join-Path $packages $names[$target]) (Join-Path $release "PS-Multi-Tools-$version-android.apk") -Force
+            continue
+        }
         $program = Join-Path $artifacts "complete/$target"
         if (Test-Path $program) { Remove-Item $program -Recurse -Force }
         Copy-Item (Join-Path $artifacts $target) $program -Recurse

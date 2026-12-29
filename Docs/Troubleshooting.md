@@ -8,6 +8,7 @@
 | Linux | Run the installer for your distribution, see [Installation](Installation.md). Start the program in a terminal to see the message. `Couldn't find a valid ICU package` means that the package `libicu` is missing. |
 | macOS | "PSMultiTools.app Not Opened": press **Done**, then **Open Anyway** under **System Settings > Privacy & Security**. "PSMultiTools.app is damaged" appears when files were added to the program before its first start. Remove the download mark with `xattr -dr com.apple.quarantine /Applications/PSMultiTools.app`. |
 | FreeBSD | Check with `kldstat` that the module `linux64.ko` is loaded. `service linux start` loads it. |
+| Android | The app needs Android 8 or newer. "App not installed as package conflicts with an existing package" means that the device has a version with another signature, for example your own build. Uninstall that version first. |
 
 ## A tool says that a program or file is missing
 
@@ -41,6 +42,6 @@ These pages need the web view of the system: WebView2 on Windows (part of Window
 
 ## Report a problem
 
-1. Open **About > Log files**. The newest file has the date of today.
+1. Open **About > Log files**. The newest file has the date of today. The app for Android lets you save or share it.
 2. Open **About > Report a problem** and describe the steps, your system and the version.
 3. Add the log file. It contains paths of your files, so remove what you do not want to share.

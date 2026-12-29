@@ -55,4 +55,4 @@ Shows title, description, price and picture of a product by its content ID. Choo
 
 ## Console
 
-The tab **Console** has the [payload sender](PS5.md#payload-sender) and the [FTP browser](Tools-for-all-consoles.md#ftp-browser). GoldHEN provides both services on the PS4, see [Connect a console](Connect-a-console.md).
+The tab **Console** has the [PKG sender](PS5.md#pkg-sender), the [payload sender](PS5.md#payload-sender), the [FTP browser](Tools-for-all-consoles.md#ftp-browser) and [Screenshots and videos](Tools-for-all-consoles.md#screenshots-and-videos). GoldHEN provides the services for all of them, see [Connect a console](Connect-a-console.md).

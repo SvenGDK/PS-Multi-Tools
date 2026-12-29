@@ -11,7 +11,7 @@
  "close": "Fermer",
  "start": {
   "title": "PS Multi Tools : outils pour PS1, PS2, PS3, PS4, PS5, PSP et Vita",
-  "description": "Logiciel gratuit pour PS1, PS2, PSX, PS3, PS4, PS5, PSP et PS Vita : gérez vos backups, convertissez des fichiers et accédez à la console. Windows, Linux, macOS, FreeBSD.",
+  "description": "Logiciel gratuit pour PS1, PS2, PSX, PS3, PS4, PS5, PSP et PS Vita : gérez vos backups, convertissez des fichiers et accédez à la console. Windows, Linux, macOS, FreeBSD, Android.",
   "heading": "Une boîte à outils pour huit consoles",
   "text": "Gérez vos backups, créez et convertissez des fichiers, et accédez à votre console par le réseau. Gratuit et open source.",
   "version": "Version",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 ou 11, 64 bits",
   "linux": "PC 64 bits, distribution de 2019 ou plus récente",
   "macos": "macOS 14 ou version ultérieure, Apple Silicon ou Intel",
-  "freebsd": "FreeBSD 14 ou version ultérieure avec la couche de compatibilité Linux"
+  "freebsd": "FreeBSD 14 ou version ultérieure avec la couche de compatibilité Linux",
+  "android": "Téléphone, appareil pliable ou tablette sous Android 8 ou version ultérieure"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Télécharger PS Multi Tools pour Windows, Linux, macOS et FreeBSD",
-  "description": "Téléchargez la dernière version de PS Multi Tools pour Windows, Linux, macOS et FreeBSD, avec les étapes du premier lancement et les sommes de contrôle SHA-256.",
+  "title": "Télécharger PS Multi Tools pour Windows, Linux, macOS, FreeBSD et Android",
+  "description": "Téléchargez la dernière version de PS Multi Tools pour Windows, Linux, macOS, FreeBSD et Android, avec les étapes du premier lancement et les sommes de contrôle SHA-256.",
   "heading": "Téléchargement",
   "text": "PS Multi Tools est gratuit. Choisissez votre système.",
   "github": "Ouvrir la page de téléchargement sur GitHub",
@@ -163,6 +164,11 @@
    "Extrayez l'archive pour Linux. Le programme fonctionne via la couche de compatibilité Linux.",
    "Ouvrez un terminal dans le dossier extrait. Exécutez le script en tant que root. Il active la couche de compatibilité et installe les paquets nécessaires.",
    "Lancez PS Multi Tools depuis le menu des applications."
+  ],
+  "android": [
+   "Téléchargez le fichier sur votre téléphone ou votre tablette.",
+   "Ouvrez-le. Android demande si votre navigateur peut installer des applications. Autorisez-le.",
+   "Lancez PS Multi Tools. À la première connexion à une console, autorisez l’application à rechercher les appareils à proximité."
   ],
   "emulatorsText": "Ces archives sont facultatives. Elles contiennent des émulateurs qui lancent vos backups sur cet ordinateur. Extrayez l'archive dans le dossier de PS Multi Tools. Sur un Mac, déplacez les émulateurs dans le dossier Applications.",
   "check": "Vérifiez votre fichier",

@@ -25,6 +25,13 @@ Most functions of PS Multi Tools are own code. For some it starts programs of ot
 | [SCEDoormat_NoME](https://github.com/ps2dev-mirror/SCEDoormat_NoME) | krHACKen | Wrapping programs for PS2 and PSX | all | Not stated |
 | [wnbd-client](https://github.com/cloudbase/wnbd) | Cloudbase Solutions | Drive of the PSX over the network | Windows | LGPL-2.1 |
 
+Two more programs run on the console. The Android app has them, too. They are inside of PS Multi Tools, and the **PKG sender** sends one of them to the console when the installation needs it:
+
+| Program | By | Used for | Console | License |
+| --- | --- | --- | --- | --- |
+| [DirectPackageInstaller](https://github.com/marcussacana/DirectPackageInstaller) | marcussacana | Installing packages through GoldHEN | PS4 | GPL-3.0 |
+| [pkg-sender](https://github.com/Loopayeh/pkg-sender) | Loopayeh | Installing packages when no other installer runs | PS5 | MIT |
+
 Some of these files differ from the ones of earlier versions:
 
 | Program | Change |

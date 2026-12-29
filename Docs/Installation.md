@@ -1,6 +1,6 @@
 # Installation
 
-PS Multi Tools 17 runs on Windows, Linux, macOS and FreeBSD. The .NET runtime is part of the program, so you do not have to install it.
+PS Multi Tools runs on Windows, Linux, macOS, FreeBSD and Android. The .NET runtime is part of the program, so you do not have to install it.
 
 | System | Requirement |
 | --- | --- |
@@ -8,6 +8,7 @@ PS Multi Tools 17 runs on Windows, Linux, macOS and FreeBSD. The .NET runtime is
 | Linux | 64-bit PC (x86-64) with a desktop, a distribution from 2019 or later (glibc 2.28) |
 | macOS | macOS 14 or later, Apple Silicon or Intel |
 | FreeBSD | FreeBSD 14 or later with the Linux compatibility layer |
+| Android | Phone, foldable or tablet with Android 8 or later |
 
 ## Windows
 
@@ -119,6 +120,23 @@ These functions do not work on FreeBSD, because its Linux layer has no access to
 - Signing programs of the PS5
 - Web pages and videos inside of the program. Web pages open in your browser
 
+## Android
+
+1. Open the [releases page](https://github.com/SvenGDK/PS-Multi-Tools/releases) on your device and load the file whose name ends with `android.apk`.
+2. Open the file. Android asks whether your browser may install apps. Allow it.
+3. Start **PS Multi Tools**.
+
+The app asks for a permission when a tool needs it for the first time:
+
+| Permission | Needed for |
+| --- | --- |
+| Nearby devices, from Android 17 on | Everything that connects to a console in your network |
+| Notifications, from Android 13 on | Progress of transfers and downloads while you use another app |
+| Files, only Android 8 to 10 | Saving files in the folder `Download/PS Multi Tools` |
+| Access to a USB drive, for each drive | The USB drive writer |
+
+[Android](Android.md) describes the app and lists its tools.
+
 ## Emulators
 
 The release also has an archive with emulators for your system, for example `PS-Multi-Tools-17.0.0-Emulators-win-x64.zip`. You only need it to play backups on your computer.
@@ -143,6 +161,8 @@ If a file cannot be replaced, the old version stays complete and tells you the r
 
 Versions before 17 update with their own function. It loads version 17 and removes about 300 files of the old version at the first start.
 
+The app for Android also tells you about a new version. Press **Download** on the page **About** and open the loaded file. Your settings stay.
+
 ## Where the program keeps its files
 
 | | Windows | Linux and FreeBSD | macOS |
@@ -152,7 +172,11 @@ Versions before 17 update with their own function. It loads version 17 and remov
 
 Settings of version 16 (`psmt-config.ini`) are taken over at the first start.
 
+On Android, settings, covers and temporary files are inside of the app. Files that the tools create are in `Download/PS Multi Tools`. You can choose another folder in the settings.
+
 ## Remove the program
 
 Delete the folder of the program and the two folders from the table above. On Linux also delete `~/.local/share/applications/ps-multi-tools.desktop`.
 If you opened `.pkg` files with PS Multi Tools, turn this off in the settings first.
+
+On Android, uninstall the app like any other one. The files in `Download/PS Multi Tools` stay.

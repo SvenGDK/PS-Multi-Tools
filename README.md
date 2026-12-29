@@ -4,11 +4,11 @@
 
 # PS Multi Tools
 
-Backup manager and toolbox for PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP and PS Vita. It runs on Windows, Linux, macOS and FreeBSD.
+Backup manager and toolbox for PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP and PS Vita. It runs on Windows, Linux, macOS and FreeBSD, and as an app on Android.
 
 - Lists your backups with covers, details and music
 - Converts, extracts, builds and edits the files of all these consoles
-- Connects to your console: payloads, FTP, logs, notifications, webMAN MOD
+- Connects to your console: packages, payloads, FTP, screenshots, logs, notifications, webMAN MOD
 - Loads homebrew, payloads and firmware from their official pages
 - Needs no installation of .NET, codecs or command-line programs
 - Speaks 18 languages
@@ -27,8 +27,9 @@ Get the newest version from the [releases page](https://github.com/SvenGDK/PS-Mu
 | Linux | 64-bit PC, distribution from 2019 or later |
 | macOS | macOS 14 or later, Apple Silicon or Intel |
 | FreeBSD | FreeBSD 14 or later with the Linux compatibility layer |
+| Android | Phone, foldable or tablet with Android 8 or later |
 
-Extract the archive and start `PSMultiTools`. On Linux and FreeBSD run the script for your system from the folder `Installers` first. On macOS allow the program once in the system settings. The details are in [Installation](Docs/Installation.md).
+Extract the archive and start `PSMultiTools`. On Linux and FreeBSD run the script for your system from the folder `Installers` first. On macOS allow the program once in the system settings. On Android open the `.apk` file and allow the installation. The details are in [Installation](Docs/Installation.md).
 
 To play backups on your computer, you can also load the archive with emulators for your system. See [Emulators](Docs/Installation.md#emulators).
 
@@ -42,7 +43,8 @@ Version 16 updates itself to version 17 and keeps your settings.
 | [First steps](Docs/First-steps.md) | The window, opening files, libraries, jobs |
 | [Connect a console](Docs/Connect-a-console.md) | Services, ports and what to check when nothing answers |
 | [PS1](Docs/PS1.md), [PS2](Docs/PS2.md), [PSX](Docs/PSX.md), [PS3](Docs/PS3.md), [PS4](Docs/PS4.md), [PS5](Docs/PS5.md), [PSP](Docs/PSP.md), [PS Vita](Docs/PS-Vita.md) | Library and tools of each console |
-| [Tools for all consoles](Docs/Tools-for-all-consoles.md) | Packages, PARAM.SFO, FTP, renaming, burning |
+| [Tools for all consoles](Docs/Tools-for-all-consoles.md) | Packages, PARAM.SFO, FTP, finding consoles, screenshots, renaming, burning |
+| [Android](Docs/Android.md) | The app for phones, foldables and tablets |
 | [Downloads](Docs/Downloads.md) | Where the files come from |
 | [Settings](Docs/Settings.md) | All options |
 | [External programs](Docs/External-programs.md) | Programs that PS Multi Tools starts, and files you can add |
@@ -57,6 +59,7 @@ Version 16 updates itself to version 17 and keeps your settings.
 | --- | --- |
 | ![PS5 library](Docs/images/ps5-library.png) | ![PS3 tools](Docs/images/ps3-tools.png) |
 | ![Package information](Docs/images/package-information.png) | ![Downloads](Docs/images/downloads.png) |
+| ![Android app on the outer display of a foldable](Docs/images/android-phone.png) | ![Android app on the inner display of a foldable](Docs/images/android-foldable.png) |
 
 ## Credits
 
@@ -67,12 +70,14 @@ PS Multi Tools builds on the work of many people. Thank you.
 
 | Program | By |
 | --- | --- |
+| [DirectPackageInstaller](https://github.com/marcussacana/DirectPackageInstaller), the program for the PS4 | marcussacana |
 | [dokanctl](https://github.com/dokan-dev/dokany) | Dokany project |
 | [fwpkg](https://github.com/UseAfterMe/fwtool) | fail0verflow, evilsperm |
 | [hdl_dump](https://github.com/ps2homebrew/hdl-dump) | ps2homebrew |
 | IsoPbpConverter | LMAN |
 | make_fself for PS5 | flatz, LightningMods |
 | [pfsshell, pfsfuse](https://github.com/ps2homebrew/pfsshell) | ps2homebrew |
+| [pkg-sender](https://github.com/Loopayeh/pkg-sender), the receiver for the PS5 | Loopayeh |
 | [pkg2zip](https://github.com/lusid1/pkg2zip) | mmozeiko, lusid1 |
 | [PPPwn](https://github.com/xfangfang/PPPwn_cpp) | TheOfficialFloW, xfangfang |
 | [ps3dec](https://github.com/Redrrx/ps3dec) | Redrrx |
@@ -90,12 +95,15 @@ PS Multi Tools builds on the work of many people. Thank you.
 
 | Library | By |
 | --- | --- |
+| [AndroidX, Jetpack Compose](https://developer.android.com/jetpack/androidx) | The Android Open Source Project |
+| [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/) | The Apache Software Foundation |
 | [Avalonia, AvaloniaEdit](https://github.com/AvaloniaUI/Avalonia) | AvaloniaUI |
 | [BCnEncoder.NET](https://github.com/Nominom/BCnEncoder.NET) | Nominom |
 | [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet) | .NET Foundation |
 | [DiscUtils](https://github.com/LTRData/DiscUtils) | LTRData |
 | [FluentFTP](https://github.com/robinrodricks/FluentFTP) | Robin Rodricks |
 | [HtmlAgilityPack](https://github.com/zzzprojects/html-agility-pack) | ZZZ Projects |
+| [Kotlin](https://kotlinlang.org) | JetBrains |
 | [LibAtrac9](https://github.com/Thealexbarney/LibAtrac9) | Alex Barney |
 | [LibOrbisPkg](https://github.com/OpenOrbis/LibOrbisPkg) | maxton, OpenOrbis |
 | [LibProsperoPKG](https://github.com/SvenGDK/LibProsperoPKG) | SvenGDK |
@@ -104,10 +112,11 @@ PS Multi Tools builds on the work of many people. Thank you.
 | [Microsoft.Data.Sqlite](https://learn.microsoft.com/dotnet/standard/data/sqlite/) | Microsoft |
 | [SharpCompress](https://github.com/adamhathcock/sharpcompress) | Adam Hathcock |
 | [SkiaSharp](https://github.com/mono/SkiaSharp) | Microsoft |
+| [XZ for Java](https://tukaani.org/xz/java.html) | Lasse Collin and contributors |
 
 ### Models for own functions
 
-Earlier versions used these programs. Their work and documentation made the functions of version 17 possible.
+Earlier versions used most of these programs. Their work and documentation made the own functions possible.
 
 | Project | By | Function |
 | --- | --- | --- |
@@ -115,7 +124,9 @@ Earlier versions used these programs. Their work and documentation made the func
 | [binmerge](https://github.com/putnam/binmerge) | putnam | BIN/CUE converter |
 | [cue2toc](https://github.com/Goatman13/Cue2toc) | Goatman13, NRGDEAD | BIN/CUE converter, PS Classics packages |
 | [ESR patcher](https://www.psx-place.com/threads/esr-by-ffgriever.19136/) | ffgriever | ESR patcher |
+| [etaHEN](https://github.com/etaHEN/etaHEN), [ezRemote DPI](https://github.com/cy33hc/ps5-ezremote-dpi) | LightningMods, cy33hc | PKG sender |
 | [ISO tools for PS3](https://github.com/bucanero/ps3iso-utils) | bucanero | PS3 ISO tools |
+| [jxrlib](https://github.com/4creators/jxrlib) | Microsoft | HDR screenshots of the PS5 |
 | [KaKaRoTo's and cfwprophet's PS3 utilities](https://github.com/omgneeq/ps3utils) | KaKaRoTo, cfwprpht | TAR fixer, PS3 firmware unpacker, CoreOS tools |
 | [maxcso, mCiso](https://github.com/unknownbrackets/maxcso) | unknownbrackets, sindastra | CSO converter |
 | [pkg_merge](https://github.com/aldo-o/pkg-merge) | aldo-o, Tustin | Merge split packages |
@@ -123,6 +134,8 @@ Earlier versions used these programs. Their work and documentation made the func
 | [PSN_get_pkg_info](https://github.com/windsurfer1122/PSN_get_pkg_info) | windsurfer1122 | Package info |
 | [PS4 PUP unpacker](https://github.com/Zer0xFF/ps4-pup-unpacker) | Zer0xFF | PUP unpacker |
 | [PS4_Tools](https://github.com/xXxTheDarkprogramerxXx/PS4_Tools) | xXxTheDarkprogramerxXx | Package info, trophies |
+| [ps5upload](https://github.com/phantomptr/ps5upload) | phantomptr | Screenshots and videos |
+| [Remote Package Installer](https://github.com/flatz/ps4_remote_pkg_installer) | flatz | PKG sender |
 | [Rom Patcher JS](https://github.com/marcrobledo/RomPatcher.js) | marcrobledo | Library patcher |
 | [sfo](https://github.com/hippie68/sfo) | hippie68 | PARAM.SFO editor |
 | [Simply Vita RCO Extractor](https://github.com/cfwprpht/Simply_Vita_RCO_Extractor) | cfwprpht | Resource files (RCO) |

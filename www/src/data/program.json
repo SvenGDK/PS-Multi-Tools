@@ -125,7 +125,7 @@
    "id": "ps3",
    "name": "PS3",
    "fullName": "PlayStation 3",
-   "tools": 16,
+   "tools": 17,
    "downloads": 65
   },
   {
@@ -139,14 +139,14 @@
    "id": "ps4",
    "name": "PS4",
    "fullName": "PlayStation 4",
-   "tools": 16,
+   "tools": 19,
    "downloads": 47
   },
   {
    "id": "ps5",
    "name": "PS5",
    "fullName": "PlayStation 5",
-   "tools": 39,
+   "tools": 41,
    "downloads": 75
   }
  ],
@@ -602,9 +602,29 @@
    "id": "ps5-pkg-sender",
    "group": "Connection",
    "consoles": [
+    "ps4",
     "ps5"
    ],
-   "keywords": "direct package installer dpi etahen install web server url"
+   "keywords": "remote direct package installer rpi dpi etahen goldhen ezremote install web server url queue"
+  },
+  {
+   "id": "net-find-consoles",
+   "group": "Connection",
+   "consoles": [
+    "ps3",
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "ip address scan search discover network lan"
+  },
+  {
+   "id": "net-captures",
+   "group": "Connection",
+   "consoles": [
+    "ps4",
+    "ps5"
+   ],
+   "keywords": "capture gallery media share pictures photos clips recordings hdr jxr webm mp4 jpg"
   },
   {
    "id": "ps5-websrv",

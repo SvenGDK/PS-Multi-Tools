@@ -11,7 +11,7 @@
  "close": "Close",
  "start": {
   "title": "PS Multi Tools: one toolbox for PS1 to PS5, PSP and PS Vita",
-  "description": "Free program for PS1, PS2, PSX, PS3, PS4, PS5, PSP and PS Vita. Manage backups, build and convert files and work with your console on Windows, Linux, macOS and FreeBSD.",
+  "description": "Free program for PS1, PS2, PSX, PS3, PS4, PS5, PSP and PS Vita. Manage backups, build and convert files and work with your console on Windows, Linux, macOS, FreeBSD and Android.",
   "heading": "One toolbox for eight consoles",
   "text": "Manage your backups, build and convert files, and work with your console over the network. Free and open source.",
   "version": "Version",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 or 11, 64-bit",
   "linux": "64-bit PC, distribution from 2019 or later",
   "macos": "macOS 14 or later, Apple Silicon or Intel",
-  "freebsd": "FreeBSD 14 or later with the Linux compatibility layer"
+  "freebsd": "FreeBSD 14 or later with the Linux compatibility layer",
+  "android": "Phone, foldable or tablet with Android 8 or later"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Download PS Multi Tools for Windows, Linux, macOS and FreeBSD",
-  "description": "Download the newest version of PS Multi Tools for Windows, Linux, macOS and FreeBSD, with instructions for the first start and SHA-256 values.",
+  "title": "Download PS Multi Tools for Windows, Linux, macOS, FreeBSD and Android",
+  "description": "Download the newest version of PS Multi Tools for Windows, Linux, macOS, FreeBSD and Android, with instructions for the first start and SHA-256 values.",
   "heading": "Download",
   "text": "PS Multi Tools is free. Choose your system.",
   "github": "Open the download page on GitHub",
@@ -163,6 +164,11 @@
    "Extract the archive for Linux. The program runs in the Linux compatibility layer.",
    "Open a terminal in the extracted folder. Run the script as root. It turns on the compatibility layer and installs the packages that are needed.",
    "Start PS Multi Tools from the program menu."
+  ],
+  "android": [
+   "Load the file on your phone or tablet.",
+   "Open it. Android asks whether your browser may install apps. Allow it.",
+   "Start PS Multi Tools. When you connect to a console for the first time, allow the app to find nearby devices."
   ],
   "emulatorsText": "These archives are optional. They contain emulators that play your backups on this computer. Extract the archive into the folder of PS Multi Tools. On a Mac, move the emulators into the Applications folder.",
   "check": "Check your file",

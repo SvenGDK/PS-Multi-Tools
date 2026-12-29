@@ -226,7 +226,15 @@
   ],
   "ps5-pkg-sender": [
    "Wysyłanie PKG",
-   "Instaluje pakiety na PS5 przez etaHEN, z tego komputera lub z adresu internetowego."
+   "Instaluje pakiety na PS4 lub PS5 przez sieć, jeden albo kilka po kolei. Działają też adresy internetowe."
+  ],
+  "net-find-consoles": [
+   "Znajdź konsole",
+   "Szuka w twojej sieci PS3, PS4 lub PS5 i zapisuje adres dla wszystkich narzędzi."
+  ],
+  "net-captures": [
+   "Zrzuty ekranu i filmy",
+   "Kopiuje na to urządzenie zrzuty ekranu i filmy z PS4 lub PS5."
   ],
   "ps5-websrv": [
    "Menedżer homebrew",
@@ -326,10 +334,10 @@
   "ps2": "12 narzędzi",
   "psx": "12 narzędzi",
   "psp": "10 narzędzi",
-  "ps3": "16 narzędzi",
+  "ps3": "17 narzędzi",
   "ps-vita": "7 narzędzi",
-  "ps4": "16 narzędzi",
-  "ps5": "39 narzędzi",
-  "all": "75 narzędzi"
+  "ps4": "19 narzędzi",
+  "ps5": "41 narzędzi",
+  "all": "77 narzędzi"
  }
 }

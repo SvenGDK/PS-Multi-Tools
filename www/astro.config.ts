@@ -61,6 +61,8 @@ export default defineConfig({
   ],
   // The documentation only has commands, and colored code needs styles that the security rules below forbid.
   markdown: { syntaxHighlight: false },
+  // The pictures of the documentation are outside of this folder.
+  vite: { server: { fs: { allow: ['.', '../Docs'] } } },
   prefetch: { defaultStrategy: 'hover' },
   build: { inlineStylesheets: 'never' },
   security: {

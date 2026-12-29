@@ -260,7 +260,7 @@
   .facts p { margin-top: 10px; color: var(--dim); }
   .kinds { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
   .kinds li { padding: 3px 10px; border: 1px solid var(--rule); font-size: 0.95rem; }
-  .systems { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; border: 2px solid var(--rule); background: var(--paper); }
+  .systems { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 26px; border: 2px solid var(--rule); background: var(--paper); }
   .systems a { display: block; height: 100%; padding: 18px 20px 22px; border-inline-start: 1px solid var(--rule); text-decoration: none; }
   .systems li:first-child a { border: 0; }
   .systems a:hover { background: var(--c); }
@@ -333,6 +333,7 @@
   .text pre { padding: 14px 18px; overflow-x: auto; border-inline-start: 3px solid var(--rule); background: var(--c) !important; color: inherit !important; }
   .text pre code { padding: 0; background: none; overflow-wrap: normal; }
   .text pre span { color: inherit !important; }
+  .text img { border: 2px solid var(--rule); }
 
   .docs { display: grid; grid-template-columns: 210px minmax(0, 1fr) 210px; align-items: start; gap: 56px; }
   .docs nav { font-size: 1.02rem; }
@@ -369,7 +370,9 @@
   .ask, .halves { grid-template-columns: minmax(0, 1fr); }
   .row .small { font-size: 0.84rem; }
   .facts, .systems { grid-template-columns: 1fr 1fr; }
+  .systems { grid-auto-flow: row; }
   .systems li:nth-child(odd) a { border-inline-start: 0; }
+  .systems li:nth-child(odd):last-child { grid-column: 1 / -1; }
   .systems li:nth-child(n + 3) a { border-top: 1px solid var(--rule); }
   .columns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .columns .languages { grid-column: 1 / -1; }

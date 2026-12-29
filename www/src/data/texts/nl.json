@@ -226,7 +226,15 @@
   ],
   "ps5-pkg-sender": [
    "PKG's verzenden",
-   "Installeert via etaHEN pakketten op de PS5, vanaf deze computer of vanaf een internetadres."
+   "Installeert pakketten via het netwerk op een PS4 of PS5, één of meer achter elkaar. Webadressen werken ook."
+  ],
+  "net-find-consoles": [
+   "Consoles zoeken",
+   "Zoekt in je netwerk naar een PS3, PS4 of PS5 en slaat het adres op voor alle tools."
+  ],
+  "net-captures": [
+   "Screenshots en video's",
+   "Kopieert de screenshots en video's van een PS4 of PS5 naar dit apparaat."
   ],
   "ps5-websrv": [
    "Homebrewbeheer",
@@ -326,10 +334,10 @@
   "ps2": "12 tools",
   "psx": "12 tools",
   "psp": "10 tools",
-  "ps3": "16 tools",
+  "ps3": "17 tools",
   "ps-vita": "7 tools",
-  "ps4": "16 tools",
-  "ps5": "39 tools",
-  "all": "75 tools"
+  "ps4": "19 tools",
+  "ps5": "41 tools",
+  "all": "77 tools"
  }
 }

@@ -18,7 +18,7 @@ msgstr "{0} ist gespeichert."
 | Line | Meaning |
 | --- | --- |
 | `#.` | Explanation of the text or of its values |
-| `#:` | Place in the source code |
+| `#:` | Place in the source code. For a text of both programs it is the place in the desktop program |
 | `msgctxt` | Tells which meaning of a word is meant |
 | `msgid` | The English text. Do not change it |
 | `msgstr` | The translation |
@@ -36,6 +36,8 @@ The texts of the website are in `www/src/texts`.
 ## For developers
 
 The source code has the English texts. `T("Open folder")` translates a text, `T($"{name} is saved.")` a text with values and `T(count, $"{count} file", $"{count} files")` one with a number. Views use `{lang:T 'Open folder'}`. An explanation helps with words that have several meanings: `T("Free", "space on a drive")`.
+
+The Android app uses the same files. In its source code the texts look like this: `t("Open folder")`, `t("{0} is saved.", name)` and `t(count, "{0} file", "{0} files", count)`. Translators work on a text of both programs only once, so use the same words.
 
 After changes run:
 

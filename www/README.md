@@ -35,7 +35,7 @@ dotnet run --project Build/Website
 
 `node scripts/pictures.mjs <folder>` makes small files of new pictures. Their names tell language and theme, for example `library.de.dark.png`.
 
-The download page shows the files of the newest release on GitHub whose names end with `win-x64.zip`, `linux-x64.zip`, `osx-arm64.zip` and `osx-x64.zip`. Archives with `Emulators` in their names appear below them. A new release publishes the website again.
+The download page shows the files of the newest release on GitHub whose names end with `win-x64.zip`, `linux-x64.zip`, `osx-arm64.zip`, `osx-x64.zip` and `android.apk`. Archives with `Emulators` in their names appear below them. A new release publishes the website again.
 
 ## Translate
 

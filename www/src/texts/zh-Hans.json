@@ -11,7 +11,7 @@
  "close": "关闭",
  "start": {
   "title": "PS Multi Tools：PS1 至 PS5、PSP 和 PS Vita 工具箱",
-  "description": "适用于 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免费工具箱。在 Windows、Linux、macOS 和 FreeBSD 上管理游戏备份，创建和转换文件，并操作主机。",
+  "description": "适用于 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免费工具箱。在 Windows、Linux、macOS、FreeBSD 和 Android 上管理游戏备份，创建和转换文件，并操作主机。",
   "heading": "八款主机，一个工具箱",
   "text": "管理游戏备份，创建和转换文件，还能通过网络操作主机。免费开源。",
   "version": "版本",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 或 11，64 位",
   "linux": "64 位电脑，2019 年或更新的发行版",
   "macos": "macOS 14 或更高版本，Apple Silicon 或 Intel 芯片",
-  "freebsd": "FreeBSD 14 或更高版本，通过 Linux 兼容层运行"
+  "freebsd": "FreeBSD 14 或更高版本，通过 Linux 兼容层运行",
+  "android": "Android 8 或更高版本的手机、折叠屏设备或平板电脑"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "下载 PS Multi Tools：Windows、Linux、macOS、FreeBSD",
-  "description": "下载适用于 Windows、Linux、macOS 和 FreeBSD 的最新版 PS Multi Tools，附首次启动说明和 SHA-256 值。",
+  "title": "下载 PS Multi Tools：Windows、Linux、macOS、FreeBSD、Android",
+  "description": "下载适用于 Windows、Linux、macOS、FreeBSD 和 Android 的最新版 PS Multi Tools，附首次启动说明和 SHA-256 值。",
   "heading": "下载",
   "text": "PS Multi Tools 是免费的。选择您的系统。",
   "github": "前往 GitHub 下载页面",
@@ -163,6 +164,11 @@
    "解压 Linux 版的压缩包。程序在 Linux 兼容层中运行。",
    "在解压后的文件夹中打开终端。以 root 身份运行脚本。它会启用兼容层，并安装所需的软件包。",
    "从应用程序菜单启动 PS Multi Tools。"
+  ],
+  "android": [
+   "在手机或平板电脑上下载文件。",
+   "打开文件。Android 会询问是否允许浏览器安装应用，请允许。",
+   "启动 PS Multi Tools。首次连接主机时，请允许应用查找附近的设备。"
   ],
   "emulatorsText": "这些压缩包是可选的，其中包含可在此电脑上运行游戏备份的模拟器。将压缩包解压到 PS Multi Tools 的文件夹。在 Mac 上，请将模拟器移到“应用程序”文件夹。",
   "check": "校验文件",

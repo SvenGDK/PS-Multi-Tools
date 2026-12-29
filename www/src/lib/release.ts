@@ -1,6 +1,6 @@
 import { repository, version } from './site';
 
-export type System = 'windows' | 'linux' | 'macos' | 'freebsd';
+export type System = 'windows' | 'linux' | 'macos' | 'freebsd' | 'android';
 
 export interface ReleaseFile {
   name: string;
@@ -12,15 +12,17 @@ export interface ReleaseFile {
 export interface Release {
   version: string;
   date: Date | undefined;
-  /** Files by the end of their names: win-x64, linux-x64, osx-arm64, osx-x64. */
+  /** Files by the end of their names: win-x64, linux-x64, osx-arm64, osx-x64, android. */
   files: Map<string, ReleaseFile>;
   /** Archives with emulators, in the same way. Not every release has them. */
   emulators: Map<string, ReleaseFile>;
 }
 
 export const releasesPage = `${repository}/releases`;
-export const systems: System[] = ['windows', 'linux', 'macos', 'freebsd'];
-export const systemNames: Record<System, string> = { windows: 'Windows', linux: 'Linux', macos: 'macOS', freebsd: 'FreeBSD' };
+export const systemNames: Record<System, string> = { windows: 'Windows', linux: 'Linux', macos: 'macOS', freebsd: 'FreeBSD', android: 'Android' };
+
+/** The systems of a release. Version 17.0.0 has no app for Android yet. */
+export const systemsOf = (release: Release): System[] => ['windows', 'linux', 'macos', 'freebsd', ...(release.files.has('android') ? ['android' as const] : [])];
 
 /** What a system needs. FreeBSD runs the program for Linux. */
 export const filesOf: Record<System, { target: string; label?: string }[]> = {
@@ -28,6 +30,7 @@ export const filesOf: Record<System, { target: string; label?: string }[]> = {
   linux: [{ target: 'linux-x64' }],
   macos: [{ target: 'osx-arm64', label: 'Apple Silicon' }, { target: 'osx-x64', label: 'Intel' }],
   freebsd: [{ target: 'linux-x64' }],
+  android: [{ target: 'android' }],
 };
 
 interface Answer {
@@ -49,7 +52,7 @@ async function load(): Promise<Release> {
     const release = (await answer.json()) as Answer;
     const files = new Map<string, ReleaseFile>(), emulators = new Map<string, ReleaseFile>();
     for (const asset of release.assets) {
-      const target = /(win-x64|linux-x64|osx-x64|osx-arm64)\.zip$/.exec(asset.name)?.[1];
+      const target = /(win-x64|linux-x64|osx-x64|osx-arm64)(?=\.zip$)|android(?=\.apk$)/.exec(asset.name)?.[0];
       if (target) (asset.name.includes('Emulators') ? emulators : files).set(target, { name: asset.name, address: asset.browser_download_url, size: asset.size, sha256: asset.digest?.replace('sha256:', '') });
     }
     if (files.size === 0) return nothing;

@@ -11,7 +11,7 @@
  "close": "閉じる",
  "start": {
   "title": "PS Multi Tools: PS1～PS5、PSP、PS Vita対応の無料ツール",
-  "description": "PS1、PS2、PSX、PS3、PS4、PS5、PSP、PS Vita用の無料プログラム。バックアップゲームの管理、ファイルの作成と変換、本体との連携ができます。Windows、Linux、macOS、FreeBSD対応。",
+  "description": "PS1、PS2、PSX、PS3、PS4、PS5、PSP、PS Vita用の無料プログラム。バックアップゲームの管理、ファイルの作成と変換、本体との連携ができます。Windows、Linux、macOS、FreeBSD、Android対応。",
   "heading": "8機種対応のツールボックス",
   "text": "バックアップゲームの管理、ファイルの作成と変換、本体とのネットワーク連携ができます。無料のオープンソースソフトウェアです。",
   "version": "バージョン",
@@ -50,7 +50,8 @@
   "windows": "Windows 10または11、64ビット",
   "linux": "64ビットPC、2019年以降のディストリビューション",
   "macos": "macOS 14以降、AppleシリコンまたはIntel",
-  "freebsd": "FreeBSD 14以降、Linux互換レイヤーを使用"
+  "freebsd": "FreeBSD 14以降、Linux互換レイヤーを使用",
+  "android": "Android 8以降のスマートフォン、折りたたみ端末、タブレット"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Toolsのダウンロード: Windows、Linux、macOS、FreeBSD",
-  "description": "PS Multi Toolsの最新バージョン（Windows、Linux、macOS、FreeBSD用）をダウンロードできます。初回起動の手順とSHA-256の値も掲載しています。",
+  "title": "PS Multi Toolsのダウンロード: Windows、Linux、macOS、FreeBSD、Android",
+  "description": "PS Multi Toolsの最新バージョン（Windows、Linux、macOS、FreeBSD、Android用）をダウンロードできます。初回起動の手順とSHA-256の値も掲載しています。",
   "heading": "ダウンロード",
   "text": "PS Multi Toolsは無料です。お使いのOSを選んでください。",
   "github": "GitHubのダウンロードページを開く",
@@ -163,6 +164,11 @@
    "Linux用のZIPファイルを展開します。プログラムはLinux互換レイヤーで動作します。",
    "展開したフォルダーでターミナルを開きます。スクリプトをrootとして実行します。互換レイヤーが有効になり、必要なパッケージがインストールされます。",
    "アプリケーションメニューからPS Multi Toolsを起動します。"
+  ],
+  "android": [
+   "スマートフォンかタブレットでファイルをダウンロードします。",
+   "ファイルを開きます。ブラウザにアプリのインストールを許可するか、Androidが確認します。許可してください。",
+   "PS Multi Toolsを起動します。初めて本体に接続するときに、付近のデバイスの検出をアプリに許可してください。"
   ],
   "emulatorsText": "これらのZIPファイルは、必要な場合だけダウンロードしてください。このパソコンでバックアップゲームを起動するエミュレーターが入っています。PS Multi Toolsのフォルダーに展開します。Macでは、エミュレーターを「アプリケーション」フォルダーに移動します。",
   "check": "ファイルの確認",

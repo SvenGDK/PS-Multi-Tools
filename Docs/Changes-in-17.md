@@ -1,5 +1,13 @@
 # Changes in version 17
 
+## Since version 17.0.0
+
+- An [app for Android](Android.md) brings most tools, all downloads and all guides to phones, foldables and tablets.
+- The [PKG sender](PS5.md#pkg-sender) also installs packages on a PS4. It works with the Remote Package Installer, GoldHEN, etaHEN, ezRemote and the receiver of pkg-sender. It sends several packages in a row and joins split packages on the way.
+- [Find consoles](Tools-for-all-consoles.md#find-consoles) searches your network for a PS3, PS4 or PS5 and fills in its address.
+- [Screenshots and videos](Tools-for-all-consoles.md#screenshots-and-videos) copies your captures from a PS4 or PS5 and turns HDR screenshots into JPG.
+- PS Multi Tools shows JPEG XR pictures (`.jxr`).
+
 ## New
 
 - One window with a side bar instead of many separate windows. Every console has its library, tools, downloads, connection and guides on one page.

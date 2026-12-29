@@ -39,7 +39,29 @@ The tab **PS2 game** sends a disc image to the network game loader of mast1c0re.
 
 ### PKG sender
 
-Installs a package on the PS5 through the installer of etaHEN (version 1 or 2). The package comes from this computer or from an internet address. For files on this computer PS Multi Tools starts a small web server, from which the console loads the package. When the firewall blocks it, the menu **Firewall** adds a rule after a question and removes it again.
+Installs packages on a PS4 or PS5 over the network. The console loads them from a small web server in PS Multi Tools, or directly from a web address.
+
+1. Choose the console and check its address.
+2. Start one of the installers from the table on the console.
+3. Add the packages: with **Add files**, by dropping files and folders on the page, or with **Add address** for a file on the internet.
+4. Press **Send**.
+
+| Installer | Console | What you do on the console |
+| --- | --- | --- |
+| Remote Package Installer | PS4 | Open the app and keep it open. It is the only installer that reports its progress and can pause |
+| GoldHEN (BinLoader Server) | PS4 | Turn on "BinLoader Server" in the settings of GoldHEN. PS Multi Tools sends a small installer to it |
+| etaHEN | PS5 | Turn on the Direct Package Installer (V1 or V2) in the etaHEN toolbox under **Services** |
+| pkg-sender receiver | PS5 | Nothing, when an ELF loader runs. PS Multi Tools starts the receiver there after a question. It runs until you restart the PS5 |
+| ezRemote | PS5 | Start its package installer |
+
+**Check the installer** asks the console which of them answer and sends nothing.
+
+- PS Multi Tools sorts the packages of one game: first the game, then the update, then the add-ons.
+- Add all parts of a split package (`name_0.pkg`, `name_1.pkg`, `name_sc.pkg`) at once. The console gets them as one file, and you do not have to merge them first.
+- A package that fails does not stop the others. The button **Try again** sends it once more.
+- Stay in the network until a package shows **Sent**. The notifications of the console show the end of the installation.
+- When the firewall blocks the console, the menu **Firewall** adds a rule after a question and removes it again.
+- **Options** has the address of this computer, the port of the web server and a switch for consoles without access to the internet: with it, PS Multi Tools downloads packages from web addresses itself and passes them on.
 
 ### Homebrew manager
 

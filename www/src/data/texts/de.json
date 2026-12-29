@@ -226,7 +226,15 @@
   ],
   "ps5-pkg-sender": [
    "PKGs senden",
-   "Installiert Pakete über etaHEN auf der PS5, von diesem Computer oder von einer Internetadresse."
+   "Installiert Pakete über das Netzwerk auf einer PS4 oder PS5, einzeln oder mehrere nacheinander. Webadressen funktionieren auch."
+  ],
+  "net-find-consoles": [
+   "Konsolen suchen",
+   "Sucht in deinem Netzwerk nach einer PS3, PS4 oder PS5 und speichert die Adresse für alle Tools."
+  ],
+  "net-captures": [
+   "Screenshots und Videos",
+   "Kopiert die Screenshots und Videos einer PS4 oder PS5 auf dieses Gerät."
   ],
   "ps5-websrv": [
    "Homebrew verwalten",
@@ -326,10 +334,10 @@
   "ps2": "12 Tools",
   "psx": "12 Tools",
   "psp": "10 Tools",
-  "ps3": "16 Tools",
+  "ps3": "17 Tools",
   "ps-vita": "7 Tools",
-  "ps4": "16 Tools",
-  "ps5": "39 Tools",
-  "all": "75 Tools"
+  "ps4": "19 Tools",
+  "ps5": "41 Tools",
+  "all": "77 Tools"
  }
 }

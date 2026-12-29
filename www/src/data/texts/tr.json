@@ -226,7 +226,15 @@
   ],
   "ps5-pkg-sender": [
    "PKG gönderici",
-   "Paketleri bu bilgisayardan veya bir internet adresinden etaHEN aracılığıyla PS5'e kurar."
+   "PS4 veya PS5'e ağ üzerinden bir ya da art arda birkaç paket kurar. Web adresleri de kullanılabilir."
+  ],
+  "net-find-consoles": [
+   "Konsolları bul",
+   "Ağınızda PS3, PS4 veya PS5 arar ve adresi tüm araçlar için kaydeder."
+  ],
+  "net-captures": [
+   "Ekran görüntüleri ve videolar",
+   "Bir PS4 veya PS5'teki ekran görüntülerini ve videoları bu cihaza kopyalar."
   ],
   "ps5-websrv": [
    "Homebrew yöneticisi",
@@ -326,10 +334,10 @@
   "ps2": "12 araç",
   "psx": "12 araç",
   "psp": "10 araç",
-  "ps3": "16 araç",
+  "ps3": "17 araç",
   "ps-vita": "7 araç",
-  "ps4": "16 araç",
-  "ps5": "39 araç",
-  "all": "75 araç"
+  "ps4": "19 araç",
+  "ps5": "41 araç",
+  "all": "77 araç"
  }
 }

@@ -11,7 +11,7 @@
  "close": "Schließen",
  "start": {
   "title": "PS Multi Tools: eine Toolbox für PS1 bis PS5, PSP und PS Vita",
-  "description": "Kostenloses Programm für PS1, PS2, PSX, PS3, PS4, PS5, PSP und PS Vita: Backups verwalten, Dateien konvertieren, Konsole steuern. Für Windows, Linux, macOS, FreeBSD.",
+  "description": "Kostenloses Programm für PS1, PS2, PSX, PS3, PS4, PS5, PSP und PS Vita: Backups verwalten, Dateien konvertieren, Konsole steuern. Für Windows, Linux, macOS, FreeBSD, Android.",
   "heading": "Eine Toolbox für acht Konsolen",
   "text": "Verwalte deine Backups, erstelle und konvertiere Dateien und greife über das Netzwerk auf deine Konsole zu. Kostenlos und Open Source.",
   "version": "Version",
@@ -50,7 +50,8 @@
   "windows": "Windows 10 oder 11, 64 Bit",
   "linux": "64-Bit-PC, Distribution ab 2019",
   "macos": "macOS 14 oder neuer, Apple Silicon oder Intel",
-  "freebsd": "FreeBSD 14 oder neuer mit der Linux-Kompatibilitätsschicht"
+  "freebsd": "FreeBSD 14 oder neuer mit der Linux-Kompatibilitätsschicht",
+  "android": "Smartphone, Faltgerät oder Tablet mit Android 8 oder neuer"
  },
  "questions": [
   [
@@ -138,8 +139,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Tools: Download für Windows, Linux, macOS und FreeBSD",
-  "description": "Lade die neueste Version von PS Multi Tools für Windows, Linux, macOS und FreeBSD herunter. Mit Anleitung für den ersten Start und SHA-256-Werten.",
+  "title": "PS Multi Tools: Download für Windows, Linux, macOS, FreeBSD und Android",
+  "description": "Lade die neueste Version von PS Multi Tools für Windows, Linux, macOS, FreeBSD und Android herunter. Mit Anleitung für den ersten Start und SHA-256-Werten.",
   "heading": "Download",
   "text": "PS Multi Tools ist kostenlos. Wähle dein System.",
   "github": "Download-Seite auf GitHub öffnen",
@@ -163,6 +164,11 @@
    "Entpacke das Archiv für Linux. Das Programm läuft in der Linux-Kompatibilitätsschicht.",
    "Öffne ein Terminal im entpackten Ordner. Führe das Skript als root aus. Es schaltet die Kompatibilitätsschicht ein und installiert die nötigen Pakete.",
    "Starte PS Multi Tools über das Anwendungsmenü."
+  ],
+  "android": [
+   "Lade die Datei auf dein Smartphone oder Tablet.",
+   "Öffne sie. Android fragt, ob dein Browser Apps installieren darf. Erlaube es.",
+   "Starte PS Multi Tools. Erlaube der App bei der ersten Verbindung mit einer Konsole, Geräte in der Nähe zu finden."
   ],
   "emulatorsText": "Diese Archive sind optional. Sie enthalten Emulatoren, die deine Backups auf diesem Computer abspielen. Entpacke das Archiv in den Ordner von PS Multi Tools. Auf dem Mac verschiebst du die Emulatoren in den Ordner „Programme“.",
   "check": "Datei prüfen",

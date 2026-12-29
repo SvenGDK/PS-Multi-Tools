@@ -12,6 +12,8 @@ You find the address on the console:
 
 Give the console a fixed address in your router, otherwise it can change after a restart.
 
+[Find consoles](Tools-for-all-consoles.md#find-consoles) searches the network and fills in the address for you.
+
 ## Services on the console
 
 A console only answers when a service runs on it. These services belong to custom firmware or to payloads.
@@ -30,6 +32,7 @@ A console only answers when a service runs on it. These services belong to custo
 | Payload receiver | 9090 | GoldHEN (BinLoader Server). It ends after every payload and has to be turned on again |
 | Payload receiver | 9020, 9021 | exploit hosts, ELF loader |
 | FTP | 2121 | GoldHEN |
+| Package installer | 12800 | Remote Package Installer |
 
 ### PS5
 
@@ -40,6 +43,8 @@ A console only answers when a service runs on it. These services belong to custo
 | FTP | 2121 | ftpsrv |
 | Kernel log | 3232, 9081 | klogsrv, etaHEN |
 | Package installer | 9090, 12800 | etaHEN |
+| Package installer | 12800 | pkg-sender receiver |
+| Package installer | 9040 | ezRemote |
 | Web interface | 8080 | websrv |
 | Shell | 2323 | shsrv |
 | Payload manager | 8084 | Payload Manager |
@@ -62,7 +67,7 @@ Some functions work the other way round, the console connects to the computer:
 | Function | Port on the computer |
 | --- | --- |
 | PS3 network server (ps3netsrv) | 38008 |
-| Package sender for the PS5 | shown on the page of the tool |
+| PKG sender | 19397, and 19398 for the way through GoldHEN. You can change the first one on the page of the tool |
 
 The firewall has to allow these connections. Windows asks at the first start of the service, choose private networks. On Linux allow the port, for example with `sudo ufw allow 38008/tcp`.
 

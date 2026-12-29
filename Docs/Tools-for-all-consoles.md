@@ -41,6 +41,26 @@ When a folder exists already, you choose between merging, replacing and cancelli
 
 The menu at the right has more commands. **Make system folders writable** is needed on the PS4 and PS5 before files in system folders can be changed. Wrong changes there can make the console unusable, so keep a copy of every file you replace.
 
+## Find consoles
+
+Searches your network for a PS3, PS4 or PS5 and saves its address for all tools. Every field for an address has the same search behind the button with the dish.
+
+- PS4 and PS5 answer with their name and system software, also in rest mode.
+- The search recognizes a PS3 by the web interface or the FTP server of webMAN MOD.
+- A device that only has open ports appears as unknown. You then choose which console it is.
+
+## Screenshots and videos
+
+Copies the screenshots and videos of a PS4 or PS5 to this computer. The console needs an FTP server, for example GoldHEN, etaHEN or ftpsrv. The files on the console stay as they are.
+
+1. Choose the console and press **Read the list**.
+2. Choose a game, or the files you want.
+3. Press **Copy**.
+
+Every game gets its own folder in `Captures`. The tool skips files that are there already, so you can repeat the copy after every session.
+
+The PS5 saves HDR screenshots as JPEG XR (`.jxr`). PS Multi Tools shows them and saves them as JPG. Turn off **Save HDR screenshots as JPG** to keep the original files.
+
 ## Rename backups
 
 Gives backups names that follow one pattern, for example `Title [BLES01234]`.
