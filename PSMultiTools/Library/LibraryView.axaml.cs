@@ -97,7 +97,7 @@ public sealed partial class LibraryView : UserControl
         foreach (var action in actions)
         {
             if (action.StartsGroup && items.Count > 0) items.Add(new Separator());
-            var item = new MenuItem { Header = action.Label, Icon = new Icon { Key = action.Icon, Size = 16 } };
+            var item = new MenuItem { Header = action.Label, Icon = action.Icon.Length > 0 ? new Icon { Key = action.Icon, Size = 16 } : null };
             if (action.Children.Count > 0) AddItems(item.Items, action.Children, library);
             else item.Click += (_, _) => library.RunActionCommand.Execute(action);
             items.Add(item);

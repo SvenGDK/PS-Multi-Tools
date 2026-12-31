@@ -70,6 +70,7 @@ public sealed partial class LibraryEntry : ObservableObject
 }
 
 /// <summary>Something that can be done with a library entry.</summary>
+/// <param name="Icon">Name of the icon resource, or empty for an entry without one, for example a type that is not the current one.</param>
 public sealed record LibraryAction(string Label, string Icon, Func<LibraryEntry, Task> Run)
 {
     /// <summary>Shown as the large button.</summary>

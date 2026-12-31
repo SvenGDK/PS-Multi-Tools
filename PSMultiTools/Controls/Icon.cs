@@ -20,6 +20,9 @@ public sealed class Icon : Control
         AffectsMeasure<Icon>(SizeProperty);
     }
 
+    /// <summary>The names of all icon resources start with it.</summary>
+    private const string Prefix = "Icon.";
+
     /// <summary>Icons that point to the start or end of a line. They are turned around for languages that are written from right to left, all others stay.</summary>
     private static readonly string[] Directional =
     [
@@ -33,7 +36,7 @@ public sealed class Icon : Control
 
     public Geometry? Data { get => GetValue(DataProperty); set => SetValue(DataProperty, value); }
 
-    /// <summary>Name of the icon resource, for example "Icon.Download". Used where the icon comes from data.</summary>
+    /// <summary>Name of the icon resource, for example "Icon.Download". Used where the icon comes from data. An empty or unknown name draws nothing.</summary>
     public string? Key { get => GetValue(KeyProperty); set => SetValue(KeyProperty, value); }
 
     public double Size { get => GetValue(SizeProperty); set => SetValue(SizeProperty, value); }
@@ -49,8 +52,8 @@ public sealed class Icon : Control
     {
         base.OnPropertyChanged(change);
         if (change.Property != DataProperty && change.Property != KeyProperty) return;
-        bool points = Data is { } data ? Directional.Any(name => ReferenceEquals(Find("Icon." + name), data)) :
-            Key is { Length: > 0 } key && Directional.Contains(key["Icon.".Length..]);
+        bool points = Data is { } data ? Directional.Any(name => ReferenceEquals(Find(Prefix + name), data))
+            : Key is { } key && key.StartsWith(Prefix, StringComparison.Ordinal) && Directional.Contains(key[Prefix.Length..]);
         if (points == isDirectional) return;
         isDirectional = points;
         InvalidateMirrorTransform();
