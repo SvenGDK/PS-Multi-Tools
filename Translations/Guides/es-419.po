@@ -1,0 +1,1352 @@
+# Español (Latinoamérica): texts of PS Multi Tools
+# How to translate: Docs/Translations.md
+msgid ""
+msgstr ""
+"Project-Id-Version: PS Multi Tools\n"
+"Language: es_419\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: README.md
+msgid "Backup manager and toolbox for PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP and PS Vita. It runs on Windows, Linux, macOS and FreeBSD, and as an app on Android, iPhone and iPad."
+msgstr "Administrador de backups y caja de herramientas para PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP y PS Vita. Funciona en Windows, Linux, macOS y FreeBSD, y como aplicación en Android, iPhone y iPad."
+
+#: README.md
+#: Docs/Installation.md
+msgid "Phone, foldable or tablet with Android 8 or later"
+msgstr "Teléfono, plegable o tablet con Android 8 o posterior"
+
+#: README.md
+#: Docs/Installation.md
+msgid "iOS 17 or iPadOS 17 or later, an Apple Account and a computer for the first installation"
+msgstr "iOS 17, iPadOS 17 o posterior, una cuenta de Apple y una computadora para la primera instalación"
+
+#: README.md
+msgid "Extract the archive and start `PSMultiTools`. On Linux and FreeBSD run the script for your system from the folder `Installers` first. On macOS allow the program once in the system settings. On Android open the `.apk` file and allow the installation. The details are in [Installation](Docs/Installation.md)."
+msgstr "Descomprime el archivo e inicia `PSMultiTools`. En Linux y FreeBSD, ejecuta primero el script para tu sistema que está en la carpeta `Installers`. En macOS, permite el programa una vez en la configuración del sistema. En Android, abre el archivo `.apk` y permite la instalación. Los detalles están en [Instalación](Docs/Installation.md)."
+
+#: README.md
+msgid "The app for iPhone and iPad is not in the App Store, and its `.ipa` file has no signature. You have to sideload it with your own Apple Account. PS Multi Tools on your computer does this for you: press **Install the app** on its start page. Sideloadly, AltStore and SideStore work, too. With a free account you renew the app every 7 days. [Installation on iPhone and iPad](Docs/Installation.md#iphone-and-ipad) shows every step."
+msgstr "La aplicación para iPhone y iPad no está en el App Store y su archivo `.ipa` no tiene firma. Tienes que instalarla mediante sideloading con tu propia cuenta de Apple. PS Multi Tools lo hace por ti desde tu computadora: presiona **Instalar la aplicación** en su página de inicio. También funcionan Sideloadly, AltStore y SideStore. Con una cuenta gratuita, tienes que renovar la aplicación cada 7 días. En [Instalación en iPhone y iPad](Docs/Installation.md#iphone-and-ipad) se explican todos los pasos."
+
+#: README.md
+msgid "To play backups on your computer, you can also load the archive with emulators for your system. See [Emulators](Docs/Installation.md#emulators)."
+msgstr "Para jugar los backups en tu computadora, también puedes descargar el archivo comprimido con los emuladores para tu sistema. Consulta [Emuladores](Docs/Installation.md#emulators)."
+
+#: README.md
+msgid "Version 16 updates itself to version 17 and keeps your settings."
+msgstr "La versión 16 se actualiza por sí misma a la versión 17 y conserva tu configuración."
+
+#: README.md
+msgid "Services, ports and what to check when nothing answers"
+msgstr "Servicios, puertos y qué revisar cuando nada responde"
+
+#: README.md
+msgid "The app for phones, foldables and tablets"
+msgstr "La aplicación para teléfonos, plegables y tablets"
+
+#: README.md
+msgid "[Settings](Docs/Settings.md)"
+msgstr "[Configuración](Docs/Settings.md)"
+
+#: README.md
+msgid "Programs that PS Multi Tools starts, and files you can add"
+msgstr "Programas que inicia PS Multi Tools y archivos que puedes agregar"
+
+#: README.md
+msgid "What is new and what is gone"
+msgstr "Qué hay de nuevo y qué se quitó"
+
+#: README.md
+msgid "[Lucide icons](https://lucide.dev)"
+msgstr "[Íconos de Lucide](https://lucide.dev)"
+
+#: README.md
+msgid "Earlier versions used most of these programs. Their work and documentation made the own functions possible."
+msgstr "Las versiones anteriores usaban la mayoría de estos programas. El trabajo y la documentación de sus autores hicieron posibles las funciones propias."
+
+#: README.md
+#: Docs/Tools-for-all-consoles.md
+msgid "App for phone and tablet"
+msgstr "Aplicación para teléfono y tablet"
+
+#: README.md
+#: Docs/Tools-for-all-consoles.md
+msgid "Screenshots and videos"
+msgstr "Capturas de pantalla y videos"
+
+#: README.md
+msgid "The covers of PS1, PS2 and PS Vita games are in the repository [PSMT-Covers](https://github.com/SvenGDK/PSMT-Covers). Game data of PS1 and PS2 games comes from [psxdatacenter.com](https://psxdatacenter.com). The icons and names of the consoles belong to Sony Interactive Entertainment. This project has no connection to Sony."
+msgstr "Las carátulas de los juegos de PS1, PS2 y PS Vita están en el repositorio [PSMT-Covers](https://github.com/SvenGDK/PSMT-Covers). Los datos de los juegos de PS1 y PS2 vienen de [psxdatacenter.com](https://psxdatacenter.com). Los íconos y los nombres de las consolas pertenecen a Sony Interactive Entertainment. Este proyecto no tiene ninguna relación con Sony."
+
+#: README.md
+msgid "**No Unauthorized Agentic Cloning:** Third-party AI agents, automated scrapers, and autonomous code-generation bots are strictly forbidden from scraping, indexing, or cloning this repository. Automated scraping and cloning access is restricted solely to tools explicitly authorized or operated by the repository maintainer(s)."
+msgstr "**Prohibida la clonación no autorizada mediante agentes:** Queda terminantemente prohibido que agentes de IA de terceros, programas automáticos de extracción de datos y bots autónomos de generación de código extraigan datos de este repositorio, lo indexen o lo clonen. El acceso automatizado para extraer datos y clonar se limita exclusivamente a las herramientas autorizadas de forma explícita u operadas por quienes mantienen el repositorio."
+
+#: Docs/Android.md
+msgid "PS Multi Tools runs on phones, foldables and tablets with Android 8 or newer. It offers most tools of the desktop program, all downloads and guides and the same 18 languages. [Installation](Installation.md#android) explains the setup and the permissions."
+msgstr "PS Multi Tools funciona en teléfonos, plegables y tablets con Android 8 o posterior. Ofrece la mayoría de las herramientas del programa de escritorio, todas las descargas y guías y los mismos 18 idiomas. En [Instalación](Installation.md#android) se explican los pasos y los permisos."
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Hold the app icon on the home screen to open **Send packages**, **Send payloads**, **Console files** or **Share games** at once."
+msgstr "Mantén presionado el ícono de la aplicación en la pantalla de inicio para abrir directamente **Enviar paquetes**, **Envío de payloads**, **Archivos de la consola** o **Compartir juegos**."
+
+#: Docs/Android.md
+msgid "Phones show the main pages at the bottom. Wide screens show them at the side and use two columns: your input on the left, progress and results on the right. Everything you typed stays when you fold the device, turn it or open another page."
+msgstr "En los teléfonos, las páginas principales están en la parte inferior. En las pantallas anchas están a un costado y el contenido se reparte en dos columnas: a la izquierda, los datos que ingresas; a la derecha, el progreso y los resultados. Todo lo que hayas escrito se conserva si pliegas el dispositivo, lo giras o abres otra página."
+
+#: Docs/Android.md
+msgid "Press **Add files** and choose packages from the device, a USB drive or the cloud. You can also share packages from a file manager to PS Multi Tools."
+msgstr "Presiona **Agregar archivos** y elige paquetes del dispositivo, de una unidad USB o de la nube. También puedes compartir paquetes con PS Multi Tools desde un administrador de archivos."
+
+#: Docs/Android.md
+#: Docs/PS5.md
+#: Docs/iOS.md
+msgid "Press **Send**."
+msgstr "Presiona **Enviar**."
+
+#: Docs/Android.md
+msgid "A file manager or browser"
+msgstr "Un administrador de archivos o navegador"
+
+#: Docs/Android.md
+msgid "New files go to `Download/PS Multi Tools`. **Settings > Files** changes the folder, for example to a memory card."
+msgstr "Los archivos nuevos se guardan en `Download/PS Multi Tools`. En **Configuración > Archivos** puedes cambiar la carpeta, por ejemplo, a una tarjeta de memoria."
+
+#: Docs/Android.md
+msgid "Since Android 11, an app cannot change files that another app has saved in `Download`. PS Multi Tools then uses a free name such as `game (2).pkg`. The same applies to files from an earlier installation of PS Multi Tools."
+msgstr "Desde Android 11, una aplicación no puede modificar los archivos que otra aplicación guardó en `Download`. En ese caso, PS Multi Tools usa un nombre libre, como `game (2).pkg`. Lo mismo ocurre con los archivos de una instalación anterior de PS Multi Tools."
+
+#: Docs/Android.md
+msgid "The library shows the games, packages and disc images of all consoles in one place, with covers, IDs, versions and sizes. Press **Add folder** and choose a folder on the device, a memory card or a USB drive. The app also reads its subfolders."
+msgstr "La biblioteca muestra en un solo lugar los juegos, los paquetes y las imágenes de disco de todas las consolas, con carátulas, ID, versiones y tamaños. Presiona **Agregar carpeta** y elige una carpeta del dispositivo, de una tarjeta de memoria o de una unidad USB. La aplicación también lee las subcarpetas."
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "PS1 and PS2 games get their titles from the files `ps1ids.txt` and `ps2ids.txt`. When **Settings > Lists of titles** shows no number of games for them, add your own files there. The complete desktop program has them in its folder `Tools`."
+msgstr "Los juegos de PS1 y PS2 obtienen sus títulos de los archivos `ps1ids.txt` y `ps2ids.txt`. Si en **Configuración > Listas de títulos** no aparece ningún número de juegos para ellos, agrega allí tus propios archivos. La versión completa del programa de escritorio los tiene en su carpeta `Tools`."
+
+#: Docs/Android.md
+msgid "Transfers, downloads and conversions run on when you leave the page or the app. The notification shows the progress and has a button to cancel. Android ends downloads and conversions that run longer than six hours in the background. Open the app then and press **Try again**: downloads continue where they stopped."
+msgstr "Las transferencias, las descargas y las conversiones continúan cuando sales de la página o de la aplicación. La notificación muestra el progreso y tiene un botón para cancelar. Android finaliza las descargas y conversiones que pasan más de seis horas en segundo plano. En ese caso, abre la aplicación y presiona **Reintentar**: las descargas continúan donde se detuvieron."
+
+#: Docs/Android.md
+msgid "Some manufacturers stop apps in the background to save energy. When a long transfer ends with the screen off, open the system settings of PS Multi Tools and allow the use of the battery without restrictions."
+msgstr "Algunos fabricantes detienen las aplicaciones en segundo plano para ahorrar energía. Si una transferencia larga se interrumpe con la pantalla apagada, abre la configuración del sistema para PS Multi Tools y permite el uso de la batería sin restricciones."
+
+#: Docs/Android.md
+msgid "The app writes every error into a log file. **Settings > About PS Multi Tools > Log files** saves or shares it for a [report](Troubleshooting.md#report-a-problem)."
+msgstr "La aplicación anota todos los errores en un archivo de registro. En **Configuración > Acerca de PS Multi Tools > Archivos de registro** puedes guardarlo o compartirlo para [reportar un problema](Troubleshooting.md#report-a-problem)."
+
+#: Docs/Android.md
+msgid "The links lead to the description of each tool. The steps are the same as on a computer."
+msgstr "Los enlaces llevan a la descripción de cada herramienta. Los pasos son los mismos que en una computadora."
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Screenshots and videos](Tools-for-all-consoles.md#screenshots-and-videos)"
+msgstr "[Capturas de pantalla y videos](Tools-for-all-consoles.md#screenshots-and-videos)"
+
+#: Docs/Android.md
+msgid "Lets the PS3 play backups from the device"
+msgstr "Permite jugar en la PS3 los backups del dispositivo"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Port check](PS5.md#tools-for-the-console)"
+msgstr "[Verificación de puertos](PS5.md#tools-for-the-console)"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Homebrew manager](PS5.md#homebrew-manager)"
+msgstr "[Administrador de homebrew](PS5.md#homebrew-manager)"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Notification manager](PS5.md#functions-that-change-databases)"
+msgstr "[Administrador de notificaciones](PS5.md#functions-that-change-databases)"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Adds shortcuts to the notifications"
+msgstr "Agrega accesos directos a las notificaciones"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[etaHEN settings](PS5.md#tools-for-the-console)"
+msgstr "[Configuración de etaHEN](PS5.md#tools-for-the-console)"
+
+#: Docs/Android.md
+#: Docs/PS5.md
+#: Docs/iOS.md
+msgid "Changes the settings of etaHEN"
+msgstr "Cambia la configuración de etaHEN"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Puts the web browser on the home screen"
+msgstr "Agrega el navegador web a la pantalla de inicio"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Builds two payloads with your settings on GitHub"
+msgstr "Compila dos payloads con tu configuración en GitHub"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Check PS5 package](PS5.md#check-ps5-package)"
+msgstr "[Verificar paquete de PS5](PS5.md#check-ps5-package)"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "[Check PS5 app](PS5.md#check-ps5-app)"
+msgstr "[Verificar aplicación de PS5](PS5.md#check-ps5-app)"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Takes a PBP file apart and builds a new one"
+msgstr "Separa un archivo PBP en sus partes y crea uno nuevo"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Shows and plays the videos, sounds, pictures and fonts of a game"
+msgstr "Muestra y reproduce los videos, los sonidos, las imágenes y las fuentes de un juego"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "Extracts updates, corrects TAR archives, shows the header of programs"
+msgstr "Extrae actualizaciones, corrige archivos TAR y muestra el encabezado de los programas"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "PS Multi Tools starts emulators for computers. In the library of the app, **Open with** gives a PS1, PS2 or PSP game to an emulator app"
+msgstr "PS Multi Tools inicia emuladores para computadoras. En la biblioteca de la aplicación, **Abrir con** pasa un juego de PS1, PS2 o PSP a una aplicación de emulación"
+
+#: Docs/Android.md
+#: Docs/iOS.md
+msgid "A GP5 project describes folders of a computer"
+msgstr "Un proyecto GP5 describe carpetas de una computadora"
+
+#: Docs/Building.md
+msgid "A Mac with Xcode 26 or later, only for the app for iPhone and iPad"
+msgstr "Una Mac con Xcode 26 o posterior, solo para la aplicación de iPhone y iPad"
+
+#: Docs/Building.md
+msgid "File formats, console connections, library scanners, downloads, settings. It does not use the user interface"
+msgstr "Formatos de archivo, conexiones con las consolas, lectura de las bibliotecas, descargas, configuración. No usa la interfaz de usuario"
+
+#: Docs/Building.md
+msgid "Signs the release for macOS. It needs no Mac"
+msgstr "Firma la versión para macOS. No necesita una Mac"
+
+#: Docs/Building.md
+msgid "Writes the texts of the program, the apps and the guides into the files for the translators, checks them and creates the translated guides"
+msgstr "Escribe los textos del programa, de las aplicaciones y de las guías en los archivos para los traductores, los verifica y crea las guías traducidas"
+
+#: Docs/Building.md
+msgid "File formats, console connections, downloads and settings of the tools. It does not use Android, so its tests run on the computer"
+msgstr "Formatos de archivo, conexiones con las consolas, descargas y configuración de las herramientas. No usa Android, así que sus pruebas se ejecutan en la computadora"
+
+#: Docs/Building.md
+msgid "Takes texts, icons, colors, pictures, licenses and the download catalog from the files of the desktop program"
+msgstr "Toma los textos, los íconos, los colores, las imágenes, las licencias y el catálogo de descargas de los archivos del programa de escritorio"
+
+#: Docs/Building.md
+msgid "The app and the desktop program share these files. You add a new translation, icon or download only once. The app also takes its version number from `Directory.Build.props`."
+msgstr "La aplicación y el programa de escritorio comparten estos archivos. Solo tienes que agregar una vez cada traducción, ícono o descarga. La aplicación también toma su número de versión de `Directory.Build.props`."
+
+#: Docs/Building.md
+msgid "The app for iPhone and iPad uses Swift and SwiftUI and no packages of other developers. Open `PSMultiTools.iOS/PSMultiTools.xcodeproj` in Xcode, choose a simulator next to the scheme `PSMultiTools` and press **Run**."
+msgstr "La aplicación para iPhone y iPad usa Swift y SwiftUI, sin paquetes de otros desarrolladores. Abre `PSMultiTools.iOS/PSMultiTools.xcodeproj` en Xcode, elige un simulador junto al esquema `PSMultiTools` y presiona **Run**."
+
+#: Docs/Building.md
+msgid "Sign in with your Apple Account in the settings of Xcode."
+msgstr "Inicia sesión con tu cuenta de Apple en la configuración de Xcode."
+
+#: Docs/Building.md
+msgid "Connect the device, choose it next to the scheme and press **Run**."
+msgstr "Conecta el dispositivo, elígelo junto al esquema y presiona **Run**."
+
+#: Docs/Building.md
+msgid "File formats, console connections, library and downloads. It does not use the user interface, so its tests in `CoreTests` run on the Mac"
+msgstr "Formatos de archivo, conexiones con las consolas, biblioteca y descargas. No usa la interfaz de usuario, así que sus pruebas de `CoreTests` se ejecutan en la Mac"
+
+#: Docs/Building.md
+msgid "The pages, settings, storage, background work and everything else that needs iOS"
+msgstr "Las páginas, la configuración, el almacenamiento, el trabajo en segundo plano y todo lo demás que necesita iOS"
+
+#: Docs/Building.md
+msgid "`prepare.sh` takes texts, icons, colors, pictures, licenses and data from the files of the desktop program. Xcode runs it before every build"
+msgstr "`prepare.sh` toma los textos, los íconos, los colores, las imágenes, las licencias y los datos de los archivos del programa de escritorio. Xcode lo ejecuta antes de cada compilación"
+
+#: Docs/Building.md
+msgid "runs the tests of the file formats and connections on the Mac. Only this command needs `Package.swift`"
+msgstr "Ejecuta en la Mac las pruebas de los formatos de archivo y las conexiones. Solo este comando necesita `Package.swift`"
+
+#: Docs/Building.md
+msgid "adds `ps1ids.txt`, `ps2ids.txt` and `dkeydb.html` from this folder to the app"
+msgstr "Agrega a la aplicación `ps1ids.txt`, `ps2ids.txt` y `dkeydb.html` de esta carpeta"
+
+#: Docs/Building.md
+msgid "It checks the translations first and stops when one is missing. For the Android app it needs the [signing key](#signing-key). Only a Mac can build the iOS app: run `./Build/iOS.sh` there and name its file with `-IosPackage`."
+msgstr "Primero verifica las traducciones y se detiene si falta alguna. Para la aplicación de Android necesita la [clave de firma](#signing-key). La aplicación de iOS solo se puede compilar en una Mac: ejecuta allí `./Build/iOS.sh` e indica su archivo con `-IosPackage`."
+
+#: Docs/Building.md
+msgid "The release for macOS gets a signature without a certificate. It covers all files, so macOS asks the user instead of calling the program damaged. Only programs may be in `Contents/MacOS` for this. Everything else is in `Contents/Resources`, and links keep it at its usual place. With a developer certificate of Apple you can sign `PSMultiTools.app` again and have it checked by Apple. Then the question does not appear at all."
+msgstr "La versión para macOS recibe una firma sin certificado. La firma abarca todos los archivos, así que macOS pregunta al usuario en lugar de decir que el programa está dañado. Para ello, en `Contents/MacOS` solo puede haber programas. Todo lo demás está en `Contents/Resources`, y unos enlaces lo mantienen accesible en su lugar habitual. Con un certificado de desarrollador de Apple puedes volver a firmar `PSMultiTools.app` y hacer que Apple lo verifique. Entonces la pregunta no aparece."
+
+#: Docs/Building.md
+msgid "the `.ipa` file that `Build/iOS.sh` has made on a Mac. When you run the script on a Mac, it builds the app itself"
+msgstr "El archivo `.ipa` que `Build/iOS.sh` creó en una Mac. Si ejecutas el script en una Mac, el propio script compila la aplicación"
+
+#: Docs/Building.md
+msgid "adds files that are not part of the repository and creates complete releases in `artifacts/release`, on macOS as `PSMultiTools.app`. The apps are `PS-Multi-Tools-<version>-android.apk` and `PS-Multi-Tools-<version>-ios.ipa` in the same folder"
+msgstr "Agrega archivos que no forman parte del repositorio y crea versiones completas en `artifacts/release`, para macOS como `PSMultiTools.app`. Las aplicaciones son `PS-Multi-Tools-<version>-android.apk` y `PS-Multi-Tools-<version>-ios.ipa`, en la misma carpeta"
+
+#: Docs/Building.md
+msgid "Run `./Build/iOS.sh --lists <folder>` on a Mac."
+msgstr "Ejecuta `./Build/iOS.sh --lists <folder>` en una Mac."
+
+#: Docs/Building.md
+msgid "Publishing makes the update live. Installed programs look into `LatestBuild.json` on the branch `main`. The workflow **Update** takes this file from the published release, checks that all packages are there with the right size and writes it into `main`. From then on, every version 17 offers the new one. A draft or a pre-release changes nothing. The workflow **Website** starts as well, so the download page shows the new files."
+msgstr "Al publicar la release, la actualización queda disponible. Los programas instalados consultan `LatestBuild.json` en la rama `main`. El workflow **Update** toma este archivo de la release publicada, verifica que todos los paquetes estén allí con el tamaño correcto y lo escribe en `main`. A partir de entonces, todas las versiones 17 ofrecen la nueva. Un borrador o una versión preliminar no cambian nada. También se inicia el workflow **Website**, así que la página de descargas muestra los archivos nuevos."
+
+#: Docs/Building.md
+msgid "The apps take `ps1ids.txt`, `ps2ids.txt` and `dkeydb.html` from the subfolder `Common`. For the iOS app, name this subfolder with the option `--lists` of `Build/iOS.sh`. In an app without these files, users add their own ones in the settings."
+msgstr "Las aplicaciones toman `ps1ids.txt`, `ps2ids.txt` y `dkeydb.html` de la subcarpeta `Common`. Para la aplicación de iOS, indica esta subcarpeta con la opción `--lists` de `Build/iOS.sh`. En una aplicación sin estos archivos, los usuarios agregan los suyos en la configuración."
+
+#: Docs/Building.md
+msgid "The emulators are not part of the program. These scripts load the newest ones from the pages of their projects, check them and create one archive per system in `artifacts/release`:"
+msgstr "Los emuladores no forman parte del programa. Estos scripts descargan los más recientes de las páginas de sus proyectos, los verifican y crean un archivo comprimido por sistema en `artifacts/release`:"
+
+#: Docs/Building.md
+msgid "The first one makes the archives for Windows and Linux, the second one the archives for macOS and needs a Mac. Upload the archives together with the release. The website offers them when their names contain `Emulators` and end like the files of the program, for example `Emulators-win-x64.zip`."
+msgstr "El primero crea los archivos comprimidos para Windows y Linux; el segundo crea los de macOS y necesita una Mac. Sube los archivos comprimidos junto con la release. El sitio web los ofrece si sus nombres contienen `Emulators` y terminan como los archivos del programa, por ejemplo, `Emulators-win-x64.zip`."
+
+#: Docs/Building.md
+msgid "Some older files have no official page. The program loads them from the server of the author. Its address is not part of the source code. The release build of the program and of the apps reads it from `PSMultiTools.Core/Data/mirror.txt`, a file with one line that git ignores. Without this file they all work, and you can enter an address in the settings."
+msgstr "Algunos archivos antiguos no tienen página oficial. El programa los descarga del servidor del autor. Su dirección no forma parte del código fuente. La compilación de lanzamiento del programa y de las aplicaciones la lee de `PSMultiTools.Core/Data/mirror.txt`, un archivo de una sola línea que git ignora. Sin este archivo también funcionan todos, y puedes escribir una dirección en la configuración."
+
+#: Docs/Changes-in-17.md
+msgid "An [app for Android](Android.md) brings them to phones, foldables and tablets with Android 8 and newer."
+msgstr "Una [aplicación para Android](Android.md) las lleva a teléfonos, plegables y tablets con Android 8 y versiones posteriores."
+
+#: Docs/Changes-in-17.md
+msgid "[Find consoles](Tools-for-all-consoles.md#find-consoles) searches your network for a PS3, PS4 or PS5 and fills in its address."
+msgstr "[Buscar consolas](Tools-for-all-consoles.md#find-consoles) busca una PS3, PS4 o PS5 en tu red y completa su dirección."
+
+#: Docs/Changes-in-17.md
+msgid "[Screenshots and videos](Tools-for-all-consoles.md#screenshots-and-videos) copies your captures from a PS4 or PS5 and turns HDR screenshots into JPG."
+msgstr "[Capturas de pantalla y videos](Tools-for-all-consoles.md#screenshots-and-videos) copia tus capturas de una PS4 o PS5 y convierte las capturas de pantalla HDR en JPG."
+
+#: Docs/Changes-in-17.md
+msgid "**Check PS5 package** also shows its report when the content ID of the package is damaged."
+msgstr "**Verificar paquete de PS5** muestra su informe también cuando el ID de contenido del paquete está dañado."
+
+#: Docs/Changes-in-17.md
+msgid "**Game updates** asks again when a server shows another certificate than the one you have accepted."
+msgstr "La página **Actualizaciones de juegos** vuelve a preguntar si un servidor muestra un certificado distinto del que aceptaste."
+
+#: Docs/Changes-in-17.md
+msgid "**Homebrew manager** reads and saves paths such as `${window.workingDir}/media` in `homebrew.js`. It also shows the environment variables of scripts that call them `ENV`. ROMs and media files can be outside of the homebrew folder, for example in `/mnt/usb0/roms`. Comments in the arguments do not break the script any more when you save it."
+msgstr "**Administrador de homebrew** lee y guarda rutas como `${window.workingDir}/media` en `homebrew.js`. También muestra las variables de entorno de los scripts que las llaman `ENV`. Las ROM y los archivos multimedia pueden estar fuera de la carpeta del homebrew, por ejemplo, en `/mnt/usb0/roms`. Los comentarios en los argumentos ya no dañan el script al guardarlo."
+
+#: Docs/Changes-in-17.md
+msgid "**Payload builder** waits when GitHub has a short disturbance. Before, it reported an error although the build went on."
+msgstr "**Compilador de payloads** espera cuando GitHub tiene una interrupción breve. Antes reportaba un error aunque la compilación continuaba."
+
+#: Docs/Changes-in-17.md
+msgid "**PUP unpacker** reports every part with a wrong checksum."
+msgstr "**Desempaquetador de PUP** reporta cada parte con una suma de verificación incorrecta."
+
+#: Docs/Changes-in-17.md
+msgid "**BIN/CUE converter** and **POPS converter** take a CUE sheet and the BIN files next to it as one disc when you add them together. Before, every file became a job of its own."
+msgstr "**Convertidor de BIN/CUE** y **Convertidor para POPS** tratan un archivo CUE y los archivos BIN que están junto a él como un solo disco si los agregas a la vez. Antes, cada archivo se convertía en una tarea propia."
+
+#: Docs/Changes-in-17.md
+msgid "The libraries show covers as soon as you turn them on in the settings."
+msgstr "Las bibliotecas muestran las carátulas en cuanto las activas en la configuración."
+
+#: Docs/Changes-in-17.md
+msgid "Downloads follow the newest release on GitHub, continue after an interruption and are checked with SHA-256."
+msgstr "Las descargas usan la versión más reciente de GitHub, continúan tras una interrupción y se verifican con SHA-256."
+
+#: Docs/Changes-in-17.md
+msgid "PS5 packages and app folders can be checked before they go to the console. The check names programs that cannot start and finds damaged files."
+msgstr "Los paquetes de PS5 y las carpetas de aplicaciones se pueden verificar antes de pasarlos a la consola. La verificación indica los programas que no se pueden iniciar y encuentra archivos dañados."
+
+#: Docs/Changes-in-17.md
+msgid "The parts of a PS5 disc are joined into one package and checked with the checksums of the disc."
+msgstr "Las partes de un disco de PS5 se unen en un solo paquete y se comparan con las sumas de verificación del disco."
+
+#: Docs/Changes-in-17.md
+msgid "Most external programs are replaced by own code, see [External programs](External-programs.md) for the remaining ones. This also makes the functions work the same on every system."
+msgstr "La mayoría de los programas externos se reemplazaron por código propio; los que quedan están en [Programas externos](External-programs.md). Así, además, las funciones se comportan igual en todos los sistemas."
+
+#: Docs/Changes-in-17.md
+msgid "Settings are in the folder of the user and no longer next to the program. The old settings are taken over."
+msgstr "La configuración está en la carpeta del usuario y ya no junto al programa. La configuración antigua se importa."
+
+#: Docs/Changes-in-17.md
+msgid "The builder is rewritten and needs no `crc` program"
+msgstr "El creador se reescribió y no necesita ningún programa `crc`"
+
+#: Docs/Changes-in-17.md
+msgid "The update check always said \"Update found\", and \"up to date\" without a connection."
+msgstr "La búsqueda de actualizaciones siempre decía “Se encontró una actualización” y, sin conexión, “actualizado”."
+
+#: Docs/Changes-in-17.md
+msgid "Files, folders and the settings file were only found when the program was started from its own folder."
+msgstr "Los archivos, las carpetas y el archivo de configuración solo se encontraban si el programa se iniciaba desde su propia carpeta."
+
+#: Docs/Changes-in-17.md
+msgid "Copying a backup always said \"success\", also after an error. On Linux and macOS the copy went to the wrong place."
+msgstr "Al copiar un backup siempre aparecía “correcto”, también después de un error. En Linux y macOS, la copia terminaba en un lugar incorrecto."
+
+#: Docs/Changes-in-17.md
+msgid "Changed settings were lost when the settings file did not exist yet."
+msgstr "Los cambios en la configuración se perdían si el archivo de configuración todavía no existía."
+
+#: Docs/Changes-in-17.md
+msgid "The POPS converter wrote wrong times for some discs and left random data in the silence it adds."
+msgstr "El convertidor para POPS escribía tiempos incorrectos en algunos discos y dejaba datos aleatorios en el silencio que agrega."
+
+#: Docs/Changes-in-17.md
+msgid "PS Classics builder: it did not work on Windows, took the wrong files for memory card and configuration, lost settings, packed distorted pictures and reported success or failure at random."
+msgstr "Creador de PS Classics: no funcionaba en Windows, usaba archivos incorrectos para la tarjeta de memoria y la configuración, perdía opciones configuradas, empaquetaba imágenes deformadas y reportaba éxito o error al azar."
+
+#: Docs/Changes-in-17.md
+msgid "Block app updates, Notification manager and Web browser installer deleted the database on the console before the new one arrived. A lost connection could leave the console without it."
+msgstr "Bloquear actualizaciones de aplicaciones, Administrador de notificaciones e Instalador del navegador web eliminaban la base de datos de la consola antes de que llegara la nueva. Si se perdía la conexión, la consola podía quedarse sin ella."
+
+#: Docs/Changes-in-17.md
+msgid "\"Check before install\" of the web browser installer and the FTP dump could not connect."
+msgstr "“Verificar antes de instalar”, del instalador del navegador web, y el volcado por FTP no podían conectarse."
+
+#: Docs/Changes-in-17.md
+msgid "The PSX pages had no function in version 16. All functions of version 15 are back, now also for Linux."
+msgstr "En la versión 16, las páginas de la PSX no tenían ninguna función. Todas las funciones de la versión 15 están de vuelta, ahora también para Linux."
+
+#: Docs/Changes-in-17.md
+msgid "Version 15 took the first drive that looked right. Now you choose the drive, and it is checked again before every change."
+msgstr "La versión 15 usaba la primera unidad que parecía correcta. Ahora eliges tú la unidad, y el programa la vuelve a verificar antes de cada cambio."
+
+#: Docs/Changes-in-17.md
+msgid "On Macs with an Apple processor `pkg2zip` and `rcomage` needed Rosetta."
+msgstr "En las Mac con procesador de Apple, `pkg2zip` y `rcomage` necesitaban Rosetta."
+
+#: Docs/Changes-in-17.md
+msgid "Downloads that no longer exist anywhere."
+msgstr "Descargas que ya no existen en ningún lugar."
+
+#: Docs/Connect-a-console.md
+msgid "Computer and console have to be in the same network. Enter the IP address of the console once in **Settings > Console addresses**. All tools use it."
+msgstr "La computadora y la consola tienen que estar en la misma red. Escribe una vez la dirección IP de la consola en **Configuración > Direcciones de las consolas**. Todas las herramientas la usan."
+
+#: Docs/Connect-a-console.md
+msgid "Settings > Network > View Connection Status"
+msgstr "Configuración > Red > Ver estado de conexión"
+
+#: Docs/Connect-a-console.md
+msgid "Settings > Network > Connection Status > View Connection Status"
+msgstr "Configuración > Red > Estado de conexión > Ver estado de conexión"
+
+#: Docs/Connect-a-console.md
+msgid "[Find consoles](Tools-for-all-consoles.md#find-consoles) searches the network and fills in the address for you."
+msgstr "[Buscar consolas](Tools-for-all-consoles.md#find-consoles) busca en la red y completa la dirección por ti."
+
+#: Docs/Connect-a-console.md
+msgid "Payload manager"
+msgstr "Administrador de payloads"
+
+#: Docs/Connect-a-console.md
+msgid "The tool **Port check** on the PS5 page shows which of them answer."
+msgstr "La herramienta **Verificación de puertos** de la página de PS5 muestra cuáles de ellos responden."
+
+#: Docs/Connect-a-console.md
+msgid "Services on the computer"
+msgstr "Servicios en la computadora"
+
+#: Docs/Connect-a-console.md
+msgid "Some functions work the other way round, the console connects to the computer:"
+msgstr "Algunas funciones van en sentido contrario y es la consola la que se conecta a la computadora:"
+
+#: Docs/Connect-a-console.md
+msgid "Port on the computer"
+msgstr "Puerto en la computadora"
+
+#: Docs/Connect-a-console.md
+msgid "Check that the service is running. After a restart of the console it has to be started again."
+msgstr "Verifica que el servicio esté en ejecución. Después de reiniciar la consola, hay que volver a iniciarlo."
+
+#: Docs/Connect-a-console.md
+msgid "Check the IP address on the console. It can have changed."
+msgstr "Verifica la dirección IP en la consola. Es posible que haya cambiado."
+
+#: Docs/Connect-a-console.md
+msgid "Open **Port check** for the PS5, or the web interface of webMAN MOD for the PS3."
+msgstr "Abre **Verificación de puertos** para la PS5 o la interfaz web de webMAN MOD para la PS3."
+
+#: Docs/Connect-a-console.md
+msgid "On macOS allow PS Multi Tools under System Settings > Privacy and Security > Local Network. On iPhone and iPad allow it under Settings > Privacy & Security > Local Network."
+msgstr "En macOS, permite PS Multi Tools en Configuración del Sistema > Privacidad y seguridad > Red local. En iPhone y iPad, permítelo en Configuración > Privacidad y seguridad > Red local."
+
+#: Docs/Connect-a-console.md
+msgid "A VPN on the computer, phone or tablet can hide the home network. Turn it off for a test."
+msgstr "Una VPN en la computadora, el teléfono o la tablet puede ocultar la red doméstica. Desactívala para hacer una prueba."
+
+#: Docs/Downloads.md
+msgid "The tab **Downloads** of a console lists homebrew, payloads, exploits, firmware and computer programs."
+msgstr "La pestaña **Descargas** de una consola muestra homebrew, payloads, exploits, firmware y programas para computadora."
+
+#: Docs/Downloads.md
+msgid "Downloads continue after an interruption when the server supports it. Files from GitHub are checked with their SHA-256 value."
+msgstr "Las descargas continúan tras una interrupción si el servidor lo permite. Los archivos de GitHub se verifican con su valor SHA-256."
+
+#: Docs/Downloads.md
+msgid "Installing a newer firmware can remove the possibility to run homebrew. Check which firmware your exploit supports before you update."
+msgstr "Si instalas un firmware más reciente, es posible que ya no puedas ejecutar homebrew. Antes de actualizar, verifica qué firmware admite tu exploit."
+
+#: Docs/Downloads.md
+msgid "If you run an own mirror with the same folders, enter its address in the settings under **Downloads**."
+msgstr "Si tienes un servidor espejo propio con las mismas carpetas, escribe su dirección en la configuración, en **Descargas**."
+
+#: Docs/External-programs.md
+msgid "One place is corrected. The original leaves out the end of its compressed data when it encrypts a package. The version for macOS is built again for both processors and uses the encryption library of macOS"
+msgstr "Se corrigió un punto. El original omite el final de sus datos comprimidos cuando cifra un paquete. La versión para macOS se volvió a compilar para ambos procesadores y usa la biblioteca de cifrado de macOS"
+
+#: Docs/External-programs.md
+msgid "Official build 20261110. For Macs with an Intel processor there is only a build from 2019"
+msgstr "Compilación oficial 20261110. Para las Mac con procesador Intel solo hay una compilación de 2019"
+
+#: Docs/External-programs.md
+msgid "Programs for the connection to phones and tablets"
+msgstr "Programas para la conexión con teléfonos y tablets"
+
+#: Docs/External-programs.md
+msgid "The page [App for phone and tablet](Tools-for-all-consoles.md#app-for-phone-and-tablet) uses these programs. They are not part of PS Multi Tools:"
+msgstr "La página [Aplicación para teléfono y tablet](Tools-for-all-consoles.md#app-for-phone-and-tablet) usa estos programas, que no forman parte de PS Multi Tools:"
+
+#: Docs/External-programs.md
+msgid "The page loads it from Google after you agree, or uses the one on your computer"
+msgstr "La página lo descarga de Google cuando lo autorizas, o usa el que ya está en tu computadora"
+
+#: Docs/External-programs.md
+msgid "Programs you add yourself"
+msgstr "Programas que agregas tú"
+
+#: Docs/External-programs.md
+msgid "Settings for PS2 games in PS Classics packages"
+msgstr "Configuraciones para juegos de PS2 en paquetes de PS Classics"
+
+#: Docs/External-programs.md
+msgid "Programs that no function used are removed as well, for example scetool, psxpackager, psxtract, elf2pbp, unar and klicencebruteforce."
+msgstr "También se quitaron los programas que no usaba ninguna función, por ejemplo, scetool, psxpackager, psxtract, elf2pbp, unar y klicencebruteforce."
+
+#: Docs/First-steps.md
+msgid "**Side bar**: Home, Activity, one entry per console, Settings and About."
+msgstr "**Barra lateral**: Inicio, Actividad, una entrada por consola, Configuración y Acerca de."
+
+#: Docs/First-steps.md
+msgid "This page describes the program for computers. The apps have their own pages: [Android](Android.md), [iPhone and iPad](iOS.md)."
+msgstr "Esta página describe el programa para computadoras. Las aplicaciones tienen sus propias páginas: [Android](Android.md), [iPhone y iPad](iOS.md)."
+
+#: Docs/First-steps.md
+msgid "You can also drop a file on the program icon or start the program with a path as argument."
+msgstr "También puedes arrastrar un archivo al ícono del programa o iniciar el programa con una ruta como argumento."
+
+#: Docs/First-steps.md
+msgid "Ctrl+K, on macOS Cmd+K, opens the search. It finds tools, downloads and consoles by name, for example \"webman\", \"iso\" or \"kstuff\". Arrow keys choose, Enter opens, Esc closes."
+msgstr "Ctrl+K, en macOS Cmd+K, abre la búsqueda. Encuentra herramientas, descargas y consolas por su nombre, por ejemplo, “webman”, “iso” o “kstuff”. Las teclas de flecha seleccionan, Enter abre y Esc cierra."
+
+#: Docs/First-steps.md
+msgid "Open a console and press **Add folder**. The program searches all subfolders and remembers the folder for the next start."
+msgstr "Abre una consola y presiona **Agregar carpeta**. El programa busca en todas las subcarpetas y recuerda la carpeta para el próximo inicio."
+
+#: Docs/First-steps.md
+msgid "The button next to \"Add folder\" lists the folders of the library. There you can read them again, remove them, save all covers as pictures or save the list as a table."
+msgstr "El botón que está junto a “Agregar carpeta” muestra las carpetas de la biblioteca. Allí puedes volver a leerlas, quitarlas, guardar todas las carátulas como imágenes o guardar la lista como tabla."
+
+#: Docs/First-steps.md
+msgid "Ctrl+Enter"
+msgstr "Ctrl+Enter"
+
+#: Docs/First-steps.md
+msgid "Cmd+Enter"
+msgstr "Cmd+Enter"
+
+#: Docs/First-steps.md
+#: Docs/Settings.md
+msgid "Settings"
+msgstr "Configuración"
+
+#: Docs/Installation.md
+msgid "A few external programs need a C++ runtime of Microsoft. Most computers have the first one already:"
+msgstr "Algunos programas externos necesitan un entorno de ejecución de C++ de Microsoft. La mayoría de las computadoras ya tienen el primero:"
+
+#: Docs/Installation.md
+msgid "Run the installer for your distribution once. It installs the packages the program needs and adds an entry to the program menu:"
+msgstr "Ejecuta una vez el instalador para tu distribución. Instala los paquetes que necesita el programa y agrega una entrada al menú de aplicaciones:"
+
+#: Docs/Installation.md
+msgid "Sound and video"
+msgstr "Sonido y video"
+
+#: Docs/Installation.md
+msgid "Start it. The program has no paid certificate of Apple, so macOS says that it could not verify it. Press **Done**."
+msgstr "Inicia el programa. No tiene un certificado de pago de Apple, así que macOS dice que no pudo verificarlo. Presiona **Listo**."
+
+#: Docs/Installation.md
+msgid "Open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. This is only needed once."
+msgstr "Abre **Configuración del Sistema > Privacidad y seguridad**, desplázate hacia abajo y presiona **Abrir de todos modos**. Solo tienes que hacerlo una vez."
+
+#: Docs/Installation.md
+msgid "Instead of step 3 and 4 you can remove the download mark in the terminal:"
+msgstr "En lugar de los pasos 3 y 4, puedes quitar la marca de descarga en la Terminal:"
+
+#: Docs/Installation.md
+msgid "Web pages and videos inside of the program. Web pages open in your browser"
+msgstr "Páginas web y videos dentro del programa. Las páginas web se abren en tu navegador"
+
+#: Docs/Installation.md
+msgid "PS Multi Tools on your computer can also [install the app](Tools-for-all-consoles.md#app-for-phone-and-tablet) with a cable. Without a cable, it shows a QR code that you can scan instead of step 1."
+msgstr "PS Multi Tools también puede [instalar la aplicación](Tools-for-all-consoles.md#app-for-phone-and-tablet) desde tu computadora con un cable. Sin cable, muestra un código QR que puedes escanear en lugar del paso 1."
+
+#: Docs/Installation.md
+msgid "The app is not in the App Store, and its file has no signature. iOS only starts signed apps, so you sign the app yourself: a program on your computer does this with your Apple Account and installs the app. This is called sideloading. A free Apple Account is enough."
+msgstr "La aplicación no está en el App Store y su archivo no tiene firma. iOS solo inicia aplicaciones firmadas, así que tienes que firmarla tú: un programa de tu computadora lo hace con tu cuenta de Apple e instala la aplicación. Esto se llama sideloading. Basta con una cuenta de Apple gratuita."
+
+#: Docs/Installation.md
+msgid "On Windows, install the free app [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k) from the Microsoft Store and open it once. On Linux, install the package `usbmuxd`. A Mac needs nothing."
+msgstr "En Windows, instala la aplicación gratuita [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k) desde Microsoft Store y ábrela una vez. En Linux, instala el paquete `usbmuxd`. En una Mac no es necesario instalar nada."
+
+#: Docs/Installation.md
+msgid "Start PS Multi Tools and press **Install the app** on the start page."
+msgstr "Inicia PS Multi Tools y presiona **Instalar la aplicación** en la página de inicio."
+
+#: Docs/Installation.md
+msgid "Press **Install**. When the device asks whether it can trust the computer, tap **Trust** and enter its code."
+msgstr "Presiona **Instalar**. Cuando el dispositivo pregunte si puede confiar en la computadora, toca **Confiar** e ingresa su código."
+
+#: Docs/Installation.md
+msgid "The program loads the newest version from GitHub and checks its SHA-256 value. It gets a certificate, an app ID and a profile from Apple, signs the app with them and copies it to the device. The next time, you only press **Install again**."
+msgstr "El programa descarga la versión más reciente de GitHub y verifica su valor SHA-256. Obtiene de Apple un certificado, un ID de aplicación y un perfil, firma la aplicación con ellos y la copia al dispositivo. La próxima vez solo tienes que presionar **Volver a instalar**."
+
+#: Docs/Installation.md
+msgid "Your password is only checked by Apple, and the program never saves it. If you do not want to use your own account for this, create a second one. It does not have to be the account of the device. [App for phone and tablet](Tools-for-all-consoles.md#app-for-phone-and-tablet) shows who gets which data."
+msgstr "Solo Apple verifica tu contraseña, y el programa nunca la guarda. Si no quieres usar tu propia cuenta para esto, crea una segunda. No tiene que ser la cuenta del dispositivo. En [Aplicación para teléfono y tablet](Tools-for-all-consoles.md#app-for-phone-and-tablet) se indica quién recibe qué datos."
+
+#: Docs/Installation.md
+msgid "Computer"
+msgstr "Computadora"
+
+#: Docs/Installation.md
+msgid "AltStore on the device renews the app. Your computer has to be on and in the same Wi-Fi network"
+msgstr "AltStore renueva la aplicación en el dispositivo. Tu computadora tiene que estar encendida y en la misma red Wi-Fi"
+
+#: Docs/Installation.md
+msgid "SideStore on the device renews the app. You only need the computer for the first installation"
+msgstr "SideStore renueva la aplicación en el dispositivo. Solo necesitas la computadora para la primera instalación"
+
+#: Docs/Installation.md
+msgid "Open the [releases page](https://github.com/SvenGDK/PS-Multi-Tools/releases) on the computer and load the file whose name ends with `ios.ipa`."
+msgstr "Abre la [página de versiones](https://github.com/SvenGDK/PS-Multi-Tools/releases) en la computadora y descarga el archivo cuyo nombre termina en `ios.ipa`."
+
+#: Docs/Installation.md
+msgid "Drag the file into the window of Sideloadly, enter your Apple Account and press **Start**. Enter the code that Apple sends you."
+msgstr "Arrastra el archivo a la ventana de Sideloadly, escribe tu cuenta de Apple y presiona **Start**. Escribe el código que te envía Apple."
+
+#: Docs/Installation.md
+msgid "Install AltServer on the computer and AltStore on the device. AltStore shows every step for [Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) and [macOS](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos). Use AltStore Classic. AltStore PAL only installs apps that Apple has checked."
+msgstr "Instala AltServer en la computadora y AltStore en el dispositivo. AltStore muestra todos los pasos para [Windows](https://faq.altstore.io/altstore-classic/how-to-install-altstore-windows) y [macOS](https://faq.altstore.io/altstore-classic/how-to-install-altstore-macos). Usa AltStore Classic. AltStore PAL solo instala aplicaciones verificadas por Apple."
+
+#: Docs/Installation.md
+msgid "Open AltStore, go to **My Apps**, press **+** and choose the file. AltServer has to run on the computer."
+msgstr "Abre AltStore, ve a **My Apps**, presiona **+** y elige el archivo. AltServer tiene que estar en ejecución en la computadora."
+
+#: Docs/Installation.md
+msgid "Install SideStore with the program iloader on the computer. SideStore shows [every step](https://docs.sidestore.io/docs/installation/prerequisites) for Windows, macOS and Linux."
+msgstr "Instala SideStore con el programa iloader en la computadora. SideStore muestra [todos los pasos](https://docs.sidestore.io/docs/installation/prerequisites) para Windows, macOS y Linux."
+
+#: Docs/Installation.md
+msgid "Turn on the VPN from the setup of SideStore. It only leads back to your own device and uses no server."
+msgstr "Activa la VPN que configuraste al instalar SideStore. Solo lleva de vuelta a tu propio dispositivo y no usa ningún servidor."
+
+#: Docs/Installation.md
+msgid "Open SideStore, go to **My Apps**, press **+** and choose the file."
+msgstr "Abre SideStore, ve a **My Apps**, presiona **+** y elige el archivo."
+
+#: Docs/Installation.md
+msgid "Open **Settings > General > VPN & Device Management** on the device, tap your Apple Account and then **Trust**. From iOS 18 on, the device restarts for this: confirm with **Allow & Restart**."
+msgstr "Abre **Configuración > General > Admón. de dispositivos y VPN** en el dispositivo, toca tu cuenta de Apple y después **Confiar**. Desde iOS 18, el dispositivo se reinicia para ello: confirma con **Permitir y reiniciar**."
+
+#: Docs/Installation.md
+msgid "Open **Settings > Privacy & Security > Developer Mode**, turn it on and restart the device. After the restart, confirm the question and enter your passcode. iOS tells you that this lowers the security of the device. Without Developer Mode it does not start any sideloaded app."
+msgstr "Abre **Configuración > Privacidad y seguridad > Modo de desarrollador**, actívalo y reinicia el dispositivo. Después del reinicio, confirma la pregunta e ingresa tu código. iOS te avisa que esto reduce la seguridad del dispositivo. Sin el modo de desarrollador, iOS no inicia ninguna aplicación instalada mediante sideloading."
+
+#: Docs/Installation.md
+msgid "Photos, only to add"
+msgstr "Fotos, solo para agregar"
+
+#: Docs/Installation.md
+msgid "Saving screenshots and videos of a console in your photo library"
+msgstr "Guardar capturas de pantalla y videos de una consola en tu fototeca"
+
+#: Docs/Installation.md
+msgid "AltStore and SideStore renew the app in the background. If that did not work, open them and press **Refresh All**."
+msgstr "AltStore y SideStore renuevan la aplicación en segundo plano. Si no funcionó, ábrelos y presiona **Refresh All**."
+
+#: Docs/Installation.md
+msgid "The app tells you about a new version. Press **Download** on the page **About** and install the new file in the same way as the first one."
+msgstr "La aplicación te avisa cuando hay una versión nueva. Presiona **Descargar** en la página **Acerca de** e instala el archivo nuevo de la misma forma que el primero."
+
+#: Docs/Installation.md
+msgid "Do not delete the app before you renew or update it. Then your settings and files stay."
+msgstr "No elimines la aplicación antes de renovarla o actualizarla. Así se conservan tu configuración y tus archivos."
+
+#: Docs/Installation.md
+msgid "With a paid membership in the [Apple Developer Program](https://developer.apple.com/programs/) the app runs for up to a year."
+msgstr "Con una membresía de pago del [Apple Developer Program](https://developer.apple.com/programs/), la aplicación funciona hasta un año."
+
+#: Docs/Installation.md
+msgid "The release also has an archive with emulators for your system, for example `PS-Multi-Tools-17.1.0-Emulators-win-x64.zip`. You only need it to play backups on your computer."
+msgstr "La versión publicada incluye también un archivo comprimido con emuladores para tu sistema, por ejemplo, `PS-Multi-Tools-17.1.0-Emulators-win-x64.zip`. Solo lo necesitas para jugar los backups en tu computadora."
+
+#: Docs/Installation.md
+msgid "For PS1 games on Linux and macOS, install [DuckStation](https://www.duckstation.org) yourself. Its license does not allow others to pass it on. The page **Emulators** shows which emulators were found. It also uses emulators that you have installed yourself. On FreeBSD, install them with `pkg`."
+msgstr "Para los juegos de PS1 en Linux y macOS, instala [DuckStation](https://www.duckstation.org) por tu cuenta. Su licencia no permite que otros lo distribuyan. La página **Emuladores** muestra qué emuladores se encontraron. También usa los emuladores que hayas instalado por tu cuenta. En FreeBSD, instálalos con `pkg`."
+
+#: Docs/Installation.md
+msgid "The program looks for a new version at the start. You can turn this off in the settings."
+msgstr "El programa busca una versión nueva al iniciarse. Puedes desactivar esta búsqueda en la configuración."
+
+#: Docs/Installation.md
+msgid "Open **About** and press **Check for updates**."
+msgstr "Abre **Acerca de** y presiona **Buscar actualizaciones**."
+
+#: Docs/Installation.md
+msgid "Press **Install and restart**. The program loads the package, checks its SHA-256 value, replaces its files and starts again. Your settings and your own files in `Tools` stay."
+msgstr "Presiona **Instalar y reiniciar**. El programa descarga el paquete, verifica su valor SHA-256, reemplaza sus archivos y se vuelve a iniciar. Se conservan tu configuración y tus propios archivos de `Tools`."
+
+#: Docs/Installation.md
+msgid "The app for Android also tells you about a new version. Press **Download** on the page **About** and open the loaded file. Your settings stay."
+msgstr "La aplicación para Android también te avisa cuando hay una versión nueva. Presiona **Descargar** en la página **Acerca de** y abre el archivo descargado. Tu configuración se conserva."
+
+#: Docs/Installation.md
+msgid "Settings and logs"
+msgstr "Configuración y registros"
+
+#: Docs/Installation.md
+msgid "Settings of version 16 (`psmt-config.ini`) are taken over at the first start."
+msgstr "La configuración de la versión 16 (`psmt-config.ini`) se importa en el primer inicio."
+
+#: Docs/Installation.md
+msgid "After an installation on an iPhone or iPad, the folder with the settings also has the file `apple.dat`. It contains your sign-in and the key for the signature, but not your password. Only your own user can read it. **Sign out** on the page **App for phone and tablet** removes the sign-in."
+msgstr "Después de una instalación en un iPhone o iPad, la carpeta de configuración también contiene el archivo `apple.dat`. Este archivo guarda tu sesión y la clave para la firma, pero no tu contraseña. Solo puede leerlo tu propio usuario. Si presionas **Cerrar sesión** en la página **Aplicación para teléfono y tablet**, la sesión se elimina."
+
+#: Docs/Installation.md
+msgid "On Android, settings, covers and temporary files are inside of the app. Files that the tools create are in `Download/PS Multi Tools`. You can choose another folder in the settings."
+msgstr "En Android, la configuración, las carátulas y los archivos temporales están dentro de la aplicación. Los archivos que crean las herramientas están en `Download/PS Multi Tools`. Puedes elegir otra carpeta en la configuración."
+
+#: Docs/Installation.md
+msgid "On iPhone and iPad, settings, covers and temporary files are inside of the app, too. Files that the tools create are in the Files app under **On My iPhone > PS Multi Tools** or **On My iPad > PS Multi Tools**. You can choose another folder in the settings."
+msgstr "En iPhone y iPad, la configuración, las carátulas y los archivos temporales también están dentro de la aplicación. Los archivos que crean las herramientas están en la aplicación Archivos, dentro de **En mi iPhone > PS Multi Tools** o **En mi iPad > PS Multi Tools**. Puedes elegir otra carpeta en la configuración."
+
+#: Docs/Installation.md
+msgid "If you opened `.pkg` files with PS Multi Tools, turn this off in the settings first."
+msgstr "Si los archivos `.pkg` se abren con PS Multi Tools, desactiva antes esta opción en la configuración."
+
+#: Docs/PS-Vita.md
+msgid "Add a folder with application folders (for example `PCSB00360`) or packages. Covers come from the cover repository, background and music from the backup."
+msgstr "Agrega una carpeta que contenga carpetas de aplicaciones (por ejemplo, `PCSB00360`) o paquetes. Las carátulas vienen del repositorio de carátulas; el fondo y la música, del backup."
+
+#: Docs/PS1.md
+msgid "Add a folder with disc images: BIN with CUE, ISO and VCD files for POPS. A game with several BIN files is one entry."
+msgstr "Agrega una carpeta con imágenes de disco: BIN con CUE, ISO y archivos VCD para POPS. Un juego con varios archivos BIN aparece como un solo elemento."
+
+#: Docs/PS1.md
+msgid "Change the video mode to NTSC and move the picture (vmode)"
+msgstr "Cambiar el modo de video a NTSC y desplazar la imagen (vmode)"
+
+#: Docs/PS2.md
+msgid "Add a folder with disc images: ISO, CSO, ZSO or BIN with CUE. Titles come from the title ID on the disc, covers and game data from psxdatacenter.com."
+msgstr "Agrega una carpeta con imágenes de disco: ISO, CSO, ZSO o BIN con CUE. Los títulos vienen del ID de título del disco; las carátulas y los datos de los juegos, de psxdatacenter.com."
+
+#: Docs/PS2.md
+msgid "ESR starts burned games on a PS2 without modification chip. The patch makes the console read the disc as a video DVD."
+msgstr "Con ESR, una PS2 sin chip de modificación puede iniciar juegos grabados en disco. El parche hace que la consola lea el disco como un DVD de video."
+
+#: Docs/PS2.md
+msgid "Press **Add patch**. Turn on **Keep the original and change a copy** when the file itself has to stay as it is."
+msgstr "Presiona **Aplicar parche**. Activa **Conservar el original y modificar una copia** si el archivo original no debe cambiar."
+
+#: Docs/PS2.md
+msgid "With an open card you add files and folders, extract them, create folders, delete and format. **Card > Save card as image** keeps a backup of a real card. Do this before you change a card."
+msgstr "Con una tarjeta abierta puedes agregar archivos y carpetas, extraerlos, crear carpetas, eliminar y formatear. **Tarjeta > Guardar tarjeta como imagen** guarda una copia de seguridad de una tarjeta física. Hazlo antes de modificar una tarjeta."
+
+#: Docs/PS3.md
+msgid "Add a folder with backups. The library finds:"
+msgstr "Agrega una carpeta con backups. La biblioteca encuentra:"
+
+#: Docs/PS3.md
+msgid "With backups from both places, the filters **This computer** and **On the console** appear."
+msgstr "Si hay backups de ambos lugares, aparecen los filtros **Esta computadora** y **En la consola**."
+
+#: Docs/PS3.md
+msgid "Image or folder on this computer"
+msgstr "Imagen o carpeta de esta computadora"
+
+#: Docs/PS3.md
+msgid "Mount and play, mount, start, install, copy to this computer"
+msgstr "Montar y jugar, montar, iniciar, instalar, copiar a esta computadora"
+
+#: Docs/PS3.md
+msgid "PS Multi Tools looks for the disc key: in `.dkey` and `.key` files next to the image and in the list `Tools/dkeydb.html`, when it exists. A key that is found is filled in."
+msgstr "PS Multi Tools busca la clave de disco en los archivos `.dkey` y `.key` que están junto a la imagen y en la lista `Tools/dkeydb.html`, si existe. Si encuentra una clave, completa el campo."
+
+#: Docs/PS3.md
+msgid "Press **Decrypt**. The original file stays, the new image gets another name."
+msgstr "Presiona **Descifrar**. El archivo original se conserva y la imagen nueva recibe otro nombre."
+
+#: Docs/PS3.md
+msgid "The program tries the key before it writes the image. When the game files stay unreadable, it reports the wrong key and writes nothing."
+msgstr "El programa prueba la clave antes de escribir la imagen. Si los archivos del juego siguen siendo ilegibles, avisa que la clave es incorrecta y no escribe nada."
+
+#: Docs/PS3.md
+msgid "Starts `ps3netsrv`, so the PS3 plays backups from this computer over the network."
+msgstr "Inicia `ps3netsrv` para que puedas jugar en la PS3 los backups de esta computadora a través de la red."
+
+#: Docs/PS3.md
+msgid "Choose a folder. The PS3 looks for backups in its subfolders `GAMES`, `PS3ISO`, `PS2ISO`, `PSXISO` and `PSPISO`. **Create the subfolders** adds the missing ones."
+msgstr "Elige una carpeta. La PS3 busca backups en sus subcarpetas `GAMES`, `PS3ISO`, `PS2ISO`, `PSXISO` y `PSPISO`. **Crear las subcarpetas** agrega las que faltan."
+
+#: Docs/PS3.md
+msgid "Press **Start sharing**. Windows asks once whether the program may use the network. Allow it for private networks."
+msgstr "Presiona **Empezar a compartir**. Windows pregunta una vez si el programa puede usar la red. Permítelo para redes privadas."
+
+#: Docs/PS3.md
+msgid "When the backups are on several drives, use **Folder lists for ps3netsrv** and share the lists instead of one folder. On a Mac with an Intel processor only one folder can be shared, because there is only an older `ps3netsrv` for it."
+msgstr "Si los backups están en varias unidades, usa **Listas de carpetas para ps3netsrv** y comparte las listas en lugar de una sola carpeta. En una Mac con procesador Intel solo se puede compartir una carpeta, porque para ella solo hay un `ps3netsrv` más antiguo."
+
+#: Docs/PS3.md
+msgid "Sends commands to the PS3: start, eject and unmount discs, record video, scan for games, open a web page, install packages and themes, show temperatures, restart and shut down. The tab **Web interface** shows the pages of webMAN MOD inside the program."
+msgstr "Envía comandos a la PS3: iniciar, expulsar y desmontar discos, grabar video, buscar juegos, abrir una página web, instalar paquetes y temas, mostrar temperaturas, reiniciar y apagar. La pestaña **Interfaz web** muestra las páginas de webMAN MOD dentro del programa."
+
+#: Docs/PS3.md
+msgid "**PS3 and PSP resource files** takes RCO files apart into XML, pictures and sounds, and builds them again."
+msgstr "La página **Archivos de recursos de PS3 y PSP** separa archivos RCO en XML, imágenes y sonidos, y los vuelve a crear."
+
+#: Docs/PS3.md
+msgid "**SELF reader** shows the header of signed programs."
+msgstr "**Lector de SELF** muestra el encabezado de los programas firmados."
+
+#: Docs/PS4.md
+msgid "Add a folder with packages (`.pkg`) or extracted applications. The filters separate games, updates and add-ons."
+msgstr "Agrega una carpeta con paquetes (`.pkg`) o aplicaciones extraídas. Los filtros separan juegos, actualizaciones y complementos."
+
+#: Docs/PS4.md
+msgid "Connect the PS4 with a network cable to this computer, directly or through a switch."
+msgstr "Conecta la PS4 a esta computadora con un cable de red, directamente o a través de un switch."
+
+#: Docs/PS4.md
+msgid "Press **Start PPPwn**."
+msgstr "Presiona **Iniciar PPPwn**."
+
+#: Docs/PS4.md
+msgid "On the PS4 open Settings > Network > Set Up Internet Connection > Use a LAN Cable > Custom > PPPoE. Enter any user name and password and test the connection."
+msgstr "En la PS4, abre Configuración > Red > Configurar conexión a Internet > Usar un cable de red LAN > Personalizar > PPPoE. Escribe cualquier nombre de usuario y contraseña y prueba la conexión."
+
+#: Docs/PS4.md
+msgid "The tab **Console** has the [PKG sender](PS5.md#pkg-sender), the [payload sender](PS5.md#payload-sender), the [FTP browser](Tools-for-all-consoles.md#ftp-browser) and [Screenshots and videos](Tools-for-all-consoles.md#screenshots-and-videos). GoldHEN provides the services for all of them, see [Connect a console](Connect-a-console.md)."
+msgstr "La pestaña **Consola** contiene [Enviar PKG](PS5.md#pkg-sender), [Enviar payloads](PS5.md#payload-sender), el [Explorador FTP](Tools-for-all-consoles.md#ftp-browser) y [Capturas de pantalla y videos](Tools-for-all-consoles.md#screenshots-and-videos). GoldHEN proporciona los servicios para todas estas herramientas (consulta [Conectar una consola](Connect-a-console.md))."
+
+#: Docs/PS5.md
+msgid "Add a folder with backups. The library finds extracted games and applications, packages (fake-signed, debug, retail, metadata and split packages) and PS4 titles. The filters separate games, applications, updates, add-ons and homebrew."
+msgstr "Agrega una carpeta con backups. La biblioteca encuentra juegos y aplicaciones extraídos, paquetes (con firma falsa, de depuración, oficiales, de metadatos y divididos) y títulos de PS4. Los filtros separan juegos, aplicaciones, actualizaciones, complementos y homebrew."
+
+#: Docs/PS5.md
+msgid "Folder on this computer"
+msgstr "Carpeta de esta computadora"
+
+#: Docs/PS5.md
+msgid "Upload to the console, edit `param.json`, change title, versions, icon, background and music, change the type, pack as package, sign programs, backport"
+msgstr "Subir a la consola, editar `param.json`, cambiar el título, las versiones, el ícono, el fondo y la música, cambiar el tipo, empaquetar, firmar programas, backport"
+
+#: Docs/PS5.md
+msgid "Start, copy to this computer, move to another drive, edit, calculate the size, delete"
+msgstr "Iniciar, copiar a esta computadora, mover a otra unidad, editar, calcular el tamaño, eliminar"
+
+#: Docs/PS5.md
+msgid "An interrupted upload or copy continues where it stopped. Deleting on the console asks with the name of the folder. Moving between drives of the console goes through this computer, because FTP cannot copy between drives."
+msgstr "Si se interrumpe una subida o una copia, después continúa donde se detuvo. Antes de eliminar algo en la consola, el programa pregunta e indica el nombre de la carpeta. Los traslados entre unidades de la consola pasan por esta computadora, porque FTP no puede copiar de una unidad a otra."
+
+#: Docs/PS5.md
+msgid "Open a file from this computer, from the console or from a package, or start a new one."
+msgstr "Abre un archivo de esta computadora, de la consola o de un paquete, o empieza uno nuevo."
+
+#: Docs/PS5.md
+msgid "**Values** shows every known value with its meaning, sorted into groups. **Add** puts a missing value into the file, the cross removes one."
+msgstr "**Valores** muestra todos los valores conocidos con su significado, ordenados por grupos. **Agregar** incluye en el archivo un valor que falta; la cruz quita uno."
+
+#: Docs/PS5.md
+msgid "**Save** checks the file and writes it back. Values that the editor does not know stay unchanged."
+msgstr "**Guardar** verifica el archivo y lo vuelve a escribir. Los valores que el editor no conoce no cambian."
+
+#: Docs/PS5.md
+msgid "Sends payloads (ELF, BIN, JAR, JS, LUA) to a PS4 or PS5. A list with several files is sent one after the other, with a pause between them when you set one. The list is kept for the next time. GoldHEN on the PS4 turns its BinLoader off after every payload. The page then waits until you have turned it on again."
+msgstr "Envía payloads (ELF, BIN, JAR, JS, LUA) a una PS4 o PS5. Los archivos de una lista se envían uno tras otro, con una pausa entre ellos si la configuraste. La lista se conserva para la próxima vez. En la PS4, GoldHEN desactiva su BinLoader después de cada payload. La página espera entonces hasta que lo vuelvas a activar."
+
+#: Docs/PS5.md
+msgid "Choose the console and check its address."
+msgstr "Elige la consola y verifica su dirección."
+
+#: Docs/PS5.md
+msgid "Add the packages: with **Add files**, by dropping files and folders on the page, or with **Add address** for a file on the internet."
+msgstr "Agrega los paquetes: con **Agregar archivos**, arrastrando archivos y carpetas a la página o con **Agregar dirección** para un archivo de internet."
+
+#: Docs/PS5.md
+msgid "Open the app and keep it open. It is the only installer that reports its progress and can pause"
+msgstr "Abre la aplicación y mantenla abierta. Es el único instalador que reporta su progreso y se puede pausar"
+
+#: Docs/PS5.md
+msgid "Turn on \"BinLoader Server\" in the settings of GoldHEN. PS Multi Tools sends a small installer to it"
+msgstr "Activa “BinLoader Server” en la configuración de GoldHEN. PS Multi Tools le envía un pequeño instalador"
+
+#: Docs/PS5.md
+msgid "**Check the installer** asks the console which of them answer and sends nothing."
+msgstr "**Verificar el instalador** pregunta a la consola cuáles de ellos responden y no envía nada."
+
+#: Docs/PS5.md
+msgid "Add all parts of a split package (`name_0.pkg`, `name_1.pkg`, `name_sc.pkg`) at once. The console gets them as one file, and you do not have to merge them first."
+msgstr "Agrega a la vez todas las partes de un paquete dividido (`name_0.pkg`, `name_1.pkg`, `name_sc.pkg`). La consola las recibe como un solo archivo, y no hace falta combinarlas antes."
+
+#: Docs/PS5.md
+msgid "When the firewall blocks the console, the menu **Firewall** adds a rule after a question and removes it again."
+msgstr "Si el firewall bloquea la consola, el menú **Firewall** agrega una regla después de preguntar y también puede volver a quitarla."
+
+#: Docs/PS5.md
+msgid "**Options** has the address of this computer, the port of the web server and a switch for consoles without access to the internet: with it, PS Multi Tools downloads packages from web addresses itself and passes them on."
+msgstr "**Opciones** contiene la dirección de esta computadora, el puerto del servidor web y un interruptor para consolas sin acceso a internet: con él, el propio PS Multi Tools descarga los paquetes de las direcciones web y los transmite a la consola."
+
+#: Docs/PS5.md
+msgid "Homebrew manager"
+msgstr "Administrador de homebrew"
+
+#: Docs/PS5.md
+msgid "Port check"
+msgstr "Verificación de puertos"
+
+#: Docs/PS5.md
+msgid "Notification manager"
+msgstr "Administrador de notificaciones"
+
+#: Docs/PS5.md
+msgid "Adds shortcuts to the notifications, for example to the debug settings"
+msgstr "Agrega accesos directos a las notificaciones, por ejemplo, a la configuración de depuración"
+
+#: Docs/PS5.md
+msgid "etaHEN settings"
+msgstr "Configuración de etaHEN"
+
+#: Docs/PS5.md
+msgid "Puts the hidden web browser on the home screen"
+msgstr "Agrega el navegador web oculto a la pantalla de inicio"
+
+#: Docs/PS5.md
+msgid "**Notification manager**, **Block app updates** and **Web browser installer** change databases of the PS5 system. These files are in use while the console runs. A damaged database can make the console delete installed packages and saved games."
+msgstr "**Administrador de notificaciones**, **Bloquear actualizaciones de aplicaciones** e **Instalador del navegador web** modifican bases de datos del sistema de la PS5. Estos archivos están en uso mientras la consola funciona. Una base de datos dañada puede hacer que la consola elimine paquetes instalados y partidas guardadas."
+
+#: Docs/PS5.md
+msgid "PS Multi Tools reduces the danger: it saves the original on this computer first, checks the new file, reads it back after the upload and restores the original when they differ. Still follow these rules:"
+msgstr "PS Multi Tools reduce el riesgo: primero guarda el original en esta computadora, verifica el archivo nuevo, lo vuelve a leer después de subirlo y restaura el original si no coinciden. Aun así, sigue estas reglas:"
+
+#: Docs/PS5.md
+msgid "Open the settings of the PS5 and stay there until the function is finished."
+msgstr "Abre la Configuración de la PS5 y quédate ahí hasta que termine la función."
+
+#: Docs/PS5.md
+msgid "**Restore a backup** brings every saved original back. The backups are in the folder `Backups`, next to the settings of the program. **Settings > Open settings folder** shows it."
+msgstr "**Restaurar una copia de seguridad** recupera cualquier original guardado. Las copias de seguridad están en la carpeta `Backups`, junto a la configuración del programa. **Configuración > Abrir carpeta de configuración** la muestra."
+
+#: Docs/PS5.md
+msgid "Press **Build package**."
+msgstr "Presiona **Crear paquete**."
+
+#: Docs/PS5.md
+msgid "Check PS5 package"
+msgstr "Verificar paquete de PS5"
+
+#: Docs/PS5.md
+msgid "**Look for damage** reads the complete file and compares it with its checksums. The game files of store packages are encrypted, so only a console can check them."
+msgstr "**Buscar daños** lee el archivo completo y lo compara con sus sumas de verificación. En los paquetes de la tienda, los archivos del juego están cifrados, así que solo una consola puede verificarlos."
+
+#: Docs/PS5.md
+msgid "Check PS5 app"
+msgstr "Verificar aplicación de PS5"
+
+#: Docs/PS5.md
+msgid "The check cannot know your console. Compare its system software with the firmware that the page shows for the app. A console with older system software needs a [backport](#backport)."
+msgstr "La verificación no puede conocer tu consola. Compara el software del sistema de la consola con el firmware que la página muestra para la aplicación. Una consola con software más antiguo necesita un [backport](#backport)."
+
+#: Docs/PS5.md
+msgid "Press **Join**."
+msgstr "Presiona **Unir**."
+
+#: Docs/PS5.md
+msgid "**Only check** writes no package and names every damaged file. Copy such a file from the disc again."
+msgstr "**Solo verificar** no crea ningún paquete e indica todos los archivos dañados. Vuelve a copiar esos archivos del disco."
+
+#: Docs/PS5.md
+msgid "Many Blu-ray drives of computers cannot read PS5 discs. The games on a disc are encrypted like the ones of the store: pictures and details can be extracted, and only a console with a license can use the package."
+msgstr "Muchas unidades Blu-ray de computadora no pueden leer discos de PS5. Los juegos de un disco están cifrados como los de la tienda: se pueden extraer las imágenes y los detalles, y solo una consola con licencia puede usar el paquete."
+
+#: Docs/PS5.md
+msgid "Creates and changes GP5 projects. Add files and folders or take over a complete app folder, set the passcode and the chunk of each file, then build the package. An add-on can have a key that its game asks for. Zeros are right for all other add-ons."
+msgstr "Crea y modifica proyectos GP5. Agrega archivos y carpetas o una carpeta de aplicación completa, define el código de acceso y el fragmento de cada archivo y, después, crea el paquete. Un complemento puede tener una clave que pide su juego. Para todos los demás complementos, lo correcto son ceros."
+
+#: Docs/PS5.md
+msgid "Creates a small app for the home screen. It opens a web page, a homebrew app of `websrv`, a page of the system such as the debug settings, or any address. Choose title, icon, background and music. The picture on the left shows the result. Every shortcut on the console needs its own content ID."
+msgstr "Crea una pequeña aplicación para la pantalla de inicio. Abre una página web, una aplicación homebrew de `websrv`, una página del sistema, como la configuración de depuración, o cualquier dirección. Elige el título, el ícono, el fondo y la música. La imagen de la izquierda muestra el resultado. Cada acceso directo de la consola necesita su propio ID de contenido."
+
+#: Docs/PS5.md
+msgid "Games and updates of the store come in parts: `name_0.pkg`, `name_1.pkg` and `name_sc.pkg`. Some updates only have two files, `name.pkg` and `name_sc.pkg`. Choose the folder with all parts and press **Merge**."
+msgstr "Los juegos y las actualizaciones de la tienda vienen en partes: `name_0.pkg`, `name_1.pkg` y `name_sc.pkg`. Algunas actualizaciones solo tienen dos archivos, `name.pkg` y `name_sc.pkg`. Elige la carpeta con todas las partes y presiona **Combinar**."
+
+#: Docs/PS5.md
+msgid "Builds the SELF decrypter and the payload **App titles** with your own settings. The build runs on GitHub in your own repository, which has to contain the source code and the workflow of these payloads. The page needs an access token with the rights for contents and actions of this repository. It is only sent to GitHub and forgotten when the program closes."
+msgstr "Compila el Descifrador de SELF y el payload **Títulos de aplicaciones** con tu propia configuración. La compilación se ejecuta en GitHub, en tu propio repositorio, que tiene que contener el código fuente y el workflow de estos payloads. La página necesita un token de acceso con permisos para el contenido y las acciones de este repositorio. El token solo se envía a GitHub y se olvida al cerrar el programa."
+
+#: Docs/PS5.md
+msgid "Shows and plays the videos, sounds, pictures and fonts of an extracted game and saves them in common formats."
+msgstr "Muestra y reproduce los videos, los sonidos, las imágenes y las fuentes de un juego extraído, y los guarda en formatos habituales."
+
+#: Docs/PSP.md
+msgid "Add a folder with disc images (`.iso`, `.cso`, `.zso`), extracted discs, homebrew (`EBOOT.PBP`) or packages. The library shows icon, background, music, version and the needed firmware."
+msgstr "Agrega una carpeta con imágenes de disco (`.iso`, `.cso`, `.zso`), discos extraídos, homebrew (`EBOOT.PBP`) o paquetes. La biblioteca muestra el ícono, el fondo, la música, la versión y el firmware necesario."
+
+#: Docs/PSP.md
+msgid "**Unpack a PBP** saves the parts of an `EBOOT.PBP`: PARAM.SFO, icon, background, sound and program data."
+msgstr "**Desempaquetar un PBP** guarda las partes de un `EBOOT.PBP`: PARAM.SFO, ícono, fondo, sonido y datos del programa."
+
+#: Docs/PSX.md
+msgid "The PSX (DESR) is the PS2 with a hard disk recorder. PS Multi Tools installs games and homebrew on its hard disk and changes files of its menu."
+msgstr "La PSX (DESR) es la PS2 con un grabador de video con disco duro. PS Multi Tools instala juegos y homebrew en su disco duro y modifica archivos de su menú."
+
+#: Docs/PSX.md
+msgid "The hard disk of the PSX connected to the computer with a SATA or IDE adapter"
+msgstr "El disco duro de la PSX conectado a la computadora con un adaptador SATA o IDE"
+
+#: Docs/PSX.md
+msgid "For the network enter the IP address of the PSX and press **Connect**. For a hard disk press **Find drives**."
+msgstr "Para la conexión por red, escribe la dirección IP de la PSX y presiona **Conectar**. Para un disco duro, presiona **Buscar unidades**."
+
+#: Docs/PSX.md
+msgid "PS Multi Tools accepts only drives that were formatted by a PS2 or PSX. Drives with partitions of a computer and the drive of the running system are never offered. Before every change the program checks again that it is still the same drive. There is no function that formats a drive."
+msgstr "PS Multi Tools solo acepta unidades formateadas por una PS2 o una PSX. Las unidades con particiones de una computadora y la unidad del sistema en uso no se ofrecen nunca. Antes de cada cambio, el programa vuelve a verificar que siga siendo la misma unidad. No hay ninguna función que formatee unidades."
+
+#: Docs/PSX.md
+msgid "Press **New project** and choose **PS2 game**, **PS1 game** or **Homebrew**."
+msgstr "Presiona **Nuevo proyecto** y elige **Juego de PS2**, **Juego de PS1** o **Homebrew**."
+
+#: Docs/PSX.md
+msgid "Save the project and press **Prepare**. This wraps the start program and builds the files for the menu."
+msgstr "Guarda el proyecto y presiona **Preparar**. Así se empaqueta el programa de inicio y se crean los archivos para el menú."
+
+#: Docs/PSX.md
+msgid "Open **Install project**, connect the drive and press **Install**."
+msgstr "Abre **Instalar proyecto**, conecta la unidad y presiona **Instalar**."
+
+#: Docs/PSX.md
+msgid "Installed projects can be updated and removed on the same page. A project that was installed only in part is marked."
+msgstr "Los proyectos instalados se pueden actualizar y quitar en la misma página. Si un proyecto solo se instaló en parte, aparece marcado."
+
+#: Docs/PSX.md
+msgid "Files you have to provide"
+msgstr "Archivos que tienes que proporcionar"
+
+#: Docs/PSX.md
+msgid "The tab **Files for POPS and OPL** checks whether POPS and Open PS2 Loader have everything they need."
+msgstr "La pestaña **Archivos para POPS y OPL** verifica si POPS y Open PS2 Loader tienen todo lo que necesitan."
+
+#: Docs/PSX.md
+msgid "Shows pictures, videos, sounds, fonts and texts and replaces them. **Restore** brings the original back"
+msgstr "Muestra imágenes, videos, sonidos, fuentes y textos y los reemplaza. **Restaurar** recupera el original"
+
+#: Docs/Settings.md
+msgid "Setting"
+msgstr "Opción"
+
+#: Docs/Settings.md
+msgid "18 languages. \"Language of the system\" follows your computer. The change applies at once, jobs that run continue"
+msgstr "18 idiomas. “Idioma del sistema” usa el de tu computadora. El cambio se aplica de inmediato y las tareas en curso continúan"
+
+#: Docs/Settings.md
+msgid "All tools that connect to a console use these addresses. You find the IP address in the network settings of the console."
+msgstr "Todas las herramientas que se conectan a una consola usan estas direcciones. La dirección IP se muestra en la configuración de red de la consola."
+
+#: Docs/Settings.md
+msgid "Load icons, load background pictures"
+msgstr "Cargar íconos, cargar imágenes de fondo"
+
+#: Docs/Settings.md
+msgid "Turn them off when a PS5 library is on a slow drive or connection. There is one pair for backups on this computer and one for the console"
+msgstr "Desactiva estas opciones si una biblioteca de PS5 está en una unidad o conexión lenta. Hay un par para los backups de esta computadora y otro para los de la consola"
+
+#: Docs/Settings.md
+msgid "Check which files a backup contains"
+msgstr "Verificar qué archivos contiene un backup"
+
+#: Docs/Settings.md
+msgid "\"Delete temporary files\" removes covers and other data that the program can load again. \"Open settings folder\" opens the folder with `settings.json` and the logs."
+msgstr "“Eliminar archivos temporales” elimina las carátulas y otros datos que el programa puede volver a descargar. “Abrir carpeta de configuración” abre la carpeta con `settings.json` y los registros."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "![Installing the app on a phone](images/install-app.png)"
+msgstr "![Instalación de la aplicación en un teléfono](images/install-app.png)"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "USB debugging: open **Settings > About phone** and tap the build number seven times. Samsung devices show it under **Software information**. Then turn on **USB debugging** in the developer options, connect the device and allow this computer on it"
+msgstr "Depuración por USB: abre **Configuración > Acerca del teléfono** y toca siete veces el número de compilación. Los dispositivos Samsung lo muestran en **Información de software**. Después, activa **Depuración por USB** en las opciones para desarrolladores, conecta el dispositivo y autoriza en él esta computadora"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "For Android devices with a cable, PS Multi Tools uses the program `adb` of Google. When your computer does not have it, the page loads it from Google after you agree."
+msgstr "Para los dispositivos Android conectados con un cable, PS Multi Tools usa el programa `adb` de Google. Si tu computadora no lo tiene, la página lo descarga de Google cuando lo autorizas."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "The page always installs the newest version. **Choose a file** installs an `.ipa` or `.apk` file from your computer. Your settings stay when you install a new version over the old one."
+msgstr "La página siempre instala la versión más reciente. Con **Elegir un archivo** instalas un archivo `.ipa` o `.apk` de tu computadora. Tu configuración se conserva al instalar una versión nueva sobre la anterior."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "A server run by volunteers, for example ani.iloader.app or ani.sidestore.io"
+msgstr "Un servidor administrado por voluntarios, por ejemplo, ani.iloader.app o ani.sidestore.io"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "A random number for this computer. The server calculates the codes that a Mac would send with the sign-in. It gets neither your account nor your password"
+msgstr "Un número aleatorio para esta computadora. El servidor calcula los códigos que una Mac enviaría al iniciar sesión. No recibe ni tu cuenta ni tu contraseña"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "The sign-in stays on your computer, so the next installation needs no password. **Sign out** removes it. When you want, it also deletes the certificate and the app ID from your account. The app on your devices does not start any more then."
+msgstr "La sesión queda guardada en tu computadora, así que la próxima instalación no necesita la contraseña. **Cerrar sesión** la elimina. Si quieres, también se eliminan de tu cuenta el certificado y el ID de aplicación. En ese caso, la aplicación ya no se inicia en tus dispositivos."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Icon and backgrounds, saved as PNG"
+msgstr "Ícono y fondos. Se guardan como PNG"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "**Form** shows the known parameters with their meaning. A cross removes a parameter from the file, typing a value adds it."
+msgstr "**Formulario** muestra los parámetros conocidos con su significado. Una cruz quita un parámetro del archivo; si escribes un valor, se agrega."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Shows the files of this computer and of the console side by side."
+msgstr "Muestra los archivos de esta computadora y los de la consola, unos al lado de otros."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Choose PS3, PS4 or PS5, check the address and press **Connect**."
+msgstr "Elige PS3, PS4 o PS5, verifica la dirección y presiona **Conectar**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Select files or folders and press **Upload** or **Download**. Dragging files from the desktop also works."
+msgstr "Selecciona archivos o carpetas y presiona **Subir** o **Descargar**. También puedes arrastrar archivos desde el escritorio."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Copies the screenshots and videos of a PS4 or PS5 to this computer. The console needs an FTP server, for example GoldHEN, etaHEN or ftpsrv. The files on the console stay as they are."
+msgstr "Copia las capturas de pantalla y los videos de una PS4 o PS5 a esta computadora. La consola necesita un servidor FTP, por ejemplo, GoldHEN, etaHEN o ftpsrv. Los archivos de la consola no se modifican."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Choose the console and press **Read the list**."
+msgstr "Elige la consola y presiona **Leer la lista**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Press **Copy**."
+msgstr "Presiona **Copiar**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Press **Rename**."
+msgstr "Presiona **Renombrar**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Press **Burn disc**."
+msgstr "Presiona **Grabar disco**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Check the disc afterwards"
+msgstr "Verificar el disco después de grabarlo"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Nothing can be added later. More players and consoles read closed discs"
+msgstr "Después no se puede agregar nada más. Los discos finalizados funcionan en más reproductores y consolas"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Choose the console of the game and add the discs in their order."
+msgstr "Elige la consola del juego y agrega los discos en orden."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Choose icon and background, or keep the pictures of the emulator."
+msgstr "Elige el ícono y el fondo o conserva las imágenes del emulador."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Change the settings of the emulator only when the game needs it. For many PS2 games the page offers settings from a database."
+msgstr "Cambia la configuración del emulador solo si el juego lo necesita. Para muchos juegos de PS2, la página ofrece configuraciones de una base de datos."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Choose an output folder and press **Create package**."
+msgstr "Elige una carpeta de destino y presiona **Crear paquete**."
+
+#: Docs/Tools-for-all-consoles.md
+msgid "European PS1 games with this copy protection. Known values are filled in"
+msgstr "Juegos europeos de PS1 con esta protección contra copia. Los valores conocidos se completan automáticamente"
+
+#: Docs/Tools-for-all-consoles.md
+msgid "Some emulators need files of your own console before they start games. **Add BIOS file** copies a PS1 or PS2 BIOS to the right folder. The firmware of the PS3 and PS Vita is installed the first time you start a game."
+msgstr "Algunos emuladores necesitan archivos de tu propia consola antes de iniciar juegos. **Agregar archivo de BIOS** copia un archivo de BIOS de PS1 o PS2 en la carpeta correcta. El firmware de la PS3 y de la PS Vita se instala la primera vez que inicias un juego."
+
+#: Docs/Translations.md
+msgid "PS Multi Tools speaks 18 languages: Arabic, Chinese (simplified and traditional), Dutch, English, French, German, Italian, Japanese, Korean, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Spain and Latin America) and Turkish."
+msgstr "PS Multi Tools está disponible en 18 idiomas: alemán, árabe, chino (simplificado y tradicional), coreano, español (España y Latinoamérica), francés, holandés, inglés, italiano, japonés, persa, polaco, portugués (Brasil y Portugal), ruso y turco."
+
+#: Docs/Translations.md
+msgid "It starts in the language of your system, or in English when the system has another one. You choose a language in the [Settings](Settings.md). The guides and the website [psmulti.tools](https://psmulti.tools) have the same languages."
+msgstr "Se inicia en el idioma de tu sistema, o en inglés si el sistema tiene otro. Puedes elegir un idioma en la [Configuración](Settings.md). Las guías y el sitio web [psmulti.tools](https://psmulti.tools) están en los mismos idiomas."
+
+#: Docs/Translations.md
+msgid "It writes new texts into all files, removes old ones and keeps the translations. It also writes the translated guides and the texts for the program menu of Linux and for macOS. With `-- check` it only reports what is missing. The release script runs this check and stops when a translation is missing."
+msgstr "El comando escribe los textos nuevos en todos los archivos, quita los antiguos y conserva las traducciones. También escribe las guías traducidas y los textos para el menú de aplicaciones de Linux y para macOS. Con `-- check` solo reporta lo que falta. El script de publicación ejecuta esta verificación y se detiene si falta una traducción."
+
+#: Docs/Translations.md
+msgid "Add a language"
+msgstr "Agregar un idioma"
+
+#: Docs/Translations.md
+msgid "Add it to the list in `PSMultiTools.Core/Languages/Language.cs`, with its rule for numbers. The apps have the same list in `Language.kt` and `Language.swift`. Android also needs it in `res/xml/languages.xml` and iOS in `Info.plist`."
+msgstr "Agrégalo a la lista de `PSMultiTools.Core/Languages/Language.cs`, con su regla para los números. Las aplicaciones tienen la misma lista en `Language.kt` y `Language.swift`. Android también lo necesita en `res/xml/languages.xml` e iOS, en `Info.plist`."
+
+#: Docs/Translations.md
+msgid "Run `dotnet run --project Build/Website` and add the texts of the website, see `www/README.md`."
+msgstr "Ejecuta `dotnet run --project Build/Website` y agrega los textos del sitio web (consulta `www/README.md`)."
+
+#: Docs/Translations.md
+msgid "Add the language to the list in `README.md`."
+msgstr "Agrega el idioma a la lista de `README.md`."
+
+#: Docs/Troubleshooting.md
+msgid "\"PSMultiTools.app Not Opened\": press **Done**, then **Open Anyway** under **System Settings > Privacy & Security**. \"PSMultiTools.app is damaged\" appears when files were added to the program before its first start. Remove the download mark with `xattr -dr com.apple.quarantine /Applications/PSMultiTools.app`."
+msgstr "“No se abrió PSMultiTools.app”: presiona **Listo** y, después, **Abrir de todos modos** en **Configuración del Sistema > Privacidad y seguridad**. “PSMultiTools.app está dañado” aparece cuando se agregaron archivos al programa antes de su primer inicio. Quita la marca de descarga con `xattr -dr com.apple.quarantine /Applications/PSMultiTools.app`."
+
+#: Docs/Troubleshooting.md
+msgid "Check with `kldstat` that the module `linux64.ko` is loaded. `service linux start` loads it."
+msgstr "Verifica con `kldstat` que el módulo `linux64.ko` esté cargado. `service linux start` lo carga."
+
+#: Docs/Troubleshooting.md
+msgid "The app needs Android 8 or newer. \"App not installed as package conflicts with an existing package\" means that the device has a version with another signature, for example your own build. Uninstall that version first."
+msgstr "La aplicación necesita Android 8 o posterior. “No se instaló la app debido a un conflicto con un paquete” significa que el dispositivo tiene una versión con otra firma, por ejemplo, tu propia compilación. Desinstala primero esa versión."
+
+#: Docs/Troubleshooting.md
+msgid "\"Untrusted Developer\": trust your Apple Account under **Settings > General > VPN & Device Management**. \"Developer Mode Required\": turn it on under **Settings > Privacy & Security**. \"Unable to Verify App\": connect the device to the internet and try again. \"PS Multi Tools\" Is No Longer Available: the 7 days of your signature are over, [renew the app](Installation.md#renew-or-update-the-app)."
+msgstr "“Desarrollador no confiable”: confía en tu cuenta de Apple en **Configuración > General > Admón. de dispositivos y VPN**. “Modo de desarrollador requerido”: actívalo en **Configuración > Privacidad y seguridad**. “No se pudo verificar la app”: conecta el dispositivo a internet e inténtalo de nuevo. “PS Multi Tools” ya no está disponible: los 7 días de tu firma terminaron; [renueva la aplicación](Installation.md#renew-or-update-the-app)."
+
+#: Docs/Troubleshooting.md
+msgid "The computer does not find the device"
+msgstr "La computadora no encuentra el dispositivo"
+
+#: Docs/Troubleshooting.md
+msgid "Start AltServer on the computer. The device has to be in the same Wi-Fi network or connected with a cable."
+msgstr "Inicia AltServer en la computadora. El dispositivo tiene que estar en la misma red Wi-Fi o conectado con un cable."
+
+#: Docs/Troubleshooting.md
+msgid "Check the password on [account.apple.com](https://account.apple.com). Then update PS Multi Tools or the other program. Apple changes its sign-in from time to time."
+msgstr "Verifica la contraseña en [account.apple.com](https://account.apple.com). Después, actualiza PS Multi Tools o el otro programa. Apple cambia su inicio de sesión de vez en cuando."
+
+#: Docs/Troubleshooting.md
+msgid "\"Apple has locked this account\""
+msgstr "“Apple bloqueó esta cuenta”"
+
+#: Docs/Troubleshooting.md
+msgid "\"None of the servers that identify this computer for Apple is available at the moment\""
+msgstr "“Ninguno de los servidores que identifican esta computadora ante Apple está disponible en este momento”"
+
+#: Docs/Troubleshooting.md
+msgid "Volunteers run these servers. Try again later or use another program."
+msgstr "Estos servidores los administran voluntarios. Inténtalo más tarde o usa otro programa."
+
+#: Docs/Troubleshooting.md
+msgid "\"The device has not allowed the installation\""
+msgstr "“El dispositivo no permitió la instalación”"
+
+#: Docs/Troubleshooting.md
+msgid "A virus scanner can delete some of the programs because they change executable files or drives. Restore the file and add an exception for the folder of PS Multi Tools."
+msgstr "Un antivirus puede eliminar algunos de los programas porque modifican archivos ejecutables o unidades. Restaura el archivo y agrega una excepción para la carpeta de PS Multi Tools."
+
+#: Docs/Troubleshooting.md
+msgid "No sound or video on Linux and FreeBSD"
+msgstr "Sin sonido ni video en Linux y FreeBSD"
+
+#: Docs/Troubleshooting.md
+msgid "On FreeBSD install `ffmpeg` or `mpv`. Videos cannot be played inside of the program there."
+msgstr "En FreeBSD, instala `ffmpeg` o `mpv`. Allí no se pueden reproducir videos dentro del programa."
+
+#: Docs/Troubleshooting.md
+msgid "Wine and some emulators are made for Intel processors. Enter `softwareupdate --install-rosetta` in the terminal once."
+msgstr "Wine y algunos emuladores están hechos para procesadores Intel. Escribe una vez `softwareupdate --install-rosetta` en la Terminal."
+
+#: Docs/Troubleshooting.md
+msgid "\"The file is no longer available on the server\": the project has removed the file. Open the project page with the arrow button."
+msgstr "“El archivo ya no está disponible en el servidor”: el proyecto quitó el archivo. Abre la página del proyecto con el botón de la flecha."
+
+#: Docs/Troubleshooting.md
+msgid "\"This build has no address for the download server\": enter an address under **Settings > Downloads**, or use the official release."
+msgstr "“Esta compilación no tiene ninguna dirección para el servidor de descargas”: escribe una dirección en **Configuración > Descargas** o usa la versión oficial."
+
+#: Docs/Troubleshooting.md
+msgid "\"The checksum of the downloaded file is wrong\": the transfer was damaged. Start it again."
+msgstr "“La suma de verificación del archivo descargado es incorrecta”: la transferencia se dañó. Iníciala de nuevo."
+
+#: Docs/Troubleshooting.md
+msgid "Report a problem"
+msgstr "Reportar un problema"
+
+#: Docs/Troubleshooting.md
+msgid "Open **About > Report a problem** and describe the steps, your system and the version."
+msgstr "Abre **Acerca de > Reportar un problema** y describe los pasos, tu sistema y la versión."
+
+#: Docs/iOS.md
+msgid "PS Multi Tools runs on iPhone, iPhone Duo and iPad with iOS 17 or iPadOS 17 and newer. It offers most tools of the desktop program, all downloads and guides and the same 18 languages. The app is not in the App Store. PS Multi Tools on your computer installs it with your own Apple Account, and [Installation](Installation.md#iphone-and-ipad) shows every step."
+msgstr "PS Multi Tools funciona en iPhone, iPhone Duo y iPad con iOS 17 o iPadOS 17 y versiones posteriores. Ofrece la mayoría de las herramientas del programa de escritorio, todas las descargas y guías y los mismos 18 idiomas. La aplicación no está en el App Store. PS Multi Tools la instala desde tu computadora con tu propia cuenta de Apple. En [Instalación](Installation.md#iphone-and-ipad) se explican todos los pasos."
+
+#: Docs/iOS.md
+msgid "The main pages are at the bottom of the screen, and on the iPhone Duo at its side. From iPadOS 18 on, an iPad shows them at the top or in a side bar. Wide screens, such as an iPad or the inner display of the iPhone Duo, use two columns: your input on the left, progress and results on the right. Everything you typed stays when you fold the device, turn it or open another page."
+msgstr "Las páginas principales están en la parte inferior de la pantalla y, en el iPhone Duo, a un costado. Desde iPadOS 18, un iPad las muestra en la parte superior o en una barra lateral. En las pantallas anchas, como la de un iPad o la interior del iPhone Duo, el contenido se reparte en dos columnas: a la izquierda, los datos que ingresas; a la derecha, el progreso y los resultados. Todo lo que hayas escrito se conserva si pliegas el dispositivo, lo giras o abres otra página."
+
+#: Docs/iOS.md
+msgid "You can change your answer later in the settings of iOS: **Settings > Privacy & Security > Local Network > PS Multi Tools**."
+msgstr "Puedes cambiar tu respuesta más tarde en la configuración de iOS: **Configuración > Privacidad y seguridad > Red local > PS Multi Tools**."
+
+#: Docs/iOS.md
+msgid "Press **Add files** and choose packages from the device, a USB drive or the cloud. You can also share packages from the Files app to PS Multi Tools."
+msgstr "Presiona **Agregar archivos** y elige paquetes del dispositivo, de una unidad USB o de la nube. También puedes compartir paquetes con PS Multi Tools desde la aplicación Archivos."
+
+#: Docs/iOS.md
+msgid "New files go to the Files app: **On My iPhone > PS Multi Tools**, on an iPad **On My iPad > PS Multi Tools**. **Settings > Files** changes the folder, for example to a USB drive, a network share or iCloud Drive."
+msgstr "Los archivos nuevos se guardan en la aplicación Archivos: **En mi iPhone > PS Multi Tools**; en un iPad, **En mi iPad > PS Multi Tools**. En **Configuración > Archivos** puedes cambiar la carpeta, por ejemplo, a una unidad USB, una carpeta de red o iCloud Drive."
+
+#: Docs/iOS.md
+msgid "The library shows the games, packages and disc images of all consoles in one place, with covers, IDs, versions and sizes. Press **Add folder** and choose a folder on the device, a USB drive or a network share. The app also reads its subfolders."
+msgstr "La biblioteca muestra en un solo lugar los juegos, los paquetes y las imágenes de disco de todas las consolas, con carátulas, ID, versiones y tamaños. Presiona **Agregar carpeta** y elige una carpeta del dispositivo, de una unidad USB o de la red. La aplicación también lee las subcarpetas."
+
+#: Docs/iOS.md
+msgid "The app keeps the screen on while a job runs, because iOS pauses the app soon after the screen goes off. iOS can also pause a job to save power. A message tells you about it, and the job goes on when you open the app. When a console or server has closed the connection by then, press **Try again**: downloads continue where they stopped."
+msgstr "La aplicación mantiene la pantalla encendida mientras hay una tarea en curso, porque iOS pausa la aplicación poco después de que se apague la pantalla. iOS también puede pausar una tarea para ahorrar energía. Un mensaje te avisa, y la tarea continúa cuando abres la aplicación. Si para entonces una consola o un servidor cerró la conexión, presiona **Reintentar**: las descargas continúan donde se detuvieron."
+
+#: Docs/iOS.md
+msgid "The app writes every error into a log file. **Settings > About PS Multi Tools > Log files** shares it for a [report](Troubleshooting.md#report-a-problem)."
+msgstr "La aplicación anota todos los errores en un archivo de registro. En **Configuración > Acerca de PS Multi Tools > Archivos de registro** puedes compartirlo para [reportar un problema](Troubleshooting.md#report-a-problem)."
+
+#: Docs/iOS.md
+msgid "The links lead to the description of each tool. The steps are the same as on a computer. WebM videos, for example the ones that the PS5 records, need iOS 17.4 or newer."
+msgstr "Los enlaces llevan a la descripción de cada herramienta. Los pasos son los mismos que en una computadora. Los videos WebM, por ejemplo, los que graba la PS5, necesitan iOS 17.4 o posterior."
+
+#: Docs/iOS.md
+msgid "Lets the PS3 play backups from the device while the app is open"
+msgstr "Permite jugar en la PS3 los backups del dispositivo mientras la aplicación está abierta"

@@ -2,7 +2,7 @@ using System.Text.RegularExpressions;
 using PSMultiTools.Core.Languages;
 using Translations;
 
-// Without argument: writes the texts of the program into all files of the folder Translations and keeps the translations. Then writes the texts for the menus of Linux and macOS.
+// Without argument: writes the texts of the program into all files of the folder Translations, and those of the guides into Translations/Guides, and keeps the translations. Then writes the texts for the menus of Linux and macOS and for the installation scripts.
 // check: changes nothing and fails when a file is not up to date, or a translation is missing or has other values than the English text.
 // library folder: reads the messages of LibProsperoPkg from its source code, needed after an update of the library.
 bool isCheck = args is ["check"];
@@ -19,43 +19,78 @@ if (args is ["library", var library])
     Console.WriteLine($"{messages.Count} messages of the library");
 }
 
+int errors = 0;
 var texts = SourceScanner.Scan(root);
-int errors = texts.Problems.Count;
-foreach (string problem in texts.Problems) Console.Error.WriteLine(problem);
+var plain = Translate(texts, folder, "texts");
+string? Translated(Language language, string id) => plain.GetValueOrDefault((language.Code, id)) ?? (language.Parent is { } parent ? plain.GetValueOrDefault((parent, id)) : null);
+foreach (var (path, content) in SystemFiles.Create(root, Translated)) Write(path, content);
+var (table, lines) = ScriptTexts.Create(root, Translated);
+Write(table, lines);
 
-var complete = new Dictionary<string, HashSet<(string, string?)>>();
-var plain = new Dictionary<(string Code, string Id), string>();
-foreach (var language in Language.All.Where(l => l != Language.English).OrderBy(l => l.Parent is null ? 0 : 1))
+var guideTexts = Guides.Scan(root);
+var guides = Translate(guideTexts, Path.Combine(root, Guides.Folder), "texts of the guides", Guides.Compare);
+foreach (var language in Language.All.Where(l => l != Language.English))
 {
-    string path = Path.Combine(folder, language.Code + ".po");
-    var file = PoFile.Load(path);
-    // A variant such as Latin American Spanish only has the texts that differ. The others come from its parent.
-    var fromParent = language.Parent is { } parent ? complete[parent] : [];
-    int missing = 0;
-    var ready = complete[language.Code] = [];
-    foreach (var entry in texts.Entries)
+    string? Own(string text) => guides.GetValueOrDefault((language.Code, text)) ?? (language.Parent is { } parent ? guides.GetValueOrDefault((parent, text)) : null);
+    var files = Guides.Create(root, language, Own);
+    foreach (var (path, content) in files) Write(path, content);
+    string own = Path.Combine(root, "Docs", language.Code);
+    foreach (string old in Directory.Exists(own) ? Directory.EnumerateFiles(own, "*.md") : [])
     {
-        if (file.Find(entry) is not { IsComplete: true } translation)
-        {
-            if (fromParent.Contains(entry.Key)) ready.Add(entry.Key); else missing++;
-            continue;
-        }
-        ready.Add(entry.Key);
-        if (entry is { Context: null, Plural: null }) plain[(language.Code, entry.Id)] = translation.Forms[0];
-        foreach (string problem in Compare(entry, translation.Forms, language)) { errors++; Console.Error.WriteLine($"{language.Code}: {problem}\n    {entry.Id}\n    {string.Join(" | ", translation.Forms)}"); }
+        string path = Path.GetRelativePath(root, old).Replace('\\', '/');
+        if (files.ContainsKey(path)) continue;
+        if (isCheck) { errors++; Console.Error.WriteLine($"{path} has no English guide any more. Run this program without an argument."); } else File.Delete(old);
     }
-    Console.WriteLine($"{language.Code,-8} {texts.Entries.Count - missing} of {texts.Entries.Count} texts");
-    if (isCheck) errors += missing; else file.Save(path, language, texts.Entries, own: language.Parent is not null);
 }
-foreach (var (path, content) in SystemFiles.Create(root, (l, id) => plain.GetValueOrDefault((l.Code, id)) ?? (l.Parent is { } parent ? plain.GetValueOrDefault((parent, id)) : null)))
+int all = texts.Entries.Count + guideTexts.Entries.Count, words = texts.Entries.Concat(guideTexts.Entries).Sum(e => e.Id.Split(' ').Length);
+Console.WriteLine($"{all} texts, {words} words, {errors} problems");
+return errors == 0 ? 0 : 1;
+
+// Writes the texts into the files of all languages and keeps the translations, or only checks the files. Returns the translations by language and English text.
+Dictionary<(string Code, string Id), string> Translate(TextList list, string folder, string name, Func<string, string, IEnumerable<string>>? compare = null)
 {
-    if (SystemFiles.Current(root, path) == content) continue;
-    if (isCheck) { errors++; Console.Error.WriteLine($"{path} is not up to date. Run this program without an argument."); continue; }
+    errors += list.Problems.Count;
+    foreach (string problem in list.Problems) Console.Error.WriteLine(problem);
+    var complete = new Dictionary<string, HashSet<(string, string?)>>();
+    var plain = new Dictionary<(string Code, string Id), string>();
+    Directory.CreateDirectory(folder);
+    foreach (var language in Language.All.Where(l => l != Language.English).OrderBy(l => l.Parent is null ? 0 : 1))
+    {
+        string path = Path.Combine(folder, language.Code + ".po");
+        var file = PoFile.Load(path);
+        // A variant such as Latin American Spanish only has the texts that differ. The others come from its parent.
+        var fromParent = language.Parent is { } parent ? complete[parent] : [];
+        int missing = 0;
+        var ready = complete[language.Code] = [];
+        foreach (var entry in list.Entries)
+        {
+            if (file.Find(entry) is not { IsComplete: true } translation)
+            {
+                if (fromParent.Contains(entry.Key)) ready.Add(entry.Key); else missing++;
+                continue;
+            }
+            ready.Add(entry.Key);
+            if (entry is { Context: null, Plural: null }) plain[(language.Code, entry.Id)] = translation.Forms[0];
+            foreach (string problem in Compare(entry, translation.Forms, language).Concat(compare?.Invoke(entry.Id, translation.Forms[0]) ?? []))
+            {
+                errors++;
+                Console.Error.WriteLine($"{language.Code}: {problem}\n    {entry.Id}\n    {string.Join(" | ", translation.Forms)}");
+            }
+        }
+        Console.WriteLine($"{language.Code,-8} {list.Entries.Count - missing} of {list.Entries.Count} {name}");
+        if (isCheck) errors += missing; else file.Save(path, language, list.Entries, own: language.Parent is not null);
+    }
+    return plain;
+}
+
+// Writes a file that comes from the translations, or only checks it.
+void Write(string path, string content)
+{
+    if (SystemFiles.Current(root, path) == content) return;
+    if (isCheck) { errors++; Console.Error.WriteLine($"{path} is not up to date. Run this program without an argument."); return; }
     Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(root, path))!);
     File.WriteAllText(Path.Combine(root, path), content);
 }
-Console.WriteLine($"{texts.Entries.Count} texts, {texts.Entries.Sum(e => e.Id.Split(' ').Length)} words, {errors} problems");
-return errors == 0 ? 0 : 1;
 
 static IEnumerable<string> Compare(TextEntry entry, string[] forms, Language language)
 {

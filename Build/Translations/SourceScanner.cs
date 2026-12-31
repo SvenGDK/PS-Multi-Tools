@@ -26,10 +26,11 @@ internal static class SourceScanner
                 if (file.EndsWith(".cs", StringComparison.Ordinal)) ScanCode(path, file, texts);
                 else if (file.EndsWith(".axaml", StringComparison.Ordinal)) ScanView(path, file, texts);
             }
-        KotlinScanner.Scan(root, texts);
+        AppScanner.Scan(root, texts);
         ScanList(root, "PSMultiTools.Core/Data/downloads.json", texts, "category", "title", "note");
         ScanList(root, "PSMultiTools.Core/Data/guides.json", texts, "section", "title", "text");
         SystemFiles.AddTexts(texts);
+        ScriptTexts.AddTexts(root, texts);
         ScanLibrary(root, LibraryScanner.ListFile, texts);
         AddNotes(root, "Build/Translations/Notes.txt", texts);
         return texts;

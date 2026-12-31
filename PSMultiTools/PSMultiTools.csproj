@@ -85,7 +85,7 @@
 
   <!-- The installer scripts, and the entry with its icon for the program menu. -->
   <ItemGroup Condition="'$(CopyTools)' != 'false' and '$(TargetSystem)' == 'Linux'">
-    <None Include="..\Installers\*.sh" LinkBase="Installers" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\Installers\*" LinkBase="Installers" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\Build\Linux\ps-multi-tools.png" Link="ps-multi-tools.png" CopyToPublishDirectory="PreserveNewest" />
     <None Include="..\Build\Linux\ps-multi-tools.desktop" Link="ps-multi-tools.desktop" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>

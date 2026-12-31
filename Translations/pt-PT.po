@@ -41,8 +41,8 @@ msgid "No download matches the filter."
 msgstr "Nenhuma transferência corresponde ao filtro."
 
 #: PSMultiTools/Catalog/CatalogView.axaml
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
 #: PSMultiTools/Features/Packages/FtpBrowserTool.cs
-#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "Download"
 msgstr "Transferir"
 
@@ -553,6 +553,243 @@ msgstr "Ficheiros PKG de PS3, PS4, PS5, PSP e PS Vita"
 msgid "Other files with the same name get the new name as well: covers, keys, checksums"
 msgstr "Outros ficheiros com o mesmo nome também recebem o novo nome: capas, chaves, checksums"
 
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Tap \"Allow\" on your other Apple device and enter the code that it shows."
+msgstr "Toque em “Permitir” no seu outro dispositivo Apple e introduza o código que aparece."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the code from the text message."
+msgstr "Introduza o código da mensagem de texto."
+
+#. {0} = phone.Number
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+#, csharp-format
+msgid "Enter the code from the text message to {0}."
+msgstr "Introduza o código da mensagem de texto enviada para {0}."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the email address and the password."
+msgstr "Introduza o endereço de e-mail e a palavra-passe."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the code."
+msgstr "Introduza o código."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "PS Multi Tools signs the app with a certificate from Apple. A free account is enough, also a second one that you only use for this. Your password is only checked by Apple and never saved."
+msgstr "O PS Multi Tools assina a aplicação com um certificado da Apple. Basta uma conta gratuita. Pode ser uma segunda conta, usada apenas para isto. Só a Apple verifica a sua palavra-passe, que nunca é guardada."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
+msgid "Password"
+msgstr "Palavra-passe"
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "Which number gets the text message?"
+msgstr "Que número deve receber a mensagem de texto?"
+
+#. {0} = Path.GetFileName(file)
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Installs the file {0}."
+msgstr "Instala o ficheiro {0}."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For an iPhone or iPad, Windows needs the free app Apple Devices. Install it from the Microsoft Store and open it once."
+msgstr "Para um iPhone ou iPad, o Windows precisa da aplicação gratuita Dispositivos Apple (Apple Devices). Instale-a através da Microsoft Store e abra-a uma vez."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For an iPhone or iPad, your system needs the package usbmuxd. Install it and connect the device again."
+msgstr "Para um iPhone ou iPad, o seu sistema precisa do pacote usbmuxd. Instale-o e ligue novamente o dispositivo."
+
+#. {0} = ByteSize.Format(AndroidBridge.DownloadSize)
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "For Android devices with a cable, PS Multi Tools uses the program adb of Google ({0}). It is not installed on this computer."
+msgstr "Para dispositivos Android ligados por cabo, o PS Multi Tools usa o programa adb da Google ({0}), que não está instalado neste computador."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For Android devices with a cable, install the package adb or android-tools of your system."
+msgstr "Para dispositivos Android ligados por cabo, instale o pacote adb ou android-tools do seu sistema."
+
+#. {0} = row.Name
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Installing the app on {0}"
+msgstr "A instalar a aplicação em {0}"
+
+#. {0} = row.Name
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "The app is installed on {0}."
+msgstr "A aplicação está instalada em {0}."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open the app"
+msgstr "Abrir a aplicação"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The app was not installed."
+msgstr "A aplicação não foi instalada."
+
+#. {0} = Path.GetFileName(file)
+#. {1} = extension
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "{0} is not for this device. Choose a file with the ending {1}."
+msgstr "{0} não serve para este dispositivo. Escolha um ficheiro com a extensão {1}."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Looking for the newest version"
+msgstr "A procurar a versão mais recente"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The newest release does not contain the app for this device yet."
+msgstr "A versão mais recente ainda não contém a aplicação para este dispositivo."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open Settings > General > VPN & Device Management. Tap your Apple Account there and then \"Trust\". From iOS 18 on, the device restarts for this."
+msgstr "Abra Definições > Geral > “Gestão de dispositivos e VPN”, toque na sua conta Apple e depois em “Confiar”. A partir do iOS 18, o dispositivo reinicia para este efeito."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open Settings > Privacy & Security > Developer Mode and turn it on. The device restarts and asks once more."
+msgstr "Abra Definições > “Privacidade e segurança” > “Modo de programação” e ative-o. O dispositivo reinicia e pede mais uma confirmação."
+
+#. {0} = result.ValidUntil
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Open PS Multi Tools. The app works until {0}. Install it again here before that day, your settings stay."
+msgstr "Abra o PS Multi Tools. A aplicação funciona até {0}. Instale-a novamente aqui antes desse dia. As suas definições são mantidas."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Download adb"
+msgstr "Transferir o adb"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The program comes from Google. With the download you accept the terms of the Android SDK. You find them on the page of the program."
+msgstr "O programa vem da Google. Ao transferi-lo, aceita os termos do Android SDK, que estão na página do programa."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Accept and download"
+msgstr "Aceitar e transferir"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "Downloading adb from Google"
+msgstr "A transferir o adb da Google"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Android devices can be connected now."
+msgstr "Agora pode ligar dispositivos Android."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Choose the app file"
+msgstr "Escolha o ficheiro da aplicação"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Formats/FileInspector.cs
+msgid "App for iPhone, iPad or Android"
+msgstr "Aplicação para iPhone, iPad ou Android"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Sign out"
+msgstr "Terminar sessão"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The app on your devices needs the certificate in your Apple Account. Do you want to keep it? Without the certificate, the app does not start any more."
+msgstr "A aplicação nos seus dispositivos precisa do certificado da sua conta Apple. Quer mantê-lo? Sem o certificado, a aplicação já não inicia."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Keep it and sign out"
+msgstr "Manter e terminar sessão"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Removing the certificate from your account"
+msgstr "A remover o certificado da sua conta"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Sign in with your Apple Account"
+msgstr "Iniciar sessão com a sua conta Apple"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Choose a team"
+msgstr "Escolha uma equipa"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Your account belongs to several teams. Which one signs the app?"
+msgstr "A sua conta pertence a várias equipas. Qual delas assina a aplicação?"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "free, the app works for seven days"
+msgstr "gratuita, a aplicação funciona durante sete dias"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Apple allows only a few certificates for one account. Choose the one that a new certificate may replace. Apps that were installed with it stop working until they are installed again."
+msgstr "A Apple só permite alguns certificados por conta. Escolha qual deles pode ser substituído por um novo. As aplicações instaladas com o certificado escolhido deixam de funcionar até serem instaladas novamente."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Connect the device to this computer and unlock it. On Android, turn on USB debugging in the developer options first. The list updates by itself."
+msgstr "Ligue o dispositivo a este computador e desbloqueie-o. No Android, ative primeiro a depuração USB nas opções de programador. A lista é atualizada automaticamente."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "No device is connected."
+msgstr "Nenhum dispositivo está ligado."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "About adb"
+msgstr "Acerca do adb"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Choose a file"
+msgstr "Escolher ficheiro"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Scan this code with the camera of the phone or tablet. Its browser downloads the app from GitHub. Open the file and allow the browser to install apps when Android asks."
+msgstr "Leia este código com a câmara do telemóvel ou tablet. O browser do dispositivo transfere a aplicação do GitHub. Abra o ficheiro e, quando o Android perguntar, permita que o browser instale aplicações."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "An iPhone or iPad only starts signed apps. PS Multi Tools signs the app with a certificate that Apple makes for your Apple Account. A free account is enough. The app then works for seven days, and you install it again."
+msgstr "Um iPhone ou iPad só inicia aplicações assinadas. O PS Multi Tools assina a aplicação com um certificado que a Apple cria para a sua conta Apple. Basta uma conta gratuita. Nesse caso, a aplicação funciona durante sete dias, e depois instala-a novamente."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Your password is only checked by Apple and never saved. The sign-in also needs codes that identify this computer. A server run by volunteers calculates them. It gets neither your account nor your password."
+msgstr "Só a Apple verifica a sua palavra-passe, que nunca é guardada. O início de sessão também precisa de códigos que identificam este computador. Estes são calculados por um servidor mantido por voluntários, que não recebe nem a sua conta nem a sua palavra-passe."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "The app needs iOS 17 or newer."
+msgstr "A aplicação precisa do iOS 17 ou mais recente."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The app needs Android 8 or newer."
+msgstr "A aplicação precisa do Android 8 ou mais recente."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "Your user has no rights for this device. Install the package with the udev rules for Android of your system and connect it again."
+msgstr "O seu utilizador não tem permissão para usar este dispositivo. Instale o pacote do seu sistema com as regras udev para Android e ligue novamente o dispositivo."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "The device does not answer. Unlock it or connect it again."
+msgstr "O dispositivo não responde. Desbloqueie-o ou volte a ligá-lo ao computador."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "The app is not installed yet."
+msgstr "A aplicação ainda não está instalada."
+
+#. {0} = Installed
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#, csharp-format
+msgid "Version {0} of the app is installed."
+msgstr "A versão {0} da aplicação está instalada."
+
+#: PSMultiTools/Features/Mobile/MobileModule.cs
+msgid "App for phone and tablet"
+msgstr "Aplicação para telemóvel e tablet"
+
 #: PSMultiTools/Features/Packages/FilePane.cs
 #: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
 #: PSMultiTools/Features/Ps3/Ps3CoreOsTool.cs
@@ -849,10 +1086,6 @@ msgstr "Nome de utilizador e palavra-passe"
 #: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "User name"
 msgstr "Nome de utilizador"
-
-#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
-msgid "Password"
-msgstr "Palavra-passe"
 
 #: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "Most consoles accept any name."
@@ -4451,8 +4684,8 @@ msgstr "{0} está a ser transferido. Cancele primeiro a transferência na págin
 msgid "{0} could not be deleted. {1}"
 msgstr "Não foi possível eliminar {0}. {1}"
 
-#. {0} = item.FileName
-#. {1} = address.Host
+#. {0} = fileName
+#. {1} = server.Host
 #: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
 #, csharp-format
 msgid "{0} comes from {1}. The system cannot check who runs this server, so the file could be changed on its way. This is a known problem of the server for the last part of an update."
@@ -4462,7 +4695,7 @@ msgstr "{0} vem de {1}. O sistema não consegue verificar quem opera este servid
 msgid "The certificate is not trusted"
 msgstr "O certificado não é fidedigno"
 
-#. {0} = address.Host
+#. {0} = server.Host
 #: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
 #, csharp-format
 msgid "Download from {0}"
@@ -7017,10 +7250,6 @@ msgid "PPPwn for the PS4"
 msgstr "PPPwn para a PS4"
 
 #: PSMultiTools/Pages/BundledProgram.cs
-msgid "Decrypting PS3 disc images"
-msgstr "Desencriptar imagens de disco de PS3"
-
-#: PSMultiTools/Pages/BundledProgram.cs
 msgid "Sharing backups with the PS3"
 msgstr "Partilhar backups com a PS3"
 
@@ -7064,6 +7293,18 @@ msgstr "Largue ficheiros ou uma pasta aqui"
 #: PSMultiTools/Shell/ShellViewModel.cs
 msgid "Consoles"
 msgstr "Consolas"
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "PS Multi Tools for phone and tablet"
+msgstr "PS Multi Tools para telemóvel e tablet"
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "Install the app on your iPhone, iPad or Android device from here."
+msgstr "Instale a aplicação no seu iPhone, iPad ou dispositivo Android a partir daqui."
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "Install the app"
+msgstr "Instalar a aplicação"
 
 #. {0} = name
 #: PSMultiTools/Pages/HomePageViewModel.cs
@@ -7319,7 +7560,9 @@ msgid "The archive is protected by a password. Extract it with an archive progra
 msgstr "O ficheiro comprimido está protegido por palavra-passe. Extraia-o com um programa de compressão."
 
 #. {0} = Path.GetFileName(archivePath)
+#. {0} = name
 #: PSMultiTools.Core/Archives/ArchiveExtractor.cs
+#: PSMultiTools.Core/Formats/RcoFile.cs
 #, csharp-format
 msgid "{0} is damaged or uses an unknown compression method."
 msgstr "{0} está danificado ou usa um método de compressão desconhecido."
@@ -7601,6 +7844,14 @@ msgstr "A gravar {0}"
 msgid "{0} has too many links."
 msgstr "{0} tem demasiados links."
 
+#. {0} = FinalPath
+#. {0} = remote
+#: PSMultiTools.Core/Common/OutputFile.cs
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} is a folder, not a file."
+msgstr "{0} é uma pasta, não um ficheiro."
+
 #. {0} = disc
 #. {0} = file
 #. {0} = local
@@ -7692,15 +7943,15 @@ msgstr "Este não é um ficheiro CSO, ZSO ou DAX."
 msgid "DAX version {0} is not supported."
 msgstr "A versão {0} de DAX não é suportada."
 
+#: PSMultiTools.Core/Discs/CompressedIsoStream.cs
+msgid "The header of the compressed image is damaged."
+msgstr "O cabeçalho da imagem comprimida está danificado."
+
 #. {0} = version
 #: PSMultiTools.Core/Discs/CompressedIsoStream.cs
 #, csharp-format
 msgid "CSO version {0} is not supported."
 msgstr "A versão {0} de CSO não é suportada."
-
-#: PSMultiTools.Core/Discs/CompressedIsoStream.cs
-msgid "The header of the compressed image is damaged."
-msgstr "O cabeçalho da imagem comprimida está danificado."
 
 #: PSMultiTools.Core/Discs/CompressedIsoStream.cs
 msgid "The compressed image is incomplete."
@@ -7806,6 +8057,7 @@ msgid "{0} is too small for a PS2 DVD image."
 msgstr "{0} é demasiado pequeno para uma imagem de DVD de PS2."
 
 #: PSMultiTools.Core/Discs/Lz4Block.cs
+#: PSMultiTools.Core/Formats/PupFile.cs
 msgid "The compressed block is damaged."
 msgstr "O bloco comprimido está danificado."
 
@@ -9300,6 +9552,176 @@ msgstr "{0} é maior do que o cartão de memória."
 msgid "Reading the PS1 memory card. This takes about two minutes."
 msgstr "A ler o cartão de memória de PS1. Demora cerca de dois minutos."
 
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "Google does not offer adb for this system. Install the package adb or android-tools of your system."
+msgstr "A Google não disponibiliza o adb para este sistema. Instale o pacote adb ou android-tools do seu sistema."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The download from Google is incomplete."
+msgstr "A transferência da Google está incompleta."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "Installing the app"
+msgstr "A instalar a aplicação"
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The app on the device comes from another source. Delete it on the device first. Its settings are lost then."
+msgstr "A aplicação no dispositivo vem de outra fonte. Elimine-a primeiro no dispositivo. As respetivas definições serão perdidas."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device has a newer version of the app already."
+msgstr "O dispositivo já tem uma versão mais recente da aplicação."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device has not allowed the installation. Confirm it on the device. Some manufacturers have the switch \"Install via USB\" in the developer options."
+msgstr "O dispositivo não permitiu a instalação. Confirme-a no dispositivo. Alguns fabricantes incluem o botão “Instalar via USB” nas opções de programador."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device could not install the app."
+msgstr "O dispositivo não conseguiu instalar a aplicação."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "Copying the app to the device"
+msgstr "A copiar a aplicação para o dispositivo"
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The device has reached the limit of three apps from a free Apple Account. Delete one of them and try again."
+msgstr "O dispositivo atingiu o limite de três aplicações de uma conta Apple gratuita. Elimine uma delas e tente novamente."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The device does not accept the signature of the app."
+msgstr "O dispositivo não aceita a assinatura da aplicação."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The app was installed with another Apple Account before. Delete it on the device first. Its settings are lost then."
+msgstr "A aplicação foi instalada anteriormente com outra conta Apple. Elimine-a primeiro no dispositivo. As respetivas definições serão perdidas."
+
+#. {0} = error
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#, csharp-format
+msgid "The device could not install the app: {0}."
+msgstr "O dispositivo não conseguiu instalar a aplicação: {0}."
+
+#. {0} = code
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#, csharp-format
+msgid "The device could not take the file. Error {0}."
+msgstr "O dispositivo não conseguiu receber o ficheiro. Erro {0}."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The connection to the device has ended. Connect the cable again and try once more."
+msgstr "A ligação ao dispositivo foi encerrada. Ligue novamente o cabo e tente mais uma vez."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Signing in"
+msgstr "A iniciar sessão"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple asks for one more step for this account. Sign in once at https://account.apple.com and follow the steps there. Then try again."
+msgstr "A Apple pede mais um passo para esta conta. Inicie sessão uma vez em https://account.apple.com e siga os passos indicados nessa página. Depois tente novamente."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Waiting for the code"
+msgstr "A aguardar o código"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple asks for the code again and again. Try again later."
+msgstr "A Apple continua a pedir o código. Tente novamente mais tarde."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The server of Apple is busy. Try again in a few minutes."
+msgstr "O servidor da Apple está ocupado. Tente novamente dentro de alguns minutos."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The email address or the password is wrong."
+msgstr "O endereço de e-mail ou a palavra-passe estão incorretos."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple does not know this email address, or its server has a problem. Check the address and try again."
+msgstr "A Apple não conhece este endereço de e-mail ou o servidor da Apple tem um problema. Verifique o endereço e tente novamente."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "There were too many wrong attempts. Wait an hour and try again."
+msgstr "Houve demasiadas tentativas incorretas. Espere uma hora e tente novamente."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Connecting to the device"
+msgstr "A ligar ao dispositivo"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Getting the certificate from Apple"
+msgstr "A obter o certificado da Apple"
+
+#. {0} = team.Name
+#. {1} = team.Id
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+#, csharp-format
+msgid "Team: {0} ({1})"
+msgstr "Equipa: {0} ({1})"
+
+#. {0} = ex.Message
+#. {1} = ex.Code
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+#, csharp-format
+msgid "Apple has refused the request: {0} ({1})"
+msgstr "A Apple recusou o pedido: {0} ({1})"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "This account cannot sign apps yet. Sign in once at https://developer.apple.com/account and accept the agreement there. Then try again."
+msgstr "Esta conta ainda não pode assinar aplicações. Inicie sessão uma vez em https://developer.apple.com/account e aceite o contrato apresentado nessa página. Depois tente novamente."
+
+#: PSMultiTools.Core/Mobile/Apple/ComputerIdentity.cs
+msgid "None of the servers that identify this computer for Apple is available at the moment. Check the internet connection and try again later."
+msgstr "De momento, nenhum dos servidores que identificam este computador perante a Apple está disponível. Verifique a ligação à internet e tente novamente mais tarde."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceHub.cs
+msgid "The device does not answer. Unlock it and connect the cable again."
+msgstr "O dispositivo não responde. Desbloqueie-o e ligue novamente o cabo."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "The device does not trust this computer. Connect it again and tap \"Trust\" on it."
+msgstr "O dispositivo não confia neste computador. Volte a ligá-lo e toque em “Confiar” no respetivo ecrã."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "Tap \"Trust\" on the device and enter its code."
+msgstr "Toque em “Confiar” no dispositivo e introduza o respetivo código."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "Unlock the device. Then tap \"Trust\" on it."
+msgstr "Desbloqueie o dispositivo. Depois toque em “Confiar” no respetivo ecrã."
+
+#. {0} = error
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+#, csharp-format
+msgid "The device has refused the request: {0}"
+msgstr "O dispositivo recusou o pedido: {0}"
+
+#: PSMultiTools.Core/Mobile/Apple/PlistChannel.cs
+msgid "The device has closed the connection. Unlock it and try again."
+msgstr "O dispositivo encerrou a ligação. Desbloqueie-o e tente novamente."
+
+#: PSMultiTools.Core/Mobile/MobilePackages.cs
+msgid "Downloading the app"
+msgstr "A transferir a aplicação"
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "Signing the app"
+msgstr "A assinar a aplicação"
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "This file is not the app of PS Multi Tools for iPhone and iPad."
+msgstr "Este ficheiro não é a aplicação PS Multi Tools para iPhone e iPad."
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "This version of the app needs a newer version of PS Multi Tools on this computer."
+msgstr "Esta versão da aplicação precisa de uma versão mais recente do PS Multi Tools neste computador."
+
+#: PSMultiTools.Core/Mobile/Signing/MachProgram.cs
+msgid "The program file of the app has an unknown format."
+msgstr "O programa da aplicação tem um formato desconhecido."
+
 #: PSMultiTools.Core/Net/ConsoleCaptures.cs
 msgid "Looking for screenshots and videos"
 msgstr "A procurar capturas de ecrã e vídeos"
@@ -9321,12 +9743,6 @@ msgstr "Nenhum servidor FTP responde em {0}, portas {1}. Inicie o payload de FTP
 #, csharp-format
 msgid "{0} is larger than {1}."
 msgstr "{0} é maior do que {1}."
-
-#. {0} = remote
-#: PSMultiTools.Core/Net/ConsoleFtp.cs
-#, csharp-format
-msgid "{0} is a folder, not a file."
-msgstr "{0} é uma pasta, não um ficheiro."
 
 #. {0} = entry.Name
 #: PSMultiTools.Core/Net/ConsoleFtp.cs
@@ -9763,17 +10179,17 @@ msgid "{0} is a middle part of a split package. Open {1}_sc.pkg."
 msgstr "{0} é uma parte intermédia de um pacote dividido. Abra {1}_sc.pkg."
 
 #. {0} = name
-#: PSMultiTools.Core/Packages/Ps5Package.cs
-#, csharp-format
-msgid "{0} is incomplete. Its details are in the missing end of the file."
-msgstr "{0} está incompleto. Os seus detalhes estão no fim do ficheiro, que está em falta."
-
-#. {0} = name
 #. {1} = last
 #: PSMultiTools.Core/Packages/Ps5Package.cs
 #, csharp-format
 msgid "{0} is incomplete. Its details are in {1}, which is not in the same folder."
 msgstr "{0} está incompleto. Os seus detalhes estão em {1}, que não está na mesma pasta."
+
+#. {0} = name
+#: PSMultiTools.Core/Packages/Ps5Package.cs
+#, csharp-format
+msgid "{0} is incomplete. Its details are in the missing end of the file."
+msgstr "{0} está incompleto. Os seus detalhes estão no fim do ficheiro, que está em falta."
 
 #: PSMultiTools.Core/Packages/Ps5PackageBuilder.cs
 msgid "Reading the project"
@@ -10074,12 +10490,6 @@ msgid "{0} is not a PAK archive of a PS2 utility disc."
 msgstr "{0} não é um ficheiro PAK de um disco de utilitários da PS2."
 
 #. {0} = name
-#: PSMultiTools.Core/Ps2/PakArchive.cs
-#, csharp-format
-msgid "The list of files in {0} is damaged."
-msgstr "A lista de ficheiros em {0} está danificada."
-
-#. {0} = name
 #. {1} = item.Path
 #: PSMultiTools.Core/Ps2/PakArchive.cs
 #, csharp-format
@@ -10114,6 +10524,12 @@ msgstr "O manifesto contém o caminho completo {0}. Os nomes têm de ser caminho
 #, csharp-format
 msgid "{0} is too large for a PAK archive."
 msgstr "{0} é demasiado grande para um ficheiro PAK."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps2/PakArchive.cs
+#, csharp-format
+msgid "The list of files in {0} is damaged."
+msgstr "A lista de ficheiros em {0} está danificada."
 
 #. {0} = name
 #. {1} = entry.Path
@@ -10342,15 +10758,15 @@ msgstr "A ler a pasta do jogo"
 msgid "The game has more than {0} folders. This does not fit into a disc image."
 msgstr "O jogo tem mais de {0} pastas. Isto não cabe numa imagem de disco."
 
+#: PSMultiTools.Core/Ps3/Ps3IsoBuilder.cs
+msgid "The folder is too large for a disc image."
+msgstr "A pasta é demasiado grande para uma imagem de disco."
+
 #. {0} = name
 #: PSMultiTools.Core/Ps3/Ps3IsoBuilder.cs
 #, csharp-format
 msgid "The name {0} is too long for a disc image. At most about 100 characters are possible."
 msgstr "O nome {0} é demasiado longo para uma imagem de disco. O máximo é de cerca de 100 caracteres."
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "ps3dec only opens files with the extension .iso."
-msgstr "O ps3dec só abre ficheiros com a extensão .iso."
 
 #. {0} = Path.GetFileName(iso)
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
@@ -10364,37 +10780,26 @@ msgstr "{0} não é uma imagem de disco de PS3. Não tem uma pasta PS3_GAME."
 msgid "{0} is already decrypted."
 msgstr "{0} já está desencriptado."
 
-#. {0} = Path.GetFileName(iso)
+#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
+msgid "The key does not belong to this image. The game files are still not readable after decrypting them."
+msgstr "A chave não pertence a esta imagem. Os ficheiros do jogo continuam ilegíveis depois da desencriptação."
+
+#. {0} = name
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
 #, csharp-format
 msgid "Decrypting {0}"
 msgstr "A desencriptar {0}"
 
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-#, csharp-format
-msgid "ps3dec could not decrypt the image."
-msgstr "O ps3dec não conseguiu desencriptar a imagem."
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "Checking the result"
-msgstr "A verificar o resultado"
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "The key does not belong to this image. The game files are still not readable after decrypting them."
-msgstr "A chave não pertence a esta imagem. Os ficheiros do jogo continuam ilegíveis depois da desencriptação."
-
-#. {0} = Path.GetDirectoryName(target)
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-#, csharp-format
-msgid "Moving the image to {0}"
-msgstr "A mover a imagem para {0}"
+msgid "The image has no list of encrypted regions. It is not a complete copy of a PS3 disc."
+msgstr "A imagem não tem uma lista de regiões encriptadas. Não é uma cópia completa de um disco de PS3."
 
 #: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
 msgid "The image is encrypted. Decrypt it first, then change the firmware version."
 msgstr "A imagem está encriptada. Primeiro desencripte-a e depois altere a versão do firmware."
 
 #. {0} = entry.Name
-#. {1} = part + 1
+#. {1} = count + 1
 #: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
 #, csharp-format
 msgid "Extracting {0}, part {1}"
@@ -10997,12 +11402,6 @@ msgstr "As variáveis de ambiente têm de estar entre chavetas, por exemplo {HOM
 #. {0} = what
 #: PSMultiTools.Core/Ps5/HomebrewScript.cs
 #, csharp-format
-msgid "{0}: A quotation mark is not closed."
-msgstr "{0}: faltam as aspas de fecho."
-
-#. {0} = what
-#: PSMultiTools.Core/Ps5/HomebrewScript.cs
-#, csharp-format
 msgid "{0}: The brackets do not match."
 msgstr "{0}: os parênteses, os parênteses retos ou as chavetas não correspondem."
 
@@ -11011,6 +11410,12 @@ msgstr "{0}: os parênteses, os parênteses retos ou as chavetas não correspond
 #, csharp-format
 msgid "{0}: A bracket is not closed."
 msgstr "{0}: falta fechar um parêntese, um parêntese reto ou uma chaveta."
+
+#. {0} = what
+#: PSMultiTools.Core/Ps5/HomebrewScript.cs
+#, csharp-format
+msgid "{0}: A quotation mark is not closed."
+msgstr "{0}: faltam as aspas de fecho."
 
 #. {0} = info.Name
 #: PSMultiTools.Core/Ps5/JsonFile.cs
@@ -11066,7 +11471,7 @@ msgstr "Animação de arranque"
 msgid "Default values for a new manifest.json."
 msgstr "Valores predefinidos para um novo manifest.json."
 
-#. {0} = string.Join('.', path[..(i + 1)])
+#. {0} = string.Join('.', path)
 #: PSMultiTools.Core/Ps5/JsonNodes.cs
 #, csharp-format
 msgid "\"{0}\" holds a single value in this file. Remove it first."
@@ -11962,16 +12367,18 @@ msgstr "A transferir a atualização"
 
 #. LibProsperoPkg
 #. {0} = entry.file!!.source.path
+#. {0} = entry.file!.source.path
 #. {0} = file.path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/ContainerWriter.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "'{0}' got smaller during the build."
 msgstr "“{0}” ficou mais pequeno durante a criação do pacote."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
+#: PSMultiTools.iOS/Core/Builder/ContainerWriter.swift
 msgid "The files in sce_sys are too large for a package."
 msgstr "Os ficheiros em sce_sys são demasiado grandes para um pacote."
 
@@ -11979,6 +12386,7 @@ msgstr "Os ficheiros em sce_sys são demasiado grandes para um pacote."
 #. {0} = path
 #. {1} = other
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: PSMultiTools.iOS/Core/Builder/ImageLayout.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -11988,6 +12396,7 @@ msgstr "“{0}” e “{1}” não podem ser empacotados em conjunto. Um pacote 
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: PSMultiTools.iOS/Core/Builder/ImageLayout.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -11995,8 +12404,10 @@ msgid "'{0}' cannot be packed. The names in a package can only have printable AS
 msgstr "“{0}” não pode ser empacotado. Os nomes num pacote só podem ter caracteres ASCII imprimíveis."
 
 #. LibProsperoPkg
+#. {0} = (OuterTables.mostBlocks * blockSize) >> 30
 #. {0} = OuterTables.MOST_BLOCKS * BLOCK_SIZE shr 30
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageOutput.kt
+#: PSMultiTools.iOS/Core/Builder/ImageOutput.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12004,8 +12415,10 @@ msgid "The files are too large for a package. The limit is {0} GiB."
 msgstr "Os ficheiros são demasiado grandes para um pacote. O limite é de {0} GiB."
 
 #. LibProsperoPkg
+#. {0} = tenth * 10
 #. {0} = tenth++ * 10
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
+#: PSMultiTools.iOS/Core/Builder/ImageWriter.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12014,6 +12427,7 @@ msgstr "{0}% dos ficheiros foram empacotados."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The passcode must have exactly 32 characters."
@@ -12021,6 +12435,7 @@ msgstr "O código de acesso tem de ter exatamente 32 caracteres."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Reading the files..."
@@ -12028,6 +12443,7 @@ msgstr "A ler os ficheiros..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "There is no eboot.bin. A console cannot start the application."
@@ -12036,6 +12452,7 @@ msgstr "Não há eboot.bin. Uma consola não consegue iniciar a aplicação."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12044,8 +12461,10 @@ msgstr "{0} está encriptado e não pode ser iniciado. O pacote precisa de uma c
 
 #. LibProsperoPkg
 #. {0} = count
+#. {1} = Texts.number(layout.data.reduce(0) { $0 + $1.size })
 #. {1} = Texts.number(layout.data.sumOf { it.size })
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12054,6 +12473,7 @@ msgstr "Ficheiros para a imagem: {0}, {1} bytes."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Checking the package..."
@@ -12061,6 +12481,7 @@ msgstr "A verificar o pacote..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Packing the files..."
@@ -12068,6 +12489,7 @@ msgstr "A empacotar os ficheiros..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Writing the container and the installation data..."
@@ -12075,6 +12497,7 @@ msgstr "A gravar o contentor e os dados de instalação..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The new package does not contain the files of the source folder."
@@ -12083,6 +12506,7 @@ msgstr "O novo pacote não contém os ficheiros da pasta de origem."
 #. LibProsperoPkg
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12092,6 +12516,7 @@ msgstr "sce_sys/{0} aparece duas vezes. Um pacote não distingue maiúsculas de 
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12101,6 +12526,7 @@ msgstr "{0} não é usado. Pertence a uma aplicação instalada."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12109,6 +12535,7 @@ msgstr "{0} não é usado. Os pacotes de PS5 têm um param.json."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "sce_sys/param.json is missing. Every package needs it."
@@ -12116,6 +12543,7 @@ msgstr "Falta sce_sys/param.json. Todos os pacotes precisam deste ficheiro."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has no pixels."
@@ -12123,6 +12551,7 @@ msgstr "A imagem PNG não tem píxeis."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture is too large."
@@ -12130,6 +12559,7 @@ msgstr "A imagem PNG é demasiado grande."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has an unknown compression."
@@ -12138,7 +12568,7 @@ msgstr "A imagem PNG tem uma compressão desconhecida."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "This is not an ELF file."
 msgstr "Este não é um ficheiro ELF."
@@ -12146,7 +12576,7 @@ msgstr "Este não é um ficheiro ELF."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs have 64 bits and are little-endian."
 msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits e são little-endian."
@@ -12154,9 +12584,10 @@ msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits e
 #. LibProsperoPkg
 #. {0} = size
 #. {1} = PROGRAM_HEADER_SIZE
+#. {1} = programHeaderSize
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is damaged. Its program headers have {0} instead of {1} bytes."
@@ -12164,10 +12595,11 @@ msgstr "O ficheiro ELF está danificado. Os seus cabeçalhos de programa têm {0
 
 #. LibProsperoPkg
 #. {0} = "40"
+#. {1} = hex(table)
 #. {1} = java.lang.Long.toHexString(table).uppercase()
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}."
@@ -12176,7 +12608,7 @@ msgstr "Os cabeçalhos de programa do ficheiro ELF têm de estar em 0x{0}. Estã
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is not complete."
 msgstr "O ficheiro ELF não está completo."
@@ -12185,7 +12617,7 @@ msgstr "O ficheiro ELF não está completo."
 #. {0} = i
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is damaged. Segment {0} goes beyond its end."
@@ -12194,6 +12626,7 @@ msgstr "O ficheiro ELF está danificado. O segmento {0} ultrapassa o fim do fich
 #. LibProsperoPkg
 #. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12202,6 +12635,7 @@ msgstr "O programa assinado está danificado. O segmento {0} ultrapassa o seu fi
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs have 64 bits."
@@ -12209,26 +12643,29 @@ msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 têm 64 bits."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs are little-endian."
 msgstr "Este ficheiro ELF não é para a PS5. Os programas da PS5 são little-endian."
 
 #. LibProsperoPkg
+#. {0} = hex(machine, digits: 4)
 #. {0} = machine.toString(16).uppercase().padStart(4, '0')
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program is for another processor (machine 0x{0}). A console needs x86-64."
 msgstr "O programa é para outro processador (máquina 0x{0}). Uma consola precisa de x86-64."
 
 #. LibProsperoPkg
+#. {0} = segments.count
 #. {0} = segments.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program has too many segments ({0})."
@@ -12237,13 +12674,14 @@ msgstr "O programa tem demasiados segmentos ({0})."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The program is too large."
 msgstr "O programa é demasiado grande."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has an unknown version."
@@ -12252,6 +12690,7 @@ msgstr "O ficheiro tem uma versão desconhecida."
 #. LibProsperoPkg
 #. {0} = size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12260,6 +12699,7 @@ msgstr "O ficheiro está danificado. O seu cabeçalho tem o tamanho {0}."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file is damaged. A value goes beyond its end."
@@ -12267,6 +12707,7 @@ msgstr "O ficheiro está danificado. Um valor ultrapassa o fim do ficheiro."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has no communication ID."
@@ -12274,6 +12715,7 @@ msgstr "O ficheiro não tem ID de comunicação."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file is damaged. Its signature is at the wrong place."
@@ -12281,6 +12723,7 @@ msgstr "O ficheiro está danificado. A sua assinatura está no lugar errado."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has no title ID."
@@ -12290,6 +12733,7 @@ msgstr "O ficheiro não tem ID do título."
 #. {0} = expected
 #. {1} = size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12300,6 +12744,7 @@ msgstr "O ficheiro tem de ter {0} bytes. Tem {1}."
 #. {0} = near.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/discs/Neighbours.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscParts.kt
+#: PSMultiTools.iOS/Core/Discs/Neighbours.swift
 #, csharp-format
 msgid "The app cannot see the files next to {0}. Choose its folder, or choose all files that belong together."
 msgstr "A aplicação não consegue ver os outros ficheiros na pasta de {0}. Escolha a pasta ou todos os ficheiros que fazem parte do conjunto."
@@ -12312,6 +12757,7 @@ msgstr "O endereço tem de começar por http:// ou https://."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "it is too short"
@@ -12319,6 +12765,7 @@ msgstr "é demasiado curta"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "its header does not fit to its size"
@@ -12326,6 +12773,7 @@ msgstr "o seu cabeçalho não corresponde ao seu tamanho"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "the starts of its files are not in order"
@@ -12333,14 +12781,17 @@ msgstr "os inícios dos seus ficheiros não estão por ordem"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "its records do not fit to its files"
 msgstr "os seus registos não correspondem aos seus ficheiros"
 
 #. LibProsperoPkg
+#. {0} = Int(block.pattern)
 #. {0} = pattern
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12357,6 +12808,7 @@ msgstr "O sistema de ficheiros do pacote está danificado."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
@@ -12364,6 +12816,7 @@ msgstr "O pacote foi criado com uma versão antiga do LibProsperoPkg que não re
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "A packed block is damaged."
@@ -12372,13 +12825,14 @@ msgstr "Um bloco comprimido está danificado."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InstallationData.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/InstallationData.swift
 msgctxt "LibProsperoPkg"
 msgid "The data behind the container is damaged or not complete."
 msgstr "Os dados depois do contentor estão danificados ou incompletos."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a PFS compression container of version 2 or 3."
@@ -12386,6 +12840,7 @@ msgstr "Este não é um contentor de compressão PFS da versão 2 ou 3."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The compression container has no block table."
@@ -12393,6 +12848,7 @@ msgstr "O contentor de compressão não tem uma tabela de blocos."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The blocks of the compression container are too large."
@@ -12400,6 +12856,7 @@ msgstr "Os blocos do contentor de compressão são demasiado grandes."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The blocks of the compression container do not have all of its data."
@@ -12408,7 +12865,7 @@ msgstr "Os blocos do contentor de compressão não têm todos os seus dados."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 msgctxt "LibProsperoPkg"
 msgid "The header of the compression container is damaged."
 msgstr "O cabeçalho do contentor de compressão está danificado."
@@ -12416,6 +12873,7 @@ msgstr "O cabeçalho do contentor de compressão está danificado."
 #. LibProsperoPkg
 #. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12424,7 +12882,9 @@ msgstr "O bloco {0} na tabela do contentor de compressão está danificado."
 
 #. LibProsperoPkg
 #. {0} = Integer.toUnsignedString(node)
+#. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12434,23 +12894,28 @@ msgstr "A imagem está danificada. Não tem o nó {0}."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Container.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Container.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5PackageContainer.swift
 msgctxt "LibProsperoPkg"
 msgid "The container of the package is damaged. It has too many entries."
 msgstr "O contentor do pacote está danificado. Tem demasiadas entradas."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file system of the package is damaged. It has two files with the same name."
 msgstr "O sistema de ficheiros do pacote está danificado. Tem dois ficheiros com o mesmo nome."
 
 #. LibProsperoPkg
+#. {0} = extraction.unreadable.count
 #. {0} = extraction.unreadable.size
+#. {1} = chosen.count
 #. {1} = chosen.size
 #. {2} = extraction.unreadable.joinToString(", ")
+#. {2} = extraction.unreadable.joined(separator: ", ")
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12466,6 +12931,7 @@ msgstr "O ficheiro é demasiado grande."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12475,6 +12941,7 @@ msgstr "O pacote não tem o ficheiro “{0}”."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12482,8 +12949,10 @@ msgid "{0} cannot be read. The package was built with an old version of LibProsp
 msgstr "Não é possível ler {0}. O pacote foi criado com uma versão antiga do LibProsperoPkg que não registava como os dados são comprimidos."
 
 #. LibProsperoPkg
+#. {0} = Texts.number(place.size &- available)
 #. {0} = Texts.number(place.size - available)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12492,6 +12961,7 @@ msgstr "O pacote está incompleto. Faltam {0} bytes da sua imagem."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is not encrypted (fake-signed package)."
@@ -12499,6 +12969,7 @@ msgstr "A abrir a imagem. Não está encriptada (pacote com assinatura fake)."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is not encrypted."
@@ -12506,6 +12977,7 @@ msgstr "A abrir a imagem. Não está encriptada."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is encrypted."
@@ -12513,6 +12985,7 @@ msgstr "A abrir a imagem. Está encriptada."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no content ID. It is needed together with the passcode."
@@ -12520,7 +12993,9 @@ msgstr "O pacote não tem ID do conteúdo, que é necessário juntamente com o c
 
 #. LibProsperoPkg
 #. {0} = BlockTable.FILE_NAME
+#. {0} = BlockTable.fileName
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12529,6 +13004,7 @@ msgstr "A ler os ficheiros com {0}."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the inner image (in a PFSC container)."
@@ -12536,6 +13012,7 @@ msgstr "A abrir a imagem interna (num contentor PFSC)."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the inner image (not packed)."
@@ -12544,7 +13021,7 @@ msgstr "A abrir a imagem interna (não comprimida)."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PasscodeField.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 msgctxt "LibProsperoPkg"
 msgid "The package is encrypted. Its passcode or its image key is needed."
 msgstr "O pacote está encriptado. É necessário o código de acesso ou a chave da imagem."
@@ -12552,6 +13029,7 @@ msgstr "O pacote está encriptado. É necessário o código de acesso ou a chave
 #. LibProsperoPkg
 #. {0} = index
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
+#: PSMultiTools.iOS/Core/Extract/ZlibImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12559,59 +13037,73 @@ msgid "The block {0} of the PFSC container is damaged."
 msgstr "O bloco {0} do contentor PFSC está danificado."
 
 #. {0} = RedumpTitles.FILE_NAME
+#. {0} = RedumpTitles.fileName
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/NamePattern.kt
+#: PSMultiTools.iOS/Core/Files/NamePattern.swift
 #, csharp-format
 msgid "The table with the Redump names is missing. Choose the file {0} first."
 msgstr "Falta a tabela com os nomes Redump. Escolha primeiro o ficheiro {0}."
 
 #. {0} = file.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/install/PackageReader.kt
+#: PSMultiTools.iOS/Core/Install/PackageReader.swift
 #, csharp-format
 msgid "{0} is one part of a split package. Add all of its parts at once."
 msgstr "{0} é uma parte de um pacote dividido. Adicione todas as partes de uma só vez."
 
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#: PSMultiTools.iOS/Core/Base/Storage.swift
 #, csharp-format
 msgid "{0} belongs to another app or to an earlier installation of this one, so the app cannot replace it. Use another name, or delete the file first."
 msgstr "{0} pertence a outra aplicação ou a uma instalação anterior desta, por isso a aplicação não o consegue substituir. Use outro nome ou elimine primeiro o ficheiro."
 
 #. {0} = final.name
+#. {0} = final.substringAfterLast("/")
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#: PSMultiTools.iOS/Core/Base/Storage.swift
 #, csharp-format
 msgid "The app could not save {0}."
 msgstr "A aplicação não conseguiu guardar {0}."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/UserException.kt
+#: PSMultiTools.iOS/Core/Archives/UnpackMemory.swift
 msgid "This device does not have enough free memory for this file."
 msgstr "Este dispositivo não tem memória livre suficiente para este ficheiro."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "The name of a key needs quotes."
 msgstr "O nome de uma chave tem de estar entre aspas."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "Write \\\\ for a single \\ in a text."
 msgstr "Para incluir uma única \\ num texto, escreva \\\\."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "A text must not contain tabs or other control characters."
 msgstr "Um texto não pode conter tabulações nem outros caracteres de controlo."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "The closing bracket does not match the opening one."
 msgstr "O parêntese reto ou a chaveta de fecho não corresponde ao de abertura."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "There is more text after the last bracket."
 msgstr "Há mais texto depois do último parêntese reto ou da última chaveta."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "Too many brackets are inside each other."
 msgstr "Há demasiados níveis de parênteses retos e chavetas."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5ChunkChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5ChunkChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file with the checksums is damaged. Its size is not a multiple of 4."
@@ -12619,8 +13111,11 @@ msgstr "O ficheiro com os checksums está danificado. O seu tamanho não é um m
 
 #. LibProsperoPkg
 #. {0} = parts[piece].name
+#. {0} = pieces[piece].file.name
+#. {1} = hex(place)
 #. {1} = place.toString(16).uppercase()
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12630,6 +13125,7 @@ msgstr "{0} está danificado em 0x{1}. Copie-o novamente do disco."
 #. LibProsperoPkg
 #. {0} = file.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12638,9 +13134,11 @@ msgstr "{0} está danificado. Copie-o novamente do disco."
 
 #. LibProsperoPkg
 #. {0} = file.name
+#. {1} = Texts.number(checksums.count)
 #. {1} = Texts.number(checksums.size.toLong())
 #. {2} = Texts.number(needed)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12652,6 +13150,7 @@ msgstr "{0} pertence a outro pacote. Tem {1} checksums em vez de {2}."
 #. {1} = Texts.number(length)
 #. {2} = Texts.number(size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12662,6 +13161,7 @@ msgstr "{0} não está completo. Tem {1} de {2} bytes."
 #. {0} = piece.name
 #. {1} = piece.disc + 1
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12671,12 +13171,14 @@ msgstr "Falta {0}. Está no disco {1}."
 #. {0} = name
 #. {1} = last
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Package.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Package.swift
 #, csharp-format
 msgid "{0} is incomplete. Its details are in {1}. Open that file."
 msgstr "{0} está incompleto. Os seus detalhes estão em {1}. Abra esse ficheiro."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Entries of the container"
@@ -12684,14 +13186,17 @@ msgstr "Entradas do contentor"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The header of the container is damaged."
 msgstr "O cabeçalho do contentor está danificado."
 
 #. LibProsperoPkg
+#. {0} = archive.items.count
 #. {0} = archive.items.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12700,6 +13205,7 @@ msgstr "Todos os {0} ficheiros estão corretos."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is encrypted for the store. Only a console can check it."
@@ -12707,6 +13213,7 @@ msgstr "A imagem está encriptada para a loja. Só uma consola a pode verificar.
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no checksums for its image."
@@ -12714,6 +13221,7 @@ msgstr "O pacote não tem checksums para a sua imagem."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is only the container of a package. A console cannot install it."
@@ -12721,6 +13229,7 @@ msgstr "Este é apenas o contentor de um pacote. Uma consola não consegue insta
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file ends in front of its container. It is not complete, or it is the first part of a split package."
@@ -12730,6 +13239,7 @@ msgstr "O ficheiro termina antes do seu contentor. Não está completo ou é a p
 #. {0} = Texts.number(container.length)
 #. {1} = Texts.number(container.end)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12739,7 +13249,9 @@ msgstr "O ficheiro não está completo. Tem {0} de pelo menos {1} bytes."
 #. LibProsperoPkg
 #. {0} = first.formatVersion
 #. {1} = Ps5FirstBlock.REQUIRED_VERSION
+#. {1} = Ps5FirstBlock.requiredVersion
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12749,7 +13261,9 @@ msgstr "Versão {0}. A consola precisa da versão {1}."
 #. LibProsperoPkg
 #. {0} = hex(first.imageOffset)
 #. {1} = hex(Ps5FirstBlock.SIZE.toLong())
+#. {1} = hex(Ps5FirstBlock.size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -12758,6 +13272,7 @@ msgstr "0x{0}. Noutros pacotes, está em 0x{1}."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is not encrypted, so kstuff can read it."
@@ -12765,6 +13280,7 @@ msgstr "A imagem não está encriptada, por isso o kstuff consegue lê-la."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is encrypted. kstuff refuses the package. Only a console for developers can install it."
@@ -12772,6 +13288,7 @@ msgstr "A imagem está encriptada. O kstuff recusa o pacote. Só uma consola par
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Container"
@@ -12779,6 +13296,7 @@ msgstr "Contentor"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The container of the package cannot be read."
@@ -12786,6 +13304,7 @@ msgstr "Não é possível ler o contentor do pacote."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The container has the key of the image."
@@ -12793,6 +13312,7 @@ msgstr "O contentor tem a chave da imagem."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The license is encrypted with a passcode that is not known."
@@ -12800,6 +13320,7 @@ msgstr "A licença está encriptada com um código de acesso desconhecido."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The encrypted part of the license does not belong to its content ID."
@@ -12807,6 +13328,7 @@ msgstr "A parte encriptada da licença não pertence ao seu ID do conteúdo."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is a plain ELF file. It starts after the package builder has signed it."
@@ -12814,6 +13336,7 @@ msgstr "Este é um ficheiro ELF simples. Só inicia depois de ser assinado na cr
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is encrypted and cannot start."
@@ -12821,6 +13344,7 @@ msgstr "O programa está encriptado e não pode ser iniciado."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is fake-signed, but its data is packed. kstuff cannot read it."
@@ -12828,6 +13352,7 @@ msgstr "O programa tem assinatura fake, mas os seus dados estão comprimidos. O 
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is marked for the PS4, so kstuff gives it the rights of a PS4 program."
@@ -12835,60 +13360,67 @@ msgstr "O programa está marcado para a PS4, por isso o kstuff dá-lhe os direit
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program has an older signature. It starts from a folder, but not from a package."
 msgstr "O programa tem uma assinatura mais antiga. Inicia a partir de uma pasta, mas não de um pacote."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+#: PSMultiTools.iOS/Core/Packages/VitaPackageExtractor.swift
 msgid "The package has no files for the PS Vita."
 msgstr "O pacote não tem ficheiros para a PS Vita."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+#: PSMultiTools.iOS/Core/Packages/VitaPackageExtractor.swift
 msgid "This package is for the PS3. Use the tool \"PS3 and PSP package extractor\"."
 msgstr "Este pacote é da PS3. Use a ferramenta “Extrator de pacotes de PS3 e PSP”."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps2/PakArchive.kt
+#: PSMultiTools.iOS/Core/Ps2/PakArchive.swift
 msgid "Some names in the manifest begin with \"..\". Choose the folder that contains all files."
 msgstr "Alguns nomes no manifesto começam por “..”. Escolha a pasta que contém todos os ficheiros."
 
-#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/FolderDisc.kt
-msgid "The folder is too large for a disc image."
-msgstr "A pasta é demasiado grande para uma imagem de disco."
-
 #. {0} = address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} tried to connect, but has no permission."
 msgstr "{0} tentou ligar-se, mas não tem permissão."
 
 #. {0} = address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} has connected."
 msgstr "{0} estabeleceu ligação."
 
 #. {0} = connection.address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} has disconnected."
 msgstr "{0} encerrou a ligação."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 msgid "Start sharing to play backups from this device."
 msgstr "Comece a partilhar para jogar os backups deste dispositivo."
 
 #. {0} = address
 #. {1} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: {1} is outside of the shared folders"
 msgstr "{0}: {1} está fora das pastas partilhadas"
 
 #. {0} = address
+#. {1} = entries.count
 #. {1} = entries.size
 #. {2} = count
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: The folder has {1} entries. The console sees only the first {2}."
 msgstr "{0}: a pasta tem {1} itens. A consola só vê os primeiros {2}."
@@ -12896,33 +13428,35 @@ msgstr "{0}: a pasta tem {1} itens. A consola só vê os primeiros {2}."
 #. {0} = address
 #. {1} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: {1} stays as it is, because the console may only read"
 msgstr "{0}: {1} permanece como está, porque a consola só tem permissão de leitura"
 
-#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/Ps3IsoDecryption.kt
-msgid "The image has no list of encrypted regions. It is not a complete copy of a PS3 disc."
-msgstr "A imagem não tem uma lista de regiões encriptadas. Não é uma cópia completa de um disco de PS3."
-
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/WebManClient.kt
+#: PSMultiTools.iOS/Core/Ps3/WebManClient.swift
 msgid "webMAN MOD does not allow connections from this device. Allow remote access in its setup."
 msgstr "O webMAN MOD não permite ligações a partir deste dispositivo. Permita o acesso remoto na respetiva configuração."
 
 #. {0} = name
 #. {1} = id
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/BrowserInstaller.kt
+#: PSMultiTools.iOS/Core/Ps5/BrowserInstaller.swift
 #, csharp-format
 msgid "The file {0} is missing. It is part of PS Multi Tools 16. Choose its folder {1}."
 msgstr "Falta o ficheiro {0}. Faz parte do PS Multi Tools 16. Escolha a pasta {1} dessa versão."
 
 #. {0} = files[0].location
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#: PSMultiTools.iOS/Core/Ps5/GameUpdates.swift
 #, csharp-format
 msgid "This deletes {0} from this device."
 msgstr "Esta ação elimina {0} deste dispositivo."
 
+#. {0} = files.count
 #. {0} = files.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#: PSMultiTools.iOS/Core/Ps5/GameUpdates.swift
 #, csharp-format
 msgid "This deletes {0} file from this device."
 msgid_plural "This deletes {0} files from this device."
@@ -12930,6 +13464,7 @@ msgstr[0] "Esta ação elimina {0} ficheiro deste dispositivo."
 msgstr[1] "Esta ação elimina {0} ficheiros deste dispositivo."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/YouTubeToolbox.kt
+#: PSMultiTools.iOS/Core/Ps5/YouTubeToolbox.swift
 msgid "The ELF loader that the Y2JB autoloader starts only takes payloads from the PS5 itself. To send from this device, add your own elfldr.elf to its autoload.txt."
 msgstr "O loader de ELF iniciado pelo Y2JB autoloader só aceita payloads da própria PS5. Para enviar a partir deste dispositivo, adicione o seu próprio elfldr.elf ao autoload.txt do autoloader."
 
@@ -12974,10 +13509,12 @@ msgid "Share"
 msgstr "Partilhar"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/HomePage.kt
+#: PSMultiTools.iOS/App/Pages/HomePage.swift
 msgid "Open a file or folder"
 msgstr "Abrir um ficheiro ou uma pasta"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
 msgid "About PS Multi Tools"
 msgstr "Acerca do PS Multi Tools"
 
@@ -12986,6 +13523,7 @@ msgid "Opens the page of this app in the Android settings"
 msgstr "Abre a página desta aplicação nas definições do Android"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/UI/ConsoleField.swift
 msgid "Ports and sign-in"
 msgstr "Portas e início de sessão"
 
@@ -13000,26 +13538,32 @@ msgid "The shared text has no web address."
 msgstr "O texto partilhado não contém nenhum endereço web."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Install games and updates on a PS4 or PS5"
 msgstr "Instalar jogos e atualizações numa PS4 ou PS5"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Start homebrew on a PS4 or PS5"
 msgstr "Iniciar homebrew numa PS4 ou PS5"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Console files"
 msgstr "Ficheiros da consola"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Share games"
 msgstr "Partilhar jogos"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Play games of this device on a PS3"
 msgstr "Jogar os jogos deste dispositivo numa PS3"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
 msgid "Names of PS3 discs from the Redump database and their disc keys"
 msgstr "Nomes de discos de PS3 da base de dados Redump, com as chaves de disco"
 
@@ -13087,6 +13631,7 @@ msgstr "O texto é demasiado longo para a área de transferência."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/FileActions.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/PickerHost.kt
+#: PSMultiTools.iOS/App/Storage/FileActions.swift
 msgid "No app on this device can open this."
 msgstr "Nenhuma aplicação neste dispositivo consegue abrir este item."
 
@@ -13096,7 +13641,9 @@ msgstr "Nenhuma aplicação neste dispositivo consegue abrir este item."
 msgid "Android does not allow the app to write into the folder {0}. Allow it in the settings of Android or choose another output folder in the settings of the app."
 msgstr "O Android não permite que a aplicação escreva na pasta {0}. Permita o acesso nas definições do Android ou escolha outra pasta de saída nas definições da aplicação."
 
+#. {0} = "\(packages)/\(folderNameOf(chosen.file.name))"
 #. {0} = PACKAGES
+#. {0} = packages
 #. {0} = target
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
@@ -13106,15 +13653,18 @@ msgid "The files go into the folder {0}."
 msgstr "Os ficheiros vão para a pasta {0}."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTools.kt
+#: PSMultiTools.iOS/App/Tools/Builder/BuilderTools.swift
 msgid "Packs the folder of an app or game into a fake-signed package and signs its programs."
 msgstr "Transforma a pasta de uma aplicação ou de um jogo num pacote com assinatura fake e assina os seus programas."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutPage.swift
 msgid "An AT9 file such as snd0.at9 in the folder sce_sys of a game. It plays on the home screen."
 msgstr "Um ficheiro AT9, como o snd0.at9 da pasta sce_sys de um jogo. É reproduzido no ecrã principal."
 
 #. {0} = copy.copied
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
 #, csharp-format
 msgid "The folder has {0} new file."
 msgid_plural "The folder has {0} new files."
@@ -13122,54 +13672,67 @@ msgstr[0] "A pasta tem {0} novo ficheiro."
 msgstr[1] "A pasta tem {0} novos ficheiros."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
 msgid "Copy and share"
 msgstr "Copiar e partilhar"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/ConnectionTools.kt
+#: PSMultiTools.iOS/App/Tools/Connection/ConnectionTools.swift
 msgid "Copies the running game, a disc, any folder or the system libraries from the PS5 to this device."
 msgstr "Copia o jogo em execução, um disco, qualquer pasta ou as bibliotecas do sistema da PS5 para este dispositivo."
 
+#. {0} = ByteSize.format(entry.size)
 #. {0} = size
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "The file is {0} large. The app downloads it completely and deletes its copy at the next start."
 msgstr "O ficheiro tem {0}. A aplicação transfere o ficheiro completo e elimina a cópia no próximo arranque."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 msgid "Another app"
 msgstr "Outra aplicação"
 
 #. {0} = format.name
 #. {1} = letter
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "The file uses {0}, which does not include the character \"{1}\". Save it as UTF-8 instead?"
 msgstr "O ficheiro usa {0}, que não inclui o carácter “{1}”. Guardar como UTF-8?"
 
 #. {0} = path
 #. {1} = backups
+#. {1} = output.label + "/" + Self.backups
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "This replaces {0} on the console. The app saves the original in the folder {1} on this device first."
 msgstr "Esta ação substitui {0} na consola. Antes disso, a aplicação guarda o original na pasta {1} deste dispositivo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/KernelLogStyle.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "Wrap lines"
 msgstr "Moldar linhas"
 
+#. {0} = "\(output.label)/\(Self.downloads)"
 #. {0} = folder
 #. {1} = console.console.label
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadTool.swift
 #, csharp-format
 msgid "The folder {0} has no payloads. The download list for the {1} offers some."
 msgstr "A pasta {0} não tem payloads. A lista de transferências da {1} oferece alguns."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadPage.swift
 msgid "This option applies to payloads that you send individually."
 msgstr "Aplica-se aos payloads que envia separadamente."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadPage.swift
 msgid "ELF, BIN, JAR, JS or LUA. The app keeps the list for the next time."
 msgstr "ELF, BIN, JAR, JS ou LUA. A aplicação guarda a lista para a próxima vez."
 
@@ -13182,36 +13745,45 @@ msgid "Log"
 msgstr "Registo"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
 msgid "Add .pkg files from this device, a USB drive or a network folder. The app sorts the game, its update and its add-ons for you."
 msgstr "Adicione ficheiros .pkg deste dispositivo, de uma unidade USB ou de uma pasta de rede. A aplicação coloca o jogo, a atualização e as expansões na ordem certa."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/AppDatabaseTool.swift
 msgid "Changes the files over FTP. The app saves the originals on this device first."
 msgstr "Altera os ficheiros por FTP. Antes disso, a aplicação guarda os originais neste dispositivo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/AppDatabaseTool.swift
 msgid "Changes copies of appinfo.db, app.db and param.json on this device. The app skips missing files."
 msgstr "Altera cópias de appinfo.db, app.db e param.json neste dispositivo. A aplicação ignora os ficheiros em falta."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "The files of the browser are not in this folder."
 msgstr "Os ficheiros do browser não estão nesta pasta."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "They are part of PS Multi Tools 16: copy its folder Tools to this device and choose it here."
 msgstr "Fazem parte do PS Multi Tools 16: copie a pasta Tools dessa versão para este dispositivo e escolha-a aqui."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "Files of the browser"
 msgstr "Ficheiros do browser"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "The check changes nothing on the console."
 msgstr "A verificação não altera nada na consola."
 
+#. {0} = changed.count
 #. {0} = changed.size
 #. {1} = address.host
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/EtaHenTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/EtaHenTool.swift
 #, csharp-format
 msgid "This changes {0} setting on the PS5 at {1}:"
 msgid_plural "This changes {0} settings on the PS5 at {1}:"
@@ -13221,20 +13793,25 @@ msgstr[1] "Esta ação altera {0} definições na PS5 ({1}):"
 #. {0} = path
 #. {1} = host
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This replaces {0} on the PS5 at {1}. The app saves the original on this device first."
 msgstr "Esta ação substitui {0} na PS5 ({1}). Antes disso, a aplicação guarda o original neste dispositivo."
 
 #. {0} = Homebrew.MAIN_FOLDER
+#. {0} = Homebrew.mainFolder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This copies the folder to {0} on the PS5."
 msgstr "Esta ação copia a pasta para {0} na PS5."
 
+#. {0} = files.count
 #. {0} = files.size
 #. {1} = size
 #. {2} = folder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This copies {0} file ({1}) to {2} on the PS5."
 msgid_plural "This copies {0} files ({1}) to {2} on the PS5."
@@ -13242,70 +13819,87 @@ msgstr[0] "Esta ação copia {0} ficheiro ({1}) para {2} na PS5."
 msgstr[1] "Esta ação copia {0} ficheiros ({1}) para {2} na PS5."
 
 #. {0} = file.name
+#. {0} = picture.name
 #. {1} = rom.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "{0} will be the picture of {1} on the PS5."
 msgstr "{0} será a imagem de {1} na PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 msgid "The app saves the old picture on this device first."
 msgstr "Antes disso, a aplicação guarda a imagem antiga neste dispositivo."
 
 #. {0} = rom.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "The PS5 has the new picture of {0}."
 msgstr "A PS5 já tem a nova imagem de {0}."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "Its settings and files appear here."
 msgstr "As definições e os ficheiros do homebrew aparecem aqui."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "The script of this homebrew starts it on the start page of websrv."
 msgstr "O script deste homebrew inicia-o na página inicial do websrv."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "This homebrew.js has no values that you can change here."
 msgstr "Este homebrew.js não tem valores que possa alterar aqui."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "Add files from this device."
 msgstr "Adicione ficheiros deste dispositivo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Start an FTP server on the console, for example etaHEN or the ftpsrv payload. Nothing changes before you write the new list."
 msgstr "Inicie um servidor FTP na consola, por exemplo o do etaHEN ou o payload ftpsrv. Nada muda antes de gravar a nova lista."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Shortcuts are entries of the notification list that open a page of the PS5."
 msgstr "Os atalhos são itens da lista de notificações que abrem uma página da PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Opens another page of the system or a web page."
 msgstr "Abre outra página do sistema ou uma página web."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Adds a notification that opens the web browser of the PS5 with these pages."
 msgstr "Adiciona uma notificação que abre o browser da PS5 com estas páginas."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "This console has no notifications."
 msgstr "Esta consola não tem notificações."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Add a shortcut and write it to the console."
 msgstr "Adicione um atalho e grave-o na consola."
 
 #. {0} = item.fileName
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 #, csharp-format
 msgid "{0} is already on this device. Delete it first if you want another version."
 msgstr "{0} já está neste dispositivo. Elimine-o primeiro se quiser outra versão."
 
 #. {0} = added.size
+#. {0} = count
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 #, csharp-format
 msgid "{0} package is in the Downloads list now."
 msgid_plural "{0} packages are in the Downloads list now."
@@ -13313,80 +13907,99 @@ msgstr[0] "{0} pacote está agora na lista Transferências."
 msgstr[1] "{0} pacotes estão agora na lista Transferências."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "For download links that you have copied in your browser"
 msgstr "Para links de transferência que copiou no browser"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Addresses of .pkg files"
 msgstr "Endereços de ficheiros .pkg"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Download all"
 msgstr "Transferir tudo"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Delete parts"
 msgstr "Eliminar partes"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "This file was part of PS Multi Tools 16. Choose your copy once. The app remembers it."
 msgstr "Este ficheiro fazia parte do PS Multi Tools 16. Escolha a sua cópia uma única vez. A aplicação memoriza a escolha."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Close YouTube on the PS5 and start an FTP server, for example etaHEN or the ftpsrv payload."
 msgstr "Feche o YouTube na PS5 e inicie um servidor FTP, por exemplo o do etaHEN ou o payload ftpsrv."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Choose the new data file and replace the old one."
 msgstr "Escolha o novo ficheiro de dados e substitua o antigo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start YouTube on the PS5."
 msgstr "Inicie o YouTube na PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Connect a USB drive to this device and choose it."
 msgstr "Ligue uma unidade USB a este dispositivo e escolha-a."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Save the newest update of the Y2JB autoloader to the drive."
 msgstr "Guarde na unidade a atualização mais recente do Y2JB autoloader."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Put the drive into the PS5 and start YouTube, which installs the update."
 msgstr "Ligue a unidade à PS5 e inicie o YouTube, que instala a atualização."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Install the package. The PS5 downloads it by itself."
 msgstr "Instale o pacote. A própria PS5 faz a transferência."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start YouTube with Y2JB on the PS5."
 msgstr "Inicie o YouTube com Y2JB na PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Wait until YouTube shows that it is waiting for a payload, and on which port."
 msgstr "Espere até o YouTube mostrar que está a aguardar um payload e em que porta."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Enter this port and send Lapse."
 msgstr "Introduza esta porta e envie o Lapse."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start the ELF loader on the PS5."
 msgstr "Inicie o loader de ELF na PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Send etaHEN. The newest version comes from GitHub, and the app keeps it for the next time."
 msgstr "Envie o etaHEN. A aplicação transfere a versão mais recente do GitHub e guarda-a para a próxima vez."
 
 #. {0} = folder.location
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/DiscConvertTool.swift
 #, csharp-format
 msgid "{0} contains no CUE sheets or BIN files."
 msgstr "{0} não contém ficheiros CUE nem BIN."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/DiscConvertTool.swift
 msgid "Choose CUE sheets together with their BIN files, or the folder with them. A BIN file without a CUE sheet counts as one data track."
 msgstr "Escolha os ficheiros CUE juntamente com os ficheiros BIN correspondentes ou a pasta que os contém. Um ficheiro BIN sem ficheiro CUE conta como uma única faixa de dados."
 
@@ -13397,6 +14010,7 @@ msgid "Android does not let apps read the whole folder {0}. Add the files instea
 msgstr "O Android não permite que as aplicações leiam toda a pasta {0}. Em alternativa, adicione os ficheiros. Mantenha premido um ficheiro da lista para escolher vários."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/Ps3IsoParts.kt
+#: PSMultiTools.iOS/App/Tools/Discs/Ps3IsoParts.swift
 #: PSMultiTools.Core/Data/downloads.json
 msgid "Keys (.dkey files)"
 msgstr "Chaves (ficheiros .dkey)"
@@ -13432,252 +14046,315 @@ msgid "Connect a USB drive to this device, with an adapter if the plug does not 
 msgstr "Ligue uma unidade USB a este dispositivo, com um adaptador se a ficha não encaixar. Aparecerá aqui imediatamente."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Choose the file, the folder of a backup or a PS5 package."
 msgstr "Escolha o ficheiro, a pasta de um backup ou um pacote de PS5."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Choose the file or the folder of an app."
 msgstr "Escolha o ficheiro ou a pasta de uma aplicação."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Reads and saves the file over FTP."
 msgstr "Lê e guarda o ficheiro por FTP."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "You see the new names before the app renames anything."
 msgstr "A aplicação mostra os novos nomes antes de renomear qualquer item."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "What the app looks for"
 msgstr "O que a aplicação procura"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "Other files with the same name get the new name, too."
 msgstr "Outros ficheiros com o mesmo nome também recebem o novo nome."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/SfoEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/SfoEditorPage.swift
 msgid "Choose the file or the folder of a game."
 msgstr "Escolha o ficheiro ou a pasta de um jogo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/StoreTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/StoreTool.swift
 msgid "Every PS4 package has one."
 msgstr "Todos os pacotes de PS4 têm um."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "The app finds games, packages and disc images of all consoles in it, also in subfolders."
 msgstr "A aplicação encontra nela jogos, pacotes e imagens de disco de todas as consolas, também em subpastas."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "A folder that you remove only leaves this list. The app deletes no files."
 msgstr "As pastas que remove só saem desta lista. A aplicação não elimina nenhum ficheiro."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "The app found no backups and no packages."
 msgstr "A aplicação não encontrou backups nem pacotes."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "All consoles"
 msgstr "Todas as consolas"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryDetails.swift
 msgid "Another app on this device, for example an emulator."
 msgstr "Outra aplicação neste dispositivo, por exemplo um emulador."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Choose the folder of a decrypted PS5 or PS4 game."
 msgstr "Escolha a pasta de um jogo desencriptado de PS5 ou PS4."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Save textures as PNG"
 msgstr "Guardar as texturas como PNG"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Other apps cannot open DDS textures."
 msgstr "Outras aplicações não conseguem abrir texturas DDS."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Save AT9 sounds as WAV"
 msgstr "Guardar os sons AT9 como WAV"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Other apps cannot play AT9 sounds."
 msgstr "Outras aplicações não conseguem reproduzir sons AT9."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "Afterwards the programs start on this version and on newer ones."
 msgstr "Depois disso, os programas iniciam nesta versão e nas mais recentes."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The console loads these libraries instead of its own."
 msgstr "A consola carrega estas bibliotecas em vez das próprias."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The app changes the decrypted programs in this folder. The originals stay next to them with the extension .bak."
 msgstr "A aplicação altera os programas desencriptados desta pasta. Os originais ficam ao lado com a extensão .bak."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The app changes the decrypted programs in this folder. Without backups you cannot undo this."
 msgstr "A aplicação altera os programas desencriptados desta pasta. Sem cópias de segurança, não consegue anular isto."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaTool.swift
 msgid "Save as WAV"
 msgstr "Guardar como WAV"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTools.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaTools.swift
 msgid "Plays AT9 and WAV sounds and saves AT9 sounds as WAV."
 msgstr "Reproduz sons AT9 e WAV e guarda sons AT9 como WAV."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaContent.swift
+#: PSMultiTools.iOS/App/Tools/Media/MediaViewer.swift
 msgid "Full screen"
 msgstr "Ecrã inteiro"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaContent.swift
 msgid "Show or hide the controls"
 msgstr "Mostrar ou ocultar os controlos"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/Player.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerEngines.swift
 msgid "Another app uses the loudspeaker. Try again when it has finished."
 msgstr "Outra aplicação está a usar o altifalante. Tente novamente quando ela terminar."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerView.swift
 msgid "Previous file"
 msgstr "Ficheiro anterior"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerView.swift
 msgid "Next file"
 msgstr "Ficheiro seguinte"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SelfDecrypterTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SelfDecrypterTool.swift
 msgid "The payload may still run on the console."
 msgstr "O payload talvez ainda esteja em execução na consola."
 
 #. {0} = folder.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 #, csharp-format
 msgid "There are no AT9 or WAV files in {0}."
 msgstr "Não há ficheiros AT9 nem WAV em {0}."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "Open AT9 or WAV files"
 msgstr "Abra ficheiros AT9 ou WAV"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "AT9 is the sound format of the PS Vita, PS4 and PS5. The file snd0.at9 of a game is its music on the home screen."
 msgstr "AT9 é o formato de som da PS Vita, da PS4 e da PS5. O ficheiro snd0.at9 de um jogo é a sua música no ecrã principal."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "16-bit plays everywhere. The other formats keep more detail for editing."
 msgstr "O formato de 16 bits funciona em qualquer leitor. Os outros formatos mantêm mais detalhe para edição."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "There is no app.json with the parts of a package among these files."
 msgstr "Não há entre estes ficheiros um app.json com as partes de um pacote."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "The drive with the disc, the copy of a complete disc, or the folder with app.json, app_0.pkg and app_sc.pkg. You can also choose all of these files together."
 msgstr "A unidade com o disco, a cópia de um disco completo ou a pasta com app.json, app_0.pkg e app_sc.pkg. Também pode escolher todos estes ficheiros em conjunto."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "Reads all parts and compares them with the checksums of the disc. This writes no files."
 msgstr "Lê todas as partes e compara-as com os checksums do disco, sem gravar nenhum ficheiro."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageField.swift
 msgid "A split package has several files. Choose all of them, or their folder."
 msgstr "Um pacote dividido tem vários ficheiros. Escolha-os todos ou a pasta que os contém."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/ExtractorTool.swift
 msgid "Select the files that you need. Without a selection the app extracts everything."
 msgstr "Selecione os ficheiros de que precisa. Sem seleção, a aplicação extrai tudo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageField.swift
 msgid "Choose the missing files as well. The app keeps the other parts."
 msgstr "Escolha também os ficheiros em falta. A aplicação mantém as outras partes."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "Tap a picture to see it in full size."
 msgstr "Toque numa imagem para a ver em tamanho real."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "The app reads the parts as one file."
 msgstr "A aplicação lê as partes como um único ficheiro."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "The app only reads the first part."
 msgstr "A aplicação só lê a primeira parte."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoTool.swift
 msgid "PKG files of PS3, PS4, PS5, PSP and PS Vita, EBOOT.PBP, PARAM.SFO and folders with games."
 msgstr "Ficheiros PKG de PS3, PS4, PS5, PSP e PS Vita, EBOOT.PBP, PARAM.SFO e pastas com jogos."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "These files are not parts of a split package. The names of parts end with _0.pkg, _1.pkg and _sc.pkg."
 msgstr "Estes ficheiros não são partes de um pacote dividido. Os nomes das partes terminam em _0.pkg, _1.pkg e _sc.pkg."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "Games and updates from the store come as name_0.pkg, name_1.pkg and name_sc.pkg. Choose all parts of a package, or their folder. You do not have to rename any file."
 msgstr "Os jogos e as atualizações da loja vêm como nome_0.pkg, nome_1.pkg e nome_sc.pkg. Escolha todas as partes de um pacote ou a pasta que as contém. Não é preciso renomear nenhum ficheiro."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "A console does not need the merged package. The PKG sender passes the parts on as one file."
 msgstr "A consola não precisa do pacote unido. O “Envio de PKG” transmite as partes como um único ficheiro."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageTools.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageTools.swift
 msgid "Extracts games, updates, add-ons and themes for the PS Vita, and PSP and PS1 games for its emulator."
 msgstr "Extrai jogos, atualizações, expansões e temas para a PS Vita, bem como jogos de PSP e PS1 para o respetivo emulador."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgid "There is no file with the name of a part in this folder."
 msgstr "Não há nesta pasta nenhum ficheiro com o nome de uma parte."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgid "Choose the files one by one, or a folder that has them with the names of the parts."
 msgstr "Escolha os ficheiros um a um ou uma pasta que os contenha com os nomes das partes."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ExtractorTool.swift
 msgid "Fake-signed packages only need it for their network files and licenses. If you enter nothing, the app uses 32 zeros, like most packages."
 msgstr "Os pacotes com assinatura fake só precisam dele para os ficheiros de rede e as licenças. Se o campo ficar vazio, a aplicação usa 32 zeros, como a maioria dos pacotes."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ViewerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ViewerTool.swift
 msgid "The creator of a package chooses its passcode. Most packages use 32 zeros, and the app tries those first."
 msgstr "O criador de um pacote escolhe o respetivo código de acesso. A maioria dos pacotes usa 32 zeros, por isso a aplicação testa primeiro esse código."
 
 #. {0} = FOLDER
+#. {0} = VitaPackageTool.folder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/VitaPackageTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/VitaPackageTool.swift
 #, csharp-format
 msgid "Copy the content of the folder {0} to ux0: of the console, for example with VitaShell. Then choose \"Refresh livearea\" there."
 msgstr "Copie o conteúdo da pasta {0} para ux0: na consola, por exemplo com o VitaShell. Depois escolha “Refresh livearea” no VitaShell."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Image files of PCSX2, the PS3 and Open PS2 Loader, for example Mcd001.ps2."
 msgstr "Ficheiros de imagem do PCSX2, da PS3 e do Open PS2 Loader, por exemplo Mcd001.ps2."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Add the files of a saved game."
 msgstr "Adicione os ficheiros dos dados guardados de um jogo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Add the folder of a saved game, for example BASLUS-20062."
 msgstr "Adicione a pasta dos dados guardados de um jogo, por exemplo BASLUS-20062."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "This folder has none of these subfolders yet. Create them and copy your backups into them."
 msgstr "Esta pasta ainda não tem nenhuma destas subpastas. Crie-as e copie para elas os seus backups."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "The subfolders are still empty. Copy your backups into them."
 msgstr "As subpastas ainda estão vazias. Copie para elas os seus backups."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "The PS3 may change files"
 msgstr "A PS3 pode alterar ficheiros"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "Programs on the PS3 can copy files into the shared folders and delete them."
 msgstr "Os programas na PS3 podem copiar ficheiros para as pastas partilhadas e eliminá-los."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "With these lists, folders from different drives appear as one folder on the PS3. The files stay where they are."
 msgstr "Com estas listas, pastas de unidades diferentes aparecem como uma única pasta na PS3. Os ficheiros ficam onde estão."
 
@@ -13693,47 +14370,172 @@ msgstr "Manter o ecrã ligado"
 msgid "With the screen off, Android saves power on Wi-Fi. When games stutter, turn this on and leave this page open."
 msgstr "Com o ecrã desligado, o Android poupa energia no Wi-Fi. Se os jogos não correrem de forma fluida, ative esta opção e deixe esta página aberta."
 
+#. {0} = name
 #. {0} = setup.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 #, csharp-format
 msgid "webMAN MOD on the PS3 knows this device as {0}. After a scan for games the backups are on the XMB."
 msgstr "O webMAN MOD na PS3 conhece este dispositivo como {0}. Depois de uma procura de jogos, os backups aparecem no XMB."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "With the address of the PS3 you can open the setup on this device and paste the address of the server."
 msgstr "Com o endereço da PS3, pode abrir a configuração neste dispositivo e colar o endereço do servidor."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "webMAN MOD answers, but this device is not in its setup yet."
 msgstr "O webMAN MOD responde, mas este dispositivo ainda não está na respetiva configuração."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/Ps3Tools.swift
 msgid "Plays backups from this device on the PS3 over the network."
 msgstr "Permite jogar na PS3, através da rede, os backups deste dispositivo."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/Ps3Tools.swift
 msgid "Opens, creates and formats images of PS2 memory cards and copies saved games to and from them."
 msgstr "Abre, cria e formata imagens de cartões de memória de PS2. Também copia dados guardados para elas ou a partir delas."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "Control the PS3 from here"
 msgstr "Controle a PS3 a partir daqui"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "Start games, eject discs, read temperatures and turn the console off. webMAN MOD has to be running on the PS3."
 msgstr "Inicie jogos, ejete discos, consulte as temperaturas e desligue a consola. O webMAN MOD tem de estar em execução na PS3."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "The PS3 turns off or restarts. The page connects again when it is back."
 msgstr "A PS3 está a desligar-se ou a reiniciar. A página volta a ligar-se quando a consola estiver novamente disponível."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 msgid "Some tools show more when they have these files. They belong to other developers."
 msgstr "Algumas ferramentas mostram mais informações com estes ficheiros, que são de outros programadores."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 msgid "The app deletes its copy. Your own file stays."
 msgstr "A aplicação elimina a cópia que criou. O seu ficheiro original é mantido."
+
+#: PSMultiTools.iOS/App/Jobs/BackgroundWork.swift
+msgid "iOS has paused the job. Open the app to go on."
+msgstr "O iOS colocou a tarefa em pausa. Abra a aplicação para continuar."
+
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
+msgid "Opens the page of this app in the iOS settings"
+msgstr "Abre a página desta aplicação nas definições do iOS"
+
+#: PSMultiTools.iOS/App/Shell/ConsoleSearch.swift
+msgid "No console was found. Turn the console on and connect it to the same network as this device."
+msgstr "Não foi encontrada nenhuma consola. Ligue a consola e verifique se está na mesma rede que este dispositivo."
+
+#: PSMultiTools.iOS/App/Shell/NetworkPermission.swift
+msgid "iOS has to allow the app to talk to devices in your local network. Open Settings > Privacy & Security > Local Network and turn on PS Multi Tools."
+msgstr "A aplicação precisa da permissão do iOS para comunicar com os dispositivos da sua rede local. Abra Definições > “Privacidade e segurança” > “Rede local” e ative o PS Multi Tools."
+
+#: PSMultiTools.iOS/App/Shell/SystemTexts.swift
+msgid "PS Multi Tools connects to the consoles in your home network and sends files to them."
+msgstr "O PS Multi Tools liga-se às consolas na sua rede doméstica e envia-lhes ficheiros."
+
+#: PSMultiTools.iOS/App/Shell/SystemTexts.swift
+msgid "PS Multi Tools saves the screenshots and videos of your consoles in your photo library."
+msgstr "O PS Multi Tools guarda as capturas de ecrã e os vídeos das suas consolas na sua fototeca."
+
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
+msgid "On My iPad/PS Multi Tools"
+msgstr "No meu iPad/PS Multi Tools"
+
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
+msgid "On My iPhone/PS Multi Tools"
+msgstr "No meu iPhone/PS Multi Tools"
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+#: PSMultiTools.iOS/App/Tools/Library/LibraryTool.swift
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerTool.swift
+msgid "The folder is not available. Connect its drive or choose it again."
+msgstr "A pasta não está disponível. Ligue a unidade correspondente ou escolha a pasta novamente."
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+msgid "iOS does not allow the app to rename a single file. Open its folder instead."
+msgstr "O iOS não permite que a aplicação renomeie um ficheiro individual. Em alternativa, abra a pasta do ficheiro."
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+msgid "iOS does not allow the app to delete a single file. Open its folder instead."
+msgstr "O iOS não permite que a aplicação elimine um ficheiro individual. Em alternativa, abra a pasta do ficheiro."
+
+#: PSMultiTools.iOS/App/Tools/Builder/HomeScreenPreview.swift
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutPage.swift
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPictures.swift
+msgid "Photos"
+msgstr "Fotografias"
+
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
+msgid "Leave this app open and the screen on until the console has loaded everything. In the background, iOS can pause the transfer."
+msgstr "Deixe esta aplicação aberta e o ecrã ligado até a consola transferir tudo. Em segundo plano, o iOS pode colocar a transferência em pausa."
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+msgid "Save to Photos"
+msgstr "Guardar em Fotografias"
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+msgid "iOS does not allow the app to add pictures and videos to your photo library. Open the settings of the app, tap Photos and allow it."
+msgstr "O iOS não permite que a aplicação adicione imagens e vídeos à sua fototeca. Abra as definições da aplicação, toque em Fotografias e permita o acesso."
+
+#. {0} = count
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file was saved in Photos."
+msgid_plural "{0} files were saved in Photos."
+msgstr[0] "{0} ficheiro foi guardado em Fotografias."
+msgstr[1] "{0} ficheiros foram guardados em Fotografias."
+
+#. {0} = failed.count
+#. {1} = Texts.firstOf(failed)
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file could not be saved in Photos: {1}. The log shows the reason."
+msgid_plural "{0} files could not be saved in Photos: {1}. The log shows the reasons."
+msgstr[0] "Não foi possível guardar {0} ficheiro em Fotografias: {1}. O registo mostra o motivo."
+msgstr[1] "Não foi possível guardar {0} ficheiros em Fotografias: {1}. O registo mostra os motivos."
+
+#. {0} = others
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file is only in the folder, because Photos does not support its format."
+msgid_plural "{0} files are only in the folder, because Photos does not support their format."
+msgstr[0] "{0} ficheiro está apenas na pasta, porque a aplicação Fotografias não suporta o respetivo formato."
+msgstr[1] "{0} ficheiros estão apenas na pasta, porque a aplicação Fotografias não suporta o respetivo formato."
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
+msgid "Preview"
+msgstr "Pré-visualização"
+
+#: PSMultiTools.iOS/App/Tools/Discs/DiscParts.swift
+msgid "Open its folder"
+msgstr "Abrir pasta do ficheiro"
+
+#. {0} = file.name
+#. {1} = Texts.firstOf(missing.names)
+#: PSMultiTools.iOS/App/Tools/Discs/DiscParts.swift
+#, csharp-format
+msgid "{0} needs {1}, but iOS only shows the app the files that you choose."
+msgstr "{0} precisa de {1}, mas o iOS só mostra à aplicação os ficheiros que escolhe."
+
+#. {0} = version
+#: PSMultiTools.iOS/App/Tools/Media/WebPlayer.swift
+#, csharp-format
+msgid "iOS {0} and newer versions play this format. You can open the file with another app."
+msgstr "O iOS {0} e as versões mais recentes reproduzem este formato. Pode abrir o ficheiro com outra aplicação."
+
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
+msgid "Keep this app open while the PS3 plays. iOS can end the connection when you open another app or lock the screen."
+msgstr "Deixe esta aplicação aberta enquanto joga na PS3. O iOS pode encerrar a ligação se abrir outra aplicação ou bloquear o ecrã."
 
 #. About tonyhax
 #: PSMultiTools.Core/Data/downloads.json
@@ -14182,6 +14984,95 @@ msgstr "Bloqueia todas as ligações da consola, usado pelo Y2JB."
 #: Build/macOS/Info.plist
 msgid "PS Multi Tools connects to the console in your home network."
 msgstr "O PS Multi Tools liga-se à consola na sua rede doméstica."
+
+#. {0} = Arch Linux, Manjaro, CachyOS
+#. {0} = Debian, Ubuntu, Linux Mint
+#. {0} = Fedora
+#. {0} = FreeBSD
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Installs what PS Multi Tools needs on {0} and adds it to the program menu."
+msgstr "Instala tudo aquilo de que o PS Multi Tools precisa em {0} e adiciona o programa ao menu de aplicações."
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "--minimal: installs only what the program needs to start"
+msgstr "--minimal: instala só aquilo de que o programa precisa para iniciar"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Web pages inside of the program"
+msgstr "Páginas web dentro do programa"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Memory card adaptor of the PS3"
+msgstr "Adaptador de cartão de memória da PS3"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Drive of the PSX"
+msgstr "Unidade da PSX"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Decrypting content of the PS Vita"
+msgstr "Desencriptar conteúdo da PS Vita"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Emulators from the archive of the release"
+msgstr "Emuladores do ficheiro comprimido da versão"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Preparing the program folder"
+msgstr "A preparar a pasta do programa"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Adding PS Multi Tools to the program menu"
+msgstr "A adicionar o PS Multi Tools ao menu de aplicações"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "The program PSMultiTools was not found. Copy this script into its folder and run it again to add the menu entry."
+msgstr "O programa PSMultiTools não foi encontrado. Copie este script para a pasta do programa e execute-o novamente para adicionar a entrada ao menu."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "Turning on the Linux compatibility layer"
+msgstr "A ativar a camada de compatibilidade Linux"
+
+#: Installers/FreeBSD_Installer.sh
+msgid "Loading the list of packages"
+msgstr "A transferir a lista de pacotes"
+
+#: Installers/FreeBSD_Installer.sh
+msgid "If pkg asks about a newer version of FreeBSD, its packages may not start on this one. Answer n and update FreeBSD first."
+msgstr "Se o pkg perguntar por uma versão mais recente do FreeBSD, os pacotes dessa versão podem não iniciar nesta. Responda n e atualize primeiro o FreeBSD."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "The list of packages could not be loaded."
+msgstr "Não foi possível transferir a lista de pacotes."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "If pkg names another version of FreeBSD above, its packages are made for a newer release than yours, and some of them would not start. Update FreeBSD with freebsd-update, then run this script again."
+msgstr "Se o pkg indicar acima outra versão do FreeBSD, os respetivos pacotes foram feitos para uma versão mais recente do que a sua, e alguns deles não iniciariam. Atualize o FreeBSD com freebsd-update e depois execute este script novamente."
+
+#: Installers/WineVCRuntimes.sh
+msgid "Run this script without sudo. Wine keeps its files in the home folder of the user."
+msgstr "Execute este script sem sudo. O Wine guarda os seus ficheiros na pasta pessoal do utilizador."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format

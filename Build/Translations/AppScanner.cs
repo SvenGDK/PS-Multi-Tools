@@ -4,26 +4,35 @@ using System.Text;
 namespace Translations;
 
 /// <summary>
-/// Finds the texts in the source code of the Android app: t("..."), t("... {0}", value), t(number, "...", "...", value), mark("..."), mark("explanation", "...") and t(mark("explanation", "... {0}"), value).
-/// The app and the desktop program share their translations.
+/// Finds the texts in the source code of the apps for Android (Kotlin) and iOS (Swift): t("..."), t("... {0}", value), t(number, "...", "...", value), mark("..."), mark("explanation", "...") and
+/// t(mark("explanation", "... {0}"), value). The apps and the desktop program share their translations.
 /// </summary>
-internal static class KotlinScanner
+internal static class AppScanner
 {
-    private static readonly string[] Folders = ["PSMultiTools.Android/core/src/main/kotlin", "PSMultiTools.Android/app/src/main/kotlin"];
+    private static readonly (string Path, bool IsSwift)[] Folders =
+    [
+        ("PSMultiTools.Android/core/src/main/kotlin", false),
+        ("PSMultiTools.Android/app/src/main/kotlin", false),
+        ("PSMultiTools.iOS/Core", true),
+        ("PSMultiTools.iOS/App", true),
+    ];
 
     public static void Scan(string root, TextList texts)
     {
         var found = new TextList();
-        foreach (string folder in Folders.Select(f => Path.Combine(root, f)).Where(Directory.Exists))
-            foreach (string path in Directory.EnumerateFiles(folder, "*.kt", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
-                new Reader(File.ReadAllText(path), Path.GetRelativePath(root, path).Replace('\\', '/'), found).Scan();
+        foreach (var (folder, isSwift) in Folders)
+        {
+            if (!Directory.Exists(Path.Combine(root, folder))) continue;
+            foreach (string path in Directory.EnumerateFiles(Path.Combine(root, folder), isSwift ? "*.swift" : "*.kt", SearchOption.AllDirectories).Order(StringComparer.Ordinal))
+                new Reader(File.ReadAllText(path), Path.GetRelativePath(root, path).Replace('\\', '/'), isSwift, found).Scan();
+        }
         texts.AddMissing(found);
     }
 
     /// <summary>An argument of a call: its text when it is a constant, and its source code.</summary>
     private sealed record Argument(string? Text, bool HasTemplate, string Code);
 
-    private sealed class Reader(string code, string file, TextList texts)
+    private sealed class Reader(string code, string file, bool isSwift, TextList texts)
     {
         public void Scan()
         {
@@ -37,7 +46,7 @@ internal static class KotlinScanner
                 if (name is not ("t" or "mark") || i == code.Length || code[i] != '(') continue;
                 // The declarations of the two functions themselves, and functions of other classes.
                 string before = code[..start].TrimEnd(' ');
-                if (before.EndsWith('.') || before.EndsWith("fun", StringComparison.Ordinal)) continue;
+                if (before.EndsWith('.') || before.EndsWith(isSwift ? "func" : "fun", StringComparison.Ordinal)) continue;
                 // Only looks ahead: the arguments can have calls of their own.
                 Take(name, Arguments(i + 1), code.AsSpan(0, start).Count('\n') + 1);
             }
@@ -46,7 +55,9 @@ internal static class KotlinScanner
         private void Take(string name, List<Argument> arguments, int line)
         {
             string place = $"{file}({line})";
-            if (arguments.Find(a => a is { Text: not null, HasTemplate: true }) is { } joined && arguments.IndexOf(joined) < 3)
+            // Only the texts have to be constant. A value can be put together.
+            var constant = arguments.Take(arguments is not [{ Text: not null }, ..] ? 3 : name == "mark" ? 2 : 1);
+            if (constant.FirstOrDefault(a => a is { Text: not null, HasTemplate: true }) is { } joined)
             {
                 texts.Problems.Add($"{place}: use {{0}} for the value in \"{joined.Text}\".");
                 return;
@@ -78,7 +89,7 @@ internal static class KotlinScanner
         private (string Explanation, string Text)? Marked(Argument argument)
         {
             const string Start = "mark(";
-            return argument.Code.StartsWith(Start, StringComparison.Ordinal) && new Reader(argument.Code, file, texts).Arguments(Start.Length) is [{ Text: { } explanation }, { Text: { } text }] ? (explanation, text) : null;
+            return argument.Code.StartsWith(Start, StringComparison.Ordinal) && new Reader(argument.Code, file, isSwift, texts).Arguments(Start.Length) is [{ Text: { } explanation }, { Text: { } text }] ? (explanation, text) : null;
         }
 
         private void Compare(string place, string text, int values)
@@ -132,7 +143,18 @@ internal static class KotlinScanner
 
         private bool SkipString(ref int i)
         {
-            if (code[i] == '\'')
+            if (isSwift && code[i] == '#')
+            {
+                // A raw text of Swift such as #"a "word""#. It has patterns, no texts for the user.
+                int quote = i;
+                while (quote < code.Length && code[quote] == '#') quote++;
+                if (quote == code.Length || code[quote] != '"') return false;
+                string close = "\"" + code[i..quote];
+                int end = code.IndexOf(close, quote + 1, StringComparison.Ordinal);
+                i = end < 0 ? code.Length : end + close.Length;
+                return true;
+            }
+            if (code[i] == '\'' && !isSwift)
             {
                 // A single letter, also '\'' and '\u2068'.
                 i += i + 1 < code.Length && code[i + 1] == '\\' ? 3 : 2;
@@ -144,16 +166,17 @@ internal static class KotlinScanner
             int start = i;
             ReadString(ref i, new StringBuilder());
             // The code inside of a text can have texts of its own.
-            for (int at = code.IndexOf("${", start, i - start, StringComparison.Ordinal); at >= 0 && at < i; at = at + 2 < i ? code.IndexOf("${", at + 2, i - at - 2, StringComparison.Ordinal) : -1)
+            string open = isSwift ? "\\(" : "${";
+            for (int at = code.IndexOf(open, start, i - start, StringComparison.Ordinal); at >= 0 && at < i; at = at + 2 < i ? code.IndexOf(open, at + 2, i - at - 2, StringComparison.Ordinal) : -1)
             {
                 int end = at + 2;
                 SkipCode(ref end);
-                new Reader(code[(at + 2)..Math.Max(at + 2, end - 1)], file, texts).Scan();
+                new Reader(code[(at + 2)..Math.Max(at + 2, end - 1)], file, isSwift, texts).Scan();
             }
             return true;
         }
 
-        /// <summary>Reads a text with its escaped letters. Returns true when it has values such as $name.</summary>
+        /// <summary>Reads a text with its escaped letters. Returns true when it has values such as $name or \(name).</summary>
         private bool ReadString(ref int i, StringBuilder text)
         {
             bool isRaw = string.CompareOrdinal(code, i, "\"\"\"", 0, 3) == 0, hasTemplate = false;
@@ -162,7 +185,14 @@ internal static class KotlinScanner
             {
                 char c = code[i];
                 if (isRaw ? string.CompareOrdinal(code, i, "\"\"\"", 0, 3) == 0 : c == '"') { i += isRaw ? 3 : 1; break; }
-                if (c == '$' && i + 1 < code.Length && (code[i + 1] == '{' || char.IsLetter(code[i + 1])))
+                if (isSwift && c == '\\' && i + 1 < code.Length && code[i + 1] == '(')
+                {
+                    hasTemplate = true;
+                    i += 2;
+                    SkipCode(ref i);
+                    continue;
+                }
+                if (!isSwift && c == '$' && i + 1 < code.Length && (code[i + 1] == '{' || char.IsLetter(code[i + 1])))
                 {
                     hasTemplate = true;
                     i++;
@@ -171,6 +201,13 @@ internal static class KotlinScanner
                 }
                 if (c != '\\' || isRaw) { text.Append(c); i++; continue; }
                 char next = code[i + 1];
+                if (next == 'u' && isSwift)
+                {
+                    int end = code.IndexOf('}', i);
+                    text.Append(char.ConvertFromUtf32(int.Parse(code.AsSpan(i + 3, end - i - 3), NumberStyles.HexNumber, CultureInfo.InvariantCulture)));
+                    i = end + 1;
+                    continue;
+                }
                 if (next == 'u') { text.Append((char)int.Parse(code.AsSpan(i + 2, 4), NumberStyles.HexNumber, CultureInfo.InvariantCulture)); i += 6; continue; }
                 text.Append(next switch { 'n' => '\n', 't' => '\t', 'r' => '\r', _ => next });
                 i += 2;
@@ -181,11 +218,12 @@ internal static class KotlinScanner
         /// <summary>Goes behind the bracket that ends a block of code.</summary>
         private void SkipCode(ref int i)
         {
+            var (open, close) = isSwift ? ('(', ')') : ('{', '}');
             for (int depth = 1; i < code.Length && depth > 0;)
             {
                 if (code[i] == '"') { ReadString(ref i, new StringBuilder()); continue; }
-                if (code[i] == '{') depth++;
-                else if (code[i] == '}') depth--;
+                if (code[i] == open) depth++;
+                else if (code[i] == close) depth--;
                 i++;
             }
         }

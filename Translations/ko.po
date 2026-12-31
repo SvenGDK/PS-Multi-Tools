@@ -65,8 +65,8 @@ msgid "Project page"
 msgstr "프로젝트 페이지"
 
 #: PSMultiTools/Catalog/CatalogView.axaml
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
 #: PSMultiTools/Features/Packages/FtpBrowserTool.cs
-#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "Download"
 msgstr "다운로드"
 
@@ -134,15 +134,15 @@ msgstr "여기에 웹페이지를 표시할 수 없습니다. 브라우저를 �
 msgid "Open in browser"
 msgstr "브라우저에서 열기"
 
+#: PSMultiTools/Dialogs/ChoiceDialogView.axaml
 #: PSMultiTools/Dialogs/DialogService.cs
 #: PSMultiTools/Dialogs/PromptDialogView.axaml
-#: PSMultiTools/Dialogs/ToolChoiceDialogView.axaml
 msgid "Cancel"
 msgstr "취소"
 
 #: PSMultiTools/Dialogs/DialogService.cs
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
 #: PSMultiTools/Features/Packages/FtpBrowserTool.cs
-#: PSMultiTools/Features/Ps5Library/Ps5Actions.cs
 msgid "Continue"
 msgstr "계속"
 
@@ -1357,6 +1357,324 @@ msgstr "모두 선택 또는 해제"
 msgid "Gives the entries of the last run their old names again"
 msgstr "마지막 작업에서 바꾼 항목의 이름을 원래대로 되돌립니다"
 
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Tap \"Allow\" on your other Apple device and enter the code that it shows."
+msgstr "다른 Apple 기기에서 “허용”을 누르고 표시되는 코드를 입력하세요."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the code from the text message."
+msgstr "문자 메시지에 있는 코드를 입력하세요."
+
+#. {0} = phone.Number
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+#, csharp-format
+msgid "Enter the code from the text message to {0}."
+msgstr "{0}번으로 보낸 문자 메시지에 있는 코드를 입력하세요."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the email address and the password."
+msgstr "이메일 주소와 비밀번호를 입력하세요."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialog.cs
+msgid "Enter the code."
+msgstr "코드를 입력하세요."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "PS Multi Tools signs the app with a certificate from Apple. A free account is enough, also a second one that you only use for this. Your password is only checked by Apple and never saved."
+msgstr "PS Multi Tools가 Apple의 인증서로 앱에 서명합니다. 무료 계정이면 충분하며, 이 용도로만 사용하는 두 번째 계정도 괜찮습니다. 비밀번호는 Apple에서만 확인하며 절대 저장되지 않습니다."
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
+msgid "Password"
+msgstr "비밀번호"
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "Send the code as a text message"
+msgstr "문자 메시지로 코드 받기"
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "Which number gets the text message?"
+msgstr "어느 번호로 문자 메시지를 받을까요?"
+
+#: PSMultiTools/Features/Mobile/AppleSignInDialogView.axaml
+msgid "Sign in"
+msgstr "로그인"
+
+#. {0} = Path.GetFileName(file)
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Installs the file {0}."
+msgstr "{0} 파일을 설치합니다."
+
+#. {0} = version
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Installs version {0} from GitHub."
+msgstr "GitHub에서 버전 {0}을(를) 받아 설치합니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Installs the newest version from GitHub."
+msgstr "GitHub에서 최신 버전을 받아 설치합니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For an iPhone or iPad, Windows needs the free app Apple Devices. Install it from the Microsoft Store and open it once."
+msgstr "iPhone이나 iPad를 연결하려면 Windows에 무료 앱 Apple Devices(Apple 기기)가 필요합니다. Microsoft Store에서 설치하고 한 번 여세요."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For an iPhone or iPad, your system needs the package usbmuxd. Install it and connect the device again."
+msgstr "iPhone이나 iPad를 연결하려면 시스템에 usbmuxd 패키지가 필요합니다. 패키지를 설치하고 기기를 다시 연결하세요."
+
+#. {0} = ByteSize.Format(AndroidBridge.DownloadSize)
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "For Android devices with a cable, PS Multi Tools uses the program adb of Google ({0}). It is not installed on this computer."
+msgstr "Android 기기를 케이블로 연결할 때 PS Multi Tools는 Google의 adb 프로그램({0})을 사용합니다. 이 컴퓨터에는 adb가 설치되어 있지 않습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "For Android devices with a cable, install the package adb or android-tools of your system."
+msgstr "Android 기기를 케이블로 연결하려면 시스템의 adb 또는 android-tools 패키지를 설치하세요."
+
+#. {0} = row.Name
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Installing the app on {0}"
+msgstr "{0}에 앱 설치 중"
+
+#. {0} = row.Name
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "The app is installed on {0}."
+msgstr "{0}에 앱을 설치했습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open the app"
+msgstr "앱 열기"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The app was not installed."
+msgstr "앱이 설치되지 않았습니다."
+
+#. {0} = Path.GetFileName(file)
+#. {1} = extension
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "{0} is not for this device. Choose a file with the ending {1}."
+msgstr "{0} 파일은 이 기기용이 아닙니다. 확장자가 {1}인 파일을 선택하세요."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Looking for the newest version"
+msgstr "최신 버전 찾는 중"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The newest release does not contain the app for this device yet."
+msgstr "최신 릴리스에는 아직 이 기기용 앱이 없습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open Settings > General > VPN & Device Management. Tap your Apple Account there and then \"Trust\". From iOS 18 on, the device restarts for this."
+msgstr "설정 > 일반 > VPN 및 기기 관리를 여세요. 본인의 Apple 계정을 누른 다음 “신뢰”를 누르세요. iOS 18부터는 이때 기기가 다시 시작됩니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Open Settings > Privacy & Security > Developer Mode and turn it on. The device restarts and asks once more."
+msgstr "설정 > 개인정보 보호 및 보안 > 개발자 모드를 열고 개발자 모드를 켜세요. 기기가 다시 시작되고 한 번 더 묻습니다."
+
+#. {0} = result.ValidUntil
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#, csharp-format
+msgid "Open PS Multi Tools. The app works until {0}. Install it again here before that day, your settings stay."
+msgstr "PS Multi Tools를 여세요. 앱은 {0}까지 사용할 수 있습니다. 그 전에 여기에서 다시 설치하세요. 설정은 그대로 유지됩니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Download adb"
+msgstr "adb 다운로드"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The program comes from Google. With the download you accept the terms of the Android SDK. You find them on the page of the program."
+msgstr "이 프로그램은 Google에서 제공합니다. 다운로드하면 Android SDK 약관에 동의하게 됩니다. 약관은 프로그램 페이지에 있습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Accept and download"
+msgstr "동의하고 다운로드"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "Downloading adb from Google"
+msgstr "Google에서 adb 다운로드 중"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Android devices can be connected now."
+msgstr "이제 Android 기기를 연결할 수 있습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Choose the app file"
+msgstr "앱 파일 선택"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Formats/FileInspector.cs
+msgid "App for iPhone, iPad or Android"
+msgstr "iPhone, iPad 또는 Android용 앱"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Sign out"
+msgstr "로그아웃"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The app on your devices needs the certificate in your Apple Account. Do you want to keep it? Without the certificate, the app does not start any more."
+msgstr "기기에 설치된 앱에는 Apple 계정에 있는 인증서가 필요합니다. 인증서를 유지할까요? 인증서가 없으면 앱이 더 이상 시작되지 않습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Remove the certificate"
+msgstr "인증서 제거"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Keep it and sign out"
+msgstr "유지하고 로그아웃"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Removing the certificate from your account"
+msgstr "계정에서 인증서를 제거하는 중"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "The certificate and the sign-in are removed."
+msgstr "인증서와 로그인 정보가 제거되었습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Sign in with your Apple Account"
+msgstr "Apple 계정으로 로그인"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Choose a team"
+msgstr "팀 선택"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Your account belongs to several teams. Which one signs the app?"
+msgstr "계정이 여러 팀에 속해 있습니다. 어느 팀으로 앱에 서명할까요?"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "free, the app works for seven days"
+msgstr "무료, 앱을 7일 동안 사용 가능"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Replace a certificate"
+msgstr "인증서 바꾸기"
+
+#: PSMultiTools/Features/Mobile/MobileAppTool.cs
+msgid "Apple allows only a few certificates for one account. Choose the one that a new certificate may replace. Apps that were installed with it stop working until they are installed again."
+msgstr "Apple은 계정 하나에 인증서를 몇 개만 허용합니다. 새 인증서로 바꿀 인증서를 선택하세요. 선택한 인증서로 설치한 앱은 다시 설치할 때까지 작동하지 않습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "With a cable"
+msgstr "케이블로 설치"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Connect the device to this computer and unlock it. On Android, turn on USB debugging in the developer options first. The list updates by itself."
+msgstr "기기를 이 컴퓨터에 연결하고 잠금을 해제하세요. Android에서는 먼저 개발자 옵션에서 USB 디버깅을 켜세요. 목록은 자동으로 업데이트됩니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "No device is connected."
+msgstr "연결된 기기가 없습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Open the store"
+msgstr "스토어 열기"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "About adb"
+msgstr "adb 정보"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Newest version"
+msgstr "최신 버전"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Choose a file"
+msgstr "파일 선택"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Next steps on the device"
+msgstr "기기에서 진행할 다음 단계"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Android without a cable"
+msgstr "케이블 없이 Android에 설치"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Scan this code with the camera of the phone or tablet. Its browser downloads the app from GitHub. Open the file and allow the browser to install apps when Android asks."
+msgstr "휴대전화나 태블릿의 카메라로 이 코드를 스캔하세요. 기기의 브라우저가 GitHub에서 앱을 다운로드합니다. 파일을 열고, Android가 물으면 브라우저의 앱 설치를 허용하세요."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Apple Account for iPhone and iPad"
+msgstr "iPhone 및 iPad용 Apple 계정"
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "An iPhone or iPad only starts signed apps. PS Multi Tools signs the app with a certificate that Apple makes for your Apple Account. A free account is enough. The app then works for seven days, and you install it again."
+msgstr "iPhone과 iPad는 서명된 앱만 시작합니다. PS Multi Tools는 Apple이 사용자의 Apple 계정용으로 만든 인증서로 앱에 서명합니다. 무료 계정이면 충분합니다. 이 경우 앱은 7일 동안 작동하며, 그 뒤에는 다시 설치하면 됩니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+msgid "Your password is only checked by Apple and never saved. The sign-in also needs codes that identify this computer. A server run by volunteers calculates them. It gets neither your account nor your password."
+msgstr "비밀번호는 Apple에서만 확인하며 절대 저장되지 않습니다. 로그인하려면 이 컴퓨터를 식별하는 코드도 필요합니다. 이 코드는 자원봉사자들이 운영하는 서버에서 계산합니다. 이 서버에는 계정도 비밀번호도 전달되지 않습니다."
+
+#: PSMultiTools/Features/Mobile/MobileAppView.axaml
+#, csharp-format
+msgid "Signed in as {0}"
+msgstr "{0}(으)로 로그인됨"
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "The app needs iOS 17 or newer."
+msgstr "앱에는 iOS 17 이상이 필요합니다."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The app needs Android 8 or newer."
+msgstr "앱에는 Android 8 이상이 필요합니다."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "Allow USB debugging on the device."
+msgstr "기기에서 USB 디버깅을 허용하세요."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "Your user has no rights for this device. Install the package with the udev rules for Android of your system and connect it again."
+msgstr "현재 사용자에게 이 기기에 대한 권한이 없습니다. 시스템에서 Android용 udev 규칙이 들어 있는 패키지를 설치하고 기기를 다시 연결하세요."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "The device does not answer. Unlock it or connect it again."
+msgstr "기기가 응답하지 않습니다. 잠금을 해제하거나 다시 연결하세요."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "The app is not installed yet."
+msgstr "앱이 아직 설치되어 있지 않습니다."
+
+#. {0} = Installed
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#, csharp-format
+msgid "Version {0} of the app is installed."
+msgstr "앱 버전 {0}이(가) 설치되어 있습니다."
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
+#: PSMultiTools/Features/Ps3/Ps3Library.cs
+msgid "Install"
+msgstr "설치"
+
+#: PSMultiTools/Features/Mobile/MobileDeviceRow.cs
+msgid "Install again"
+msgstr "다시 설치"
+
+#: PSMultiTools/Features/Mobile/MobileModule.cs
+msgid "App for phone and tablet"
+msgstr "휴대전화 및 태블릿용 앱"
+
+#: PSMultiTools/Features/Mobile/MobileModule.cs
+msgid "Installs PS Multi Tools on your iPhone, iPad or Android device."
+msgstr "iPhone, iPad 또는 Android 기기에 PS Multi Tools를 설치합니다."
+
 #: PSMultiTools/Features/Packages/FilePane.cs
 msgid "Link"
 msgstr "링크"
@@ -1795,10 +2113,6 @@ msgstr "사용자 이름과 비밀번호"
 #: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "User name"
 msgstr "사용자 이름"
-
-#: PSMultiTools/Features/Packages/FtpBrowserView.axaml
-msgid "Password"
-msgstr "비밀번호"
 
 #: PSMultiTools/Features/Packages/FtpBrowserView.axaml
 msgid "Most consoles accept any name."
@@ -3338,12 +3652,6 @@ msgstr "PS2의 모든 모델과 지역에서 사용할 수 있도록 설치하�
 #: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
 msgid "Install FreeMcBoot 1.94?"
 msgstr "FreeMcBoot 1.94를 설치할까요?"
-
-#: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
-#: PSMultiTools/Features/Ps3/Ps3Library.cs
-#: PSMultiTools/Features/Ps5Network/BrowserAppTool.cs
-msgid "Install"
-msgstr "설치"
 
 #: PSMultiTools/Features/Ps1Ps2/MemoryCardTool.cs
 msgid "Installing FreeMcBoot"
@@ -5935,9 +6243,12 @@ msgid "{0} part was written."
 msgid_plural "{0} parts were written."
 msgstr[0] "파트 {0}개를 저장했습니다."
 
+#. {0} = names.Count
 #. {0} = result.Failed.Count
+#. {1} = FirstOf(names)
 #. {1} = ListOf(result.Failed)
 #: PSMultiTools/Features/Ps4/PupExtractorTool.cs
+#: PSMultiTools/Features/Ps5Packages/ResourceTool.cs
 #, csharp-format
 msgid "{0} part could not be read: {1}."
 msgid_plural "{0} parts could not be read: {1}."
@@ -7875,7 +8186,7 @@ msgstr "콘솔에 저장"
 #: PSMultiTools/Features/Ps5Network/NotificationsView.axaml
 #: PSMultiTools/Library/LibraryViewModel.cs
 msgid "On the console"
-msgstr "콘솔에 있는 알림"
+msgstr "콘솔에 있는 항목"
 
 #: PSMultiTools/Features/Ps5Network/NotificationsView.axaml
 msgid "Remove with the next \"Write to console\""
@@ -8852,8 +9163,8 @@ msgstr "{0} 파일을 다운로드하는 중입니다. 먼저 작업 현황 페�
 msgid "{0} could not be deleted. {1}"
 msgstr "{0} 파일을 삭제하지 못했습니다. {1}"
 
-#. {0} = item.FileName
-#. {1} = address.Host
+#. {0} = fileName
+#. {1} = server.Host
 #: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
 #, csharp-format
 msgid "{0} comes from {1}. The system cannot check who runs this server, so the file could be changed on its way. This is a known problem of the server for the last part of an update."
@@ -8863,7 +9174,7 @@ msgstr "{0} 파일은 {1}에서 받습니다. 시스템에서 이 서버의 운�
 msgid "The certificate is not trusted"
 msgstr "신뢰할 수 없는 인증서"
 
-#. {0} = address.Host
+#. {0} = server.Host
 #: PSMultiTools/Features/Ps5Network/UpdatesTool.cs
 #, csharp-format
 msgid "Download from {0}"
@@ -10699,6 +11010,7 @@ msgid "Sounds in this format can be saved, but not played here."
 msgstr "이 형식의 사운드는 저장할 수 있지만 여기에서 재생할 수는 없습니다."
 
 #: PSMultiTools/Features/Ps5Packages/ResourceTool.cs
+#: Installers/FreeBSD_Installer.sh
 msgid "Sound"
 msgstr "사운드"
 
@@ -13840,8 +14152,8 @@ msgid "Backup manager and toolbox for PlayStation consoles"
 msgstr "PlayStation 콘솔용 백업 매니저 및 도구 모음"
 
 #: PSMultiTools/Pages/AboutPageView.axaml
-msgid "Copyright SvenGDK 2011-2026. Free software under the AGPL-3.0 license."
-msgstr "Copyright SvenGDK 2011-2026. AGPL-3.0 라이선스를 따르는 자유 소프트웨어입니다."
+msgid "Copyright SvenGDK 2011-2027. Free software under the AGPL-3.0 license."
+msgstr "Copyright SvenGDK 2011-2027. AGPL-3.0 라이선스를 따르는 자유 소프트웨어입니다."
 
 #: PSMultiTools/Pages/AboutPageView.axaml
 #: PSMultiTools.Core/Library/Ps4LibraryScanner.cs
@@ -13998,10 +14310,6 @@ msgid "PPPwn for the PS4"
 msgstr "PS4용 PPPwn"
 
 #: PSMultiTools/Pages/BundledProgram.cs
-msgid "Decrypting PS3 disc images"
-msgstr "PS3 디스크 이미지 복호화"
-
-#: PSMultiTools/Pages/BundledProgram.cs
 msgid "Reading PS1 memory cards"
 msgstr "PS1 메모리 카드 읽기"
 
@@ -14079,6 +14387,18 @@ msgstr "콘솔"
 #: PSMultiTools/Pages/HomePageView.axaml
 msgid "Recently used"
 msgstr "최근 사용"
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "PS Multi Tools for phone and tablet"
+msgstr "휴대전화 및 태블릿용 PS Multi Tools"
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "Install the app on your iPhone, iPad or Android device from here."
+msgstr "여기에서 iPhone, iPad 또는 Android 기기에 앱을 설치하세요."
+
+#: PSMultiTools/Pages/HomePageView.axaml
+msgid "Install the app"
+msgstr "앱 설치"
 
 #: PSMultiTools/Pages/HomePageViewModel.cs
 #: PSMultiTools/Shell/ShellViewModel.cs
@@ -14606,7 +14926,9 @@ msgid "The archive is protected by a password. Extract it with an archive progra
 msgstr "아카이브가 비밀번호로 보호되어 있습니다. 압축 프로그램으로 압축을 푸세요."
 
 #. {0} = Path.GetFileName(archivePath)
+#. {0} = name
 #: PSMultiTools.Core/Archives/ArchiveExtractor.cs
+#: PSMultiTools.Core/Formats/RcoFile.cs
 #, csharp-format
 msgid "{0} is damaged or uses an unknown compression method."
 msgstr "{0} 파일이 손상되었거나 알 수 없는 압축 방식을 사용합니다."
@@ -14808,6 +15130,7 @@ msgid "The disc is write-protected."
 msgstr "디스크가 쓰기 금지되어 있습니다."
 
 #: PSMultiTools.Core/Burning/ImapiBurner.cs
+#: PSMultiTools.Core/Discs/UdfFiles.cs
 msgid "The disc is damaged."
 msgstr "디스크가 손상되었습니다."
 
@@ -15019,9 +15342,12 @@ msgstr "{0} 파일은 8MB 메모리 카드가 아닙니다. 파일의 크기는 
 msgid "{0} is not a formatted PS2 memory card."
 msgstr "{0} 파일은 포맷된 PS2 메모리 카드가 아닙니다."
 
+#. {0} = ContentId
 #. {0} = contentId
+#. {1} = ContentId.Length
 #. {1} = contentId.Length
 #: PSMultiTools.Core/Classics/Ps4PackageWriter.cs
+#: PSMultiTools.Core/Packages/Ps5Package.cs
 #, csharp-format
 msgid "The content ID {0} has {1} instead of 36 characters."
 msgstr "콘텐츠 ID {0}의 길이가 36자가 아니라 {1}자입니다."
@@ -15220,6 +15546,14 @@ msgstr "항목 “{0}”이(가) 대상 폴더 밖을 가리킵니다."
 msgid "{0} has too many links."
 msgstr "{0}에 링크가 너무 많습니다."
 
+#. {0} = FinalPath
+#. {0} = remote
+#: PSMultiTools.Core/Common/OutputFile.cs
+#: PSMultiTools.Core/Net/ConsoleFtp.cs
+#, csharp-format
+msgid "{0} is a folder, not a file."
+msgstr "{0}은(는) 파일이 아니라 폴더입니다."
+
 #. {0} = disc
 #. {0} = file
 #. {0} = local
@@ -15345,15 +15679,15 @@ msgstr "CSO, ZSO 또는 DAX 파일이 아닙니다."
 msgid "DAX version {0} is not supported."
 msgstr "DAX 버전 {0}은(는) 지원되지 않습니다."
 
+#: PSMultiTools.Core/Discs/CompressedIsoStream.cs
+msgid "The header of the compressed image is damaged."
+msgstr "압축된 이미지의 헤더가 손상되었습니다."
+
 #. {0} = version
 #: PSMultiTools.Core/Discs/CompressedIsoStream.cs
 #, csharp-format
 msgid "CSO version {0} is not supported."
 msgstr "CSO 버전 {0}은(는) 지원되지 않습니다."
-
-#: PSMultiTools.Core/Discs/CompressedIsoStream.cs
-msgid "The header of the compressed image is damaged."
-msgstr "압축된 이미지의 헤더가 손상되었습니다."
 
 #: PSMultiTools.Core/Discs/CompressedIsoStream.cs
 msgid "The compressed image is incomplete."
@@ -15563,6 +15897,7 @@ msgid "The disc image has no root folder."
 msgstr "디스크 이미지에 루트 폴더가 없습니다."
 
 #: PSMultiTools.Core/Discs/Lz4Block.cs
+#: PSMultiTools.Core/Formats/PupFile.cs
 msgid "The compressed block is damaged."
 msgstr "압축된 블록이 손상되었습니다."
 
@@ -16032,7 +16367,7 @@ msgstr "{0}을(를) 시작할 수 없습니다. {1}"
 
 #: PSMultiTools.Core/External/ExternalTool.cs
 msgid "This computer has no suitable Visual C++ runtime. The Installation page of the documentation has the links."
-msgstr "이 컴퓨터에 알맞은 Visual C++ 런타임이 없습니다. 링크는 설명서의 Installation 페이지에 있습니다."
+msgstr "이 컴퓨터에 알맞은 Visual C++ 런타임이 없습니다. 링크는 설명서의 설치 페이지에 있습니다."
 
 #. {0} = linux.Groups[1].Value
 #: PSMultiTools.Core/External/ExternalTool.cs
@@ -19114,6 +19449,7 @@ msgid "Memory cards with this page size are not supported."
 msgstr "이 페이지 크기의 메모리 카드는 지원되지 않습니다."
 
 #: PSMultiTools.Core/MemoryCards/CardImage.cs
+#: PSMultiTools.Core/MemoryCards/CardTransfer.cs
 msgid "The memory card image is damaged."
 msgstr "메모리 카드 이미지가 손상되었습니다."
 
@@ -19251,6 +19587,245 @@ msgstr "PS1 메모리 카드를 읽는 중입니다. 약 2분 걸립니다."
 msgid "The PS1 memory card could not be read. Check the adaptor, its driver and the card."
 msgstr "PS1 메모리 카드를 읽지 못했습니다. 어댑터와 어댑터의 드라이버, 카드를 확인하세요."
 
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "Google does not offer adb for this system. Install the package adb or android-tools of your system."
+msgstr "Google은 이 시스템용 adb를 제공하지 않습니다. 시스템의 adb 또는 android-tools 패키지를 설치하세요."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The download from Google is incomplete."
+msgstr "Google에서 다운로드한 파일이 불완전합니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "adb cannot start."
+msgstr "adb를 시작할 수 없습니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "Installing the app"
+msgstr "앱 설치 중"
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The app on the device comes from another source. Delete it on the device first. Its settings are lost then."
+msgstr "기기에 있는 앱은 다른 출처에서 설치한 것입니다. 먼저 기기에서 앱을 제거하세요. 그러면 앱의 설정은 사라집니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device has a newer version of the app already."
+msgstr "기기에 이미 더 새로운 버전의 앱이 있습니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The device does not have enough free space."
+msgstr "기기의 여유 공간이 부족합니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device has not allowed the installation. Confirm it on the device. Some manufacturers have the switch \"Install via USB\" in the developer options."
+msgstr "기기에서 설치를 허용하지 않았습니다. 기기에서 설치를 승인하세요. 일부 제조업체의 기기에는 개발자 옵션에 “USB로 설치” 스위치가 있습니다."
+
+#: PSMultiTools.Core/Mobile/AndroidBridge.cs
+msgid "The device could not install the app."
+msgstr "기기에 앱을 설치하지 못했습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "Copying the app to the device"
+msgstr "기기로 앱 복사 중"
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The device has reached the limit of three apps from a free Apple Account. Delete one of them and try again."
+msgstr "무료 Apple 계정으로 설치한 앱이 기기당 한도인 세 개에 도달했습니다. 그중 하나를 삭제하고 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The device does not accept the signature of the app."
+msgstr "기기가 앱의 서명을 받아들이지 않습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The app was installed with another Apple Account before. Delete it on the device first. Its settings are lost then."
+msgstr "이전에 다른 Apple 계정으로 앱을 설치했습니다. 먼저 기기에서 앱을 삭제하세요. 그러면 앱의 설정은 사라집니다."
+
+#. {0} = error
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#, csharp-format
+msgid "The device could not install the app: {0}."
+msgstr "기기에 앱을 설치하지 못했습니다: {0}."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+#: PSMultiTools.Core/Mobile/Apple/DeveloperServices.cs
+msgid "The answer has an unknown format."
+msgstr "응답의 형식을 알 수 없습니다."
+
+#. {0} = code
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+#, csharp-format
+msgid "The device could not take the file. Error {0}."
+msgstr "기기가 파일을 받지 못했습니다. 오류 {0}."
+
+#: PSMultiTools.Core/Mobile/Apple/AppInstaller.cs
+msgid "The connection to the device has ended. Connect the cable again and try once more."
+msgstr "기기와의 연결이 끊어졌습니다. 케이블을 다시 연결하고 한 번 더 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Signing in"
+msgstr "로그인 중"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple asks for one more step for this account. Sign in once at https://account.apple.com and follow the steps there. Then try again."
+msgstr "Apple이 이 계정에 한 단계를 더 요구합니다. https://account.apple.com에서 한 번 로그인하고 안내에 따라 진행하세요. 그런 다음 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Waiting for the code"
+msgstr "코드를 기다리는 중"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple asks for the code again and again. Try again later."
+msgstr "Apple이 계속해서 코드를 요구합니다. 나중에 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The server of Apple is busy. Try again in a few minutes."
+msgstr "Apple 서버가 혼잡합니다. 몇 분 후에 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The answer of Apple could not be checked. Try again."
+msgstr "Apple의 응답을 검증하지 못했습니다. 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The email address or the password is wrong."
+msgstr "이메일 주소 또는 비밀번호가 잘못되었습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple does not know this email address, or its server has a problem. Check the address and try again."
+msgstr "Apple에 등록되지 않은 이메일 주소이거나 Apple 서버에 문제가 있습니다. 주소를 확인하고 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple has locked this account. Unlock it at https://iforgot.apple.com and try again."
+msgstr "Apple이 이 계정을 잠갔습니다. https://iforgot.apple.com에서 잠금을 해제하고 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "There were too many wrong attempts. Wait an hour and try again."
+msgstr "잘못된 시도가 너무 많았습니다. 한 시간 기다렸다가 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple has not accepted this computer. Try again later."
+msgstr "Apple이 이 컴퓨터를 승인하지 않았습니다. 나중에 다시 시도하세요."
+
+#. {0} = error.Message
+#. {1} = error.Code
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+#, csharp-format
+msgid "Apple has refused the sign-in: {0} ({1})"
+msgstr "Apple이 로그인을 거부했습니다: {0}({1})"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "The code is wrong or too old."
+msgstr "코드가 잘못되었거나 만료되었습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleAccount.cs
+msgid "Apple could not send a text message to this number."
+msgstr "Apple이 이 번호로 문자 메시지를 보내지 못했습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Connecting to the device"
+msgstr "기기에 연결하는 중"
+
+#. {0} = version
+#. {1} = device.Name
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+#, csharp-format
+msgid "Installed version {0} on {1}."
+msgstr "{1}에 버전 {0}을(를) 설치했습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Getting the certificate from Apple"
+msgstr "Apple에서 인증서 받는 중"
+
+#. {0} = team.Name
+#. {1} = team.Id
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+#, csharp-format
+msgid "Team: {0} ({1})"
+msgstr "팀: {0}({1})"
+
+#. {0} = ex.Message
+#. {1} = ex.Code
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+#, csharp-format
+msgid "Apple has refused the request: {0} ({1})"
+msgstr "Apple이 요청을 거부했습니다: {0}({1})"
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "This account cannot sign apps yet. Sign in once at https://developer.apple.com/account and accept the agreement there. Then try again."
+msgstr "이 계정으로는 아직 앱에 서명할 수 없습니다. https://developer.apple.com/account에서 한 번 로그인하고 그곳에 있는 계약에 동의하세요. 그런 다음 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/AppleInstallation.cs
+msgid "Apple has made a new certificate."
+msgstr "Apple이 새 인증서를 만들었습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/ComputerIdentity.cs
+msgid "None of the servers that identify this computer for Apple is available at the moment. Check the internet connection and try again later."
+msgstr "Apple에 이 컴퓨터를 식별해 주는 서버 중 지금 사용할 수 있는 서버가 없습니다. 인터넷 연결을 확인하고 나중에 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeveloperServices.cs
+msgid "Apple has not sent the certificate. Try again."
+msgstr "Apple이 인증서를 보내지 않았습니다. 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceHub.cs
+msgid "The service for iPhone and iPad is not running on this computer."
+msgstr "이 컴퓨터에서 iPhone 및 iPad용 서비스가 실행되고 있지 않습니다."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceHub.cs
+msgid "The device does not answer. Unlock it and connect the cable again."
+msgstr "기기가 응답하지 않습니다. 잠금을 해제하고 케이블을 다시 연결하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "The device does not trust this computer. Connect it again and tap \"Trust\" on it."
+msgstr "기기가 이 컴퓨터를 신뢰하지 않습니다. 다시 연결하고 기기에서 “신뢰”를 누르세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "Tap \"Trust\" on the device and enter its code."
+msgstr "기기에서 “신뢰”를 누르고 기기의 암호를 입력하세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "Unlock the device. Then tap \"Trust\" on it."
+msgstr "기기의 잠금을 해제하세요. 그런 다음 기기에서 “신뢰”를 누르세요."
+
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+msgid "The device is locked. Unlock it and try again."
+msgstr "기기가 잠겨 있습니다. 잠금을 해제하고 다시 시도하세요."
+
+#. {0} = error
+#: PSMultiTools.Core/Mobile/Apple/DeviceSession.cs
+#, csharp-format
+msgid "The device has refused the request: {0}"
+msgstr "기기가 요청을 거부했습니다: {0}"
+
+#: PSMultiTools.Core/Mobile/Apple/PlistChannel.cs
+msgid "The device has closed the connection. Unlock it and try again."
+msgstr "기기가 연결을 끊었습니다. 잠금을 해제하고 다시 시도하세요."
+
+#: PSMultiTools.Core/Mobile/MobilePackages.cs
+msgid "Downloading the app"
+msgstr "앱 다운로드 중"
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "Signing the app"
+msgstr "앱 서명 중"
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "This file is not the app of PS Multi Tools for iPhone and iPad."
+msgstr "이 파일은 iPhone 및 iPad용 PS Multi Tools 앱이 아닙니다."
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "Apple has signed the certificate with a key that this version does not know. Update PS Multi Tools."
+msgstr "Apple이 이 버전에서 알 수 없는 키로 인증서에 서명했습니다. PS Multi Tools를 업데이트하세요."
+
+#: PSMultiTools.Core/Mobile/Signing/AppSigner.cs
+msgid "This version of the app needs a newer version of PS Multi Tools on this computer."
+msgstr "이 버전의 앱을 설치하려면 이 컴퓨터에 더 새로운 버전의 PS Multi Tools가 있어야 합니다."
+
+#: PSMultiTools.Core/Mobile/Signing/MachProgram.cs
+msgid "The program file of the app has an unknown format."
+msgstr "앱의 실행 파일 형식을 알 수 없습니다."
+
 #: PSMultiTools.Core/Net/ConsoleCaptures.cs
 msgid "Looking for screenshots and videos"
 msgstr "스크린샷 및 동영상 찾는 중"
@@ -19322,12 +19897,6 @@ msgstr "{0}이(가) {1}보다 큽니다."
 #, csharp-format
 msgid "{0} could not be written."
 msgstr "{0}을(를) 쓰지 못했습니다."
-
-#. {0} = remote
-#: PSMultiTools.Core/Net/ConsoleFtp.cs
-#, csharp-format
-msgid "{0} is a folder, not a file."
-msgstr "{0}은(는) 파일이 아니라 폴더입니다."
 
 #. {0} = entry.Name
 #: PSMultiTools.Core/Net/ConsoleFtp.cs
@@ -19744,7 +20313,9 @@ msgid "Part {0} exists twice."
 msgstr "파트 {0}이(가) 두 개 있습니다."
 
 #. {0} = PartFile(parts[0].Path, i)
+#. {0} = Path.GetFileName(all[parts.Count])
 #: PSMultiTools.Core/Packages/PackageMerger.cs
+#: PSMultiTools.Core/Ps3/SplitFiles.cs
 #, csharp-format
 msgid "Part {0} is missing."
 msgstr "파트 {0}이(가) 없습니다."
@@ -19773,7 +20344,7 @@ msgid "The last part (_sc.pkg) does not match the others, or a part is missing o
 msgstr "마지막 파트(_sc.pkg)가 다른 파트와 맞지 않거나, 빠졌거나 불완전한 파트가 있습니다."
 
 #. {0} = ByteSize.Format(size - container)
-#. {1} = ByteSize.Format(end - container)
+#. {1} = ByteSize.Format(expectedEnd)
 #: PSMultiTools.Core/Packages/PackageMerger.cs
 #, csharp-format
 msgid "The last part is incomplete: {0} of {1}."
@@ -20149,17 +20720,17 @@ msgid "{0} is not a PS5 package."
 msgstr "{0} 파일은 PS5 패키지가 아닙니다."
 
 #. {0} = name
-#: PSMultiTools.Core/Packages/Ps5Package.cs
-#, csharp-format
-msgid "{0} is incomplete. Its details are in the missing end of the file."
-msgstr "{0} 파일이 불완전합니다. 세부 정보가 있는 파일의 끝부분이 없습니다."
-
-#. {0} = name
 #. {1} = last
 #: PSMultiTools.Core/Packages/Ps5Package.cs
 #, csharp-format
 msgid "{0} is incomplete. Its details are in {1}, which is not in the same folder."
 msgstr "{0} 파일이 불완전합니다. 세부 정보는 {1} 파일에 있지만 이 파일이 같은 폴더에 없습니다."
+
+#. {0} = name
+#: PSMultiTools.Core/Packages/Ps5Package.cs
+#, csharp-format
+msgid "{0} is incomplete. Its details are in the missing end of the file."
+msgstr "{0} 파일이 불완전합니다. 세부 정보가 있는 파일의 끝부분이 없습니다."
 
 #. {0} = last
 #: PSMultiTools.Core/Packages/Ps5Package.cs
@@ -20753,12 +21324,6 @@ msgid "{0} is not a PAK archive of a PS2 utility disc."
 msgstr "{0} 파일은 PS2 유틸리티 디스크의 PAK 아카이브가 아닙니다."
 
 #. {0} = name
-#: PSMultiTools.Core/Ps2/PakArchive.cs
-#, csharp-format
-msgid "The list of files in {0} is damaged."
-msgstr "{0}의 파일 목록이 손상되었습니다."
-
-#. {0} = name
 #. {1} = item.Path
 #: PSMultiTools.Core/Ps2/PakArchive.cs
 #, csharp-format
@@ -20824,6 +21389,12 @@ msgstr "{0} 파일이 없습니다. 매니페스트의 이름은 {1} 아래의 �
 #, csharp-format
 msgid "{0} is too large for a PAK archive."
 msgstr "{0} 파일은 PAK 아카이브에 넣기에는 너무 큽니다."
+
+#. {0} = name
+#: PSMultiTools.Core/Ps2/PakArchive.cs
+#, csharp-format
+msgid "The list of files in {0} is damaged."
+msgstr "{0}의 파일 목록이 손상되었습니다."
 
 #. {0} = name
 #: PSMultiTools.Core/Ps2/Ps2Elf.cs
@@ -21159,6 +21730,10 @@ msgstr "이미지를 만드는 동안 {0}이(가) 변경되었습니다."
 msgid "The game has more than {0} folders. This does not fit into a disc image."
 msgstr "게임의 폴더가 {0}개보다 많아 디스크 이미지에 들어가지 않습니다."
 
+#: PSMultiTools.Core/Ps3/Ps3IsoBuilder.cs
+msgid "The folder is too large for a disc image."
+msgstr "폴더가 너무 커서 디스크 이미지로 만들 수 없습니다."
+
 #. {0} = name
 #: PSMultiTools.Core/Ps3/Ps3IsoBuilder.cs
 #, csharp-format
@@ -21168,10 +21743,6 @@ msgstr "{0}의 이름은 디스크 이미지에 사용하기에는 너무 깁니
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
 msgid "The image is split. Join its parts first."
 msgstr "이미지가 분할되어 있습니다. 먼저 파트를 합치세요."
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "ps3dec only opens files with the extension .iso."
-msgstr "ps3dec은 확장자가 .iso인 파일만 열 수 있습니다."
 
 #. {0} = Path.GetFileName(iso)
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
@@ -21193,30 +21764,19 @@ msgstr "{0} 파일은 이미 복호화되어 있습니다."
 msgid "{0} is incomplete: {1} of {2}."
 msgstr "{0} 파일이 불완전합니다. 전체 {2} 중 {1}만 있습니다."
 
-#. {0} = Path.GetFileName(iso)
+#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
+msgid "The key does not belong to this image. The game files are still not readable after decrypting them."
+msgstr "이 이미지의 키가 아닙니다. 복호화한 뒤에도 게임 파일을 읽을 수 없습니다."
+
+#. {0} = name
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
 #, csharp-format
 msgid "Decrypting {0}"
 msgstr "{0} 복호화 중"
 
 #: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-#, csharp-format
-msgid "ps3dec could not decrypt the image."
-msgstr "ps3dec으로 이미지를 복호화하지 못했습니다."
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "Checking the result"
-msgstr "결과 확인 중"
-
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-msgid "The key does not belong to this image. The game files are still not readable after decrypting them."
-msgstr "이 이미지의 키가 아닙니다. 복호화한 뒤에도 게임 파일을 읽을 수 없습니다."
-
-#. {0} = Path.GetDirectoryName(target)
-#: PSMultiTools.Core/Ps3/Ps3IsoDecryption.cs
-#, csharp-format
-msgid "Moving the image to {0}"
-msgstr "이미지를 {0}(으)로 옮기는 중"
+msgid "The image has no list of encrypted regions. It is not a complete copy of a PS3 disc."
+msgstr "이 이미지에는 암호화된 영역의 목록이 없습니다. PS3 디스크의 완전한 사본이 아닙니다."
 
 #: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
 msgid "The image is encrypted. Decrypt it first, then change the firmware version."
@@ -21244,7 +21804,7 @@ msgid "{0} needs firmware {1}. Programs for firmware above 4.90 cannot be change
 msgstr "{0}에는 펌웨어 {1}이(가) 필요합니다. 4.90보다 높은 펌웨어용 프로그램은 변경할 수 없습니다."
 
 #. {0} = entry.Name
-#. {1} = part + 1
+#. {1} = count + 1
 #: PSMultiTools.Core/Ps3/Ps3IsoTools.cs
 #, csharp-format
 msgid "Extracting {0}, part {1}"
@@ -22189,8 +22749,8 @@ msgstr "환경 변수는 중괄호로 묶어야 합니다(예: {HOME: '/data'}).
 #. {0} = what
 #: PSMultiTools.Core/Ps5/HomebrewScript.cs
 #, csharp-format
-msgid "{0}: A quotation mark is not closed."
-msgstr "{0}: 닫히지 않은 따옴표가 있습니다."
+msgid "{0}: There is a semicolon outside of a text."
+msgstr "{0}: 텍스트 밖에 세미콜론이 있습니다."
 
 #. {0} = what
 #: PSMultiTools.Core/Ps5/HomebrewScript.cs
@@ -22201,14 +22761,14 @@ msgstr "{0}: 괄호의 짝이 맞지 않습니다."
 #. {0} = what
 #: PSMultiTools.Core/Ps5/HomebrewScript.cs
 #, csharp-format
-msgid "{0}: There is a semicolon outside of a text."
-msgstr "{0}: 텍스트 밖에 세미콜론이 있습니다."
+msgid "{0}: A bracket is not closed."
+msgstr "{0}: 닫히지 않은 괄호가 있습니다."
 
 #. {0} = what
 #: PSMultiTools.Core/Ps5/HomebrewScript.cs
 #, csharp-format
-msgid "{0}: A bracket is not closed."
-msgstr "{0}: 닫히지 않은 괄호가 있습니다."
+msgid "{0}: A quotation mark is not closed."
+msgstr "{0}: 닫히지 않은 따옴표가 있습니다."
 
 #. {0} = Line
 #. {1} = Column
@@ -22338,7 +22898,7 @@ msgstr "접근성"
 msgid "Default values for a new manifest.json."
 msgstr "새 manifest.json의 기본값입니다."
 
-#. {0} = string.Join('.', path[..(i + 1)])
+#. {0} = string.Join('.', path)
 #: PSMultiTools.Core/Ps5/JsonNodes.cs
 #, csharp-format
 msgid "\"{0}\" holds a single value in this file. Remove it first."
@@ -24493,14 +25053,6 @@ msgstr "{0}부터 {1}까지 반복"
 msgid "{0} cannot be replaced. {1}"
 msgstr "{0}을(를) 바꿀 수 없습니다. {1}"
 
-#: PSMultiTools.Core/Updates/UpdateService.cs
-msgid "The version information is not available."
-msgstr "버전 정보를 이용할 수 없습니다."
-
-#: PSMultiTools.Core/Updates/UpdateService.cs
-msgid "The version information is damaged."
-msgstr "버전 정보가 손상되었습니다."
-
 #. {0} = manifest.Version
 #. {1} = PlatformKey
 #. {2} = AppInfo.ReleasesUrl
@@ -24508,6 +25060,14 @@ msgstr "버전 정보가 손상되었습니다."
 #, csharp-format
 msgid "Version {0} has no package for this computer ({1}). See {2}."
 msgstr "버전 {0}에는 이 컴퓨터({1})용 패키지가 없습니다. {2}을(를) 참고하세요."
+
+#: PSMultiTools.Core/Updates/UpdateService.cs
+msgid "The version information is not available."
+msgstr "버전 정보를 이용할 수 없습니다."
+
+#: PSMultiTools.Core/Updates/UpdateService.cs
+msgid "The version information is damaged."
+msgstr "버전 정보가 손상되었습니다."
 
 #. {0} = AppPaths.Base
 #. {1} = AppInfo.ReleasesUrl
@@ -24533,16 +25093,18 @@ msgstr "업데이트 패키지가 불완전합니다."
 
 #. LibProsperoPkg
 #. {0} = entry.file!!.source.path
+#. {0} = entry.file!.source.path
 #. {0} = file.path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/ContainerWriter.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "'{0}' got smaller during the build."
 msgstr "패키지를 만드는 동안 “{0}”의 크기가 줄어들었습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ContainerWriter.kt
+#: PSMultiTools.iOS/Core/Builder/ContainerWriter.swift
 msgid "The files in sce_sys are too large for a package."
 msgstr "sce_sys의 파일이 너무 커서 패키지에 넣을 수 없습니다."
 
@@ -24550,6 +25112,7 @@ msgstr "sce_sys의 파일이 너무 커서 패키지에 넣을 수 없습니다.
 #. {0} = path
 #. {1} = other
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: PSMultiTools.iOS/Core/Builder/ImageLayout.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24559,6 +25122,7 @@ msgstr "“{0}”과(와) “{1}”은(는) 함께 패키지에 넣을 수 없�
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageLayout.kt
+#: PSMultiTools.iOS/Core/Builder/ImageLayout.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24566,8 +25130,10 @@ msgid "'{0}' cannot be packed. The names in a package can only have printable AS
 msgstr "“{0}”은(는) 패키지에 넣을 수 없습니다. 패키지의 이름에는 출력 가능한 ASCII 문자만 사용할 수 있습니다."
 
 #. LibProsperoPkg
+#. {0} = (OuterTables.mostBlocks * blockSize) >> 30
 #. {0} = OuterTables.MOST_BLOCKS * BLOCK_SIZE shr 30
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageOutput.kt
+#: PSMultiTools.iOS/Core/Builder/ImageOutput.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24575,8 +25141,10 @@ msgid "The files are too large for a package. The limit is {0} GiB."
 msgstr "파일이 패키지에 넣기에는 너무 큽니다. 최대 크기는 {0}GiB입니다."
 
 #. LibProsperoPkg
+#. {0} = tenth * 10
 #. {0} = tenth++ * 10
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ImageWriter.kt
+#: PSMultiTools.iOS/Core/Builder/ImageWriter.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24585,6 +25153,7 @@ msgstr "파일의 {0}%를 패키지에 넣었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The passcode must have exactly 32 characters."
@@ -24592,6 +25161,7 @@ msgstr "패스코드는 정확히 32자여야 합니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The passcode can only have letters without accents, digits, - and _."
@@ -24599,6 +25169,7 @@ msgstr "패스코드에는 악센트가 없는 영문자, 숫자, -, _만 사용
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Reading the files..."
@@ -24606,6 +25177,7 @@ msgstr "파일 읽는 중..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "There is no eboot.bin. A console cannot start the application."
@@ -24614,6 +25186,7 @@ msgstr "eboot.bin이 없습니다. 콘솔에서 앱을 시작할 수 없습니�
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24622,8 +25195,10 @@ msgstr "{0}은(는) 암호화되어 있어 시작할 수 없습니다. 패키지
 
 #. LibProsperoPkg
 #. {0} = count
+#. {1} = Texts.number(layout.data.reduce(0) { $0 + $1.size })
 #. {1} = Texts.number(layout.data.sumOf { it.size })
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24632,6 +25207,7 @@ msgstr "이미지에 넣을 파일 {0}개, {1}바이트."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Checking the package..."
@@ -24641,6 +25217,7 @@ msgstr "패키지 검사 중..."
 #. {0} = result.name
 #. {1} = Texts.number(result.size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24649,6 +25226,7 @@ msgstr "완료: {0}({1}바이트)."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The content ID is missing, and param.json has none."
@@ -24657,6 +25235,7 @@ msgstr "콘텐츠 ID가 없으며, param.json에도 없습니다."
 #. LibProsperoPkg
 #. {0} = id
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24665,6 +25244,7 @@ msgstr "콘텐츠 ID {0}을(를) 사용할 수 없습니다. UP9000-PPSA00000_00
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Packing the files..."
@@ -24672,6 +25252,7 @@ msgstr "파일을 패키지에 넣는 중..."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Writing the container and the installation data..."
@@ -24680,6 +25261,7 @@ msgstr "컨테이너와 설치 데이터 쓰는 중..."
 #. LibProsperoPkg
 #. {0} = describe(error)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24688,6 +25270,7 @@ msgstr "새 패키지를 읽을 수 없습니다. {0}"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageBuilder.kt
+#: PSMultiTools.iOS/Core/Builder/PackageBuilder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The new package does not contain the files of the source folder."
@@ -24696,9 +25279,10 @@ msgstr "새 패키지에 원본 폴더의 파일이 들어 있지 않습니다."
 #. LibProsperoPkg
 #. {0} = error.message.orEmpty().lineSequence().first()
 #. {0} = error.problem
+#. {0} = t("Check line {0}.", $0)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageParam.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/PackageParam.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "sce_sys/param.json cannot be read. {0}"
@@ -24707,7 +25291,7 @@ msgstr "sce_sys/param.json을 읽을 수 없습니다. {0}"
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageParam.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/PackageParam.swift
 msgctxt "LibProsperoPkg"
 msgid "sce_sys/param.json has no values."
 msgstr "sce_sys/param.json에 값이 없습니다."
@@ -24715,7 +25299,9 @@ msgstr "sce_sys/param.json에 값이 없습니다."
 #. LibProsperoPkg
 #. {0} = name
 #. {1} = it
+#. {1} = problem
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24725,6 +25311,7 @@ msgstr "sce_sys/{0}: {1}"
 #. LibProsperoPkg
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24735,6 +25322,7 @@ msgstr "sce_sys/{0}이(가) 두 번 있습니다. 패키지에서는 대문자�
 #. {0} = file.name
 #. {1} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24743,8 +25331,10 @@ msgstr "sce_sys/{0}은(는) 읽을 수 있는 그림이 아니므로 패키지�
 
 #. LibProsperoPkg
 #. {0} = INSTALLATION_FOLDER
+#. {0} = installationFolder
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24754,6 +25344,7 @@ msgstr "{0}은(는) 사용하지 않습니다. 패키지마다 새로 만들어 
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24763,6 +25354,7 @@ msgstr "{0}은(는) 사용하지 않습니다."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24772,6 +25364,7 @@ msgstr "{0}은(는) 사용하지 않습니다. 설치된 앱에 속하는 파일
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24781,6 +25374,7 @@ msgstr "{0}은(는) 사용하지 않습니다. PS5 패키지에는 param.json이
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24789,6 +25383,7 @@ msgstr "{0}은(는) 사용하지 않습니다. 모든 패키지에 퍼블리싱 
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PackageSource.kt
+#: PSMultiTools.iOS/Core/Builder/PackageSource.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "sce_sys/param.json is missing. Every package needs it."
@@ -24796,6 +25391,7 @@ msgstr "sce_sys/param.json이 없습니다. 모든 패키지에 필요한 파일
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a PNG picture."
@@ -24803,6 +25399,7 @@ msgstr "PNG 그림이 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has no pixels."
@@ -24810,6 +25407,7 @@ msgstr "PNG 그림에 픽셀이 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has no palette."
@@ -24817,6 +25415,7 @@ msgstr "PNG 그림에 팔레트가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has no data."
@@ -24824,6 +25423,7 @@ msgstr "PNG 그림에 데이터가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture is too large."
@@ -24831,6 +25431,7 @@ msgstr "PNG 그림이 너무 큽니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has an unknown order of its lines."
@@ -24838,6 +25439,7 @@ msgstr "PNG 그림의 줄 순서를 알 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture is not complete."
@@ -24845,6 +25447,7 @@ msgstr "PNG 그림이 불완전합니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The header of the PNG picture is damaged."
@@ -24852,6 +25455,7 @@ msgstr "PNG 그림의 헤더가 손상되었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has an unknown compression."
@@ -24859,6 +25463,7 @@ msgstr "PNG 그림의 압축 방식을 알 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has an unknown filter."
@@ -24866,6 +25471,7 @@ msgstr "PNG 그림의 필터를 알 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The PNG picture has no header."
@@ -24875,6 +25481,7 @@ msgstr "PNG 그림에 헤더가 없습니다."
 #. {0} = bitDepth
 #. {1} = colorType
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24882,8 +25489,10 @@ msgid "The PNG picture has {0} bits, which is not possible for the color type {1
 msgstr "PNG 그림은 {0}비트이며, 이 값은 색상 유형 {1}에서 사용할 수 없습니다."
 
 #. LibProsperoPkg
+#. {0} = Int(filter)
 #. {0} = filter
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/PngDecoder.kt
+#: PSMultiTools.iOS/Core/Encoders/PngDecoder.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24894,6 +25503,7 @@ msgstr "PNG 그림의 필터 {0}을(를) 알 수 없습니다."
 #. {0} = file.path
 #. {1} = error.message
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ProgramSigner.kt
+#: PSMultiTools.iOS/Core/Builder/ProgramSigner.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24905,6 +25515,7 @@ msgstr "{0} 파일에 페이크 서명을 하지 못했습니다. {1}"
 #. {1} = Texts.number(file.size)
 #. {2} = Texts.number(signed.size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/ProgramSigner.kt
+#: PSMultiTools.iOS/Core/Builder/ProgramSigner.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24914,7 +25525,7 @@ msgstr "페이크 서명 완료: {0}({1} -> {2}바이트)."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "This is not an ELF file."
 msgstr "ELF 파일이 아닙니다."
@@ -24922,7 +25533,7 @@ msgstr "ELF 파일이 아닙니다."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs have 64 bits and are little-endian."
 msgstr "PS5용 ELF 파일이 아닙니다. PS5의 프로그램은 64비트 리틀 엔디언입니다."
@@ -24930,9 +25541,10 @@ msgstr "PS5용 ELF 파일이 아닙니다. PS5의 프로그램은 64비트 리�
 #. LibProsperoPkg
 #. {0} = size
 #. {1} = PROGRAM_HEADER_SIZE
+#. {1} = programHeaderSize
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is damaged. Its program headers have {0} instead of {1} bytes."
@@ -24940,10 +25552,11 @@ msgstr "ELF 파일이 손상되었습니다. 프로그램 헤더가 {1}바이트
 
 #. LibProsperoPkg
 #. {0} = "40"
+#. {1} = hex(table)
 #. {1} = java.lang.Long.toHexString(table).uppercase()
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program headers of the ELF file have to be at 0x{0}. They are at 0x{1}."
@@ -24952,7 +25565,7 @@ msgstr "ELF 파일의 프로그램 헤더는 0x{0}에 있어야 하지만 0x{1}�
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is not complete."
 msgstr "ELF 파일이 불완전합니다."
@@ -24961,7 +25574,7 @@ msgstr "ELF 파일이 불완전합니다."
 #. {0} = i
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The ELF file is damaged. Segment {0} goes beyond its end."
@@ -24970,7 +25583,7 @@ msgstr "ELF 파일이 손상되었습니다. 세그먼트 {0}이(가) 파일의 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The table of the segments is damaged."
 msgstr "세그먼트 테이블이 손상되었습니다."
@@ -24978,7 +25591,7 @@ msgstr "세그먼트 테이블이 손상되었습니다."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The program is not complete."
 msgstr "프로그램이 불완전합니다."
@@ -24986,6 +25599,7 @@ msgstr "프로그램이 불완전합니다."
 #. LibProsperoPkg
 #. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -24994,6 +25608,7 @@ msgstr "서명된 프로그램이 손상되었습니다. 세그먼트 {0}이(가
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs have 64 bits."
@@ -25001,16 +25616,18 @@ msgstr "PS5용 ELF 파일이 아닙니다. PS5의 프로그램은 64비트입니
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This ELF file is not for the PS5. Its programs are little-endian."
 msgstr "PS5용 ELF 파일이 아닙니다. PS5의 프로그램은 리틀 엔디언입니다."
 
 #. LibProsperoPkg
+#. {0} = hex(machine, digits: 4)
 #. {0} = machine.toString(16).uppercase().padStart(4, '0')
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program is for another processor (machine 0x{0}). A console needs x86-64."
@@ -25019,16 +25636,17 @@ msgstr "다른 프로세서용 프로그램입니다(머신 0x{0}). 콘솔에는
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The program has no segments with content."
 msgstr "프로그램에 내용이 있는 세그먼트가 없습니다."
 
 #. LibProsperoPkg
+#. {0} = segments.count
 #. {0} = segments.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "The program has too many segments ({0})."
@@ -25037,13 +25655,14 @@ msgstr "프로그램에 세그먼트가 너무 많습니다({0}개)."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SignedProgram.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/FakeSigner.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Builder/SignedProgram.swift
 msgctxt "LibProsperoPkg"
 msgid "The program is too large."
 msgstr "프로그램이 너무 큽니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not an npbind.dat."
@@ -25051,6 +25670,7 @@ msgstr "npbind.dat 파일이 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has an unknown version."
@@ -25059,6 +25679,7 @@ msgstr "파일의 버전을 알 수 없습니다."
 #. LibProsperoPkg
 #. {0} = size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25067,6 +25688,7 @@ msgstr "파일이 손상되었습니다. 헤더의 크기가 {0}입니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file is damaged. A value goes beyond its end."
@@ -25074,6 +25696,7 @@ msgstr "파일이 손상되었습니다. 값이 파일의 끝을 넘어갑니다
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has no communication ID."
@@ -25081,6 +25704,7 @@ msgstr "파일에 통신 ID가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not an nptitle.dat."
@@ -25088,6 +25712,7 @@ msgstr "nptitle.dat 파일이 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file is damaged. Its signature is at the wrong place."
@@ -25095,6 +25720,7 @@ msgstr "파일이 손상되었습니다. 서명이 잘못된 위치에 있습니
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file has no title ID."
@@ -25104,6 +25730,7 @@ msgstr "파일에 타이틀 ID가 없습니다."
 #. {0} = expected
 #. {1} = size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/builder/SystemFiles.kt
+#: PSMultiTools.iOS/Core/Builder/SystemFiles.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25114,6 +25741,7 @@ msgstr "파일은 {0}바이트여야 하지만 {1}바이트입니다."
 #. {0} = near.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/discs/Neighbours.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscParts.kt
+#: PSMultiTools.iOS/Core/Discs/Neighbours.swift
 #, csharp-format
 msgid "The app cannot see the files next to {0}. Choose its folder, or choose all files that belong together."
 msgstr "앱이 {0} 파일과 같은 위치에 있는 다른 파일을 볼 수 없습니다. 해당 폴더를 선택하거나, 함께 필요한 파일을 모두 선택하세요."
@@ -25126,6 +25754,7 @@ msgstr "주소는 http:// 또는 https://로 시작해야 합니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "it is too short"
@@ -25133,6 +25762,7 @@ msgstr "너무 짧습니다"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "its header does not fit to its size"
@@ -25140,6 +25770,7 @@ msgstr "헤더가 크기와 맞지 않습니다"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "the starts of its files are not in order"
@@ -25147,14 +25778,17 @@ msgstr "파일의 시작 위치가 순서대로 되어 있지 않습니다"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "its records do not fit to its files"
 msgstr "레코드가 파일과 맞지 않습니다"
 
 #. LibProsperoPkg
+#. {0} = Int(block.pattern)
 #. {0} = pattern
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25163,8 +25797,10 @@ msgstr "알 수 없는 패턴 {0}의 블록이 있습니다"
 
 #. LibProsperoPkg
 #. {0} = FILE_NAME
+#. {0} = fileName
 #. {1} = reason
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/BlockTable.kt
+#: PSMultiTools.iOS/Core/Extract/BlockTable.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25189,6 +25825,7 @@ msgstr "패키지의 파일 시스템이 손상되었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package was built with an old version of LibProsperoPkg that did not store how its data is packed."
@@ -25197,11 +25834,13 @@ msgstr "데이터의 압축 방식을 저장하지 않는 이전 버전의 LibPr
 #. LibProsperoPkg
 #. {0} = file.name
 #. {0} = name
+#. {1} = $0
 #. {1} = error.message.orEmpty().lineSequence().first()
 #. {1} = it
+#. {1} = t("Check line {0}.", $0)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "{0} is damaged. {1}"
@@ -25210,6 +25849,7 @@ msgstr "{0}이(가) 손상되었습니다. {1}"
 #. LibProsperoPkg
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25218,6 +25858,7 @@ msgstr "{0}이(가) 손상되었습니다. 블록 테이블이 이미지 범위 
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InnerImage.kt
+#: PSMultiTools.iOS/Core/Extract/InnerImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "A packed block is damaged."
@@ -25226,7 +25867,7 @@ msgstr "압축된 블록이 손상되었습니다."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/InstallationData.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/InstallationData.swift
 msgctxt "LibProsperoPkg"
 msgid "The data behind the container is damaged or not complete."
 msgstr "컨테이너 뒤에 있는 데이터가 손상되었거나 불완전합니다."
@@ -25234,7 +25875,9 @@ msgstr "컨테이너 뒤에 있는 데이터가 손상되었거나 불완전합�
 #. LibProsperoPkg
 #. {0} = number
 #. {1} = result.name
+#. {1} = result.rawValue
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25243,6 +25886,7 @@ msgstr "블록 {0}이(가) 손상되었습니다({1})."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a PFS compression container of version 2 or 3."
@@ -25250,6 +25894,7 @@ msgstr "버전 2 또는 3의 PFS 압축 컨테이너가 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The compression container has no block table."
@@ -25257,6 +25902,7 @@ msgstr "압축 컨테이너에 블록 테이블이 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The blocks of the compression container are too large."
@@ -25264,6 +25910,7 @@ msgstr "압축 컨테이너의 블록이 너무 큽니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The blocks of the compression container do not have all of its data."
@@ -25272,7 +25919,7 @@ msgstr "압축 컨테이너의 블록에 전체 데이터가 들어 있지 않�
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 msgctxt "LibProsperoPkg"
 msgid "The header of the compression container is damaged."
 msgstr "압축 컨테이너의 헤더가 손상되었습니다."
@@ -25280,6 +25927,7 @@ msgstr "압축 컨테이너의 헤더가 손상되었습니다."
 #. LibProsperoPkg
 #. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/KrakenImage.kt
+#: PSMultiTools.iOS/Core/Extract/KrakenImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25288,7 +25936,9 @@ msgstr "압축 컨테이너의 테이블에 있는 블록 {0}이(가) 손상되�
 
 #. LibProsperoPkg
 #. {0} = position / BLOCK_SIZE
+#. {0} = position / Self.blockSize
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/OuterImage.kt
+#: PSMultiTools.iOS/Core/Extract/OuterImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25298,6 +25948,7 @@ msgstr "블록 {0}이(가) 이미지 범위 밖에 있습니다."
 #. LibProsperoPkg
 #. {0} = first + i
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/OuterImage.kt
+#: PSMultiTools.iOS/Core/Extract/OuterImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25309,7 +25960,7 @@ msgstr "이미지의 블록 {0}이(가) 손상되었습니다."
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ParallelExtraction.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/ParallelExtraction.swift
 #, csharp-format
 msgctxt "LibProsperoPkg"
 msgid "{0} is not completely in the package."
@@ -25317,6 +25968,7 @@ msgstr "{0}이(가) 패키지에 완전히 들어 있지 않습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a PFS image."
@@ -25324,7 +25976,9 @@ msgstr "PFS 이미지가 아닙니다."
 
 #. LibProsperoPkg
 #. {0} = Integer.toUnsignedString(node)
+#. {0} = folder.node
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25333,7 +25987,9 @@ msgstr "이미지가 손상되었습니다. 노드가 {0}인 폴더를 읽을 �
 
 #. LibProsperoPkg
 #. {0} = Integer.toUnsignedString(node)
+#. {0} = number
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25342,6 +25998,7 @@ msgstr "이미지가 손상되었습니다. 노드 {0}이(가) 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The superblock of the image is damaged."
@@ -25349,6 +26006,7 @@ msgstr "이미지의 슈퍼블록이 손상되었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/PfsImage.kt
+#: PSMultiTools.iOS/Core/Extract/PfsImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image has no root folder."
@@ -25357,7 +26015,7 @@ msgstr "이미지에 루트 폴더가 없습니다."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Container.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Container.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5PackageContainer.swift
 msgctxt "LibProsperoPkg"
 msgid "The container of the package is damaged. It has too many entries."
 msgstr "패키지의 컨테이너가 손상되었습니다. 항목이 너무 많습니다."
@@ -25365,23 +26023,28 @@ msgstr "패키지의 컨테이너가 손상되었습니다. 항목이 너무 많
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Container.kt
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Container.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5PackageContainer.swift
 msgctxt "LibProsperoPkg"
 msgid "This is not a PS5 package."
 msgstr "PS5 패키지가 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file system of the package is damaged. It has two files with the same name."
 msgstr "패키지의 파일 시스템이 손상되었습니다. 이름이 같은 파일이 두 개 있습니다."
 
 #. LibProsperoPkg
+#. {0} = extraction.unreadable.count
 #. {0} = extraction.unreadable.size
+#. {1} = chosen.count
 #. {1} = chosen.size
 #. {2} = extraction.unreadable.joinToString(", ")
+#. {2} = extraction.unreadable.joined(separator: ", ")
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25397,6 +26060,7 @@ msgstr "파일이 너무 큽니다."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25406,6 +26070,7 @@ msgstr "패키지에 “{0}” 파일이 없습니다."
 #. LibProsperoPkg
 #. {0} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5Image.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5Image.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25413,8 +26078,10 @@ msgid "{0} cannot be read. The package was built with an old version of LibProsp
 msgstr "{0}을(를) 읽을 수 없습니다. 데이터의 압축 방식을 저장하지 않는 이전 버전의 LibProsperoPkg로 만든 패키지입니다."
 
 #. LibProsperoPkg
+#. {0} = Texts.number(place.size &- available)
 #. {0} = Texts.number(place.size - available)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25423,6 +26090,7 @@ msgstr "패키지가 불완전합니다. 이미지에서 {0}바이트가 부족�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is not encrypted (fake-signed package)."
@@ -25430,6 +26098,7 @@ msgstr "이미지 여는 중. 암호화되어 있지 않습니다(페이크 서�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is not encrypted."
@@ -25437,6 +26106,7 @@ msgstr "이미지 여는 중. 암호화되어 있지 않습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the image. It is encrypted."
@@ -25444,6 +26114,7 @@ msgstr "이미지 여는 중. 암호화되어 있습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no content ID. It is needed together with the passcode."
@@ -25452,14 +26123,16 @@ msgstr "패키지에 콘텐츠 ID가 없습니다. 콘텐츠 ID는 패스코드�
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PasscodeField.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 msgctxt "LibProsperoPkg"
 msgid "The passcode or the key is wrong."
 msgstr "패스코드 또는 키가 잘못되었습니다."
 
 #. LibProsperoPkg
 #. {0} = BlockTable.FILE_NAME
+#. {0} = BlockTable.fileName
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25468,6 +26141,7 @@ msgstr "{0}을(를) 사용하여 파일 읽는 중."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the inner image (in a PFSC container)."
@@ -25475,6 +26149,7 @@ msgstr "내부 이미지 여는 중(PFSC 컨테이너)."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Opening the inner image (not packed)."
@@ -25483,7 +26158,7 @@ msgstr "내부 이미지 여는 중(압축되지 않음)."
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PasscodeField.kt
-#: Build/Translations/LibProsperoPkg.txt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 msgctxt "LibProsperoPkg"
 msgid "The package is encrypted. Its passcode or its image key is needed."
 msgstr "패키지가 암호화되어 있습니다. 패스코드 또는 이미지 키가 필요합니다."
@@ -25491,6 +26166,7 @@ msgstr "패키지가 암호화되어 있습니다. 패스코드 또는 이미지
 #. LibProsperoPkg
 #. {0} = reason
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/Ps5ImageOpener.kt
+#: PSMultiTools.iOS/Core/Extract/Ps5ImageOpener.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25500,6 +26176,7 @@ msgstr "패키지의 내부 이미지를 열 수 없습니다. {0}"
 #. LibProsperoPkg
 #. {0} = index
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/extract/ZlibImage.kt
+#: PSMultiTools.iOS/Core/Extract/ZlibImage.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25508,94 +26185,115 @@ msgstr "PFSC 컨테이너의 블록 {0}이(가) 손상되었습니다."
 
 #. {0} = id
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/BackupInfo.kt
+#: PSMultiTools.iOS/Core/Files/BackupInfo.swift
 #, csharp-format
 msgid "The lists of titles do not contain {0}."
 msgstr "제목 목록에 {0}이(가) 없습니다."
 
 #. {0} = RedumpTitles.FILE_NAME
+#. {0} = RedumpTitles.fileName
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/NamePattern.kt
+#: PSMultiTools.iOS/Core/Files/NamePattern.swift
 #, csharp-format
 msgid "The table with the Redump names is missing. Choose the file {0} first."
 msgstr "Redump 이름이 들어 있는 표가 없습니다. 먼저 {0} 파일을 선택하세요."
 
 #. {0} = file.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/RedumpTitles.kt
+#: PSMultiTools.iOS/Core/Files/RedumpTitles.swift
 #, csharp-format
 msgid "{0} is not a table with Redump names."
 msgstr "{0} 파일은 Redump 이름이 들어 있는 표가 아닙니다."
 
 #. {0} = backup.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/files/RenameItem.kt
+#: PSMultiTools.iOS/Core/Files/RenameItem.swift
 #, csharp-format
 msgid "To rename {0}, choose the folder that contains it."
 msgstr "{0}의 이름을 바꾸려면 이 항목이 들어 있는 폴더를 선택하세요."
 
 #. {0} = file.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/install/PackageReader.kt
+#: PSMultiTools.iOS/Core/Install/PackageReader.swift
 #, csharp-format
 msgid "{0} is one part of a split package. Add all of its parts at once."
 msgstr "{0} 파일은 분할 패키지의 파트 중 하나입니다. 모든 파트를 한 번에 추가하세요."
 
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#: PSMultiTools.iOS/Core/Base/Storage.swift
 #, csharp-format
 msgid "{0} belongs to another app or to an earlier installation of this one, so the app cannot replace it. Use another name, or delete the file first."
 msgstr "{0} 파일은 다른 앱이나 이전에 설치했던 이 앱에서 만든 파일이므로 바꿀 수 없습니다. 다른 이름을 사용하거나 먼저 파일을 삭제하세요."
 
 #. {0} = final.name
+#. {0} = final.substringAfterLast("/")
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/Storage.kt
+#: PSMultiTools.iOS/Core/Base/Storage.swift
 #, csharp-format
 msgid "The app could not save {0}."
 msgstr "{0} 파일을 저장하지 못했습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/io/UserException.kt
+#: PSMultiTools.iOS/Core/Archives/UnpackMemory.swift
 msgid "This device does not have enough free memory for this file."
 msgstr "이 기기의 여유 메모리가 부족하여 이 파일을 처리할 수 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "A value is missing here, or a text has no quotes."
 msgstr "여기에 값이 없거나 텍스트에 따옴표가 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "The name of a key needs quotes."
 msgstr "키 이름에는 따옴표가 필요합니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "A colon is missing after the name of a key."
 msgstr "키 이름 뒤에 콜론이 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "The number has a wrong format."
 msgstr "숫자의 형식이 올바르지 않습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "Write \\\\ for a single \\ in a text."
 msgstr "텍스트에서 \\ 하나를 나타내려면 \\\\로 입력하세요."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "A text must not contain tabs or other control characters."
 msgstr "텍스트에는 탭이나 다른 제어 문자를 사용할 수 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "The closing bracket does not match the opening one."
 msgstr "닫는 괄호가 여는 괄호와 맞지 않습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "There is more text after the last bracket."
 msgstr "마지막 괄호 뒤에 텍스트가 더 있습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/json/JsonReader.kt
+#: PSMultiTools.iOS/Core/JsonEditor/JsonReader.swift
 msgid "Too many brackets are inside each other."
 msgstr "괄호가 너무 많이 중첩되어 있습니다."
 
 #. {0} = name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/net/Connections.kt
+#: PSMultiTools.iOS/Core/Net/Connections.swift
 #, csharp-format
 msgid "No device in the network has the name {0}."
 msgstr "네트워크에 이름이 {0}인 기기가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5ChunkChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5ChunkChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file with the checksums is damaged. Its size is not a multiple of 4."
@@ -25603,8 +26301,11 @@ msgstr "체크섬이 들어 있는 파일이 손상되었습니다. 크기가 4�
 
 #. LibProsperoPkg
 #. {0} = parts[piece].name
+#. {0} = pieces[piece].file.name
+#. {1} = hex(place)
 #. {1} = place.toString(16).uppercase()
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25614,6 +26315,7 @@ msgstr "{0} 파일이 0x{1}에서 손상되었습니다. 디스크에서 다시 
 #. LibProsperoPkg
 #. {0} = file.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25622,9 +26324,11 @@ msgstr "{0}이(가) 손상되었습니다. 디스크에서 다시 복사하세�
 
 #. LibProsperoPkg
 #. {0} = file.name
+#. {1} = Texts.number(checksums.count)
 #. {1} = Texts.number(checksums.size.toLong())
 #. {2} = Texts.number(needed)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25633,6 +26337,7 @@ msgstr "{0}은(는) 다른 패키지의 파일입니다. 체크섬이 {2}개가 
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "app.json names no parts."
@@ -25643,6 +26348,7 @@ msgstr "app.json에 파트가 하나도 적혀 있지 않습니다."
 #. {1} = Texts.number(length)
 #. {2} = Texts.number(size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25654,6 +26360,7 @@ msgstr "{0}이(가) 불완전합니다. {2}바이트 중 {1}바이트만 있습�
 #. {1} = Texts.number(piece.offset)
 #. {2} = Texts.number(offset)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25664,6 +26371,7 @@ msgstr "app.json의 파트가 이어지지 않습니다. {0}의 시작 위치가
 #. {0} = Texts.number(offset)
 #. {1} = Texts.number(manifest.size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25672,6 +26380,7 @@ msgstr "모든 파트를 합치면 {0}바이트이지만 패키지에는 {1}바�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "A part in app.json has no name."
@@ -25681,6 +26390,7 @@ msgstr "app.json에 이름이 없는 파트가 있습니다."
 #. {0} = piece.name
 #. {1} = piece.disc + 1
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25690,6 +26400,7 @@ msgstr "{0}이(가) 없습니다. 디스크 {1}에 있습니다."
 #. LibProsperoPkg
 #. {0} = piece.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25698,6 +26409,7 @@ msgstr "{0}이(가) 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5DiscBackup.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5DiscBackup.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "app.json has no values."
@@ -25706,12 +26418,14 @@ msgstr "app.json에 값이 없습니다."
 #. {0} = name
 #. {1} = last
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Package.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Package.swift
 #, csharp-format
 msgid "{0} is incomplete. Its details are in {1}. Open that file."
 msgstr "{0} 파일이 불완전합니다. 세부 정보는 {1} 파일에 있습니다. 그 파일을 여세요."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Entries of the container"
@@ -25719,14 +26433,17 @@ msgstr "컨테이너의 항목"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The header of the container is damaged."
 msgstr "컨테이너의 헤더가 손상되었습니다."
 
 #. LibProsperoPkg
+#. {0} = container.entries.count
 #. {0} = container.entries.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25735,6 +26452,7 @@ msgstr "항목 {0}개가 모두 올바릅니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The list of the hashes is damaged."
@@ -25742,14 +26460,17 @@ msgstr "해시 목록이 손상되었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "There is damaged data between the entries."
 msgstr "항목 사이에 손상된 데이터가 있습니다."
 
 #. LibProsperoPkg
+#. {0} = Texts.listOf(damaged)
 #. {0} = Texts.listOf(damaged.map { it.name ?: EntryNames.ofPs5(it.id) ?: "0x${...
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25758,6 +26479,7 @@ msgstr "손상됨: {0}."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "First block"
@@ -25765,6 +26487,7 @@ msgstr "첫 번째 블록"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The first 64 KiB of the package are right."
@@ -25772,6 +26495,7 @@ msgstr "패키지의 처음 64KiB가 올바릅니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The first 64 KiB of the package are damaged."
@@ -25779,6 +26503,7 @@ msgstr "패키지의 처음 64KiB가 손상되었습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Installation data"
@@ -25787,6 +26512,7 @@ msgstr "설치 데이터"
 #. LibProsperoPkg
 #. {0} = item.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25794,8 +26520,10 @@ msgid "{0} is damaged."
 msgstr "{0}이(가) 손상되었습니다."
 
 #. LibProsperoPkg
+#. {0} = archive.items.count
 #. {0} = archive.items.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25804,6 +26532,7 @@ msgstr "파일 {0}개가 모두 올바릅니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Data of the image"
@@ -25811,6 +26540,7 @@ msgstr "이미지의 데이터"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is encrypted for the store. Only a console can check it."
@@ -25818,14 +26548,17 @@ msgstr "이미지가 스토어용으로 암호화되어 있습니다. 콘솔에�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no checksums for its image."
 msgstr "패키지에 이미지의 체크섬이 없습니다."
 
 #. LibProsperoPkg
+#. {0} = Texts.number(count)
 #. {0} = Texts.number(count.toLong())
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25833,10 +26566,14 @@ msgid "All {0} blocks are right."
 msgstr "블록 {0}개가 모두 올바릅니다."
 
 #. LibProsperoPkg
+#. {0} = Texts.number(damaged)
 #. {0} = Texts.number(damaged.toLong())
+#. {1} = Texts.number(count)
 #. {1} = Texts.number(count.toLong())
 #. {2} = firstDamaged.toString(16).uppercase()
+#. {2} = hex(firstDamaged)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageChecksums.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageChecksums.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25845,6 +26582,7 @@ msgstr "블록 {1}개 중 {0}개가 손상되었습니다. 첫 번째 위치는 
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Complete package"
@@ -25852,6 +26590,7 @@ msgstr "패키지의 완전성"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is only the container of a package. A console cannot install it."
@@ -25860,6 +26599,7 @@ msgstr "패키지의 컨테이너만 있습니다. 콘솔에 설치할 수 없�
 #. LibProsperoPkg
 #. {0} = signature
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25869,6 +26609,7 @@ msgstr "패키지가 완전하며 스토어용으로 서명되어 있습니다(0
 #. LibProsperoPkg
 #. {0} = signature
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25877,6 +26618,7 @@ msgstr "패키지가 완전하며 디버그용으로 서명되어 있습니다(0
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The file ends in front of its container. It is not complete, or it is the first part of a split package."
@@ -25886,6 +26628,7 @@ msgstr "파일이 컨테이너 앞에서 끝납니다. 불완전한 파일이거
 #. {0} = Texts.number(container.length)
 #. {1} = Texts.number(container.end)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25894,6 +26637,7 @@ msgstr "파일이 불완전합니다. 최소 {1}바이트여야 하지만 {0}바
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Format version"
@@ -25902,7 +26646,9 @@ msgstr "형식 버전"
 #. LibProsperoPkg
 #. {0} = first.formatVersion
 #. {1} = Ps5FirstBlock.REQUIRED_VERSION
+#. {1} = Ps5FirstBlock.requiredVersion
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25911,6 +26657,7 @@ msgstr "버전 {0}. 콘솔에는 버전 {1}이(가) 필요합니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Place of the image"
@@ -25919,7 +26666,9 @@ msgstr "이미지의 위치"
 #. LibProsperoPkg
 #. {0} = hex(first.imageOffset)
 #. {1} = hex(Ps5FirstBlock.SIZE.toLong())
+#. {1} = hex(Ps5FirstBlock.size)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25928,6 +26677,7 @@ msgstr "0x{0}. 다른 패키지에서는 0x{1}에 있습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Image"
@@ -25936,6 +26686,7 @@ msgstr "이미지"
 #. LibProsperoPkg
 #. {0} = Texts.number(first.imageSize)
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25944,6 +26695,7 @@ msgstr "{0}바이트."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Fake-signed image"
@@ -25951,6 +26703,7 @@ msgstr "페이크 서명된 이미지"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is not encrypted, so kstuff can read it."
@@ -25958,6 +26711,7 @@ msgstr "이미지가 암호화되어 있지 않아 kstuff가 읽을 수 있습�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The image is encrypted. kstuff refuses the package. Only a console for developers can install it."
@@ -25965,6 +26719,7 @@ msgstr "이미지가 암호화되어 있습니다. kstuff는 이 패키지를 �
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Container"
@@ -25972,14 +26727,17 @@ msgstr "컨테이너"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The container of the package cannot be read."
 msgstr "패키지의 컨테이너를 읽을 수 없습니다."
 
 #. LibProsperoPkg
+#. {0} = container.entries.count
 #. {0} = container.entries.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -25988,6 +26746,7 @@ msgstr "항목 {0}개."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Image key"
@@ -25995,6 +26754,7 @@ msgstr "이미지 키"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The container has the key of the image."
@@ -26002,6 +26762,7 @@ msgstr "컨테이너에 이미지의 키가 있습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The key of the image is missing."
@@ -26009,6 +26770,7 @@ msgstr "이미지의 키가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Content ID"
@@ -26016,6 +26778,7 @@ msgstr "콘텐츠 ID"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no content ID."
@@ -26023,8 +26786,11 @@ msgstr "패키지에 콘텐츠 ID가 없습니다."
 
 #. LibProsperoPkg
 #. {0} = contentId
+#. {0} = shownId
 #. {1} = expectedContentId
+#. {1} = expectedContentId.withVisibleSigns
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -26033,6 +26799,7 @@ msgstr "패키지의 콘텐츠 ID가 {1}이(가) 아니라 {0}입니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "Content"
@@ -26040,11 +26807,14 @@ msgstr "콘텐츠"
 
 #. LibProsperoPkg
 #. {0} = titleIdOf(contentId)
+#. {0} = titleIdOf(shownId)
 #. {1} = hex(header.drmType)
 #. {2} = hex(header.contentType)
 #. {3} = hex(header.contentFlags, 8)
+#. {3} = hex(header.contentFlags, digits: 8)
 #. {4} = container.patchKind.name
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -26053,6 +26823,7 @@ msgstr "타이틀 ID {0}, 라이선스 유형 0x{1}, 콘텐츠 유형 0x{2}, 플
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "License"
@@ -26060,6 +26831,7 @@ msgstr "라이선스"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package needs no license."
@@ -26067,6 +26839,7 @@ msgstr "패키지에 라이선스가 필요하지 않습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The license is missing."
@@ -26074,6 +26847,7 @@ msgstr "라이선스가 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The license is encrypted with a passcode that is not known."
@@ -26081,6 +26855,7 @@ msgstr "라이선스가 알 수 없는 패스코드로 암호화되어 있습니
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "kstuff accepts the license."
@@ -26089,6 +26864,7 @@ msgstr "kstuff가 라이선스를 받아들입니다."
 #. LibProsperoPkg
 #. {0} = problem
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -26097,6 +26873,7 @@ msgstr "kstuff가 라이선스를 거부합니다. {0}"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The package has no param.json."
@@ -26104,6 +26881,7 @@ msgstr "패키지에 param.json이 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "It has the content ID of the package."
@@ -26111,6 +26889,7 @@ msgstr "패키지의 콘텐츠 ID와 같습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "It has no content ID."
@@ -26118,7 +26897,9 @@ msgstr "콘텐츠 ID가 없습니다."
 
 #. LibProsperoPkg
 #. {0} = id
+#. {0} = id.withVisibleSigns
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -26127,6 +26908,7 @@ msgstr "콘텐츠 ID가 다릅니다: {0}."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a license."
@@ -26134,6 +26916,7 @@ msgstr "라이선스가 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a test license."
@@ -26141,6 +26924,7 @@ msgstr "테스트 라이선스가 아닙니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5PackageValidator.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5PackageValidator.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The encrypted part of the license does not belong to its content ID."
@@ -26148,6 +26932,7 @@ msgstr "라이선스의 암호화된 부분이 라이선스의 콘텐츠 ID와 �
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is a plain ELF file. It starts after the package builder has signed it."
@@ -26155,6 +26940,7 @@ msgstr "일반 ELF 파일입니다. 패키지 빌더가 서명한 뒤에 시작�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "This is not a program."
@@ -26162,7 +26948,9 @@ msgstr "프로그램이 아닙니다."
 
 #. LibProsperoPkg
 #. {0} = it
+#. {0} = problem
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
 msgctxt "LibProsperoPkg"
@@ -26171,6 +26959,7 @@ msgstr "프로그램의 헤더를 읽을 수 없습니다. {0}"
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is encrypted and cannot start."
@@ -26178,6 +26967,7 @@ msgstr "프로그램이 암호화되어 있어 시작할 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The signature of the program is not complete."
@@ -26185,6 +26975,7 @@ msgstr "프로그램의 서명이 불완전합니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program has another signature and cannot start."
@@ -26192,6 +26983,7 @@ msgstr "프로그램에 다른 서명이 있어 시작할 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is fake-signed, but its data is packed. kstuff cannot read it."
@@ -26199,6 +26991,7 @@ msgstr "프로그램이 페이크 서명되어 있지만 데이터가 압축되�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is fake-signed and can start."
@@ -26206,6 +26999,7 @@ msgstr "프로그램이 페이크 서명되어 있어 시작할 수 있습니다
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program has no signature and cannot start."
@@ -26213,6 +27007,7 @@ msgstr "프로그램에 서명이 없어 시작할 수 없습니다."
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program is marked for the PS4, so kstuff gives it the rights of a PS4 program."
@@ -26220,78 +27015,89 @@ msgstr "PS4용으로 표시된 프로그램이므로 kstuff가 PS4 프로그램�
 
 #. LibProsperoPkg
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/Ps5Programs.kt
+#: PSMultiTools.iOS/Core/Packages/Ps5Programs.swift
 #: Build/Translations/LibProsperoPkg.txt
 msgctxt "LibProsperoPkg"
 msgid "The program has an older signature. It starts from a folder, but not from a package."
 msgstr "프로그램에 이전 방식의 서명이 있습니다. 폴더에서는 시작할 수 있지만 패키지에서는 시작할 수 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/PspProtection.kt
+#: PSMultiTools.iOS/Core/Packages/PspProtection.swift
 msgid "The disc image in the package is damaged."
 msgstr "패키지의 디스크 이미지가 손상되었습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaLicense.kt
+#: PSMultiTools.iOS/Core/Packages/VitaLicense.swift
 msgid "This is not a complete zRIF key. Copy the whole text and paste it again."
 msgstr "완전한 zRIF 키가 아닙니다. 텍스트 전체를 복사해서 다시 붙여넣으세요."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+#: PSMultiTools.iOS/Core/Packages/VitaPackageExtractor.swift
 msgid "PSP theme"
 msgstr "PSP 테마"
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+#: PSMultiTools.iOS/Core/Packages/VitaPackageExtractor.swift
 msgid "The package has no files for the PS Vita."
 msgstr "패키지에 PS Vita용 파일이 없습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/packages/VitaPackageExtractor.kt
+#: PSMultiTools.iOS/Core/Packages/VitaPackageExtractor.swift
 msgid "This package is for the PS3. Use the tool \"PS3 and PSP package extractor\"."
 msgstr "이 패키지는 PS3용입니다. “PS3 및 PSP 패키지 추출” 도구를 사용하세요."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps2/PakArchive.kt
+#: PSMultiTools.iOS/Core/Ps2/PakArchive.swift
 msgid "Some names in the manifest begin with \"..\". Choose the folder that contains all files."
 msgstr "매니페스트에 “..”로 시작하는 이름이 있습니다. 모든 파일이 들어 있는 폴더를 선택하세요."
 
-#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/FolderDisc.kt
-msgid "The folder is too large for a disc image."
-msgstr "폴더가 너무 커서 디스크 이미지로 만들 수 없습니다."
-
 #. {0} = address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} tried to connect, but has no permission."
 msgstr "{0}에서 연결을 시도했지만 권한이 없습니다."
 
 #. {0} = address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} has connected."
 msgstr "{0}이(가) 연결되었습니다."
 
 #. {0} = connection.address
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "{0} has disconnected."
 msgstr "{0}의 연결이 끊어졌습니다."
 
 #. {0} = options.port
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 #, csharp-format
 msgid "The server could not start on port {0}."
 msgstr "포트 {0}에서 서버를 시작하지 못했습니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServer.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServer.swift
 msgid "Start sharing to play backups from this device."
 msgstr "공유를 시작하면 이 기기의 백업 게임을 플레이할 수 있습니다."
 
 #. {0} = address
 #. {1} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: {1} is outside of the shared folders"
 msgstr "{0}: {1}은(는) 공유 폴더 밖에 있습니다"
 
 #. {0} = address
+#. {1} = entries.count
 #. {1} = entries.size
 #. {2} = count
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: The folder has {1} entries. The console sees only the first {2}."
 msgstr "{0}: 이 폴더에는 항목이 {1}개 있습니다. 콘솔에는 처음 {2}개만 표시됩니다."
@@ -26299,39 +27105,42 @@ msgstr "{0}: 이 폴더에는 항목이 {1}개 있습니다. 콘솔에는 처음
 #. {0} = address
 #. {1} = path
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/NetServerConnection.kt
+#: PSMultiTools.iOS/Core/Ps3/NetServerConnection.swift
 #, csharp-format
 msgid "{0}: {1} stays as it is, because the console may only read"
 msgstr "{0}: 콘솔은 읽기만 할 수 있으므로 {1}은(는) 변경되지 않습니다"
 
-#: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/Ps3IsoDecryption.kt
-msgid "The image has no list of encrypted regions. It is not a complete copy of a PS3 disc."
-msgstr "이 이미지에는 암호화된 영역의 목록이 없습니다. PS3 디스크의 완전한 사본이 아닙니다."
-
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps3/WebManClient.kt
+#: PSMultiTools.iOS/Core/Ps3/WebManClient.swift
 msgid "webMAN MOD does not allow connections from this device. Allow remote access in its setup."
 msgstr "webMAN MOD가 이 기기의 연결을 허용하지 않습니다. webMAN MOD의 설정에서 원격 접근을 허용하세요."
 
 #. {0} = name
 #. {1} = id
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/BrowserInstaller.kt
+#: PSMultiTools.iOS/Core/Ps5/BrowserInstaller.swift
 #, csharp-format
 msgid "The file {0} is missing. It is part of PS Multi Tools 16. Choose its folder {1}."
 msgstr "{0} 파일이 없습니다. 이 파일은 PS Multi Tools 16에 포함되어 있습니다. 파일이 있는 {1} 폴더를 선택하세요."
 
 #. {0} = files[0].location
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#: PSMultiTools.iOS/Core/Ps5/GameUpdates.swift
 #, csharp-format
 msgid "This deletes {0} from this device."
 msgstr "{0} 파일이 이 기기에서 삭제됩니다."
 
+#. {0} = files.count
 #. {0} = files.size
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/GameUpdates.kt
+#: PSMultiTools.iOS/Core/Ps5/GameUpdates.swift
 #, csharp-format
 msgid "This deletes {0} file from this device."
 msgid_plural "This deletes {0} files from this device."
 msgstr[0] "파일 {0}개가 이 기기에서 삭제됩니다."
 
 #: PSMultiTools.Android/core/src/main/kotlin/com/psmultitools/core/ps5/YouTubeToolbox.kt
+#: PSMultiTools.iOS/Core/Ps5/YouTubeToolbox.swift
 msgid "The ELF loader that the Y2JB autoloader starts only takes payloads from the PS5 itself. To send from this device, add your own elfldr.elf to its autoload.txt."
 msgstr "Y2JB 자동 로더가 시작하는 ELF 로더는 PS5 자체에서 보낸 페이로드만 받습니다. 이 기기에서 전송하려면 자동 로더의 autoload.txt에 별도의 elfldr.elf를 추가하세요."
 
@@ -26396,26 +27205,32 @@ msgstr "공유"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/ConsolePage.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/HomePage.kt
+#: PSMultiTools.iOS/App/Pages/ConsolePage.swift
 msgid "Games, packages and disc images on this device"
 msgstr "이 기기에 있는 게임, 패키지, 디스크 이미지"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/ConsolePage.kt
+#: PSMultiTools.iOS/App/Pages/ConsolePage.swift
 msgid "Exploit pages, host addresses and DNS values"
 msgstr "익스플로잇 페이지, 호스트 주소, DNS 값"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/HomePage.kt
+#: PSMultiTools.iOS/App/Pages/HomePage.swift
 msgid "Open a file or folder"
 msgstr "파일 또는 폴더 열기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
 msgid "About PS Multi Tools"
 msgstr "PS Multi Tools 정보"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
 msgid "Version, updates, help and licenses"
 msgstr "버전, 업데이트, 도움말, 라이선스"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
 msgid "Notifications and permissions"
 msgstr "알림 및 권한"
 
@@ -26424,6 +27239,7 @@ msgid "Opens the page of this app in the Android settings"
 msgstr "Android 설정에서 이 앱의 페이지를 엽니다"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/pages/SettingsPage.kt
+#: PSMultiTools.iOS/App/UI/ConsoleField.swift
 msgid "Ports and sign-in"
 msgstr "포트 및 로그인 정보"
 
@@ -26438,47 +27254,58 @@ msgid "The shared text has no web address."
 msgstr "공유된 텍스트에 웹 주소가 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Send packages"
 msgstr "패키지 전송"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Install games and updates on a PS4 or PS5"
 msgstr "PS4 또는 PS5에 게임과 업데이트 설치"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Start homebrew on a PS4 or PS5"
 msgstr "PS4 또는 PS5에서 홈브루 시작"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Console files"
 msgstr "콘솔 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Browse, copy and edit over FTP"
 msgstr "FTP로 탐색, 복사, 편집"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Share games"
 msgstr "게임 공유"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/shell/QuickActions.kt
+#: PSMultiTools.iOS/App/Shell/Updates.swift
 msgid "Play games of this device on a PS3"
 msgstr "이 기기의 게임을 PS3에서 플레이"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
 msgid "Names of PS3 discs from the Redump database and their disc keys"
 msgstr "Redump 데이터베이스의 PS3 디스크 이름과 디스크 키"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
 msgid "Titles of PS1 games"
 msgstr "PS1 게임의 제목"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
 msgid "Titles of PS2 games"
 msgstr "PS2 게임의 제목"
 
 #. {0} = file.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/DataFiles.kt
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
 #, csharp-format
 msgid "{0} is not a list of titles. Each line needs an ID, a semicolon and the title."
 msgstr "{0} 파일은 제목 목록이 아닙니다. 줄마다 ID, 세미콜론, 제목이 있어야 합니다."
@@ -26551,6 +27378,7 @@ msgstr "텍스트가 너무 길어 클립보드에 복사할 수 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/storage/FileActions.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/PickerHost.kt
+#: PSMultiTools.iOS/App/Storage/FileActions.swift
 msgid "No app on this device can open this."
 msgstr "이 기기에는 이 항목을 열 수 있는 앱이 없습니다."
 
@@ -26561,10 +27389,13 @@ msgid "Android does not allow the app to write into the folder {0}. Allow it in 
 msgstr "Android에서 앱이 {0} 폴더에 쓰는 것을 허용하지 않습니다. Android 설정에서 허용하거나 앱 설정에서 다른 출력 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/theme/Theme.kt
+#: PSMultiTools.iOS/App/Theme/Palette.swift
 msgid "Midnight or Light, like the system"
 msgstr "시스템 설정에 따라 미드나이트 또는 라이트"
 
+#. {0} = "\(packages)/\(folderNameOf(chosen.file.name))"
 #. {0} = PACKAGES
+#. {0} = packages
 #. {0} = target
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
@@ -26574,27 +27405,33 @@ msgid "The files go into the folder {0}."
 msgstr "파일은 {0} 폴더에 저장됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/BuilderTools.kt
+#: PSMultiTools.iOS/App/Tools/Builder/BuilderTools.swift
 msgid "Packs the folder of an app or game into a fake-signed package and signs its programs."
 msgstr "앱이나 게임 폴더를 페이크 서명된 패키지로 만들고 그 안의 프로그램에 서명합니다."
 
 #. {0} = kind.fileName
+#. {0} = project.shownTitle
 #. {0} = titleOf(project)
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutTool.swift
 #, csharp-format
 msgid "Remove {0}?"
 msgstr "{0} 파일을 제거할까요?"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutPage.swift
 msgid "An AT9 file such as snd0.at9 in the folder sce_sys of a game. It plays on the home screen."
 msgstr "게임의 sce_sys 폴더에 있는 snd0.at9 같은 AT9 파일입니다. 홈 화면에서 재생됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/builder/ShortcutTool.kt
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutPage.swift
 msgid "New content ID"
 msgstr "새 콘텐츠 ID"
 
 #. {0} = copy.copied
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
 #, csharp-format
 msgid "The folder has {0} new file."
 msgid_plural "The folder has {0} new files."
@@ -26613,51 +27450,63 @@ msgid "Select all"
 msgstr "모두 선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/CapturesTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
 msgid "Copy and share"
 msgstr "복사 후 공유"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/ConnectionTools.kt
+#: PSMultiTools.iOS/App/Tools/Connection/ConnectionTools.swift
 msgid "Copies the running game, a disc, any folder or the system libraries from the PS5 to this device."
 msgstr "실행 중인 게임, 디스크, 원하는 폴더 또는 시스템 라이브러리를 PS5에서 이 기기로 복사합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 msgid "Command"
 msgstr "명령"
 
+#. {0} = ByteSize.format(entry.size)
 #. {0} = size
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "The file is {0} large. The app downloads it completely and deletes its copy at the next start."
 msgstr "파일의 크기는 {0}입니다. 앱이 파일 전체를 다운로드하며, 다음에 시작할 때 앱에 있는 사본을 삭제합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 msgid "Another app"
 msgstr "다른 앱"
 
 #. {0} = format.name
 #. {1} = letter
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "The file uses {0}, which does not include the character \"{1}\". Save it as UTF-8 instead?"
 msgstr "이 파일의 인코딩은 {0}이며, 이 인코딩에는 “{1}” 문자가 없습니다. 대신 UTF-8로 저장할까요?"
 
 #. {0} = path
 #. {1} = backups
+#. {1} = output.label + "/" + Self.backups
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
 #, csharp-format
 msgid "This replaces {0} on the console. The app saves the original in the folder {1} on this device first."
 msgstr "콘솔의 {0} 파일을 바꿉니다. 먼저 원본을 이 기기의 {1} 폴더에 저장합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "Remove from favorites"
 msgstr "즐겨찾기에서 제거"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "Add to favorites"
 msgstr "즐겨찾기에 추가"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "The folder is empty."
 msgstr "폴더가 비어 있습니다."
 
@@ -26669,15 +27518,18 @@ msgstr "선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/Menus.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "More options"
 msgstr "옵션 더보기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "Favorites"
 msgstr "즐겨찾기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/FtpViews.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/KernelLogStyle.kt
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpViews.swift
 msgid "Wrap lines"
 msgstr "자동 줄 바꿈"
 
@@ -26687,18 +27539,22 @@ msgstr "자동 줄 바꿈"
 msgid "Show all"
 msgstr "모두 표시"
 
+#. {0} = "\(output.label)/\(Self.downloads)"
 #. {0} = folder
 #. {1} = console.console.label
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadTool.swift
 #, csharp-format
 msgid "The folder {0} has no payloads. The download list for the {1} offers some."
 msgstr "{0} 폴더에 페이로드가 없습니다. {1}용 다운로드 목록에서 받을 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadPage.swift
 msgid "This option applies to payloads that you send individually."
 msgstr "이 옵션은 페이로드를 하나만 전송할 때 적용됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/PayloadTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/PayloadPage.swift
 msgid "ELF, BIN, JAR, JS or LUA. The app keeps the list for the next time."
 msgstr "ELF, BIN, JAR, JS, LUA 파일을 사용할 수 있습니다. 목록은 다음에도 유지됩니다."
 
@@ -26711,46 +27567,57 @@ msgid "Log"
 msgstr "로그"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/SenderTool.swift
 msgid "Address of the package"
 msgstr "패키지 주소"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
 msgid "Add .pkg files from this device, a USB drive or a network folder. The app sorts the game, its update and its add-ons for you."
 msgstr "이 기기, USB 드라이브 또는 네트워크 폴더에서 .pkg 파일을 추가하세요. 앱이 게임, 업데이트, 추가 콘텐츠를 알맞은 순서로 정렬합니다."
 
 #. button
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/connection/SenderTool.kt
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
 msgctxt "button"
 msgid "Send packages"
 msgstr "패키지 전송"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/AppDatabaseTool.swift
 msgid "Changes the files over FTP. The app saves the originals on this device first."
 msgstr "FTP로 파일을 변경합니다. 먼저 원본을 이 기기에 저장합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/AppDatabaseTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/AppDatabaseTool.swift
 msgid "Changes copies of appinfo.db, app.db and param.json on this device. The app skips missing files."
 msgstr "이 기기에 있는 appinfo.db, app.db, param.json의 사본을 변경합니다. 없는 파일은 건너뜁니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "The files of the browser are not in this folder."
 msgstr "이 폴더에 브라우저 파일이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "They are part of PS Multi Tools 16: copy its folder Tools to this device and choose it here."
 msgstr "이 파일은 PS Multi Tools 16에 포함되어 있습니다. PS Multi Tools 16의 Tools 폴더를 이 기기에 복사한 다음 여기에서 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "Files of the browser"
 msgstr "브라우저 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/BrowserAppTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/BrowserAppTool.swift
 msgid "The check changes nothing on the console."
 msgstr "검사해도 콘솔의 내용은 변경되지 않습니다."
 
+#. {0} = changed.count
 #. {0} = changed.size
 #. {1} = address.host
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/EtaHenTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/EtaHenTool.swift
 #, csharp-format
 msgid "This changes {0} setting on the PS5 at {1}:"
 msgid_plural "This changes {0} settings on the PS5 at {1}:"
@@ -26759,220 +27626,273 @@ msgstr[0] "PS5({1})의 설정 {0}개를 변경합니다:"
 #. {0} = path
 #. {1} = host
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This replaces {0} on the PS5 at {1}. The app saves the original on this device first."
 msgstr "PS5({1})의 {0} 파일을 바꿉니다. 먼저 원본을 이 기기에 저장합니다."
 
 #. {0} = entry.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "homebrew.js of {0} changed"
 msgstr "{0}의 homebrew.js 변경"
 
 #. {0} = entry.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "icon of {0} replaced"
 msgstr "{0}의 아이콘 교체"
 
 #. {0} = Homebrew.MAIN_FOLDER
+#. {0} = Homebrew.mainFolder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This copies the folder to {0} on the PS5."
 msgstr "폴더를 PS5의 {0}에 복사합니다."
 
+#. {0} = files.count
 #. {0} = files.size
 #. {1} = size
 #. {2} = folder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "This copies {0} file ({1}) to {2} on the PS5."
 msgid_plural "This copies {0} files ({1}) to {2} on the PS5."
 msgstr[0] "파일 {0}개({1})를 PS5의 {2}에 복사합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 msgid "Add picture"
 msgstr "그림 추가"
 
 #. {0} = file.name
+#. {0} = picture.name
 #. {1} = rom.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "{0} will be the picture of {1} on the PS5."
 msgstr "{0} 파일을 PS5에서 {1}의 그림으로 사용합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 msgid "The app saves the old picture on this device first."
 msgstr "먼저 이전 그림을 이 기기에 저장합니다."
 
 #. {0} = rom.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "picture of {0} replaced"
 msgstr "{0}의 그림 교체"
 
 #. {0} = rom.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewTool.swift
 #, csharp-format
 msgid "The PS5 has the new picture of {0}."
 msgstr "PS5에 {0}의 새 그림을 저장했습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "Choose a homebrew"
 msgstr "홈브루 선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "Its settings and files appear here."
 msgstr "선택한 홈브루의 설정과 파일이 여기에 표시됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "\"Add or update\" copies a homebrew folder from this device to /data/homebrew."
 msgstr "“추가 또는 업데이트”를 사용하면 이 기기의 홈브루 폴더를 /data/homebrew에 복사합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "The script of this homebrew starts it on the start page of websrv."
 msgstr "이 홈브루는 websrv의 시작 페이지에서 자체 스크립트로 시작됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "This homebrew.js has no values that you can change here."
 msgstr "이 homebrew.js에는 여기에서 변경할 수 있는 값이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/HomebrewTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPage.swift
 msgid "Add files from this device."
 msgstr "이 기기에 있는 파일을 추가하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Start an FTP server on the console, for example etaHEN or the ftpsrv payload. Nothing changes before you write the new list."
 msgstr "콘솔에서 FTP 서버를 시작하세요(예: etaHEN, ftpsrv 페이로드). 새 목록을 저장하기 전에는 아무것도 변경되지 않습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Shortcuts are entries of the notification list that open a page of the PS5."
 msgstr "바로 가기는 알림 목록에 표시되는 항목으로, PS5의 페이지를 엽니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Opens another page of the system or a web page."
 msgstr "시스템의 다른 페이지 또는 웹페이지를 엽니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Adds a notification that opens the web browser of the PS5 with these pages."
 msgstr "PS5의 웹 브라우저로 이 페이지를 여는 알림을 추가합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "This console has no notifications."
 msgstr "이 콘솔에는 알림이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/NotificationsTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/NotificationsTool.swift
 msgid "Add a shortcut and write it to the console."
 msgstr "바로 가기를 추가하고 콘솔에 저장하세요."
 
 #. {0} = item.fileName
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 #, csharp-format
 msgid "{0} is already on this device. Delete it first if you want another version."
 msgstr "{0} 파일이 이미 이 기기에 있습니다. 다른 버전을 원하면 먼저 이 파일을 삭제하세요."
 
 #. {0} = added.size
+#. {0} = count
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 #, csharp-format
 msgid "{0} package is in the Downloads list now."
 msgid_plural "{0} packages are in the Downloads list now."
 msgstr[0] "패키지 {0}개를 다운로드 목록에 추가했습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Choose a package of the game"
 msgstr "게임 패키지 선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Choose updates"
 msgstr "업데이트 선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Add addresses"
 msgstr "주소 추가"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "For download links that you have copied in your browser"
 msgstr "브라우저에서 복사한 다운로드 링크용"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Addresses of .pkg files"
 msgstr ".pkg 파일의 주소"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Download all"
 msgstr "모두 다운로드"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/UpdatesTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/UpdatesTool.swift
 msgid "Delete parts"
 msgstr "파트 삭제"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "This file was part of PS Multi Tools 16. Choose your copy once. The app remembers it."
 msgstr "이 파일은 PS Multi Tools 16에 포함되어 있었습니다. 가지고 있는 사본을 한 번 선택하면 앱이 기억합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Close YouTube on the PS5 and start an FTP server, for example etaHEN or the ftpsrv payload."
 msgstr "PS5에서 YouTube를 닫고 FTP 서버를 시작하세요(예: etaHEN, ftpsrv 페이로드)."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Choose the new data file and replace the old one."
 msgstr "새 데이터 파일을 선택하고 기존 파일을 교체하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start YouTube on the PS5."
 msgstr "PS5에서 YouTube를 시작하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Connect a USB drive to this device and choose it."
 msgstr "이 기기에 USB 드라이브를 연결하고 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Save the newest update of the Y2JB autoloader to the drive."
 msgstr "Y2JB 자동 로더의 최신 업데이트를 드라이브에 저장하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Put the drive into the PS5 and start YouTube, which installs the update."
 msgstr "드라이브를 PS5에 연결하고 YouTube를 시작하세요. 그러면 업데이트가 설치됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Turn on the Direct Package Installer V2 in the toolbox of etaHEN (Services)."
 msgstr "etaHEN 툴박스의 Services에서 Direct Package Installer V2를 켜세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Install the package. The PS5 downloads it by itself."
 msgstr "패키지를 설치하세요. PS5가 패키지를 직접 다운로드합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start YouTube with Y2JB on the PS5."
 msgstr "PS5에서 Y2JB가 적용된 YouTube를 시작하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Wait until YouTube shows that it is waiting for a payload, and on which port."
 msgstr "YouTube에 페이로드를 기다린다는 메시지와 포트가 표시될 때까지 기다리세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Enter this port and send Lapse."
 msgstr "이 포트를 입력하고 Lapse를 전송하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Start the ELF loader on the PS5."
 msgstr "PS5에서 ELF 로더를 시작하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Send etaHEN. The newest version comes from GitHub, and the app keeps it for the next time."
 msgstr "etaHEN을 전송하세요. 최신 버전은 GitHub에서 다운로드하며, 다음에 다시 사용할 수 있도록 앱이 보관합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/consoles/YouTubeTool.kt
+#: PSMultiTools.iOS/App/Tools/Consoles/YouTubeTool.swift
 msgid "Choose the payload and send it."
 msgstr "페이로드를 선택하고 전송하세요."
 
 #. {0} = folder.location
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/DiscConvertTool.swift
 #, csharp-format
 msgid "{0} contains no CUE sheets or BIN files."
 msgstr "{0}에 CUE 시트나 BIN 파일이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/DiscConvertTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/DiscConvertTool.swift
 msgid "Choose CUE sheets together with their BIN files, or the folder with them. A BIN file without a CUE sheet counts as one data track."
 msgstr "CUE 시트와 해당 BIN 파일을 함께 선택하거나 이 파일들이 있는 폴더를 선택하세요. CUE 시트가 없는 BIN 파일은 데이터 트랙 하나로 처리합니다."
 
@@ -26983,15 +27903,18 @@ msgid "Android does not let apps read the whole folder {0}. Add the files instea
 msgstr "Android는 앱이 {0} 폴더 전체를 읽는 것을 허용하지 않습니다. 대신 파일을 추가하세요. 파일 목록에서 길게 누르면 여러 개를 선택할 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/PakTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/PakTool.swift
 msgid "The paths in the manifest start here."
 msgstr "매니페스트의 경로는 이 폴더에서 시작합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/Ps3IsoParts.kt
+#: PSMultiTools.iOS/App/Tools/Discs/Ps3IsoParts.swift
 #: PSMultiTools.Core/Data/downloads.json
 msgid "Keys (.dkey files)"
 msgstr "키(.dkey 파일)"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/discs/Ps3IsoTool.kt
+#: PSMultiTools.iOS/App/Tools/Discs/Ps3IsoTool.swift
 msgid "A complete image, or the first part of a split one (.iso.0 or .66600)."
 msgstr "전체 이미지 또는 분할된 이미지의 첫 번째 파트(.iso.0 또는 .66600)입니다."
 
@@ -27038,55 +27961,70 @@ msgid "Show the size"
 msgstr "용량 표시"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Choose the file, the folder of a backup or a PS5 package."
 msgstr "파일, 백업 게임 폴더 또는 PS5 패키지를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Choose the file or the folder of an app."
 msgstr "파일 또는 앱 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonEditorPage.swift
 msgid "Reads and saves the file over FTP."
 msgstr "FTP로 파일을 읽고 저장합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/JsonRowViews.kt
+#: PSMultiTools.iOS/App/Tools/Editors/JsonRowViews.swift
 msgid "Age"
 msgstr "연령"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "Choose another folder"
 msgstr "다른 폴더 선택"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "You see the new names before the app renames anything."
 msgstr "이름을 바꾸기 전에 새 이름을 먼저 보여 줍니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "What the app looks for"
 msgstr "찾을 항목"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/RenameTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/RenamePage.swift
 msgid "Other files with the same name get the new name, too."
 msgstr "이름이 같은 다른 파일의 이름도 함께 바꿉니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/SfoEditorTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/SfoEditorPage.swift
 msgid "Choose the file or the folder of a game."
 msgstr "파일 또는 게임 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/StoreTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/StoreTool.swift
 msgid "Every PS4 package has one."
 msgstr "모든 PS4 패키지에는 콘텐츠 ID가 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/editors/StoreTool.kt
+#: PSMultiTools.iOS/App/Tools/Editors/StoreTool.swift
 msgid "Read it from a PS4 package"
 msgstr "PS4 패키지에서 읽기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "The app finds games, packages and disc images of all consoles in it, also in subfolders."
 msgstr "앱이 폴더와 하위 폴더에서 모든 콘솔의 게임, 패키지, 디스크 이미지를 찾습니다."
 
+#. {0} = $0.label
 #. {0} = order.label
+#. {0} = tool.order.label
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 #, csharp-format
 msgid "Sort: {0}"
 msgstr "정렬: {0}"
@@ -27094,283 +28032,352 @@ msgstr "정렬: {0}"
 #. button
 #. {0} = folder.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 #, csharp-format
 msgctxt "button"
 msgid "Remove {0}"
 msgstr "{0} 제거"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "A folder that you remove only leaves this list. The app deletes no files."
 msgstr "폴더를 제거하면 이 목록에서만 사라집니다. 앱은 파일을 삭제하지 않습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "The app found no backups and no packages."
 msgstr "백업 게임이나 패키지를 찾지 못했습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "Choose another folder or copy backups into this one."
 msgstr "다른 폴더를 선택하거나 이 폴더에 백업 게임을 복사하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryPage.swift
 msgid "All consoles"
 msgstr "모든 콘솔"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryPage.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryDetails.swift
 msgid "Another app on this device, for example an emulator."
 msgstr "에뮬레이터 등 이 기기에 있는 다른 앱으로 엽니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryTool.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryTools.swift
 msgid "Shows the games, packages and disc images in your folders with covers and details."
 msgstr "폴더에 있는 게임, 패키지, 디스크 이미지를 커버 및 세부 정보와 함께 표시합니다."
 
 #. {0} = entry.entry.name
 #. {1} = next.id
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/library/LibraryTool.kt
+#: PSMultiTools.iOS/App/Tools/Library/LibraryTool.swift
 #, csharp-format
 msgid "{0} has the ID {1}."
 msgstr "{0}의 ID는 {1}입니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Choose the folder of a decrypted PS5 or PS4 game."
 msgstr "복호화된 PS5 또는 PS4 게임의 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Save textures as PNG"
 msgstr "텍스처를 PNG로 저장"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Other apps cannot open DDS textures."
 msgstr "다른 앱에서는 DDS 텍스처를 열 수 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Save AT9 sounds as WAV"
 msgstr "AT9 사운드를 WAV로 저장"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/AssetsTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/AssetsTool.swift
 msgid "Other apps cannot play AT9 sounds."
 msgstr "다른 앱에서는 AT9 사운드를 재생할 수 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "Afterwards the programs start on this version and on newer ones."
 msgstr "변경한 프로그램은 이 버전 이상에서 시작됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The console loads these libraries instead of its own."
 msgstr "콘솔은 자체 라이브러리 대신 이 라이브러리를 불러옵니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The app changes the decrypted programs in this folder. The originals stay next to them with the extension .bak."
 msgstr "이 폴더에 있는 복호화된 프로그램을 변경합니다. 원본은 .bak 확장자로 같은 위치에 남습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/BackportTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/BackportTool.swift
 msgid "The app changes the decrypted programs in this folder. Without backups you cannot undo this."
 msgstr "이 폴더에 있는 복호화된 프로그램을 변경합니다. 백업이 없으면 되돌릴 수 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/LibraryPatchTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/LibraryPatchTool.swift
 msgid "Replaces a function in the libc.prx of a game. Firmware 6.xx does not have this function."
 msgstr "게임의 libc.prx에서 펌웨어 6.xx에 없는 함수를 바꿉니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/LibraryPatchTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/LibraryPatchTool.swift
 msgid "The patch fits this library."
 msgstr "이 라이브러리에 맞는 패치입니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaTool.swift
 msgid "Save as WAV"
 msgstr "WAV로 저장"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaTools.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaTools.swift
 msgid "Plays AT9 and WAV sounds and saves AT9 sounds as WAV."
 msgstr "AT9 및 WAV 사운드를 재생하고 AT9 사운드를 WAV로 저장합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaContent.swift
+#: PSMultiTools.iOS/App/Tools/Media/MediaViewer.swift
 msgid "Full screen"
 msgstr "전체 화면"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaContent.swift
 msgid "Show or hide the controls"
 msgstr "컨트롤 표시 또는 숨기기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/MediaViewer.kt
+#: PSMultiTools.iOS/App/Tools/Media/MediaContent.swift
 msgid "This device cannot show the picture of this video."
 msgstr "이 기기에서는 이 동영상의 화면을 표시할 수 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/Player.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerEngines.swift
 msgid "Another app uses the loudspeaker. Try again when it has finished."
 msgstr "다른 앱이 스피커를 사용하고 있습니다. 사용이 끝나면 다시 시도하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerView.swift
 msgid "Previous file"
 msgstr "이전 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/PlayerView.kt
+#: PSMultiTools.iOS/App/Tools/Media/PlayerView.swift
 msgid "Next file"
 msgstr "다음 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SelfDecrypterTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SelfDecrypterTool.swift
 msgid "The payload may still run on the console."
 msgstr "페이로드가 콘솔에서 아직 실행 중일 수 있습니다."
 
 #. {0} = folder.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 #, csharp-format
 msgid "There are no AT9 or WAV files in {0}."
 msgstr "{0}에 AT9 또는 WAV 파일이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "Clear the list"
 msgstr "목록 비우기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "Open AT9 or WAV files"
 msgstr "AT9 또는 WAV 파일 열기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "AT9 is the sound format of the PS Vita, PS4 and PS5. The file snd0.at9 of a game is its music on the home screen."
 msgstr "AT9는 PS Vita, PS4, PS5의 사운드 형식입니다. 게임의 snd0.at9 파일은 홈 화면에서 재생되는 음악입니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/media/SoundTool.kt
+#: PSMultiTools.iOS/App/Tools/Media/SoundTool.swift
 msgid "16-bit plays everywhere. The other formats keep more detail for editing."
 msgstr "16비트는 어디서나 재생됩니다. 다른 형식은 소리의 세부 정보를 더 많이 유지하므로 편집에 적합합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "There is no app.json with the parts of a package among these files."
 msgstr "선택한 파일 중에 패키지의 파트 정보가 있는 app.json이 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "The drive with the disc, the copy of a complete disc, or the folder with app.json, app_0.pkg and app_sc.pkg. You can also choose all of these files together."
 msgstr "디스크가 들어 있는 드라이브, 디스크 전체의 사본, 또는 app.json, app_0.pkg, app_sc.pkg가 있는 폴더입니다. 이 파일을 모두 함께 선택할 수도 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/DiscBackupTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/DiscBackupTool.swift
 msgid "Reads all parts and compares them with the checksums of the disc. This writes no files."
 msgstr "모든 파트를 읽어 디스크의 체크섬과 비교합니다. 파일은 저장하지 않습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageField.swift
 msgid "A split package has several files. Choose all of them, or their folder."
 msgstr "분할 패키지는 여러 파일로 이루어져 있습니다. 모든 파일 또는 해당 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/ExtractorTool.swift
 msgid "Select the files that you need. Without a selection the app extracts everything."
 msgstr "필요한 파일을 선택하세요. 선택한 파일이 없으면 모두 추출합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageField.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageField.swift
 msgid "Choose the missing files as well. The app keeps the other parts."
 msgstr "빠진 파일도 선택하세요. 다른 파트는 그대로 유지됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "Tap a picture to see it in full size."
 msgstr "그림을 누르면 원래 크기로 볼 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "The app reads the parts as one file."
 msgstr "앱은 파트를 파일 하나로 읽습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoSections.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoSections.swift
 msgid "The app only reads the first part."
 msgstr "앱은 첫 번째 파트만 읽습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageInfoTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageInfoTool.swift
 msgid "PKG files of PS3, PS4, PS5, PSP and PS Vita, EBOOT.PBP, PARAM.SFO and folders with games."
 msgstr "PS3, PS4, PS5, PSP, PS Vita의 PKG 파일, EBOOT.PBP, PARAM.SFO, 게임 폴더를 열 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "These files are not parts of a split package. The names of parts end with _0.pkg, _1.pkg and _sc.pkg."
 msgstr "이 파일은 분할 패키지의 파트가 아닙니다. 파트의 이름은 _0.pkg, _1.pkg, _sc.pkg로 끝납니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "Choose the parts of a package."
 msgstr "패키지의 파트를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "Games and updates from the store come as name_0.pkg, name_1.pkg and name_sc.pkg. Choose all parts of a package, or their folder. You do not have to rename any file."
 msgstr "스토어의 게임과 업데이트는 이름_0.pkg, 이름_1.pkg, 이름_sc.pkg 같은 파일로 제공됩니다. 패키지의 모든 파트 또는 해당 폴더를 선택하세요. 파일 이름을 바꿀 필요는 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageMergerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageMergerTool.swift
 msgid "A console does not need the merged package. The PKG sender passes the parts on as one file."
 msgstr "콘솔에는 병합된 패키지가 필요하지 않습니다. “PKG 전송”이 파트를 파일 하나로 전송합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PackageTools.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PackageTools.swift
 msgid "Extracts games, updates, add-ons and themes for the PS Vita, and PSP and PS1 games for its emulator."
 msgstr "PS Vita용 게임, 업데이트, 추가 콘텐츠, 테마와 PS Vita의 에뮬레이터용 PSP 및 PS1 게임을 추출합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PasscodeField.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PasscodeField.swift
 msgid "This package needs its passcode."
 msgstr "이 패키지에는 패스코드가 필요합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgid "There is no file with the name of a part in this folder."
 msgstr "이 폴더에 파트와 이름이 같은 파일이 없습니다."
 
 #. parts of a PBP file such as PARAM.SFO and ICON0.PNG
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgctxt "parts of a PBP file such as PARAM.SFO and ICON0.PNG"
 msgid "Parts"
 msgstr "구성 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgid "Choose the files one by one, or a folder that has them with the names of the parts."
 msgstr "파일을 하나씩 선택하거나, 파트와 이름이 같은 파일이 들어 있는 폴더를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/PbpTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/PbpTool.swift
 msgid "Optional parts"
 msgstr "선택 사항인 파트"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ExtractorTool.swift
 msgid "With the installation data (sce_suppl)"
 msgstr "설치 데이터(sce_suppl) 포함"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ExtractorTool.swift
 msgid "Without the installation data (sce_suppl)"
 msgstr "설치 데이터(sce_suppl) 제외"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ExtractorTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ExtractorTool.swift
 msgid "Fake-signed packages only need it for their network files and licenses. If you enter nothing, the app uses 32 zeros, like most packages."
 msgstr "페이크 서명된 패키지에서는 네트워크 파일과 라이선스에만 필요합니다. 입력하지 않으면 대부분의 패키지처럼 0을 32개 사용합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/Ps5ViewerTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/Ps5ViewerTool.swift
 msgid "The creator of a package chooses its passcode. Most packages use 32 zeros, and the app tries those first."
 msgstr "패스코드는 패키지를 만든 사람이 정합니다. 대부분의 패키지는 0을 32개 사용하므로 앱이 먼저 이 값을 시도합니다."
 
 #. {0} = FOLDER
+#. {0} = VitaPackageTool.folder
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/packages/VitaPackageTool.kt
+#: PSMultiTools.iOS/App/Tools/Packages/VitaPackageTool.swift
 #, csharp-format
 msgid "Copy the content of the folder {0} to ux0: of the console, for example with VitaShell. Then choose \"Refresh livearea\" there."
 msgstr "{0} 폴더의 내용을 VitaShell 등을 사용해 콘솔의 ux0:에 복사하세요. 그런 다음 VitaShell에서 “Refresh livearea”를 선택하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Image files of PCSX2, the PS3 and Open PS2 Loader, for example Mcd001.ps2."
 msgstr "PCSX2, PS3, Open PS2 Loader의 이미지 파일을 열 수 있습니다(예: Mcd001.ps2)."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Add the files of a saved game."
 msgstr "저장 데이터의 파일을 추가하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/MemoryCardPage.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/MemoryCardPage.swift
 msgid "Add the folder of a saved game, for example BASLUS-20062."
 msgstr "저장 데이터의 폴더를 추가하세요(예: BASLUS-20062)."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "This folder has none of these subfolders yet. Create them and copy your backups into them."
 msgstr "이 폴더에는 아직 이러한 하위 폴더가 없습니다. 하위 폴더를 만들고 백업 게임을 복사하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "The subfolders are still empty. Copy your backups into them."
 msgstr "하위 폴더가 아직 비어 있습니다. 백업 게임을 복사하세요."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "The PS3 may change files"
 msgstr "PS3의 파일 변경 허용"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "Programs on the PS3 can copy files into the shared folders and delete them."
 msgstr "PS3의 프로그램이 공유 폴더에 파일을 복사하거나 공유 폴더의 파일을 삭제할 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "What belongs in which folder"
 msgstr "폴더별로 넣을 파일"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "With these lists, folders from different drives appear as one folder on the PS3. The files stay where they are."
 msgstr "이 목록을 사용하면 여러 드라이브의 폴더가 PS3에서 폴더 하나로 표시됩니다. 파일의 위치는 바뀌지 않습니다."
 
@@ -27386,70 +28393,221 @@ msgstr "화면을 켜진 상태로 유지"
 msgid "With the screen off, Android saves power on Wi-Fi. When games stutter, turn this on and leave this page open."
 msgstr "화면이 꺼져 있으면 Android가 Wi-Fi의 전력을 절약합니다. 게임이 끊기면 이 옵션을 켜고 이 페이지를 열어 두세요."
 
+#. {0} = name
 #. {0} = setup.name
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 #, csharp-format
 msgid "webMAN MOD on the PS3 knows this device as {0}. After a scan for games the backups are on the XMB."
 msgstr "PS3의 webMAN MOD에 이 기기가 {0}(으)로 등록되어 있습니다. 게임을 검색하고 나면 XMB에 백업 게임이 표시됩니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "With the address of the PS3 you can open the setup on this device and paste the address of the server."
 msgstr "PS3의 주소를 입력하면 이 기기에서 webMAN MOD의 설정을 열고 서버 주소를 붙여넣을 수 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "webMAN MOD answers, but this device is not in its setup yet."
 msgstr "webMAN MOD가 응답하지만 이 기기는 아직 webMAN MOD의 설정에 없습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
 msgid "Copy the address and open the setup"
 msgstr "주소를 복사하고 설정 열기"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/NetServerTool.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerTool.swift
 msgid "What is in the folder?"
 msgstr "폴더에 무엇이 들어 있나요?"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/Ps3Tools.swift
 msgid "Plays backups from this device on the PS3 over the network."
 msgstr "이 기기의 백업 게임을 네트워크를 통해 PS3에서 플레이합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/Ps3Tools.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/Ps3Tools.swift
 msgid "Opens, creates and formats images of PS2 memory cards and copies saved games to and from them."
 msgstr "PS2 메모리 카드의 이미지를 열고, 만들고, 포맷합니다. 저장 데이터를 이미지에 복사하거나 이미지에서 복사해 올 수도 있습니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "Control the PS3 from here"
 msgstr "여기에서 PS3 제어"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "Start games, eject discs, read temperatures and turn the console off. webMAN MOD has to be running on the PS3."
 msgstr "게임을 시작하고, 디스크를 꺼내고, 온도를 읽고, 콘솔의 전원을 끌 수 있습니다. PS3에서 webMAN MOD가 실행 중이어야 합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "The PS3 turns off or restarts. The page connects again when it is back."
 msgstr "PS3의 전원이 꺼지거나 PS3가 다시 시작됩니다. PS3가 다시 켜지면 이 페이지가 다시 연결합니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/tools/ps3/WebManParts.kt
+#: PSMultiTools.iOS/App/Tools/Ps3/WebManParts.swift
 msgid "webMAN MOD writes the list when it scans the drives and network folders for games."
 msgstr "webMAN MOD가 드라이브와 네트워크 폴더에서 게임을 검색할 때 이 목록을 만듭니다."
 
+#. {0} = $0
 #. {0} = it
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 #, csharp-format
 msgid "{0} game"
 msgid_plural "{0} games"
 msgstr[0] "게임 {0}개"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 msgid "Lists of titles"
 msgstr "제목 목록"
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 msgid "Some tools show more when they have these files. They belong to other developers."
 msgstr "이 파일들이 있으면 일부 도구에서 더 많은 정보를 보여 줍니다. 파일은 다른 개발자의 것입니다."
 
 #: PSMultiTools.Android/app/src/main/kotlin/com/psmultitools/app/ui/DataFileRow.kt
+#: PSMultiTools.iOS/App/UI/DataFileRow.swift
 msgid "The app deletes its copy. Your own file stays."
 msgstr "앱에 있는 사본을 삭제합니다. 원본 파일은 그대로 유지됩니다."
+
+#: PSMultiTools.iOS/App/Jobs/BackgroundWork.swift
+msgid "iOS has paused the job. Open the app to go on."
+msgstr "iOS가 작업을 일시 정지했습니다. 계속하려면 앱을 여세요."
+
+#: PSMultiTools.iOS/App/Pages/SettingsPage.swift
+msgid "Opens the page of this app in the iOS settings"
+msgstr "iOS 설정에서 이 앱의 페이지를 엽니다"
+
+#: PSMultiTools.iOS/App/Shell/ConsoleSearch.swift
+msgid "No console was found. Turn the console on and connect it to the same network as this device."
+msgstr "콘솔을 찾지 못했습니다. 콘솔을 켜고 이 기기와 같은 네트워크에 연결하세요."
+
+#: PSMultiTools.iOS/App/Shell/NetworkPermission.swift
+msgid "iOS has to allow the app to talk to devices in your local network. Open Settings > Privacy & Security > Local Network and turn on PS Multi Tools."
+msgstr "앱이 로컬 네트워크에 있는 기기와 통신하려면 iOS에서 허용해야 합니다. 설정 > 개인정보 보호 및 보안 > 로컬 네트워크를 열고 PS Multi Tools를 켜세요."
+
+#: PSMultiTools.iOS/App/Shell/SystemTexts.swift
+msgid "PS Multi Tools connects to the consoles in your home network and sends files to them."
+msgstr "PS Multi Tools는 홈 네트워크에 있는 콘솔에 연결하여 파일을 전송합니다."
+
+#: PSMultiTools.iOS/App/Shell/SystemTexts.swift
+msgid "PS Multi Tools saves the screenshots and videos of your consoles in your photo library."
+msgstr "PS Multi Tools는 콘솔의 스크린샷과 동영상을 사진 보관함에 저장합니다."
+
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
+msgid "On My iPad/PS Multi Tools"
+msgstr "나의 iPad/PS Multi Tools"
+
+#: PSMultiTools.iOS/App/Storage/OutputFolder.swift
+msgid "On My iPhone/PS Multi Tools"
+msgstr "나의 iPhone/PS Multi Tools"
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+#: PSMultiTools.iOS/App/Tools/Library/LibraryTool.swift
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerTool.swift
+msgid "The folder is not available. Connect its drive or choose it again."
+msgstr "폴더를 사용할 수 없습니다. 폴더가 있는 드라이브를 연결하거나 폴더를 다시 선택하세요."
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+msgid "iOS does not allow the app to rename a single file. Open its folder instead."
+msgstr "iOS에서 앱이 개별 파일의 이름을 바꾸는 것을 허용하지 않습니다. 대신 파일이 들어 있는 폴더를 여세요."
+
+#: PSMultiTools.iOS/App/Storage/PickedFiles.swift
+msgid "iOS does not allow the app to delete a single file. Open its folder instead."
+msgstr "iOS에서 앱이 개별 파일을 삭제하는 것을 허용하지 않습니다. 대신 파일이 들어 있는 폴더를 여세요."
+
+#: PSMultiTools.iOS/App/Tools/Builder/HomeScreenPreview.swift
+#: PSMultiTools.iOS/App/Tools/Builder/ShortcutPage.swift
+#: PSMultiTools.iOS/App/Tools/Consoles/HomebrewPictures.swift
+msgid "Photos"
+msgstr "사진"
+
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
+msgid "Leave this app open and the screen on until the console has loaded everything. In the background, iOS can pause the transfer."
+msgstr "콘솔이 모두 다운로드할 때까지 이 앱을 열어 두고 화면을 끄지 마세요. 백그라운드에서는 iOS가 전송을 일시 정지할 수 있습니다."
+
+#. {0} = $0.number
+#. {1} = $0.count
+#: PSMultiTools.iOS/App/Tools/Connection/SenderPage.swift
+#, csharp-format
+msgid "Package {0} of {1}"
+msgstr "패키지 {0}/{1}"
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+msgid "Save to Photos"
+msgstr "사진 앱에 저장"
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+msgid "iOS does not allow the app to add pictures and videos to your photo library. Open the settings of the app, tap Photos and allow it."
+msgstr "iOS에서 앱이 사진 보관함에 그림과 동영상을 추가하는 것을 허용하지 않습니다. 앱의 설정을 열고 “사진”을 누른 다음 허용하세요."
+
+#. {0} = count
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file was saved in Photos."
+msgid_plural "{0} files were saved in Photos."
+msgstr[0] "파일 {0}개를 사진 앱에 저장했습니다."
+
+#. {0} = failed.count
+#. {1} = Texts.firstOf(failed)
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file could not be saved in Photos: {1}. The log shows the reason."
+msgid_plural "{0} files could not be saved in Photos: {1}. The log shows the reasons."
+msgstr[0] "파일 {0}개를 사진 앱에 저장하지 못했습니다: {1}. 이유는 로그에 있습니다."
+
+#. {0} = others
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/CapturesTool.swift
+#, csharp-format
+msgid "{0} file is only in the folder, because Photos does not support its format."
+msgid_plural "{0} files are only in the folder, because Photos does not support their format."
+msgstr[0] "파일 {0}개는 사진 앱이 형식을 지원하지 않아 폴더에만 있습니다."
+
+#. {0} = usual
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpDumpTool.swift
+#, csharp-format
+msgid "Empty: a new folder below {0}."
+msgstr "비워 두면 “{0}” 아래에 새 폴더를 만듭니다."
+
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/FtpTool.swift
+msgid "Preview"
+msgstr "미리 보기"
+
+#. {0} = file.name
+#: PSMultiTools.iOS/App/Tools/ConsoleFiles/PhotoLibrary.swift
+#, csharp-format
+msgid "iOS cannot put {0} into the photo library."
+msgstr "iOS가 {0} 파일을 사진 보관함에 추가할 수 없습니다."
+
+#: PSMultiTools.iOS/App/Tools/Discs/DiscParts.swift
+msgid "Open its folder"
+msgstr "파일이 있는 폴더 열기"
+
+#. {0} = file.name
+#. {1} = Texts.firstOf(missing.names)
+#: PSMultiTools.iOS/App/Tools/Discs/DiscParts.swift
+#, csharp-format
+msgid "{0} needs {1}, but iOS only shows the app the files that you choose."
+msgstr "{0}에는 {1}이(가) 필요하지만 iOS는 선택한 파일만 앱에 보여 줍니다."
+
+#. {0} = version
+#: PSMultiTools.iOS/App/Tools/Media/WebPlayer.swift
+#, csharp-format
+msgid "iOS {0} and newer versions play this format. You can open the file with another app."
+msgstr "iOS {0} 이상에서 이 형식을 재생할 수 있습니다. 파일은 다른 앱으로 열 수 있습니다."
+
+#: PSMultiTools.iOS/App/Tools/Ps3/NetServerParts.swift
+msgid "Keep this app open while the PS3 plays. iOS can end the connection when you open another app or lock the screen."
+msgstr "PS3에서 플레이하는 동안 이 앱을 열어 두세요. 다른 앱을 열거나 화면을 잠그면 iOS가 연결을 끊을 수 있습니다."
+
+#: PSMultiTools.iOS/App/UI/JobPanel.swift
+msgid "Progress"
+msgstr "진행 상태"
 
 #: PSMultiTools.Core/Data/downloads.json
 #: PSMultiTools.Core/Data/guides.json
@@ -28683,6 +29841,212 @@ msgstr "콘솔의 모든 연결을 차단합니다. Y2JB에서 사용합니다."
 #: Build/macOS/Info.plist
 msgid "PS Multi Tools connects to the console in your home network."
 msgstr "PS Multi Tools는 홈 네트워크에 있는 콘솔에 연결합니다."
+
+#. {0} = Arch Linux, Manjaro, CachyOS
+#. {0} = Debian, Ubuntu, Linux Mint
+#. {0} = Fedora
+#. {0} = FreeBSD
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Installs what PS Multi Tools needs on {0} and adds it to the program menu."
+msgstr "{0}에서 PS Multi Tools에 필요한 패키지를 설치하고 PS Multi Tools를 프로그램 메뉴에 추가합니다."
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Without an option it installs everything."
+msgstr "옵션을 지정하지 않으면 모두 설치합니다."
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "--minimal: installs only what the program needs to start"
+msgstr "--minimal: 프로그램을 시작하는 데 필요한 패키지만 설치합니다"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "--dry-run: shows the commands and changes nothing"
+msgstr "--dry-run: 명령만 표시하고 아무것도 변경하지 않습니다"
+
+#. {0} = $option
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Unknown option: {0}"
+msgstr "알 수 없는 옵션: {0}"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Run this script with sudo or as root."
+msgstr "이 스크립트는 sudo를 사용하거나 root로 실행하세요."
+
+#. {0} = Arch Linux, Manjaro, CachyOS
+#. {0} = Debian, Ubuntu, Linux Mint
+#. {0} = Fedora
+#. {0} = FreeBSD
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "This script is for {0}. See the folder Installers for others."
+msgstr "이 스크립트는 {0}용입니다. 다른 운영 체제용 스크립트는 Installers 폴더에 있습니다."
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Needed to start"
+msgstr "시작에 필요한 패키지"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Sound and video"
+msgstr "사운드 및 동영상"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Web pages inside of the program"
+msgstr "프로그램 안에서 웹페이지 표시"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Burning discs"
+msgstr "디스크 굽기"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Memory card adaptor of the PS3"
+msgstr "PS3용 메모리 카드 어댑터"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Drive of the PSX"
+msgstr "PSX 드라이브"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Disc images as drives"
+msgstr "디스크 이미지를 드라이브로 사용"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Decrypting content of the PS Vita"
+msgstr "PS Vita 콘텐츠 복호화"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/UbuntuDebianMint_Installer.sh
+msgid "Emulators from the archive of the release"
+msgstr "릴리스 압축 파일의 에뮬레이터"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Windows programs such as at9tool and the publishing tools"
+msgstr "at9tool, 퍼블리싱 도구 등의 Windows 프로그램"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Preparing the program folder"
+msgstr "프로그램 폴더 준비 중"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Adding PS Multi Tools to the program menu"
+msgstr "프로그램 메뉴에 PS Multi Tools 추가 중"
+
+#. {0} = $ENTRY
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Creates {0}"
+msgstr "{0} 파일을 만듭니다"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "The program PSMultiTools was not found. Copy this script into its folder and run it again to add the menu entry."
+msgstr "PSMultiTools 프로그램을 찾지 못했습니다. 메뉴 항목을 추가하려면 이 스크립트를 프로그램 폴더에 복사하고 다시 실행하세요."
+
+#. {0} = ${FAILED# }
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Not installed: {0}"
+msgstr "설치되지 않음: {0}"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "PS Multi Tools starts without them. Only the functions named above are not available."
+msgstr "이 패키지가 없어도 PS Multi Tools는 시작됩니다. 위에 표시된 기능만 사용할 수 없습니다."
+
+#. {0} = $FOLDER/PSMultiTools
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "Finished. Start the program with: {0}"
+msgstr "완료되었습니다. 프로그램을 시작하려면 다음을 실행하세요: {0}"
+
+#: Installers/Arch_Installer.sh
+#: Installers/Fedora_Installer.sh
+#: Installers/FreeBSD_Installer.sh
+msgid "Finished."
+msgstr "완료되었습니다."
+
+#. {0} = $package
+#: Installers/FreeBSD_Installer.sh
+#, csharp-format
+msgid "{0} is installed already"
+msgstr "{0} 패키지가 이미 설치되어 있습니다"
+
+#: Installers/FreeBSD_Installer.sh
+msgid "Turning on the Linux compatibility layer"
+msgstr "Linux 호환 계층 켜는 중"
+
+#: Installers/FreeBSD_Installer.sh
+msgid "Loading the list of packages"
+msgstr "패키지 목록 불러오는 중"
+
+#: Installers/FreeBSD_Installer.sh
+msgid "If pkg asks about a newer version of FreeBSD, its packages may not start on this one. Answer n and update FreeBSD first."
+msgstr "pkg가 더 새로운 FreeBSD 버전에 대해 물으면 그 패키지는 현재 버전에서 시작되지 않을 수 있습니다. n으로 답하고 먼저 FreeBSD를 업데이트하세요."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "The list of packages could not be loaded."
+msgstr "패키지 목록을 불러오지 못했습니다."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "If pkg names another version of FreeBSD above, its packages are made for a newer release than yours, and some of them would not start. Update FreeBSD with freebsd-update, then run this script again."
+msgstr "위에서 pkg가 다른 FreeBSD 버전을 표시했다면 그 패키지는 현재 버전보다 새로운 릴리스용이며, 일부는 시작되지 않습니다. freebsd-update로 FreeBSD를 업데이트한 다음 이 스크립트를 다시 실행하세요."
+
+#: Installers/FreeBSD_Installer.sh
+msgid "Writing to USB drives"
+msgstr "USB 드라이브에 쓰기"
+
+#: Installers/WineVCRuntimes.sh
+msgid "Run this script without sudo. Wine keeps its files in the home folder of the user."
+msgstr "이 스크립트는 sudo 없이 실행하세요. Wine은 사용자의 홈 폴더에 파일을 저장합니다."
+
+#: Installers/WineVCRuntimes.sh
+msgid "winetricks is not installed. Run the installer for your system first."
+msgstr "winetricks가 설치되어 있지 않습니다. 먼저 사용 중인 운영 체제용 설치 스크립트를 실행하세요."
 
 #: Build/Translations/LibProsperoPkg.txt
 #, csharp-format
