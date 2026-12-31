@@ -64,6 +64,17 @@
           </ItemsControl.ItemTemplate>
         </ItemsControl>
       </StackPanel>
+
+      <Border Classes="card" Padding="20,16">
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+          <c:Icon Data="{DynamicResource Icon.Smartphone}" Size="22" Foreground="{DynamicResource Accent.Text}" />
+          <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+            <TextBlock Text="{lang:T 'PS Multi Tools for phone and tablet'}" FontWeight="SemiBold" TextWrapping="Wrap" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'Install the app on your iPhone, iPad or Android device from here.'}" />
+          </StackPanel>
+          <Button Grid.Column="2" Content="{lang:T 'Install the app'}" Command="{Binding InstallAppCommand}" VerticalAlignment="Center" />
+        </Grid>
+      </Border>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

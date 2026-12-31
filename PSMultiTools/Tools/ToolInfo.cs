@@ -32,7 +32,7 @@ public sealed class ToolInfo
 
     public required ToolGroup Group { get; init; }
 
-    /// <summary>Consoles that list the tool.</summary>
+    /// <summary>Consoles that list the tool. Empty for a tool that belongs to the program itself.</summary>
     public required ConsoleId[] Consoles { get; init; }
 
     /// <summary>Creates the view model of the page.</summary>
@@ -47,7 +47,7 @@ public sealed class ToolInfo
     /// <summary>True when the tool talks to a console. These tools are listed on the Console tab.</summary>
     public bool NeedsConsole => Group == ToolGroup.Connection;
 
-    public string ConsolesText => ListOf(Consoles.Select(c => ConsoleInfo.Of(c).Name));
+    public string ConsolesText => Consoles.Length == 0 ? "PS Multi Tools" : ListOf(Consoles.Select(c => ConsoleInfo.Of(c).Name));
 
     /// <summary>Resource names of the icon colors.</summary>
     public string TintKey => Group switch

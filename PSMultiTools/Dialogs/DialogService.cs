@@ -53,11 +53,15 @@ public sealed partial class DialogService : ObservableObject
 
     /// <summary>Asks for a text. Null means cancelled.</summary>
     public Task<string?> AskTextAsync(string title, string text, string value = "", string? confirm = null, string placeholder = "", Func<string, string?>? validate = null)
-        => ShowAsync(new PromptDialog { Title = title, Text = text, Value = value, ConfirmLabel = confirm ?? T("Save"), Placeholder = placeholder, Validate = validate });
+        => ShowAsync(new PromptDialog { Title = title, Text = text, Original = value, Value = value, ConfirmLabel = confirm ?? T("Save"), Placeholder = placeholder, Validate = validate });
 
     /// <summary>Shows several buttons and returns the id of the pressed one, or null.</summary>
     public Task<string?> ChooseAsync(string title, string text, params DialogChoice[] choices)
         => ShowAsync(new ChoiceDialog { Title = title, Text = text, Choices = choices });
+
+    /// <summary>Shows a list and returns the id of the chosen line, or null when the user cancels.</summary>
+    public Task<string?> PickAsync(string title, string text, IEnumerable<DialogChoice> choices)
+        => ShowAsync(new ChoiceDialog { Title = title, Text = text, Choices = [.. choices], IsList = true });
 
     public async Task<OverwriteChoice> ConfirmOverwriteAsync(string path) => await ChooseAsync(T("File already exists"), T($"{Path.GetFileName(path)} is already in {Path.GetDirectoryName(path)}."),
         new("cancel", T("Cancel")), new("both", T("Keep both")), new("replace", T("Replace"), IsPrimary: true)) switch

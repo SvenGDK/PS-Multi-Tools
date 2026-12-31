@@ -2,8 +2,10 @@ using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using PSMultiTools.Core.Consoles;
+using PSMultiTools.Core.Discs;
 using PSMultiTools.Core.Formats;
 using PSMultiTools.Dialogs;
+using PSMultiTools.Features.Mobile;
 using PSMultiTools.Shell;
 using PSMultiTools.Tools;
 
@@ -48,6 +50,9 @@ public sealed partial class HomePageViewModel : PageViewModel
     private static void OpenTool(ToolInfo tool) => AppHost.Navigator.OpenTool(tool.Id);
 
     [RelayCommand]
+    private static void InstallApp() => AppHost.Navigator.OpenTool(MobileModule.ToolId);
+
+    [RelayCommand]
     private void Search() => shell.Search.Open();
 
     [RelayCommand]
@@ -66,6 +71,8 @@ public sealed partial class HomePageViewModel : PageViewModel
     /// <summary>Recognizes files and opens the matching tool. With several matches the user chooses.</summary>
     public static async Task OpenAsync(IReadOnlyList<string> paths)
     {
+        // A CUE sheet tells what its BIN files are.
+        paths = await Task.Run(() => CueSheet.WithoutOwnFiles(paths));
         var kind = await Task.Run(() => FileInspector.Identify(paths[0]));
         var tools = AppHost.Tools.Accepting(kind).ToList();
         string name = Path.GetFileName(paths[0].TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar));

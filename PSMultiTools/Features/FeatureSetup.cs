@@ -2,6 +2,7 @@ using PSMultiTools.Features.Burner;
 using PSMultiTools.Features.Classics;
 using PSMultiTools.Features.Emulators;
 using PSMultiTools.Features.Files;
+using PSMultiTools.Features.Mobile;
 using PSMultiTools.Features.Packages;
 using PSMultiTools.Features.Ps1Ps2;
 using PSMultiTools.Features.Ps3;
@@ -34,5 +35,6 @@ public static class FeatureSetup
         ClassicsModule.Register();
         FilesModule.Register();
         BurnerModule.Register();
+        MobileModule.Register();
     }
 }

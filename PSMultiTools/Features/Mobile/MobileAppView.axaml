@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:m="using:PSMultiTools.Features.Mobile"
+             x:Class="PSMultiTools.Features.Mobile.MobileAppView" x:DataType="m:MobileAppTool" x:Name="Root">
+  <c:ToolFrame>
+    <StackPanel Spacing="14">
+      <Border Classes="card">
+        <StackPanel Spacing="12">
+          <StackPanel Spacing="4">
+            <TextBlock Classes="h2" Text="{lang:T 'With a cable'}" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'Connect the device to this computer and unlock it. On Android, turn on USB debugging in the developer options first. The list updates by itself.'}" />
+          </StackPanel>
+          <Border Classes="banner warn" IsVisible="{Binding Step, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><c:Icon Classes="kind" Data="{DynamicResource Icon.MousePointerClick}" Size="17" VerticalAlignment="Top" /><TextBlock Grid.Column="1" Text="{Binding Step}" TextWrapping="Wrap" FontWeight="Medium" /></Grid>
+          </Border>
+          <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="8" Padding="14,12" IsVisible="{Binding HasNoDevice}">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12"><c:Icon Data="{DynamicResource Icon.Usb}" Size="18" Foreground="{DynamicResource Fg.Muted}" /><TextBlock Grid.Column="1" Classes="dim" Text="{lang:T 'No device is connected.'}" TextWrapping="Wrap" VerticalAlignment="Center" /></Grid>
+          </Border>
+          <ItemsControl ItemsSource="{Binding Devices}" IsVisible="{Binding !HasNoDevice}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="m:MobileDeviceRow">
+                <Border Background="{DynamicResource Bg.Sunken}" CornerRadius="8" Padding="14,12">
+                  <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                    <c:Icon Key="{Binding Icon}" Size="26" Foreground="{DynamicResource Accent.Text}" />
+                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                      <WrapPanel><TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,9,0" /><TextBlock Classes="dim" Text="{Binding System}" /></WrapPanel>
+                      <TextBlock Classes="muted" Text="{Binding Details}" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="2" Classes="primary" MinWidth="110" VerticalAlignment="Center" Content="{Binding ButtonLabel}" IsVisible="{Binding CanInstall}" IsEnabled="{Binding #Root.((m:MobileAppTool)DataContext).IsIdle}"
+                            Command="{Binding #Root.((m:MobileAppTool)DataContext).InstallCommand}" CommandParameter="{Binding}" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" IsVisible="{Binding NeedsAppleService}">
+            <c:Icon Data="{DynamicResource Icon.Info}" Size="17" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Top" Margin="0,2,0,0" />
+            <TextBlock Grid.Column="1" Classes="dim" Text="{Binding AppleServiceText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <Button Grid.Column="2" Content="{lang:T 'Open the store'}" Command="{Binding OpenAppleServicePageCommand}" IsVisible="{Binding HasAppleServicePage}" VerticalAlignment="Center" />
+          </Grid>
+          <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" IsVisible="{Binding NeedsBridge}">
+            <c:Icon Data="{DynamicResource Icon.Info}" Size="17" Foreground="{DynamicResource Fg.Muted}" VerticalAlignment="Top" Margin="0,2,0,0" />
+            <TextBlock Grid.Column="1" Classes="dim" Text="{Binding BridgeText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+              <Button Content="{lang:T 'About adb'}" Command="{Binding OpenBridgePageCommand}" />
+              <Button Content="{lang:T 'Download'}" Command="{Binding DownloadBridgeCommand}" IsVisible="{Binding CanDownloadBridge}" IsEnabled="{Binding IsIdle}" />
+            </StackPanel>
+          </Grid>
+          <Border BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0" Padding="0,12,0,0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+              <TextBlock Classes="muted" Text="{Binding SourceText}" TextWrapping="Wrap" VerticalAlignment="Center" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <Button Classes="small" Content="{lang:T 'Newest version'}" Command="{Binding UseNewestCommand}" IsVisible="{Binding HasLocalFile}" IsEnabled="{Binding IsIdle}" />
+                <Button Classes="small" Content="{lang:T 'Choose a file'}" Command="{Binding ChooseFileCommand}" IsEnabled="{Binding IsIdle}" />
+              </StackPanel>
+            </Grid>
+          </Border>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding HasNextSteps}">
+        <StackPanel Spacing="10">
+          <TextBlock Classes="h2" Text="{lang:T 'Next steps on the device'}" />
+          <ItemsControl ItemsSource="{Binding NextSteps}">
+            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="9" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="m:NextStep">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="11">
+                  <Border Width="22" Height="22" CornerRadius="11" Background="{DynamicResource Accent.Soft}" VerticalAlignment="Top"><TextBlock Text="{Binding Number}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource Accent.Text}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border>
+                  <SelectableTextBlock Grid.Column="1" Text="{Binding Text}" TextWrapping="Wrap" LineHeight="20" Margin="0,1,0,0" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" IsVisible="{Binding HasAndroidAddress}">
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+          <c:QrView Width="156" Height="156" Text="{Binding AndroidAddress}" VerticalAlignment="Top" />
+          <StackPanel Grid.Column="1" Spacing="8" VerticalAlignment="Center">
+            <TextBlock Classes="h2" Text="{lang:T 'Android without a cable'}" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" LineHeight="20" Text="{lang:T 'Scan this code with the camera of the phone or tablet. Its browser downloads the app from GitHub. Open the file and allow the browser to install apps when Android asks.'}" />
+            <Button Classes="link" HorizontalAlignment="Left" Command="{Binding OpenAndroidAddressCommand}"><TextBlock Text="{Binding AndroidAddress}" TextWrapping="Wrap" FlowDirection="LeftToRight" /></Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Border Classes="card">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+          <StackPanel Spacing="8">
+            <TextBlock Classes="h2" Text="{lang:T 'Apple Account for iPhone and iPad'}" />
+            <TextBlock Classes="dim" TextWrapping="Wrap" LineHeight="20" Text="{lang:T 'An iPhone or iPad only starts signed apps. PS Multi Tools signs the app with a certificate that Apple makes for your Apple Account. A free account is enough. The app then works for seven days, and you install it again.'}" />
+            <TextBlock Classes="muted" TextWrapping="Wrap" LineHeight="18" Text="{lang:T 'Your password is only checked by Apple and never saved. The sign-in also needs codes that identify this computer. A server run by volunteers calculates them. It gets neither your account nor your password.'}" />
+            <TextBlock Text="{Binding Account, StringFormat={lang:T 'Signed in as {0}'}}" FontWeight="Medium" TextWrapping="Wrap" IsVisible="{Binding IsSignedIn}" />
+          </StackPanel>
+          <Button Grid.Column="1" Content="{lang:T 'Sign out'}" Command="{Binding SignOutCommand}" IsVisible="{Binding IsSignedIn}" IsEnabled="{Binding IsIdle}" VerticalAlignment="Top" />
+        </Grid>
+      </Border>
+    </StackPanel>
+  </c:ToolFrame>
+</UserControl>

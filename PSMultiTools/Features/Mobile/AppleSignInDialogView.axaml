@@ -1,0 +1,34 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:lang="using:PSMultiTools.Languages" xmlns:c="using:PSMultiTools.Controls"
+             xmlns:m="using:PSMultiTools.Features.Mobile" xmlns:a="using:PSMultiTools.Core.Mobile.Apple"
+             x:Class="PSMultiTools.Features.Mobile.AppleSignInDialogView" x:DataType="m:AppleSignInDialog" x:Name="Root">
+  <StackPanel Spacing="16">
+    <StackPanel Spacing="12" IsVisible="{Binding IsPasswordStep}">
+      <TextBlock Classes="dim" TextWrapping="Wrap" LineHeight="20" Text="{lang:T 'PS Multi Tools signs the app with a certificate from Apple. A free account is enough, also a second one that you only use for this. Your password is only checked by Apple and never saved.'}" />
+      <StackPanel Spacing="5"><TextBlock Classes="label" Text="{lang:T 'Email address'}" /><TextBox x:Name="EmailBox" Text="{Binding Email}" IsEnabled="{Binding IsIdle}" /></StackPanel>
+      <StackPanel Spacing="5"><TextBlock Classes="label" Text="{lang:T 'Password'}" /><TextBox x:Name="PasswordBox" Text="{Binding Password}" PasswordChar="•" Classes="revealPasswordButton" IsEnabled="{Binding IsIdle}" /></StackPanel>
+    </StackPanel>
+    <StackPanel Spacing="12" IsVisible="{Binding IsCodeStep}">
+      <TextBlock Classes="dim" TextWrapping="Wrap" LineHeight="20" Text="{Binding CodeText}" />
+      <TextBox x:Name="CodeBox" Text="{Binding Code}" MaxLength="12" FontSize="20" TextAlignment="Center" LetterSpacing="4" IsEnabled="{Binding IsIdle}" />
+      <Button Classes="link" HorizontalAlignment="Left" Content="{lang:T 'Send the code as a text message'}" Command="{Binding SendTextCommand}" IsVisible="{Binding CanSendText}" IsEnabled="{Binding IsIdle}" />
+    </StackPanel>
+    <StackPanel Spacing="12" IsVisible="{Binding IsPhoneStep}">
+      <TextBlock Classes="dim" TextWrapping="Wrap" Text="{lang:T 'Which number gets the text message?'}" />
+      <ItemsControl ItemsSource="{Binding Phones}">
+        <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="a:TrustedPhone">
+            <Button Classes="tile" HorizontalAlignment="Stretch" Padding="13,11" Content="{Binding Number}" Command="{Binding #Root.((m:AppleSignInDialog)DataContext).ChoosePhoneCommand}" CommandParameter="{Binding}" />
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </StackPanel>
+    <TextBlock Classes="error" TextWrapping="Wrap" Text="{Binding Error}" IsVisible="{Binding Error, Converter={x:Static ObjectConverters.IsNotNull}}" />
+    <ProgressBar IsIndeterminate="{Binding IsWorking}" IsVisible="{Binding IsWorking}" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button MinWidth="84" Content="{lang:T 'Cancel'}" Command="{Binding DismissCommand}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="{Binding IsPasswordStep}" Content="{lang:T 'Sign in'}" Command="{Binding SignInCommand}" IsVisible="{Binding IsPasswordStep}" IsEnabled="{Binding IsIdle}" />
+      <Button MinWidth="84" Classes="primary" IsDefault="{Binding IsCodeStep}" Content="{lang:T 'Continue'}" Command="{Binding ConfirmCommand}" IsVisible="{Binding IsCodeStep}" IsEnabled="{Binding IsIdle}" />
+    </StackPanel>
+  </StackPanel>
+</UserControl>

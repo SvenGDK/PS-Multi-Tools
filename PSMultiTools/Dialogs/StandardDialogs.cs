@@ -18,6 +18,9 @@ public sealed partial class ChoiceDialog : DialogViewModel<string>
 
     public required IReadOnlyList<DialogChoice> Choices { get; init; }
 
+    /// <summary>Shows the choices below each other with a button to cancel, for longer names.</summary>
+    public bool IsList { get; init; }
+
     [RelayCommand]
     private void Choose(DialogChoice choice) => Close(choice.Id);
 }
@@ -34,6 +37,9 @@ public sealed partial class PromptDialog : DialogViewModel<string>
     /// <summary>Returns an error text for a value that is not allowed, or null.</summary>
     public Func<string, string?>? Validate { get; init; }
 
+    /// <summary>The text at the beginning. It comes back as it is when the user does not change it. A typed text loses the spaces at its ends.</summary>
+    public string Original { get; init; } = "";
+
     [ObservableProperty]
     public partial string Value { get; set; } = "";
 
@@ -45,8 +51,8 @@ public sealed partial class PromptDialog : DialogViewModel<string>
     [RelayCommand]
     private void Confirm()
     {
-        string value = Value.Trim();
-        Error = Validate is null ? (value.Length == 0 ? T("Enter a value.") : null) : Validate(value);
+        string value = Value == Original ? Value : Value.Trim();
+        Error = Validate is null ? (string.IsNullOrWhiteSpace(value) ? T("Enter a value.") : null) : Validate(value);
         if (Error is null) Close(value);
     }
 }
