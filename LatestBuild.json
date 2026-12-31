@@ -1,26 +1,36 @@
 {
-  "version": "17.0.0",
+  "version": "17.1.0",
   "notes": "",
   "packages": {
     "win-x64": {
-      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/Update.zip",
-      "sha256": "e563eff4bf5ad36b7da49c1d8752ee66225283f8977e5c2ee68494c080078534",
-      "size": 101584656
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/Update.zip",
+      "sha256": "a9edfeb5d0d1a73a075e9724f5b315ad768d74a503472ddd3d79a40a71c107d6",
+      "size": 102102318
     },
     "linux-x64": {
-      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/LinuxUpdate.zip",
-      "sha256": "8dfd5d241feb6eab4afad858a8a9869ef8c061af3f8bdd18d1f1e237d6a50f05",
-      "size": 77460083
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/LinuxUpdate.zip",
+      "sha256": "217c13a0090a63a77db5d4f3dc7069998960b7c40a784661003b794e7a20c5a1",
+      "size": 77902292
     },
     "osx-x64": {
-      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/macOSUpdate.zip",
-      "sha256": "0ff4862e214ff2e33adee88ddd390c761b115dac4e56bb40d29a9cd99e526810",
-      "size": 94025786
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/macOSUpdate.zip",
+      "sha256": "62e8dfa991bb9c7a97ccecce4cd4eac1594e00c0a3d2baa78c42750a0d588d3d",
+      "size": 93955235
     },
     "osx-arm64": {
-      "url": "https://raw.githubusercontent.com/SvenGDK/PS-Multi-Tools/main/macOSArm64Update.zip",
-      "sha256": "eb086e852c599f2d4047bf263cfedbdcc2498a1a07cf0b84814d50dec2dd9387",
-      "size": 87079438
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/macOSArm64Update.zip",
+      "sha256": "c00b3911a14a782d1869bb3ee9aec041b26f16620a4a1534486470ce78cfb1b6",
+      "size": 86941662
+    },
+    "android": {
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/AndroidUpdate.apk",
+      "sha256": "456bc79608cab58507068684b66a481d05d4b0c3da0188debcd8f031aa620dcf",
+      "size": 5789021
+    },
+    "ios": {
+      "url": "https://github.com/SvenGDK/PS-Multi-Tools/releases/download/v17.1.0/iOSUpdate.ipa",
+      "sha256": "1e219a0d597c90ce31698e1277adb5d4fd178e24318129f897ec327e0a6f4d07",
+      "size": 8704214
     }
   }
 }
