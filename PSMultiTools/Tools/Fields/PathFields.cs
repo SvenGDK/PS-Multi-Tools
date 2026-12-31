@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Discs;
 using PSMultiTools.Services;
 
 namespace PSMultiTools.Tools.Fields;
@@ -8,6 +10,9 @@ namespace PSMultiTools.Tools.Fields;
 /// <summary>Base of the fields with a path, a button and drag and drop.</summary>
 public abstract partial class PathField(string label) : Field(label)
 {
+    /// <summary>The path in the text that is being typed.</summary>
+    private string? typed;
+
     /// <summary>Remembers the folder of the dialog. Fields with the same key share it.</summary>
     public string DialogKey { get; init; } = "general";
 
@@ -18,18 +23,32 @@ public abstract partial class PathField(string label) : Field(label)
     /// <summary>Raised on the UI thread after the path changed.</summary>
     public event Action<string>? Changed;
 
+    /// <summary>The path. Names can end with a space, so a chosen or dropped one stays exactly as it is.</summary>
     [ObservableProperty]
     public partial string Path { get; set; } = "";
 
-    /// <summary>The path without quotes and spaces that come from copying.</summary>
-    public string Value => Path.Trim().Trim('"');
+    /// <summary>What the box shows. While somebody types, it can have spaces and quotes around the path.</summary>
+    [ObservableProperty]
+    public partial string Text { get; set; } = "";
 
-    public bool IsEmpty => Value.Length == 0;
+    /// <summary>The path under the name that the values of all fields have.</summary>
+    public string Value => Path;
+
+    public bool IsEmpty => Path.Length == 0;
 
     partial void OnPathChanged(string value)
     {
+        if (value != typed) Text = value;
         Error = null;
-        Changed?.Invoke(Value);
+        Changed?.Invoke(value);
+    }
+
+    partial void OnTextChanged(string value)
+    {
+        if (value == Path) return;
+        typed = FileNames.FromInput(value);
+        Path = typed;
+        typed = null;
     }
 
     /// <summary>Takes a dropped file or folder. Returns false when it does not fit.</summary>
@@ -127,17 +146,30 @@ public sealed partial class FileListField(string label, params FileType[] types)
 
     public override string? Check() => IsRequired && Files.Count == 0 ? T("Add at least one file.") : Files.FirstOrDefault(f => !File.Exists(f)) is { } missing ? T($"{missing} does not exist.") : null;
 
-    /// <summary>Adds files that fit and are not in the list yet.</summary>
+    /// <summary>Takes dropped files. Returns false when none of them fits. A file that the list has already changes nothing.</summary>
+    public bool TryDrop(IReadOnlyList<string> paths)
+    {
+        if (!paths.Any(Fits)) return false;
+        Add(paths);
+        return true;
+    }
+
+    private bool Fits(string path) => File.Exists(path) && (types.Length == 0 || types.Any(t => t.Matches(path)));
+
+    /// <summary>Adds files that fit and are not in the list yet. A CUE sheet stands for its whole disc, so the list does not show its BIN files.</summary>
     public int Add(IEnumerable<string> paths)
     {
         int count = 0;
-        foreach (string path in paths.Where(p => File.Exists(p) && (types.Length == 0 || types.Any(t => t.Matches(p)))))
+        var wanted = CueSheet.WithoutOwnFiles([.. Files, .. paths.Where(Fits)]);
+        var unwanted = Files.Except(wanted).ToList();
+        foreach (string path in unwanted) Files.Remove(path);
+        foreach (string path in wanted)
         {
             if (Files.Contains(path) || (MaxFiles > 0 && Files.Count >= MaxFiles)) continue;
             Files.Add(path);
             count++;
         }
-        if (count > 0) { Error = null; Changed?.Invoke(); }
+        if (count > 0 || unwanted.Count > 0) { Error = null; Changed?.Invoke(); }
         return count;
     }
 

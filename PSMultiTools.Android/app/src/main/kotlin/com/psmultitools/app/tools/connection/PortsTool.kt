@@ -56,13 +56,18 @@ class PortsTool(info: ToolInfo) : Tool(info) {
     private val ports = PortCheck()
     private var own by mutableStateOf<Int?>(null)
     private var ownError by mutableStateOf<String?>(null)
+    private var isShown = false
 
     /** The check starts by itself when the address is known, except when Android would have to ask the user first. */
     override fun onShown() {
+        isShown = true
         if (HostNames.isValid(console.host) && HomeNetwork.isAllowed(AppHost.context)) checkAll()
     }
 
-    override fun onHidden() = cancel()
+    override fun onHidden() {
+        isShown = false
+        cancel()
+    }
 
     private fun checkAll() {
         val host = console.require()?.host ?: return
@@ -85,7 +90,10 @@ class PortsTool(info: ToolInfo) : Tool(info) {
             val summary = work(operation)
             ToolResult(summary, if (ports.results.value.any { it.state == PortState.Open }) ResultState.Good else ResultState.Warning)
         }
-        if (job?.state == JobState.Cancelled) result = null
+        if (job?.state != JobState.Cancelled) return@launch
+        result = null
+        // The user is back on the page already. This check has kept the new one from starting.
+        if (isShown && HostNames.isValid(console.host)) checkAll()
     }
 
     @Composable
@@ -165,8 +173,12 @@ class PortsTool(info: ToolInfo) : Tool(info) {
         }
     }
 
-    private fun toolOpener(id: String, prepare: () -> Unit = {}): (() -> Unit)? = if (AppHost.tools.find(id) == null) null else ({
-        prepare()
-        AppHost.openTool(id)
-    })
+    private fun toolOpener(id: String, prepare: () -> Unit = {}): (() -> Unit)? = AppHost.tools.find(id)?.let { info ->
+        {
+            prepare()
+            // A page from before can still show another console.
+            AppHost.tools.page(info).useConsole(ConsoleId.PS5)
+            AppHost.openTool(id)
+        }
+    }
 }

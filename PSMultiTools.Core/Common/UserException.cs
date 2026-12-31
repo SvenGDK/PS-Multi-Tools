@@ -5,7 +5,7 @@ public sealed class UserException : Exception
 {
     public UserException(string message) : base(message) { }
 
-    public UserException(string message, Exception inner) : base(message, inner) { }
+    public UserException(string message, Exception? inner) : base(message, inner) { }
 
     /// <summary>Text for the user: the own message of a <see cref="UserException"/>, a readable text for common system errors.</summary>
     public static string Describe(Exception error) => error switch

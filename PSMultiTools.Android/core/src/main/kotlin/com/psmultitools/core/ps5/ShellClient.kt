@@ -3,6 +3,7 @@ package com.psmultitools.core.ps5
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.quietly
+import com.psmultitools.core.io.u8
 import com.psmultitools.core.net.connect
 import com.psmultitools.core.text.t
 import java.io.ByteArrayOutputStream
@@ -98,11 +99,16 @@ class ShellClient private constructor(private val socket: Socket) : Closeable {
             var length = 0
             var i = 0
             while (i < source.size) {
-                val value = source[i].toInt() and 0xFF
-                val next = if (i + 1 < source.size) source[i + 1].toInt() and 0xFF else COMMAND
-                if (value == COMMAND && next != COMMAND) i += if (next in 0xFB..0xFE) 2 else 1
-                else if (value != '\r'.code && value != 0) text[length++] = source[i]
-                i++
+                val value = source.u8(i++)
+                if (value != COMMAND) {
+                    if (value != '\r'.code && value != 0) text[length++] = value.toByte()
+                    continue
+                }
+                // The rest of the command can still be on its way.
+                if (i == source.size) break
+                val command = source.u8(i++)
+                // The byte 0xFF itself is sent twice. These four commands have an option behind them.
+                if (command == COMMAND) text[length++] = value.toByte() else if (command in 0xFB..0xFE) i++
             }
             return String(text, 0, length, Charsets.UTF_8)
         }

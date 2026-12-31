@@ -5,7 +5,6 @@ import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.PendingFile
 import com.psmultitools.core.io.RandomSource
-import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.describe
 import com.psmultitools.core.io.i64be
 import com.psmultitools.core.io.putI32be
@@ -15,7 +14,6 @@ import com.psmultitools.core.io.quietly
 import com.psmultitools.core.io.readFully
 import com.psmultitools.core.io.u16be
 import com.psmultitools.core.io.u32be
-import com.psmultitools.core.io.walk
 import com.psmultitools.core.net.ConsoleText
 import com.psmultitools.core.text.t
 import java.io.BufferedInputStream
@@ -64,7 +62,10 @@ internal class NetServerFiles(share: NetServerShare) : Closeable {
 
     private fun openFile(names: List<String>): OpenFile? {
         val file = tree.open(names) ?: return null
-        if (names.size < 2 || !names[0].equals("PS3ISO", ignoreCase = true) || !SplitFiles.joinedName(names.last()).endsWith(".iso", ignoreCase = true)) return file
+        val name = names.last()
+        // The list of the encrypted areas is at the start of an image, so a later part alone cannot be decrypted.
+        val isImage = SplitFiles.joinedName(name).endsWith(".iso", ignoreCase = true) && !SplitFiles.isLaterPart(name)
+        if (names.size < 2 || !names[0].equals("PS3ISO", ignoreCase = true) || !isImage) return file
         val key = SharedKeys.find(tree, names) ?: return file
         try {
             return OpenFile(EncryptedDisc.open(file.source, key), file.modified)
@@ -351,11 +352,15 @@ internal class NetServerConnection(
     }
 
     private fun sendSize(path: String) {
-        val size = attempt(path) {
-            namesOf(path)?.let { files.tree.find(it) }?.let { entry -> entry.size + entry.folders.sumOf { folder -> folder.walk(files.work).sumOf { (_, found) -> (found as? StorageFile)?.size ?: 0 } } }
-        }
+        val size = attempt(path) { namesOf(path)?.let { names -> files.tree.find(names)?.let { if (it.isFolder) sizeOf(names) else it.size } } }
         buffer.putI64be(0, size ?: -1)
         send(8)
+    }
+
+    /** Size of all files in a folder as the console sees them. Lists can join several folders, and what the first one hides does not count. */
+    private fun sizeOf(folder: List<String>): Long {
+        files.work.throwIfCancelled()
+        return files.tree.list(folder).orEmpty().sumOf { if (it.isFolder) sizeOf(folder + it.name) else it.size }
     }
 
     // --- Changes ---

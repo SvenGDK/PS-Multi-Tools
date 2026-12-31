@@ -45,8 +45,7 @@ public static class DiscKeys
     /// <summary>The key in a field of a form: typed directly or as path of a key file.</summary>
     public static string FromInput(string input)
     {
-        input = input.Trim().Trim('"');
-        if (input.Length == 0) throw new UserException(T("Enter the disc key. It has 32 hex characters."));
+        if (string.IsNullOrWhiteSpace(input)) throw new UserException(T("Enter the disc key. It has 32 hex characters."));
         if (Parse(input) is { } key) return key;
         if (File.Exists(input)) return ReadFile(input);
         throw new UserException(FileNames.HasExtension(input, ".dkey", ".key")

@@ -1,6 +1,7 @@
 package com.psmultitools.core.builder
 
 import com.psmultitools.core.io.FormatException
+import com.psmultitools.core.io.putI32be
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -31,9 +32,13 @@ class PngDecoderTest {
 
     @Test
     fun `a picture that needs more memory than the app has is refused`() {
-        val file = SamplePng.make("4:4:soft:6:8:0", 1)
-        // Width and height are the first values behind the signature and the name of the header.
-        for (i in intArrayOf(16, 20)) byteArrayOf(0x00, 0x00, 0x7F, 0x7F).copyInto(file, i)
-        assertEquals("The PNG picture is too large.", assertThrows(FormatException::class.java) { PngDecoder.decode(file) }.message)
+        // The number of bytes of the largest one does not even fit into 64 bits.
+        for (side in listOf(0x7F7F, 0x60000000)) {
+            val file = SamplePng.make("4:4:soft:6:8:0", 1)
+            // Width and height are the first values behind the signature and the name of the header.
+            file.putI32be(16, side)
+            file.putI32be(20, side)
+            assertEquals("The PNG picture is too large.", assertThrows(FormatException::class.java) { PngDecoder.decode(file) }.message)
+        }
     }
 }

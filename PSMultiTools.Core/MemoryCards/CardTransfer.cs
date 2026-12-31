@@ -11,9 +11,13 @@ public static class CardTransfer
     /// <returns>Number of files.</returns>
     public static async Task<int> ExtractAsync(IMemoryCard card, IReadOnlyList<CardEntry> entries, string targetFolder, Operation operation)
     {
+        var folders = new List<string> { targetFolder };
         var files = new List<(CardEntry Entry, string Target)>();
+        // Each entry needs a page of the card. More of them can only come from damaged folders that lead back to each other.
+        long most = entries.Any(e => e.IsFolder) ? (await card.ReadInfoAsync(operation).ConfigureAwait(false)).Size / CardImage.PageSize : long.MaxValue;
         operation.Begin(T("Reading the folders"));
-        await CollectAsync(entries, targetFolder, 0);
+        await CollectAsync(entries, targetFolder, 0).ConfigureAwait(false);
+        foreach (string folder in folders) Folders.Create(folder);
         for (int i = 0; i < files.Count; i++)
         {
             operation.Report(i, files.Count, T($"Extracting {files[i].Entry.Name}"));
@@ -24,14 +28,20 @@ public static class CardTransfer
 
         async Task CollectAsync(IEnumerable<CardEntry> list, string folder, int depth)
         {
-            if (depth > MaxDepth) return;
-            Folders.Create(folder);
             foreach (var entry in list)
             {
                 operation.ThrowIfCancelled();
+                if (folders.Count + files.Count > most) throw new UserException(T("The memory card image is damaged."));
                 string target = Path.Combine(folder, FileNames.Clean(entry.Name));
-                if (entry.IsFolder) await CollectAsync(await card.ListAsync(entry.Path, operation).ConfigureAwait(false), target, depth + 1).ConfigureAwait(false);
-                else files.Add((entry, target));
+                if (!entry.IsFolder)
+                {
+                    files.Add((entry, target));
+                }
+                else if (depth < MaxDepth)
+                {
+                    folders.Add(target);
+                    await CollectAsync(await card.ListAsync(entry.Path, operation).ConfigureAwait(false), target, depth + 1).ConfigureAwait(false);
+                }
             }
         }
     }

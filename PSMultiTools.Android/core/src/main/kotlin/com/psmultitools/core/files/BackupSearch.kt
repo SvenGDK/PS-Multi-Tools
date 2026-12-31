@@ -8,6 +8,7 @@ import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.describe
 import com.psmultitools.core.net.mapParallel
+import com.psmultitools.core.packages.PackageMerger
 import com.psmultitools.core.text.t
 import java.util.concurrent.CancellationException
 import java.util.concurrent.atomic.AtomicInteger
@@ -112,7 +113,7 @@ internal class BackupSearch(private val reader: BackupReader, private val option
         for (file in files) {
             val isPackage = RenameFiles.isPackage(file.name)
             if (file.name.lowercase() in taken || !(if (isPackage) options.packages else options.discImages && isImage(file.name))) continue
-            val parts = RenameFiles.partsOf(file.name, names).mapNotNull { place.find(it) as? StorageFile }
+            val parts = RenameFiles.partsOf(file.name, names).mapNotNull { place.find(it) as? StorageFile }.ifEmpty { if (isPackage) PackageMerger.pairOf(file, files) else emptyList() }
             parts.mapTo(taken) { it.name.lowercase() }
             // The details of a split PS5 package are in its last part.
             val main = parts.firstOrNull { it.name.endsWith("_sc.pkg", ignoreCase = true) } ?: parts.firstOrNull() ?: file

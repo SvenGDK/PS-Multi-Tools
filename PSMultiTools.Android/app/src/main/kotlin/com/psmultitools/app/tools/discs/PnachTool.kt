@@ -117,6 +117,9 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
     private var isConverting by mutableStateOf(false)
     private var conversion = 0
 
+    /** The next conversion that ends also finds the direction. When the user types on, one that a pasted text has started is dropped. */
+    private var findsDirection = false
+
     private val name = NameState()
 
     private val extensions: Array<String> get() = if (isToRaw) arrayOf(".cht", ".raw", ".txt") else arrayOf(".pnach")
@@ -192,16 +195,15 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
                 editor = null
                 text = before.text
                 sourceName = before.sourceName
-                isToRaw = before.isToRaw
                 isEdited = true
-                convert()
+                choose(before.isToRaw)
             }
         }
     }
 
     private fun edit(new: String) {
         // More than one letter at once comes from the clipboard. Its content knows the direction.
-        val isPasted = text.isBlank() || new.length > text.length + 1
+        val isPasted = CheatCodes.isPasted(text, new)
         text = new
         error = null
         isEdited = new.isNotBlank()
@@ -217,8 +219,16 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
         convert()
     }
 
+    private fun choose(isToRaw: Boolean) {
+        this.isToRaw = isToRaw
+        findsDirection = false
+        convert()
+    }
+
     /** Converts in the background. When the user types on, only the last conversion counts. */
     private fun convert(findsDirection: Boolean = false) {
+        if (findsDirection) this.findsDirection = true
+        val finds = this.findsDirection
         val turn = ++conversion
         val source = text
         val asRaw = isToRaw
@@ -230,13 +240,14 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
         isConverting = true
         launch {
             val (toRaw, result) = withContext(Dispatchers.Default) {
-                val toRaw = if (findsDirection && CheatCodes.count(source) > 0) CheatCodes.isPnach(source) else asRaw
+                val toRaw = if (finds && CheatCodes.count(source) > 0) CheatCodes.isPnach(source) else asRaw
                 val output = if (source.isBlank()) "" else if (toRaw) CheatCodes.toRaw(source, skipsTitle, skipsBlank, letters) else CheatCodes.toPnach(source, gameTitle, groups, skipsBlank, letters)
                 val lines = if (output.isEmpty()) emptyList() else output.removeSuffix("\n").lines()
                 val sourceLines = if (source.length > MAX_EDITED) source.lines() else emptyList()
                 toRaw to Converted(output, lines, sourceLines, if (output.isEmpty()) "" else CheatCodes.countText(output))
             }
             if (turn != conversion) return@launch
+            this@PnachTool.findsDirection = false
             isToRaw = toRaw
             converted = result
             isConverting = false
@@ -274,6 +285,7 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
 
     private fun save() = start {
         while (isConverting) delay(20)
+        val source = text
         val content = converted.text
         if (content.isEmpty()) {
             error = t("Open a file or paste the cheats here")
@@ -283,6 +295,8 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
         val wanted = name.require(*extensions) ?: return@start
         val target = chooseName(wanted) ?: return@start
         write(t("Saving {0}", target), kind = JobKind.Short) { _, folder -> JobOutcome(t("{0} was saved.", target), listOf(folder.write(target, content.toByteArray()))) } ?: return@start
+        // The user may have typed on while the app has saved the file.
+        if (text != source) return@start
         isEdited = false
         keepDraft()
     }
@@ -368,7 +382,7 @@ internal class PnachTool(info: ToolInfo) : DiscTool(info) {
                 }
             }
         }
-        ChipChoice(isToRaw, listOf(true, false), { isToRaw = it; convert() }) { if (it) t("PNACH to RAW") else t("RAW to PNACH") }
+        ChipChoice(isToRaw, listOf(true, false), ::choose) { if (it) t("PNACH to RAW") else t("RAW to PNACH") }
     }
 
     @Composable

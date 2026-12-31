@@ -101,13 +101,13 @@ class PupFile private constructor(private val source: RandomSource, val isPs5: B
         var left = part.size
         if (left == 0L) return
         val size = ZlibReader.read(source, part.offset, part.storedSize) { data, count ->
-            val used = minOf(count.toLong(), left).toInt()
-            output.write(data, 0, used)
-            left -= used
+            if (count > left) throw damagedBlock()
+            output.write(data, 0, count)
+            left -= count
             operation.report(done + part.size - left, total)
-            if (left == 0L) return
         }
-        throw if (size < 0) FormatException(t("The compressed block is damaged.")) else EOFException()
+        if (size == ZlibReader.DAMAGED) throw damagedBlock()
+        if (left > 0) throw EOFException()
     }
 
     /**
@@ -162,14 +162,17 @@ class PupFile private constructor(private val source: RandomSource, val isPs5: B
             val to = minOf(position + length, start + size)
             if (from < to) System.arraycopy(data, (from - position).toInt(), places, (from - start).toInt(), (to - from).toInt())
             position += length
-            if (position >= start + size) return places
         }
-        throw if (decompressed < 0) FormatException(t("The compressed block is damaged.")) else EOFException()
+        if (decompressed == ZlibReader.DAMAGED) throw damagedBlock()
+        return if (position >= start + size) places else throw EOFException()
     }
 
     /** Copies and decompresses blocks with the same buffers. */
     private class BlockReader(private val source: RandomSource, private val output: TargetStream) : Closeable {
         private val inflater = Inflater()
+
+        /** Reads the data behind the header of two bytes and does not compare the checksum. */
+        private val unchecked = Inflater(true)
         private val packed = ByteArray(1 shl 16)
         private val plain = ByteArray(1 shl 16)
 
@@ -183,33 +186,50 @@ class PupFile private constructor(private val source: RandomSource, val isPs5: B
             }
         }
 
-        /** Decompresses a block. False when it is not zlib data of the wanted size. Then a part of it can be written already. */
+        /**
+         * Decompresses a block. False when it is not zlib data of the wanted size. Then a part of it can be written already, and it can still be a block that is stored as it is.
+         * Fails when the block has this size, but a wrong checksum.
+         */
         fun inflate(position: Long, length: Long, wanted: Int): Boolean {
             if (length <= 2 || length > source.size - position) return false
+            try {
+                return fills(inflater, position, length, wanted) { output.write(plain, 0, it) }
+            } catch (_: DataFormatException) {
+                val isPacked = try {
+                    fills(unchecked, position + 2, length - 2, wanted) {}
+                } catch (_: DataFormatException) {
+                    false
+                }
+                return if (isPacked) throw damagedBlock() else false
+            }
+        }
+
+        /** Reads up to the end, because the checksum is behind the last byte. */
+        private inline fun fills(inflater: Inflater, position: Long, length: Long, wanted: Int, sink: (Int) -> Unit): Boolean {
             inflater.reset()
             var at = 0L
-            var left = wanted
-            while (left > 0) {
-                val count = try {
-                    inflater.inflate(plain, 0, minOf(left, plain.size))
-                } catch (_: DataFormatException) {
-                    return false
-                }
+            var done = 0
+            while (!inflater.finished()) {
+                val count = inflater.inflate(plain)
                 if (count > 0) {
-                    output.write(plain, 0, count)
-                    left -= count
+                    done += count
+                    if (done > wanted) return false
+                    sink(count)
                     continue
                 }
-                if (inflater.finished() || inflater.needsDictionary() || at >= length) return false
+                if (inflater.finished() || inflater.needsDictionary() || at >= length) break
                 val read = source.read(position + at, packed, 0, minOf(length - at, packed.size.toLong()).toInt())
-                if (read <= 0) return false
+                if (read <= 0) break
                 inflater.setInput(packed, 0, read)
                 at += read
             }
-            return true
+            return done == wanted
         }
 
-        override fun close() = inflater.end()
+        override fun close() {
+            inflater.end()
+            unchecked.end()
+        }
     }
 
     companion object {
@@ -270,6 +290,8 @@ class PupFile private constructor(private val source: RandomSource, val isPs5: B
             val start = source.readAt(part.offset, 2)
             if (start.u8(0) and 0x0F != 8 || start.u16be(0) % 31 != 0) throw encrypted(name)
         }
+
+        private fun damagedBlock() = FormatException(t("The compressed block is damaged."))
 
         private fun encrypted(name: String) =
             UserException(t("{0} is encrypted or damaged. Only decrypted files can be split. They are created on a console and usually end with .PUP.dec.", name))

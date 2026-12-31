@@ -463,10 +463,10 @@ public sealed partial class JsonEditorTool : ToolViewModel
         Saved.Raise((target, data));
     }
 
-    /// <summary>Asks when the file was changed by another program since it was opened.</summary>
+    /// <summary>Asks when the file was changed by another program since it was opened, or created where a new one belongs.</summary>
     private async Task<bool> IsUntouchedAsync(JsonSource target, Operation operation)
     {
-        if (target != Source || savedData.Length == 0) return true;
+        if (target != Source) return true;
         byte[] present;
         try { present = await target.ReadAsync(operation); }
         // A deleted file is written again.

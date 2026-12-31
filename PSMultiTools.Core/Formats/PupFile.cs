@@ -134,8 +134,23 @@ public sealed class PupFile : IDisposable
             file.CopyBytesTo(target, part.StoredSize, operation, done, total);
             return;
         }
+        ReadPacked(part, zlib =>
+        {
+            zlib.CopyBytesTo(target, part.Size, operation, done, total);
+            if (zlib.ReadByte() >= 0) throw new InvalidDataException();
+        });
+    }
+
+    /// <summary>Unpacks a part or a table. Its checksum is only compared at the end of the zlib data, so <paramref name="read"/> does not have to read everything.</summary>
+    private void ReadPacked(PupPart part, Action<ZLibStream> read)
+    {
         using var zlib = new ZLibStream(new PartReader(file, part.Offset, part.StoredSize), CompressionMode.Decompress);
-        zlib.CopyBytesTo(target, part.Size, operation, done, total);
+        try
+        {
+            read(zlib);
+            zlib.CopyTo(Stream.Null);
+        }
+        catch (InvalidDataException ex) { throw new InvalidDataException(T("The compressed block is damaged."), ex); }
     }
 
     /// <summary>
@@ -187,21 +202,31 @@ public sealed class PupFile : IDisposable
         if ((table.IsCompressed ? table.Size : table.StoredSize) < size) throw new InvalidDataException(T("The table of its blocks is too short."));
         if (!table.IsCompressed) return file.ReadAt(table.Offset, size);
         byte[] data = new byte[size];
-        using var zlib = new ZLibStream(new PartReader(file, table.Offset, table.StoredSize), CompressionMode.Decompress);
-        zlib.ReadExactly(data);
+        ReadPacked(table, zlib => zlib.ReadExactly(data));
         return data;
     }
 
-    /// <summary>Unpacks a block. False when it is not zlib data of the wanted size.</summary>
+    /// <summary>Unpacks a block. False when it is not zlib data of the wanted size. Then it can still be a block that is stored as it is.</summary>
+    /// <exception cref="InvalidDataException">The block has this size, but a wrong checksum.</exception>
     private bool Unpack(long position, int length, Span<byte> target)
     {
         if (length <= 2 || length > file.Length - position) return false;
-        try
+        byte[] packed = file.ReadAt(position, length);
+        try { return Fills(new ZLibStream(new MemoryStream(packed), CompressionMode.Decompress), target); }
+        catch (InvalidDataException ex)
         {
-            using var zlib = new ZLibStream(new MemoryStream(file.ReadAt(position, length)), CompressionMode.Decompress);
-            return zlib.ReadAtLeast(target, target.Length, throwOnEndOfStream: false) == target.Length;
+            // Behind the two bytes of the header is the same data without the check.
+            bool isPacked;
+            try { isPacked = Fills(new DeflateStream(new MemoryStream(packed, 2, length - 2), CompressionMode.Decompress), target); }
+            catch (InvalidDataException) { return false; }
+            return isPacked ? throw new InvalidDataException(T("The compressed block is damaged."), ex) : false;
         }
-        catch (InvalidDataException) { return false; }
+
+        // The checksum comes behind the last byte, so it takes another try to read.
+        static bool Fills(Stream data, Span<byte> target)
+        {
+            using (data) return data.ReadAtLeast(target, target.Length, throwOnEndOfStream: false) == target.Length && data.ReadByte() < 0;
+        }
     }
 
     /// <summary>

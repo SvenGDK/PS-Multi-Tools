@@ -52,6 +52,14 @@ enum class ScriptField(private val labelText: String, private val helpText: Stri
         RomFolder -> script.romFolder = value
         MediaFolder -> script.mediaFolder = value
     }
+
+    /** True for a path that has nothing in front of it in the script. */
+    internal fun isComplete(script: HomebrewScript): Boolean = when (this) {
+        Program -> script.isPayloadComplete
+        RomFolder -> script.isRomFolderComplete
+        MediaFolder -> script.isMediaFolderComplete
+        else -> false
+    }
 }
 
 /** The two kinds of files that a homebrew can have in an own folder. */
@@ -67,11 +75,21 @@ class HomebrewEntry internal constructor(val item: HomebrewItem, internal val sc
     /** The values that the script has as text. Others are calculated by the script and cannot be edited. Empty for a folder that only has an eboot.elf. */
     val values: Map<ScriptField, String> = if (script == null) emptyMap() else ScriptField.entries.mapNotNull { field -> field.read(script)?.let { field to it } }.toMap()
 
+    /**
+     * Explanation of a value, "" when none is needed. The one for paths only fits those in the folder of the homebrew.
+     * @param text What the field has at the moment, also when it is not saved yet.
+     */
+    fun helpOf(field: ScriptField, text: String): String = if (script != null && Homebrew.isOwnPlace(text.trim(), field.isComplete(script))) "" else field.help
+
     /** File extension that pictures of ROMs need: ".png" or ".jpg". */
     val pictureExtension: String get() = script?.pictureExtension ?: ".jpg"
 
     /** Folder of the ROMs or media files on the console, null when the homebrew has none. */
-    fun folderOf(content: HomebrewContent): String? = values[content.source]?.ifEmpty { null }?.let { Homebrew.contentFolder(item, it) }
+    fun folderOf(content: HomebrewContent): String? =
+        values[content.source]?.ifEmpty { null }?.let { Homebrew.contentFolder(item, it, script != null && content.source.isComplete(script)) }
+
+    /** Starts the homebrew. Null when only the page of websrv can do that. */
+    val command: HomebrewCommand? by lazy { HomebrewCommand.of(item, script?.toString()) }
 }
 
 /** What the page of the homebrew shows. [entries] is null while no console is connected. */
@@ -136,12 +154,19 @@ class HomebrewManager : Closeable {
         return t("{0} was deleted.", entry.name)
     }
 
+    /** Saves a file of the console in a new backup before it changes: as it is now, not as the list shows it. Nothing happens when the console has no such file. */
+    fun keepOriginal(path: String, tool: String, reason: String, backups: ConsoleBackups, operation: Operation) {
+        val ftp = connected()
+        val original = ftp.read(path, operation) ?: return
+        backups.create(ftp.host, tool, reason).add(RemotePath.nameOf(path), path, original)
+    }
+
     /** Writes changed values into homebrew.js and returns a message for the user. */
     fun save(entry: HomebrewEntry, values: Map<ScriptField, String>, operation: Operation): String {
-        val before = entry.script?.toString() ?: throw UserException(t("Not in this script"))
+        val before = entry.script?.toBytes() ?: throw UserException(t("Not in this script"))
         val script = HomebrewScript.parse(before)
         for ((field, value) in values) if (field in entry.values) field.write(script, value.trim())
-        if (script.toString() == before) return t("Nothing has changed.")
+        if (script.toBytes().contentEquals(before)) return t("Nothing has changed.")
         connected().write(entry.item.scriptPath, script.toBytes(), operation)
         val fresh = HomebrewEntry(entry.item, script, entry.icon)
         replace(fresh)

@@ -4,6 +4,7 @@ import com.psmultitools.core.discs.CachedSource
 import com.psmultitools.core.discs.DiscEntry
 import com.psmultitools.core.discs.DiscImage
 import com.psmultitools.core.discs.Iso9660Files
+import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.JsonText
 import com.psmultitools.core.io.RandomSource
 import com.psmultitools.core.io.StorageEntry
@@ -33,6 +34,13 @@ object FileInspector {
         }
     } catch (_: Exception) {
         FileKind.Unknown
+    }
+
+    /** Kinds of files that the user opens together. A sound track of a disc looks like any other BIN file. Only the CUE sheet next to it tells what it is. */
+    fun identify(entries: List<StorageEntry>): List<Pair<StorageEntry, FileKind>> {
+        val files = entries.map { it to identify(it) }
+        if (files.none { it.second == FileKind.Cue }) return files
+        return files.map { (entry, kind) -> entry to if (kind == FileKind.Payload && FileNames.extension(entry.name) in setOf(".bin", ".img")) FileKind.RawImage else kind }
     }
 
     private fun identifyFolder(folder: StorageFolder): FileKind {

@@ -51,6 +51,9 @@ import com.psmultitools.core.packages.Ps5PackageTables
 import com.psmultitools.core.packages.Ps5PackageType
 import com.psmultitools.core.text.t
 
+/** The name of a saved entry. The names of tables begin with a point, and apps for files do not show such files. */
+internal fun fileNameOf(entry: String): String = entry.removePrefix(".")
+
 /** Shows title, pictures, param.json, tables and files of PS5 packages and saves single parts. */
 internal class Ps5ViewerTool(info: ToolInfo) : PackageTool(info) {
     private sealed interface Section {
@@ -166,14 +169,15 @@ internal class Ps5ViewerTool(info: ToolInfo) : PackageTool(info) {
         val list = shown.list ?: return@launch
         val chosen = list.chosen
         if (chosen.isEmpty()) return@launch
-        val folder = folderFor(shown.folderName, chosen.map { it.path }, isAll = false) ?: return@launch
         val isImage = shown.section == Section.Files
+        val targets = chosen.map { if (isImage) it.path else fileNameOf(it.path) }
+        val folder = folderFor(shown.folderName, targets, isAll = false) ?: return@launch
         val key = passcode.text.ifEmpty { USUAL_PASSCODE }
         val count = chosen.size
         val done = perform(if (count == 1) t("Saving {0}", chosen[0].path) else t(count, "Saving {0} file", "Saving {0} files", count)) { operation ->
             val target = packagesFolder().folder(folder)
             if (isImage) openImage(shown.chosen, key, operation).use { it.extract(target, operation, chosen.map { file -> file.path }) } else saveEntries(shown.chosen, chosen, key, target, operation)
-            val saved = if (count == 1) target.at(placeOf(chosen[0].path)) ?: target else target
+            val saved = if (count == 1) target.at(placeOf(targets[0])) ?: target else target
             ToolResult(if (count == 1) t("{0} was saved.", chosen[0].path) else t(count, "{0} file was saved.", "{0} files were saved.", count), files = listOf(saved))
         }
         if (done != null) list.clear()
@@ -188,7 +192,7 @@ internal class Ps5ViewerTool(info: ToolInfo) : PackageTool(info) {
         for (entry in pack.entries.filter { it.name to placeOf(it) in wanted }) {
             operation.throwIfCancelled()
             val decrypted = if (entry.isEncrypted) pack.decrypt(entry, passcode) else null
-            write(target, entry.name) { output ->
+            write(target, fileNameOf(entry.name)) { output ->
                 if (decrypted != null) output.write(decrypted) else pack.openFile(entry).use { it.copyTo(output, operation, doneBefore = before, total = total, status = entry.name) }
             }
             before += entry.size

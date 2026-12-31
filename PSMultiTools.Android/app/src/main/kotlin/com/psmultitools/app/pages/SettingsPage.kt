@@ -68,6 +68,7 @@ import com.psmultitools.core.io.ByteSize
 import com.psmultitools.core.net.HostNames
 import com.psmultitools.core.net.Web
 import com.psmultitools.core.text.Language
+import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -114,14 +115,18 @@ private fun Appearance() {
             t("Language"),
             Modifier.fillMaxWidth(),
         ) { it?.name ?: t("Automatic") }
-        LinkButton(t("Improve the translation"), AppIcons.ExternalLink, Modifier.flush()) { FileActions.browse(TRANSLATIONS) }
+        LinkButton(t("Improve the translation"), AppIcons.ExternalLink, Modifier.flush()) { FileActions.browse(guideForTranslations()) }
         CardRow(t("Notifications and permissions"), t("Opens the page of this app in the Android settings"), AppIcons.Bell, trailing = AppIcons.ExternalLink, inset = 0.dp) {
             AppHost.context.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", AppHost.context.packageName, null)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
     }
 }
 
-private const val TRANSLATIONS = "https://github.com/SvenGDK/PS-Multi-Tools/blob/main/Docs/Translations.md"
+/** The guide in the language of the app. */
+private fun guideForTranslations(): String {
+    val folder = Texts.current.code.let { if (it == Language.English.code) "" else "$it/" }
+    return "https://github.com/SvenGDK/PS-Multi-Tools/blob/main/Docs/${folder}Translations.md"
+}
 
 /** A small picture of the app in the colors of a theme. */
 @Composable

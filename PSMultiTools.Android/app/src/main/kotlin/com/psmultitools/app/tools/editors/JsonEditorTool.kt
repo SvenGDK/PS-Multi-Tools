@@ -281,9 +281,9 @@ class JsonEditorTool(info: ToolInfo, private val type: JsonFileType) : Tool(info
 
     private fun showRow(keyName: String) {
         showValues()
-        val index = state.groups.indexOfFirst { group -> group.rows.any { it.keyName == keyName } }
-        if (index >= 0) group = index
-        target = keyName
+        val (index, row) = form.placeOf(keyName) ?: return
+        group = index
+        target = row.keyName
     }
 
     private fun showProblem(problem: JsonProblem) {

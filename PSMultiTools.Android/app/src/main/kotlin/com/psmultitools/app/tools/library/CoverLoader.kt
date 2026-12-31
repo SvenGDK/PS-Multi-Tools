@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import com.psmultitools.app.AppHost
 import com.psmultitools.app.AppLog
 import com.psmultitools.app.ui.Bitmaps
 import com.psmultitools.core.io.Operation
@@ -27,6 +28,9 @@ internal class CoverLoader(private val covers: LibraryCovers) {
 
     private val withoutPicture = ConcurrentHashMap.newKeySet<LibraryEntry>()
 
+    /** True when the last look could load covers from the internet. */
+    private var wasOnline = AppHost.settings.current.loadsCovers
+
     /** Looks for all covers again, for example after the network was away. */
     fun reset() = withoutPicture.clear()
 
@@ -37,6 +41,11 @@ internal class CoverLoader(private val covers: LibraryCovers) {
     }
 
     private suspend fun load(entry: LibraryEntry): ImageBitmap? = coroutineScope {
+        // The user has changed the setting. Games without a picture can have one now.
+        if (AppHost.settings.current.loadsCovers != wasOnline) {
+            wasOnline = !wasOnline
+            withoutPicture.clear()
+        }
         if (entry in withoutPicture) return@coroutineScope null
         val operation = Operation()
         val picture = async(threads) { read(entry, operation) }

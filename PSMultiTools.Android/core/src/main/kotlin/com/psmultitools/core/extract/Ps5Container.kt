@@ -1,7 +1,8 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK. License: GPL-3.0
 package com.psmultitools.core.extract
 
+import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.JsonText
 import com.psmultitools.core.io.RandomSource
 import com.psmultitools.core.io.StorageFile
@@ -152,9 +153,12 @@ internal class Ps5Container private constructor(val type: Ps5Type, val file: Ran
 
         /** The last part of a split package starts with the container. */
         private fun openNeighbour(type: Ps5Type, image: FirstBlock, name: String, base: String?, neighbours: StorageFolder?): Ps5Container {
-            if (base == null) throw UserException(t("{0} is incomplete. Its details are in the missing end of the file.", name))
-            val last = "${base}_sc.pkg"
-            val part = neighbours?.find(last) as? StorageFile ?: throw UserException(t("{0} is incomplete. Its details are in {1}, which is not in the same folder.", name, last))
+            // A package with only two files has no number in the name of the first one.
+            val last = "${base ?: FileNames.stem(name)}_sc.pkg"
+            val part = neighbours?.find(last) as? StorageFile ?: throw UserException(
+                if (base == null) t("{0} is incomplete. Its details are in the missing end of the file.", name)
+                else t("{0} is incomplete. Its details are in {1}, which is not in the same folder.", name, last),
+            )
             val file = part.open()
             try {
                 val lastType = typeOf(file) ?: throw DamagedImageException(t(mark("LibProsperoPkg", "This is not a PS5 package.")))

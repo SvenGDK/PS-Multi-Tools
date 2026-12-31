@@ -83,15 +83,19 @@ public sealed class Ps3IsoBuilder
         int number = folders.Count + 1;
         folders.Add(folder);
 
+        bool isLeftOut = name.Equals("PS3_UPDATE", StringComparison.OrdinalIgnoreCase);
         var content = info.GetFileSystemInfos().OrderBy(e => e.Name, StringComparer.OrdinalIgnoreCase).ToList();
+        var names = content.Select(e => e.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
         foreach (var file in content.OfType<FileInfo>())
         {
-            bool isPart = SplitFiles.IsPart(file.Name) && !SplitFiles.JoinedName(file.Name).EndsWith(".iso", StringComparison.OrdinalIgnoreCase);
+            string whole = SplitFiles.JoinedName(file.Name);
+            // Parts of disc images stay files of their own, and so do parts next to the complete file, because a disc cannot have two entries with the same name.
+            bool isPart = SplitFiles.IsPart(file.Name) && !whole.EndsWith(".iso", StringComparison.OrdinalIgnoreCase) && !names.Contains(whole);
             if (!isPart) { folder.Files.Add(new SourceFile(file.Name, [file.FullName], file.Size, file.LastWriteTimeUtc)); continue; }
-            // "file.66600" and the following parts become one file on the disc.
-            if (SplitFiles.IsLaterPart(file.Name)) continue;
-            var parts = SplitFiles.PartsOf(file.FullName);
-            folder.Files.Add(new SourceFile(SplitFiles.JoinedName(file.Name), parts, parts.Sum(p => ByteSize.OfFile(p)), file.LastWriteTimeUtc));
+            // "file.66600" and the following parts become one file on the disc. Without the first one the others would be missing there.
+            if (SplitFiles.IsLaterPart(file.Name) && (isLeftOut || File.Exists(SplitFiles.FirstPartOf(file.FullName)))) continue;
+            var parts = isLeftOut ? [file.FullName] : SplitFiles.PartsOf(file.FullName, withoutGap: true);
+            folder.Files.Add(new SourceFile(whole, parts, parts.Sum(p => ByteSize.OfFile(p)), file.LastWriteTimeUtc));
         }
         var subfolders = content.OfType<DirectoryInfo>().Where(d => !FolderTree.LeadsBack(d)).ToList();
         // makeps3iso reserves the space for the update files although it leaves them out.
@@ -99,7 +103,7 @@ public sealed class Ps3IsoBuilder
             .Concat(subfolders.Select(d => RecordSize(BasicBytes(d.Name).Length))));
         folder.WideSectors = SectorsOf(folder.Files.SelectMany(f => Enumerable.Repeat(RecordSize(f.WideName.Length), f.ExtentCount))
             .Concat(subfolders.Select(d => RecordSize(WideBytes(d.Name).Length))));
-        if (name.Equals("PS3_UPDATE", StringComparison.OrdinalIgnoreCase)) folder.Files.Clear();
+        if (isLeftOut) folder.Files.Clear();
 
         basicTableSize += basicTableSize & 1;
         wideTableSize += wideTableSize & 1;
@@ -142,13 +146,14 @@ public sealed class Ps3IsoBuilder
         firstFileSector = next;
         long sector = next;
         PlaceFiles(folders[0]);
-        sectorCount = checked((uint)sector);
+        if (sector > uint.MaxValue) throw new UserException(T("The folder is too large for a disc image."));
+        sectorCount = (uint)sector;
 
         void PlaceFiles(Folder folder)
         {
             foreach (var file in folder.Files)
             {
-                file.Sector = checked((uint)sector);
+                file.Sector = sector;
                 sector += Sectors(file.Size);
                 files.Add(file);
             }
@@ -360,6 +365,6 @@ public sealed class Ps3IsoBuilder
         public byte[] BasicName { get; } = [.. BasicBytes(name), .. ";1"u8];
         public byte[] WideName { get; } = [.. WideBytes(name), 0, (byte)';', 0, (byte)'1'];
         public int ExtentCount { get; } = size == 0 ? 1 : checked((int)((size + MaxExtent - 1) / MaxExtent));
-        public uint Sector { get; set; }
+        public long Sector { get; set; }
     }
 }

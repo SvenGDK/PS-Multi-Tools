@@ -46,6 +46,7 @@ import com.psmultitools.core.library.CoverCache
 import com.psmultitools.core.packages.PackageFile
 import com.psmultitools.core.packages.PackageInfo
 import com.psmultitools.core.packages.PackageMerger
+import com.psmultitools.core.packages.closeOnError
 import com.psmultitools.core.sound.PcmReader
 import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.mark
@@ -100,7 +101,8 @@ internal class PackageInfoTool(info: ToolInfo) : PackageTool(info) {
         if (!isFree()) return
         val opened = load(t("Reading {0}", entry.name)) {
             val kind = FileInspector.identify(entry)
-            OpenedPackage(if (chosen == null) PackageInfo.open(entry, kind) else chosen.read { file, neighbours -> PackageInfo.open(file, FileInspector.identify(file), neighbours) }, kind, entry, chosen)
+            val info = if (chosen == null) PackageInfo.open(entry, kind) else chosen.read { file, neighbours -> PackageInfo.open(file, FileInspector.identify(file), neighbours) }
+            info.closeOnError { OpenedPackage(it, kind, entry, chosen) }
         } ?: return
         music.close()
         picture = null
@@ -242,7 +244,10 @@ internal class PackageInfoTool(info: ToolInfo) : PackageTool(info) {
     }
 
     /** Other tools that work with the open file. The merger is only useful for a part. */
-    private fun otherTools(opened: OpenedPackage): List<ToolInfo> = AppHost.tools.accepting(opened.kind).filter { it.id != info.id && (it.id != MERGER || PackageMerger.isPart(opened.entries.first().name)) }
+    private fun otherTools(opened: OpenedPackage): List<ToolInfo> {
+        val isSplit = opened.entries.size > 1 || PackageMerger.isPart(opened.entries.first().name)
+        return AppHost.tools.accepting(opened.kind).filter { it.id != info.id && (it.id != MERGER || isSplit) }
+    }
 
     /** Short words for the usual steps. Two tools with the same word get their full names. */
     private fun labelOf(tool: ToolInfo): String = when (tool.id) {

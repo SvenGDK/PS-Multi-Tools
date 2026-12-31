@@ -41,7 +41,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
     private readonly SemaphoreSlim gate = new(1, 1);
     private readonly string user;
     private readonly string password;
-    private AsyncFtpClient? client;
+    private ExactClient? client;
     private bool disposed;
 
     private ConsoleFtp(ConsoleAddress address, int port) => (Host, Port, user, password) = (address.Host.Trim(), port, address.FtpUser, address.FtpPassword);
@@ -154,6 +154,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         Folders.Create(local);
         DiskSpace.Require(local, total);
         foreach (var folder in entries.Where(e => e.IsFolder)) Folders.Create(FileNames.CombineInside(local, RemotePath.Relative(root, folder.Path)));
+        var targets = FileNames.Distinct(files.Select(f => FileNames.CombineInside(local, RemotePath.Relative(root, f.Path))));
 
         var status = new TransferStatus(operation, total);
         var failures = new List<FtpFailure>();
@@ -162,7 +163,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         {
             var file = files[i];
             operation.ThrowIfCancelled();
-            string target = FileNames.CombineInside(local, RemotePath.Relative(root, file.Path));
+            string target = targets[i];
             if (skipComplete && new FileInfo(target) is { Exists: true } existing && existing.Size == file.Size)
             {
                 skipped++;
@@ -219,12 +220,17 @@ public sealed class ConsoleFtp : IAsyncDisposable
 
         var status = new TransferStatus(operation, files.Sum(f => f.Size));
         var failures = new List<FtpFailure>();
+        long copied = 0;
         for (int i = 0; i < files.Count; i++)
         {
             var (source, target, length) = files[i];
             operation.ThrowIfCancelled();
             long before = status.Done;
-            try { await UploadAsync(source, target, status, T($"{RemotePath.NameOf(target)} ({i + 1} of {files.Count})")).ConfigureAwait(false); }
+            try
+            {
+                await UploadAsync(source, target, status, T($"{RemotePath.NameOf(target)} ({i + 1} of {files.Count})")).ConfigureAwait(false);
+                copied += length;
+            }
             catch (UserException ex)
             {
                 if (!await IsAliveAsync(operation.Token).ConfigureAwait(false)) throw;
@@ -235,7 +241,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         }
         if (failures.Count > 0 && !keepGoing) throw new UserException(Summary(failures, T(failures.Count, $"{failures.Count} of {files.Count} files could not be uploaded.", $"{failures.Count} of {files.Count} files could not be uploaded.")));
         operation.Report(1, 1);
-        return new FtpFolderResult(files.Count - failures.Count, status.Done, 0, failures);
+        return new FtpFolderResult(files.Count - failures.Count, copied, 0, failures);
     }
 
     /// <summary>Creates a folder with all missing parents. An existing folder is fine.</summary>
@@ -334,7 +340,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         if (!HostNames.IsValid(address.Host.Trim())) throw new UserException(T($"{address.Host} is not a valid IP address."));
     }
 
-    private AsyncFtpClient CreateClient() => new(Host, user, password, Port, new FtpConfig
+    private ExactClient CreateClient() => new(Host, user, password, Port, new FtpConfig
     {
         EncryptionMode = FtpEncryptionMode.None,
         DataConnectionEncryption = false,
@@ -382,7 +388,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
     /// Runs one command. Lost connections are opened again and the command is repeated once. After every other error than a refusal by the server
     /// the connection is dropped, because answers of the interrupted command may still be on the way.
     /// </summary>
-    private async Task<TResult> RunAsync<TResult>(string failure, Func<AsyncFtpClient, Task<TResult>> command, CancellationToken token, bool repeat = true)
+    private async Task<TResult> RunAsync<TResult>(string failure, Func<ExactClient, Task<TResult>> command, CancellationToken token, bool repeat = true)
     {
         await gate.WaitAsync(token).ConfigureAwait(false);
         try
@@ -440,20 +446,20 @@ public sealed class ConsoleFtp : IAsyncDisposable
         if (text.AsSpan().IndexOfAny('\r', '\n', '\0') >= 0) throw new UserException(T("Names with line breaks cannot be used on the console."));
     }
 
-    private static async Task<FtpReply> CommandAsync(AsyncFtpClient c, string command, CancellationToken token)
+    private static async Task<FtpReply> CommandAsync(ExactClient c, string command, CancellationToken token)
     {
         CheckText(command);
         var reply = await c.Execute(command, token).ConfigureAwait(false);
         return reply.Success ? reply : throw new FtpCommandException(reply);
     }
 
-    private static async Task<bool> TryAsync(AsyncFtpClient c, string command, CancellationToken token)
+    private static async Task<bool> TryAsync(ExactClient c, string command, CancellationToken token)
     {
         try { await CommandAsync(c, command, token).ConfigureAwait(false); return true; }
         catch (FtpCommandException ex) when (IsRefusal(ex)) { return false; }
     }
 
-    private static async Task<IReadOnlyList<FtpEntry>> ListCoreAsync(AsyncFtpClient c, string folder, CancellationToken token, bool withRights = false)
+    private static async Task<IReadOnlyList<FtpEntry>> ListCoreAsync(ExactClient c, string folder, CancellationToken token, bool withRights = false)
     {
         // ftpsrv 0.23 ignores the folder in "MLSD folder" and lists the current one. Changing the current folder first works with all servers.
         await CommandAsync(c, "CWD " + folder, token).ConfigureAwait(false);
@@ -472,22 +478,37 @@ public sealed class ConsoleFtp : IAsyncDisposable
     }
 
     /// <summary>The list of the current folder without the entries "." and "..".</summary>
-    private static async Task<List<FtpListItem>> ListItemsAsync(AsyncFtpClient c, FtpListOption kind, CancellationToken token)
+    private static async Task<List<FtpListItem>> ListItemsAsync(ExactClient c, FtpListOption kind, CancellationToken token)
     {
         var items = await c.GetListing(null, kind | FtpListOption.NoPath, token).ConfigureAwait(false);
         // The library hides errors here: a list that was cut off looks like a short list.
         if (c.LastReply is { Success: false } or { Code: null } or { Code: ['1', ..] }) throw new FtpCommandException(c.LastReply);
+        RestoreSpaces(items);
         return [.. items.Where(i => i.Name is not (null or "" or "." or ".."))];
     }
 
-    private static async Task<FtpEntry?> FindCoreAsync(AsyncFtpClient c, string path, CancellationToken token)
+    /// <summary>
+    /// The library cuts spaces off at both ends of the names in answers to LIST. A command would then hit another file, so they come back from the line of the
+    /// server. Names in answers to MLSD are complete.
+    /// </summary>
+    private static void RestoreSpaces(IEnumerable<FtpListItem> items)
+    {
+        var lines = items.Where(i => i.Type != FtpObjectType.Link && i.Input is not null && i.Name is { Length: > 0 } && i.Input.TrimEnd().EndsWith(i.Name, StringComparison.Ordinal))
+            .Select(i => (Item: i, Before: i.Input.TrimEnd()[..^i.Name.Length])).ToList();
+        if (lines.Count == 0) return;
+        // Every line has the same number of spaces between the date and the name.
+        int between = lines.Min(l => l.Before.Length - l.Before.TrimEnd().Length);
+        foreach (var (item, before) in lines) item.Name = item.Input[(before.TrimEnd().Length + between)..];
+    }
+
+    private static async Task<FtpEntry?> FindCoreAsync(ExactClient c, string path, CancellationToken token)
     {
         if (path == "/") return new FtpEntry("/", "/", true, false, 0, default);
         try { return (await ListCoreAsync(c, RemotePath.FolderOf(path), token).ConfigureAwait(false)).FirstOrDefault(e => e.Path == path); }
         catch (FtpCommandException ex) when (IsRefusal(ex)) { return null; }
     }
 
-    private static async Task CreateFolderCoreAsync(AsyncFtpClient c, string path, CancellationToken token)
+    private static async Task CreateFolderCoreAsync(ExactClient c, string path, CancellationToken token)
     {
         if (path == "/") return;
         try { await CommandAsync(c, "MKD " + path, token).ConfigureAwait(false); return; }
@@ -505,7 +526,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         await CommandAsync(c, "MKD " + path, token).ConfigureAwait(false);
     }
 
-    private async Task RenameCoreAsync(AsyncFtpClient c, string from, string to, CancellationToken token)
+    private async Task RenameCoreAsync(ExactClient c, string from, string to, CancellationToken token)
     {
         await CommandAsync(c, "RNFR " + from, token).ConfigureAwait(false);
         if (await TryRenameAsync().ConfigureAwait(false)) return;
@@ -523,11 +544,11 @@ public sealed class ConsoleFtp : IAsyncDisposable
     }
 
     /// <summary>Reads a file from an offset to its end and passes each block on. Returns the number of bytes.</summary>
-    private static async Task<long> ReceiveAsync(AsyncFtpClient c, string path, Stream target, long offset, Action<int> onData, CancellationToken token)
+    private static async Task<long> ReceiveAsync(ExactClient c, string path, Stream target, long offset, Action<int> onData, CancellationToken token)
     {
         long received = 0;
         // ftpsrv decrypts system files before it answers.
-        await TransferAsync(c, path, () => c.OpenRead(path, FtpDataType.Binary, offset, -1L, token), async (source, buffer) =>
+        await TransferAsync(c, path, () => c.OpenAsync("RETR " + path, offset, token), async (source, buffer) =>
         {
             for (int read; (read = await source.ReadAsync(buffer, token).ConfigureAwait(false)) > 0;)
             {
@@ -540,8 +561,8 @@ public sealed class ConsoleFtp : IAsyncDisposable
         return received;
     }
 
-    private static Task StoreAsync(AsyncFtpClient c, string path, Stream source, bool append, Action<int>? onData, CancellationToken token)
-        => TransferAsync(c, path, () => append ? c.OpenAppend(path, FtpDataType.Binary, -1L, token) : c.OpenWrite(path, FtpDataType.Binary, -1L, token), async (target, buffer) =>
+    private static Task StoreAsync(ExactClient c, string path, Stream source, bool append, Action<int>? onData, CancellationToken token)
+        => TransferAsync(c, path, () => c.OpenAsync((append ? "APPE " : "STOR ") + path, 0, token), async (target, buffer) =>
         {
             while (true)
             {
@@ -555,7 +576,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         }, token);
 
     /// <summary>Opens a data connection, moves the data and reads the final answer.</summary>
-    private static async Task TransferAsync(AsyncFtpClient c, string path, Func<Task<Stream>> open, Func<Stream, byte[], Task> move, CancellationToken token)
+    private static async Task TransferAsync(ExactClient c, string path, Func<Task<Stream>> open, Func<Stream, byte[], Task> move, CancellationToken token)
     {
         CheckText(path);
         byte[] buffer = ArrayPool<byte>.Shared.Rent(BufferSize);
@@ -591,7 +612,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
     }
 
     /// <summary>Stores a file and creates its folder when the first attempt is refused.</summary>
-    private static async Task StoreWithFolderAsync(AsyncFtpClient c, string path, Stream source, Action<int>? onData, CancellationToken token)
+    private static async Task StoreWithFolderAsync(ExactClient c, string path, Stream source, Action<int>? onData, CancellationToken token)
     {
         try { await StoreAsync(c, path, source, append: false, onData, token).ConfigureAwait(false); return; }
         catch (FtpCommandException ex) when (IsRefusal(ex) && source.Position == 0)
@@ -603,7 +624,7 @@ public sealed class ConsoleFtp : IAsyncDisposable
         await StoreAsync(c, path, source, append: false, onData, token).ConfigureAwait(false);
     }
 
-    private static async Task CheckSizeAsync(AsyncFtpClient c, string path, long size, bool isSelf, CancellationToken token)
+    private static async Task CheckSizeAsync(ExactClient c, string path, long size, bool isSelf, CancellationToken token)
     {
         // ftpsrv lists signed programs with the size of the program inside.
         if (isSelf) return;
@@ -706,6 +727,20 @@ public sealed class ConsoleFtp : IAsyncDisposable
         using var limit = new CancellationTokenSource(TimeSpan.FromSeconds(6));
         try { await RunAsync("", c => TryAsync(c, "DELE " + path, limit.Token), limit.Token, repeat: false).ConfigureAwait(false); }
         catch (Exception ex) when (ex is UserException or OperationCanceledException) { AppLog.Info($"{path} could not be deleted on the console: {ex.Message}"); }
+    }
+
+    /// <summary>The library cuts spaces off at both ends of a path before it opens a transfer. Here the command goes to the server as it is.</summary>
+    private sealed class ExactClient(string host, string user, string password, int port, FtpConfig config) : AsyncFtpClient(host, user, password, port, config)
+    {
+        /// <summary>Opens the data connection for a command such as "RETR /data/x". The final answer of the server has to be read afterwards.</summary>
+        public async Task<Stream> OpenAsync(string command, long offset, CancellationToken token)
+        {
+            await SetDataTypeAsync(FtpDataType.Binary, token).ConfigureAwait(false);
+            var data = await OpenDataStreamAsync(command, offset, token).ConfigureAwait(false);
+            // The library does the same behind its own transfers.
+            Status.IgnoreStaleData = true;
+            return data;
+        }
     }
 }
 

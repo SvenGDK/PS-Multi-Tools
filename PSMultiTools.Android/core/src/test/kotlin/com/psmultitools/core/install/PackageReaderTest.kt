@@ -65,6 +65,16 @@ class PackageReaderTest {
     }
 
     @Test
+    fun `joins a package with two files`() {
+        val data = TestData.read("ps5.pkg").copyOf(0xF0000)
+        val found = read(file("Tube_sc.pkg", data.copyOfRange(0xD0000, data.size)), file("Tube.pkg", data.copyOf(0xD0000)))
+        assertEquals(emptyList<String>(), found.problems)
+        val item = found.packages.single()
+        assertEquals("Tube.pkg" to data.size.toLong(), item.fileName to item.size)
+        assertArrayEquals(data, item.open!!().use { it.readAll() })
+    }
+
+    @Test
     fun `asks for the other parts`() {
         val part = SplitSamples.packages().getValue("x_1.pkg")
         val found = read(file("x_1.pkg", part), file("Sample.pkg", ps4))

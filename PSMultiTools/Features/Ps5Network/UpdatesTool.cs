@@ -31,6 +31,7 @@ public sealed partial class UpdateItem : ObservableObject
     {
         (FileName, Address, FilePath) = (fileName, address, path);
         Package = UpdatePackage.Parse(fileName);
+        IsPiece = Package is { Part.Length: > 0 };
         TitleId = Package?.TitleId ?? titleId;
         State = path is null ? UpdateState.Waiting : UpdateState.Loaded;
     }
@@ -61,6 +62,11 @@ public sealed partial class UpdateItem : ObservableObject
     [NotifyPropertyChangedFor(nameof(MergeText))]
     public partial bool IsMerged { get; set; }
 
+    /// <summary>True for a file that has to be merged with others.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(MergeText))]
+    public partial bool IsPiece { get; set; }
+
     public bool IsLoaded => State == UpdateState.Loaded;
 
     public bool IsFailed => State == UpdateState.Failed;
@@ -69,13 +75,14 @@ public sealed partial class UpdateItem : ObservableObject
 
     public string StateText => State switch { UpdateState.Loaded => T("Downloaded"), UpdateState.Loading => T("Downloading"), UpdateState.Failed => T("Failed"), _ => T("Not downloaded") };
 
-    public string MergeText => IsMerged ? T("Merged") : Package is { Part.Length: > 0 } ? T("Not merged") : "";
+    public string MergeText => IsMerged ? T("Merged") : IsPiece ? T("Not merged") : "";
 }
 
 /// <summary>Finds official game updates on prosperopatches.com, loads their packages and prepares them for the merger.</summary>
 public sealed partial class UpdatesTool : ToolViewModel
 {
-    private readonly HashSet<string> acceptedHosts = new(StringComparer.OrdinalIgnoreCase);
+    private readonly HashSet<UntrustedHost> accepted = [];
+    private readonly SemaphoreSlim questions = new(1, 1);
     private string sortColumn = "File";
     private bool sortDescending;
 
@@ -148,8 +155,8 @@ public sealed partial class UpdatesTool : ToolViewModel
     /// <summary>Takes a title ID, a game folder or a package and looks for its updates. PKG files of updates are listed.</summary>
     public override void UseFiles(IReadOnlyList<string> files)
     {
-        string first = files[0].Trim();
-        if (UpdateBlocker.IsTitleId(first.ToUpperInvariant())) { Search(first); return; }
+        string first = files[0], id = first.Trim();
+        if (UpdateBlocker.IsTitleId(id.ToUpperInvariant())) { Search(id); return; }
         _ = UseFileAsync(first);
     }
 
@@ -245,7 +252,7 @@ public sealed partial class UpdatesTool : ToolViewModel
     private async Task MergeAsync()
     {
         if (SelectedItems.FirstOrDefault() is not { } item) return;
-        if (item.Package is not { Part.Length: > 0 } package || item.FilePath is not { } path)
+        if (item is not { IsPiece: true, Package: { } package, FilePath: { } path })
         {
             Result = new ToolResult(item.IsMerged ? T($"{item.FileName} is already merged.") : T("Choose a downloaded part of the update, for example the last one with _sc.pkg.")) { IsError = true };
             return;
@@ -321,25 +328,17 @@ public sealed partial class UpdatesTool : ToolViewModel
         try
         {
             HttpClient? client = null;
-            if (item.Package is { IsSource: true })
+            if (item.Package is { IsSource: true } && await Task.Run(() => UntrustedHost.FindAsync(address)) is { } server)
             {
-                if (!acceptedHosts.Contains(address.Host) && await HasCertificateProblemAsync(address))
-                {
-                    string text = T($"{item.FileName} comes from {address.Host}. The system cannot check who runs this server, so the file could be changed on its way. This is a known problem of the server for the last part of an update.");
-                    if (!await AppHost.Dialogs.ConfirmAsync(T("The certificate is not trusted"), text, T($"Download from {address.Host}")))
-                    {
-                        item.State = UpdateState.Waiting;
-                        return;
-                    }
-                    acceptedHosts.Add(address.Host);
-                }
-                if (acceptedHosts.Contains(address.Host)) client = UntrustedHost.ClientFor(address.Host);
+                if (!await IsAcceptedAsync(server, item.FileName)) { item.State = UpdateState.Waiting; return; }
+                client = server.Client;
             }
             var result = await AppHost.Downloads.StartAsync(new DownloadRequest(address.AbsoluteUri, item.FileName) { FileName = item.FileName, Client = client });
             item.State = result.Outcome switch { DownloadOutcome.Completed => UpdateState.Loaded, DownloadOutcome.Failed => UpdateState.Failed, _ => UpdateState.Waiting };
             if (result.Path is not { } path) return;
             item.FilePath = path;
             item.Size = ByteSize.OfFile(path);
+            item.IsPiece = item.Package?.IsPiece(path) == true;
         }
         catch (Exception ex)
         {
@@ -350,10 +349,17 @@ public sealed partial class UpdatesTool : ToolViewModel
         finally { OnPropertyChanged(nameof(DownloadsLabel)); }
     }
 
-    private static async Task<bool> HasCertificateProblemAsync(Uri address)
+    /// <summary>Asks once for each certificate. When several downloads need an answer, one question comes after the other.</summary>
+    private async Task<bool> IsAcceptedAsync(UntrustedHost server, string fileName)
     {
-        try { await Task.Run(() => new FileDownload().ProbeAsync(address, CancellationToken.None)); return false; }
-        catch (Exception ex) when (ex is HttpRequestException or UserException or IOException or OperationCanceledException) { return UntrustedHost.IsCertificateProblem(ex); }
+        await questions.WaitAsync();
+        try
+        {
+            if (accepted.Contains(server)) return true;
+            string text = T($"{fileName} comes from {server.Host}. The system cannot check who runs this server, so the file could be changed on its way. This is a known problem of the server for the last part of an update.");
+            return await AppHost.Dialogs.ConfirmAsync(T("The certificate is not trusted"), text, T($"Download from {server.Host}")) && accepted.Add(server);
+        }
+        finally { questions.Release(); }
     }
 
     /// <summary>Asks the server for the size, so it is known before the download.</summary>
@@ -368,7 +374,15 @@ public sealed partial class UpdatesTool : ToolViewModel
     {
         string folder = AppHost.Settings.EffectiveDownloadFolder;
         IReadOnlyList<(UpdatePackage Package, FileInfo File)> files;
-        try { files = await Task.Run(() => UpdatePackage.Find(folder, CancellationToken.None)); }
+        HashSet<string> pieces;
+        try
+        {
+            (files, pieces) = await Task.Run(() =>
+            {
+                var all = UpdatePackage.Find(folder, CancellationToken.None);
+                return (all, all.Where(f => f.Package.IsPiece(f.File.FullName)).Select(f => f.File.FullName).ToHashSet());
+            });
+        }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { AppLog.Error($"{folder} could not be searched", ex); return; }
 
         foreach (var gone in Items.Where(i => i.IsLoaded && !files.Any(f => f.File.FullName == i.FilePath)).ToList())
@@ -387,7 +401,11 @@ public sealed partial class UpdatesTool : ToolViewModel
             Insert(new UpdateItem(package.FileName, null, file.FullName, package.TitleId) { Size = file.Size });
         }
         var merged = files.Where(f => f.Package.IsMerged).Select(f => f.Package.Set).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        foreach (var item in Items) item.IsMerged = item.Package is { } package && merged.Contains(package.Set);
+        foreach (var item in Items)
+        {
+            item.IsMerged = item.Package is { } package && merged.Contains(package.Set);
+            if (item.FilePath is { } path) item.IsPiece = pieces.Contains(path);
+        }
         OnPropertyChanged(nameof(DownloadsLabel));
     }
 

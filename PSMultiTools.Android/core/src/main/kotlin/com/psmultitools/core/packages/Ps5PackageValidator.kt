@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 package com.psmultitools.core.packages
@@ -25,6 +25,7 @@ internal object Ps5PackageValidator {
     /** The key of all test licenses. */
     private val LICENSE_KEY = parseHex("96C2268D69261C8B1E3B6BFF2FE04E12")!!
     private const val LICENSE_SIZE = 0x400
+    private const val CONTENT_ID_LENGTH = 36
 
     /** @param expectedContentId The content ID that the package must have, or "" for any. */
     fun validate(source: RandomSource, container: Ps5Container, expectedContentId: String): List<CheckLine> {
@@ -85,6 +86,8 @@ internal object Ps5PackageValidator {
         val contentId = header.contentId
         lines += when {
             contentId.isEmpty() -> wrong(t(mark("LibProsperoPkg", "Content ID")), t(mark("LibProsperoPkg", "The package has no content ID.")))
+            // It ends at the first NUL character, so a damaged one is too short.
+            contentId.length != CONTENT_ID_LENGTH -> wrong(t(mark("LibProsperoPkg", "Content ID")), t("The content ID {0} has {1} instead of 36 characters.", contentId, contentId.length))
             expectedContentId.isEmpty() || contentId == expectedContentId -> right(t(mark("LibProsperoPkg", "Content ID")), contentId)
             else -> wrong(t(mark("LibProsperoPkg", "Content ID")), t(mark("LibProsperoPkg", "The package has {0} instead of {1}."), contentId, expectedContentId))
         }

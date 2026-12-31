@@ -30,9 +30,6 @@ internal class CardImage private constructor(private val file: RandomSource, pri
     private val indirect = IntArray(32)
     private var searchFrom = 0
 
-    /** Number of files that start with a cluster, null until it is needed. */
-    private var namesOf: HashMap<Long, Int>? = null
-
     init {
         val head = pages.read(0)
         if (head.u16le(40) != PAGE_SIZE || head.u16le(42) != PAGES_PER_CLUSTER) throw UserException(t("Memory cards with this page size are not supported."))
@@ -109,7 +106,7 @@ internal class CardImage private constructor(private val file: RandomSource, pri
         val existing = find(path)
         if (existing != null && existing.isFolder) throw UserException(t("{0} is already a folder on the memory card.", name))
         val clusters = clustersOf(content.size)
-        val freed = if (existing == null || isShared(existing)) 0 else chain(existing.cluster).size
+        val freed = existing?.let { onlyIn(it).clusters.size } ?: 0
         // The folder itself may need one more cluster for its list.
         if (clusters + 1 > freeClusters() + freed) {
             throw UserException(t("The memory card does not have enough space for {0}. Needed: {1}, free: {2}.", name, ByteSize.format(content.size), ByteSize.format(freeSpace)))
@@ -117,7 +114,6 @@ internal class CardImage private constructor(private val file: RandomSource, pri
         if (existing != null) remove(existing)
         val first = writeContent(content, clusters.toInt(), operation)
         addEntry(requireFolder(folder), name, NEW_FILE, content.size.toInt(), first, time)
-        namesOf?.merge(first, 1, Int::plus)
     }
 
     /** Returns the first cluster of the content. */
@@ -270,38 +266,42 @@ internal class CardImage private constructor(private val file: RandomSource, pri
         return pageOf(cluster) + index % PAGES_PER_CLUSTER
     }
 
-    /** @param visited Folders of this call. In a damaged card they can lead back to each other. */
-    private fun remove(entry: Entry, visited: HashSet<Long> = HashSet()) {
-        if (entry.isFolder && visited.size < MAX_DEPTH && visited.add(entry.cluster)) {
-            for (child in content(entry).toList()) remove(child, visited)
-            visited.remove(entry.cluster)
-        }
-        val isShared = isShared(entry)
-        if (!entry.isFolder) namesOf?.merge(entry.cluster, -1, Int::plus)
-        pages.edit(entry.page).putU16le(0, entry.mode and EXISTS.inv())
-        if (!isShared) for (cluster in chain(entry.cluster)) setFat(cluster, getFat(cluster) and IN_USE.inv())
+    private fun remove(entry: Entry) {
+        val lost = onlyIn(entry)
+        for (gone in lost.entries + entry) pages.edit(gone.page).putU16le(0, gone.mode and EXISTS.inv())
+        for (cluster in lost.clusters) setFat(cluster, getFat(cluster) and IN_USE.inv())
         searchFrom = 0
     }
 
-    /** Free MC Boot stores one program under several names. The data has to stay until the last name is deleted. */
-    private fun isShared(entry: Entry): Boolean {
-        if (entry.isFolder || entry.length == 0) return false
-        val counts = namesOf ?: HashMap<Long, Int>().also { counts ->
-            allFiles().forEach { counts.merge(it.cluster, 1, Int::plus) }
-            namesOf = counts
-        }
-        return (counts[entry.cluster] ?: 0) > 1
+    private class Content(val clusters: List<Int>, val entries: List<Entry>)
+
+    /**
+     * The clusters and entries that nobody reaches without this entry. Free MC Boot stores one program under several names, and on a damaged card two entries can
+     * lead to the same folder. The data has to stay until the last of them is deleted.
+     */
+    private fun onlyIn(entry: Entry): Content {
+        val knownClusters = HashSet<Int>()
+        val knownPages = hashSetOf(entry.page)
+        follow(root, knownClusters, knownPages)
+        return follow(entry, knownClusters, knownPages)
     }
 
-    /** All files of the card. Each folder is visited once, because folders of a damaged card can lead back to each other. */
-    private fun allFiles(): Sequence<Entry> = sequence {
-        val visited = hashSetOf(0L)
-        val folders = arrayListOf(root)
-        while (folders.isNotEmpty()) {
-            for (entry in content(folders.removeAt(folders.size - 1))) {
-                if (!entry.isFolder) yield(entry) else if (visited.add(entry.cluster)) folders += entry
+    /** All clusters of a file, or of a folder with everything inside. What is known already is left out, so a folder that contains itself has an end, too. */
+    private fun follow(start: Entry, knownClusters: HashSet<Int>, knownPages: HashSet<Int>): Content {
+        val clusters = ArrayList<Int>()
+        val entries = ArrayList<Entry>()
+        val waiting = arrayListOf(start)
+        while (waiting.isNotEmpty()) {
+            val entry = waiting.removeAt(waiting.size - 1)
+            chain(entry.cluster).filterTo(clusters, knownClusters::add)
+            if (!entry.isFolder) continue
+            for (child in content(entry)) {
+                if (!knownPages.add(child.page)) continue
+                entries += child
+                waiting += child
             }
         }
+        return Content(clusters, entries)
     }
 
     // --- Clusters ---
@@ -379,7 +379,6 @@ internal class CardImage private constructor(private val file: RandomSource, pri
         private const val IN_USE = 0x80000000
         private const val NUMBERS_PER_CLUSTER = CLUSTER_SIZE / 4
         private const val NAME_SIZE = 32
-        private const val MAX_DEPTH = 32
         private const val PS1_SIZE = 128L shl 10
 
         /** Clusters that are read or written together. */

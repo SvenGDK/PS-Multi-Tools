@@ -12,11 +12,15 @@ namespace PSMultiTools.Features.Ps3;
 /// <param name="find">Searches the key and fills in <see cref="Text"/>.</param>
 public sealed partial class DiscKeyField(string label, Func<Task> find) : Field(label)
 {
+    /// <summary>The path from the file dialog.</summary>
+    private string? chosen;
+
     /// <summary>32 hex characters or the path of a key file.</summary>
     [ObservableProperty]
     public partial string Text { get; set; } = "";
 
-    public string Value => Text.Trim().Trim('"');
+    /// <summary>The key or path. Names can end with a space, so a chosen path stays exactly as it is.</summary>
+    public string Value => Text == chosen ? Text : FileNames.FromInput(Text);
 
     partial void OnTextChanged(string value) => Error = null;
 
@@ -35,7 +39,7 @@ public sealed partial class DiscKeyField(string label, Func<Task> find) : Field(
     private async Task BrowseAsync()
     {
         if (await AppHost.Files.OpenFileAsync(T("Key file"), "ps3.keys", new FileType(T("Disc keys"), "*.dkey", "*.key", "*.txt")) is not { } file) return;
-        Text = file;
+        Text = chosen = file;
         Help = null;
     }
 }

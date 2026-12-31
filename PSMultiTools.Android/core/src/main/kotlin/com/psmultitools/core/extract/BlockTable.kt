@@ -1,6 +1,6 @@
 // Reads naps_pkg_layout.dat, the table with the place of every block of the inner image of a PS5 package.
 //
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK. License: GPL-3.0
 //
 // All values are little-endian:

@@ -256,19 +256,25 @@ public sealed class PkgServer : IDisposable
 
     private enum RangeState { None, Partial, Invalid }
 
-    /// <summary>One range: "bytes=0-99", "bytes=100-" or "bytes=-500". Several ranges and other units are ignored, which HTTP allows.</summary>
+    /// <summary>One range: "bytes=0-99", "bytes=100-" or "bytes=-500". Several ranges, other units and everything that is no range are ignored, as HTTP wants it.</summary>
     private static (long From, long To, RangeState State) ParseRange(string? text, long size)
     {
         var all = (0L, size - 1, RangeState.None);
-        if (text is null || !text.StartsWith("bytes=", StringComparison.OrdinalIgnoreCase) || text.Contains(',')) return all;
-        string[] parts = text[6..].Split('-', 2);
+        if (text is null || !text.StartsWith("bytes=", StringComparison.OrdinalIgnoreCase)) return all;
+        string[] parts = text[6..].Split('-', 2, StringSplitOptions.TrimEntries);
         if (parts.Length != 2) return all;
-        bool hasFrom = long.TryParse(parts[0].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out long from);
-        bool hasTo = long.TryParse(parts[1].Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out long to);
-        if (!hasFrom && !hasTo) return all;
-        if (!hasFrom) return to == 0 || size == 0 ? (0, 0, RangeState.Invalid) : (Math.Max(0, size - to), size - 1, RangeState.Partial);
-        if (!hasTo || to >= size) to = size - 1;
-        return from >= size || from > to ? (0, 0, RangeState.Invalid) : (from, to, RangeState.Partial);
+        if (parts[0].Length == 0)
+        {
+            if (Number(parts[1]) is not { } count) return all;
+            return count == 0 || size == 0 ? (0, 0, RangeState.Invalid) : (Math.Max(0, size - count), size - 1, RangeState.Partial);
+        }
+        if (Number(parts[0]) is not { } from || (parts[1].Length == 0 ? long.MaxValue : Number(parts[1])) is not { } last) return all;
+        long to = Math.Min(last, size - 1);
+        return from > to ? (0, 0, RangeState.Invalid) : (from, to, RangeState.Partial);
+
+        // Null when the text has other signs than digits. A number that is too large stands behind the end of every file.
+        static long? Number(string text)
+            => text.Length == 0 || !text.All(char.IsAsciiDigit) ? null : long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out long number) ? number : long.MaxValue;
     }
 
     private Task RespondAsync(NetworkStream stream, int status, string html, bool keepAlive, bool headOnly, string moreHeaders = "")

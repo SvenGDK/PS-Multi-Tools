@@ -1,11 +1,11 @@
 package com.psmultitools.core.ps3
 
-import com.psmultitools.core.discs.Neighbours
 import com.psmultitools.core.discs.compareCapitals
 import com.psmultitools.core.discs.openJoined
 import com.psmultitools.core.formats.SfoFile
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.RandomSource
+import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.UserException
@@ -106,30 +106,29 @@ internal class FolderDisc private constructor(gameFolder: List<StorageFolder>, n
         val folder = Folder(name, parent, timeOf(sources[0].modified))
         folders += folder
 
-        val content = sources.flatMap { it.list() }.sortedWith { a, b -> compareCapitals(a.name, b.name) }
-        val found = content.filterIsInstance<StorageFile>()
-        val neighbours = Neighbours(files = found)
-        for (file in found) {
-            val isPart = SplitFiles.isPart(file.name) && !SplitFiles.joinedName(file.name).endsWith(".iso", ignoreCase = true)
-            if (!isPart) {
-                folder.files += SourceFile(file.name, listOf(file), file.size, timeOf(file.modified))
-            } else if (!SplitFiles.isLaterPart(file.name)) {
-                // "file.66600" and the following parts become one file on the disc.
-                val parts = SplitFiles.partsOf(file, neighbours)
-                folder.files += SourceFile(SplitFiles.joinedName(file.name), parts, parts.sumOf { it.size }, timeOf(file.modified))
-            }
-        }
-        val subfolders = content.filterIsInstance<StorageFolder>()
-        val basicNames = subfolders.map { basicBytes(it.name) }
-        val wideNames = subfolders.map { wideBytes(it.name) }
+        val isLeftOut = titleId != null && name.equals("PS3_UPDATE", ignoreCase = true)
+        val content = contentOf(sources)
+        for (file in SplitFiles.joinParts(content.map { it[0] }, isLeftOut)) folder.files += SourceFile(file.name, file.parts, file.size, timeOf(file.modified))
+        val subfolders = content.filter { it[0] is StorageFolder }.map { it.filterIsInstance<StorageFolder>() }
+        val basicNames = subfolders.map { basicBytes(it[0].name) }
+        val wideNames = subfolders.map { wideBytes(it[0].name) }
         // makeps3iso reserves the space for the update files although it leaves them out.
         folder.basicSectors = sectorsOf(folder.files, basicNames, isWide = false)
         folder.wideSectors = sectorsOf(folder.files, wideNames, isWide = true)
-        if (titleId != null && name.equals("PS3_UPDATE", ignoreCase = true)) folder.files.clear()
+        if (isLeftOut) folder.files.clear()
 
         basicTableSize = even(basicTableSize) + basicNames.sumOf { even(8 + it.size) }
         wideTableSize = even(wideTableSize) + wideNames.sumOf { even(8 + it.size) }
-        for (subfolder in subfolders) readFolder(listOf(subfolder), subfolder.name, folder, operation)
+        for (subfolder in subfolders) readFolder(subfolder, subfolder[0].name, folder, operation)
+    }
+
+    /**
+     * Everything in a folder in the order of the disc. Several folders become one, as in the listings of the server: entries with the same name are together. The first one
+     * counts, and subfolders are joined, too.
+     */
+    private fun contentOf(sources: List<StorageFolder>): List<List<StorageEntry>> {
+        val content = sources.flatMap { it.list() }.sortedWith { a, b -> compareCapitals(a.name, b.name) }
+        return if (sources.size == 1) content.map { listOf(it) } else content.groupBy { it.name.lowercase() }.values.toList()
     }
 
     /**
@@ -220,7 +219,9 @@ internal class FolderDisc private constructor(gameFolder: List<StorageFolder>, n
 
     private fun writeDescriptor(target: ByteArray, start: Int, isWide: Boolean, tableSize: Int, table: Int, table2: Int) {
         val blank: Byte = if (isWide) 0 else ' '.code.toByte()
-        val text = if (isWide) label.toByteArray(Charsets.UTF_16BE) else label.uppercase(Locale.ROOT).map { if (it in 'A'..'Z' || it in '0'..'9') it.code.toByte() else '_'.code.toByte() }.toByteArray()
+        // The basic file system only allows capital letters and digits. The capital form of some letters is longer, but there is only space for 32 signs.
+        val capitals = label.uppercase(Locale.ROOT).take(32).map { if (it in 'A'..'Z' || it in '0'..'9') it else '_' }.joinToString("")
+        val text = if (isWide) label.toByteArray(Charsets.UTF_16BE) else capitals.toByteArray()
         target[start] = if (isWide) 2 else 1
         "CD001".toByteArray().copyInto(target, start + 1)
         target[start + 6] = 1

@@ -37,17 +37,17 @@ class GoldHenInstaller(
         waiting = null
         operation.begin(t("Asking the console to install the package"))
         try {
-            operation.guard(console) {
+            waiting = operation.guard(console) {
                 console.getOutputStream().run {
                     write(message(request))
                     flush()
                 }
+                // The program connects again when the PS4 has accepted the download. It only shows a message on the PS4 when that failed. This connection stays open until then.
+                accept(operation, confirmTime) { request.hasStarted() }
             }
         } catch (error: IOException) {
             throw UserException(t("The PS4 ended the connection. Look at its messages."), error)
         }
-        // The program connects again when the PS4 has accepted the download. It only shows a message on the PS4 when that failed.
-        waiting = accept(operation, confirmTime) { request.hasStarted() }
         if (waiting == null && !request.hasStarted()) {
             stop()
             throw UserException(t("The PS4 did not start the download. Look at its messages."))

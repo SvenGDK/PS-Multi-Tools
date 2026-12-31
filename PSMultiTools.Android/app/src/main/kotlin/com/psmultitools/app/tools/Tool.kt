@@ -13,6 +13,7 @@ import com.psmultitools.app.jobs.JobState
 import com.psmultitools.app.jobs.ResultState
 import com.psmultitools.app.jobs.ToolResult
 import com.psmultitools.app.net.LocalNetworkPermissionException
+import com.psmultitools.core.ConsoleId
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.describe
@@ -54,6 +55,9 @@ abstract class Tool(val info: ToolInfo) {
 
     /** Takes over files that the user has opened or shared with the app. */
     open fun open(files: List<StorageEntry>) {}
+
+    /** Another page leads here because of this console. Pages for several consoles change to it, except while they are busy. */
+    open fun useConsole(console: ConsoleId) {}
 
     /** The page is visible now. */
     open fun onShown() {}

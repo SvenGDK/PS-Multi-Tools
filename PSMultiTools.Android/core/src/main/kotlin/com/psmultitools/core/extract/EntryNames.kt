@@ -1,5 +1,5 @@
-// Ported from LibOrbisPkg, Copyright (c) 2018-2020 Maxton. License: LGPL-3.0
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibOrbisPkg, Copyright (c) 2018-2020 Maxton. License: LGPL-3.0
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK. License: GPL-3.0
 package com.psmultitools.core.extract
 

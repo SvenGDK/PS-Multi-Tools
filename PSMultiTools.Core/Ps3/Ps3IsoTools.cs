@@ -24,14 +24,17 @@ public static class Ps3IsoTools
     /// <param name="targetFolder">Folder for the content, it is created when missing.</param>
     /// <param name="splitLargeFiles">Writes files over 4 GB in parts (.66600, .66601 ...) for FAT32 drives. Backup managers read such games.</param>
     /// <param name="operation">Progress, log and cancellation.</param>
+    /// <param name="largeFile">Files from this size on are split.</param>
+    /// <param name="partSize">Size of a part.</param>
     /// <returns>Number of files.</returns>
-    public static int Extract(Ps3Iso iso, string targetFolder, bool splitLargeFiles, Operation operation)
+    public static int Extract(Ps3Iso iso, string targetFolder, bool splitLargeFiles, Operation operation, long largeFile = SplitFiles.GameFileLimit, long partSize = SplitFiles.GameFilePartSize)
     {
         operation.Begin(T("Reading the file list"));
         var entries = iso.AllEntries();
         long total = entries.Sum(e => e.Size), done = 0;
         Folders.Create(targetFolder);
         DiskSpace.Require(targetFolder, total);
+        var oldParts = FindOldParts(targetFolder, entries);
         foreach (var folder in entries.Where(e => e.IsFolder)) Folders.Create(FileNames.CombineInside(targetFolder, folder.Path));
 
         int count = 0;
@@ -40,13 +43,20 @@ public static class Ps3IsoTools
         {
             string target = FileNames.CombineInside(targetFolder, entry.Path);
             using var source = iso.OpenFile(entry);
-            if (splitLargeFiles && entry.Size >= SplitFiles.GameFileLimit) ExtractInParts(source, target, entry, operation, done, total);
+            int parts = 0;
+            if (splitLargeFiles && entry.Size >= largeFile)
+            {
+                parts = ExtractInParts(source, target, entry, partSize, operation, done, total);
+                // An earlier extraction may have written the complete file.
+                if (File.Exists(target)) File.Delete(target);
+            }
             else
             {
                 using var output = new OutputFile(target);
                 source.CopyBytesTo(output.Stream, entry.Size, operation, done, Math.Max(1, total), T($"Extracting {entry.Name}"));
                 output.Commit();
             }
+            foreach (var (number, old) in oldParts[target]) if (number >= parts) File.Delete(old);
             operation.Log(ListOf([entry.Path, ByteSize.Format(entry.Size)]));
             done += entry.Size;
             count++;
@@ -150,14 +160,31 @@ public static class Ps3IsoTools
         throw new EndOfStreamException();
     }
 
-    private static void ExtractInParts(Stream source, string target, DiscEntry entry, Operation operation, long done, long total)
+    /// <returns>Number of parts.</returns>
+    private static int ExtractInParts(Stream source, string target, DiscEntry entry, long partSize, Operation operation, long done, long total)
     {
-        for (long position = 0, part = 0; position < entry.Size; position += SplitFiles.GameFilePartSize, part++)
+        int count = 0;
+        for (long position = 0; position < entry.Size; position += partSize, count++)
         {
-            long length = Math.Min(SplitFiles.GameFilePartSize, entry.Size - position);
-            using var output = new OutputFile(string.Create(CultureInfo.InvariantCulture, $"{target}.666{part:00}"));
-            source.CopyBytesTo(output.Stream, length, operation, done + position, total, T($"Extracting {entry.Name}, part {part + 1}"));
+            long length = Math.Min(partSize, entry.Size - position);
+            using var output = new OutputFile(string.Create(CultureInfo.InvariantCulture, $"{target}.666{count:00}"));
+            source.CopyBytesTo(output.Stream, length, operation, done + position, total, T($"Extracting {entry.Name}, part {count + 1}"));
             output.Commit();
         }
+        return count;
+    }
+
+    /// <summary>
+    /// The parts of split files that an earlier extraction has left in a folder, by the path of the complete file. Backup managers would read them together with the new files.
+    /// Files of the image itself can have such a name, too, and are no old parts.
+    /// </summary>
+    private static ILookup<string, (int Number, string Path)> FindOldParts(string targetFolder, IReadOnlyList<DiscEntry> entries)
+    {
+        var own = entries.Select(e => FileNames.CombineInside(targetFolder, e.Path)).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        // Nothing is written into other folders, so they do not matter.
+        var folders = entries.Where(e => e.IsFolder).Select(e => FileNames.CombineInside(targetFolder, e.Path)).Prepend(Path.GetFullPath(targetFolder)).Where(Directory.Exists);
+        return folders.SelectMany(f => Directory.EnumerateFiles(f, "*.666??", FileNames.TopFiles)).Where(f => !own.Contains(f))
+            .Select(f => (Part: SplitFiles.GamePartOf(f), Path: f)).Where(f => f.Part is not null)
+            .ToLookup(f => f.Part!.Value.Whole, f => (f.Part!.Value.Number, f.Path), StringComparer.OrdinalIgnoreCase);
     }
 }

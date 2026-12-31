@@ -130,7 +130,7 @@ internal class UdfFiles private constructor(private val data: RandomSource) : Di
         if (size < 0 || start + length > entry.size) throw damaged()
         val kind = entry.u16le(34) and 7
         val parts = try {
-            if (kind == 3) listOf(DiscPart(resolve(place.partition, place.block, blockSize.toLong())[0].offset + start, length)) else readParts(entry, start.toInt(), length.toInt(), kind, place)
+            if (kind == 3) listOf(DiscPart(resolve(place.partition, place.block, blockSize.toLong())[0].offset + start, length)) else readParts(entry, start.toInt(), length.toInt(), kind, place, size)
         } catch (_: UserException) {
             emptyList() // This file cannot be read, but the others of its folder can.
         }
@@ -150,8 +150,11 @@ internal class UdfFiles private constructor(private val data: RandomSource) : Di
         return result
     }
 
-    /** The list of parts of a file. It continues in other blocks when it is long. */
-    private fun readParts(first: ByteArray, firstStart: Int, firstLength: Int, kind: Int, place: Place): List<DiscPart> {
+    /**
+     * The list of parts of a file. It continues in other blocks when it is long.
+     * @param fileSize Size of the whole file.
+     */
+    private fun readParts(first: ByteArray, firstStart: Int, firstLength: Int, kind: Int, place: Place, fileSize: Long): List<DiscPart> {
         val entrySize = when (kind) {
             0 -> 8
             1 -> 16
@@ -165,8 +168,10 @@ internal class UdfFiles private constructor(private val data: RandomSource) : Di
         while (position + entrySize <= end) {
             val value = block.u32le(position)
             val length = value and 0x3FFFFFFF
-            if (length == 0L) break
             val target = Place(if (kind == 0) place.partition else block.u16le(position + 8), block.u32le(position + 4))
+            // PS2 discs have files over 1 GB in one part. The upper two bits, which tell the kind of a part, belong to the size there.
+            if (value > length && value == fileSize) return resolve(target.partition, target.block, fileSize)
+            if (length == 0L) break
             position += entrySize
             when ((value ushr 30).toInt()) {
                 0 -> parts += resolve(target.partition, target.block, length)

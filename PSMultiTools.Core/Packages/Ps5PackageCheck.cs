@@ -16,6 +16,15 @@ public static class Ps5PackageCheck
 
         List<CheckLine> lines = [];
         bool isAccepted = Add(ProsperoPkgValidator.Validate(path, contentId.Length > 0 ? contentId : null), withPassed: false);
+        // The library only looks whether there is a content ID and whether it is the expected one.
+        if (package.ContentIdProblem is { } problem)
+        {
+            isAccepted = false;
+            string name = T("Content ID");
+            operation.Log(Titled(name, problem));
+            lines.RemoveAll(l => l.Name == name);
+            lines.Add(new CheckLine(CheckState.Wrong, name, problem));
+        }
         if (isAccepted) lines.Insert(0, new CheckLine(CheckState.Right, T("Structure"), T($"The package is complete ({ByteSize.Format(package.Size)}).")));
         if (package.IsFakeSigned) lines.Add(new CheckLine(CheckState.Right, T("Image"), T("It is fake-signed, so kstuff can read it.")));
 
@@ -24,7 +33,7 @@ public static class Ps5PackageCheck
         bool canStart = lines.Skip(start).All(l => l.State != CheckState.Wrong);
 
         bool isUndamaged = !withContent || !package.IsComplete || Add(ProsperoPkgValidator.VerifyChecksums(path,
-            new DirectProgress(done => operation.Report(done, package.Size, T("Comparing the checksums"))), operation.Token), withPassed: true);
+            new DirectProgress<long>(done => operation.Report(done, package.Size, T("Comparing the checksums"))), operation.Token), withPassed: true);
 
         var (state, summary) = Judge(package, isAccepted, canStart, isUndamaged, withContent);
         return new CheckReport(state, summary, lines);

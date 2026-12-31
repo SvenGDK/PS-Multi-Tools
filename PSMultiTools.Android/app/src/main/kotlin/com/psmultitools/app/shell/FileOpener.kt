@@ -34,7 +34,7 @@ object FileOpener {
     private fun open(preferred: String? = null, read: () -> List<StorageEntry>) {
         AppHost.scope.launch {
             try {
-                show(withContext(Dispatchers.IO) { read().map { it to FileInspector.identify(it) } }, preferred?.let(AppHost.tools::find))
+                show(withContext(Dispatchers.IO) { FileInspector.identify(read()) }, preferred?.let(AppHost.tools::find))
             } catch (error: Exception) {
                 AppHost.dialogs.message(t("The file could not be opened."), describe(error))
             }

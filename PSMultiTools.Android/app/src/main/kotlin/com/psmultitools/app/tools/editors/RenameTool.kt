@@ -110,18 +110,22 @@ class RenameTool(info: ToolInfo) : Tool(info) {
             result = ToolResult(t("Choose at least one kind: folders, packages or disc images."), ResultState.Bad)
             return
         }
+        AppHost.dataFiles.awaitLoaded()
+        if (isBusy) return
         val before = result
         val wanted = options
         val found = load(t("Reading the backups"), JobKind.Work) { BackupFinder().find(chosen, wanted, it) } ?: return
         // Reading the folder again must not hide what the undo has said.
         if (keepsResult) result = before
-        run = RenameRun(found)
         filter = RenameFilter.All
-        calculate()
         if (found.isEmpty()) {
+            run = null
             list = null
             result = ToolResult(t("No backups or packages were found in this folder."), ResultState.Warning)
+            return
         }
+        run = RenameRun(found)
+        calculate()
     }
 
     /** Calculates the new names in the background. */
@@ -260,7 +264,8 @@ class RenameTool(info: ToolInfo) : Tool(info) {
         }
         val error = list?.patternError ?: NamePattern.check(pattern.text)
         TextInput(pattern, ::changePattern, t("Pattern"), help = t("The extension is always kept."), error = error, enabled = !isBusy)
-        if (error != null && preset?.needsTable == true) DataFileRow(DataFile.Redump)
+        // Without another mistake only the table is missing.
+        if (error != null && NamePattern.check(pattern.text, hasTable = true) == null) DataFileRow(DataFile.Redump)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) { NamePattern.fields.forEach { field -> Chip(field.name, field.token in pattern.text, !isBusy) { toggle(field) } } }
         SwitchRow(withCompanions, { withCompanions = it; calculate() }, t("Rename covers and keys too"), help = t("Other files with the same name get the new name, too."), enabled = !isBusy)
     }

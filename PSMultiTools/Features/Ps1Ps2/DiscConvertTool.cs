@@ -148,6 +148,8 @@ public sealed class DiscConvertTool : FormTool
     {
         var sheet = CueSheet.Open(job.Source);
         if (job.KeepBoth) for (int i = 2; Targets(job, sheet).Any(File.Exists); i++) job = job with { Name = $"{Path.GetFileNameWithoutExtension(job.Source)} ({i})" };
+        // The options may leave no track of this disc. The exporter says so.
+        if (Mode == DiscConvertTask.Export) return TrackExporter.Export(sheet, job.Folder, job.Name, data.ValueAs<DataTrackOutput>(), audio.ValueAs<AudioTrackOutput>(), operation)[0];
         string cue = Targets(job, sheet)[0];
         switch (Mode)
         {
@@ -160,12 +162,10 @@ public sealed class DiscConvertTool : FormTool
                 if (sheet.Tracks.Count == 1) throw new UserException(T($"{Path.GetFileName(job.Source)} has only one track."));
                 foreach (string file in BinMerger.Split(sheet, cue, operation)) operation.Log(Path.GetFileName(file));
                 return cue;
-            case DiscConvertTask.Toc:
+            default:
                 OutputFile.WriteAllBytes(cue, CueToc.Create(sheet));
                 operation.Log(Path.GetFileName(cue));
                 return cue;
-            default:
-                return TrackExporter.Export(sheet, job.Folder, job.Name, data.ValueAs<DataTrackOutput>(), audio.ValueAs<AudioTrackOutput>(), operation)[0];
         }
     }
 

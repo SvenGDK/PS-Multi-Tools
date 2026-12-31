@@ -21,7 +21,7 @@
         <StackPanel Spacing="10" IsEnabled="{Binding IsIdle}">
           <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
             <TextBlock Classes="label" Text="{Binding Target.Label}" VerticalAlignment="Center" />
-            <TextBox Grid.Column="1" Classes="path" Text="{Binding Target.Path}" PlaceholderText="{Binding DefaultTarget}" />
+            <TextBox Grid.Column="1" Classes="path" Text="{Binding Target.Text}" PlaceholderText="{Binding DefaultTarget}" />
             <Button Grid.Column="2" Content="{Binding Target.BrowseLabel}" Command="{Binding Target.BrowseCommand}" />
             <Button Grid.Column="3" Classes="primary" IsEnabled="{Binding !HasNoHits}" Command="{Binding CopyCommand}"><StackPanel Orientation="Horizontal" Spacing="7"><c:Icon Data="{DynamicResource Icon.Download}" Size="15" /><TextBlock Text="{Binding CopyLabel}" /></StackPanel></Button>
           </Grid>

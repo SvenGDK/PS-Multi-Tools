@@ -1,6 +1,7 @@
 package com.psmultitools.core.payloads
 
 import com.psmultitools.core.io.ByteSize
+import com.psmultitools.core.io.HttpStatusException
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
@@ -18,14 +19,12 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
-import java.io.Closeable
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.net.URI
 import java.net.URLEncoder
 import java.util.Base64
-import java.util.concurrent.atomic.AtomicReference
 
 /**
  * A repository on GitHub that builds payloads with GitHub Actions.
@@ -60,6 +59,9 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
 
     private val root = "${server}repos/${repository.name}/"
     private val authority = URI(server).authority
+
+    /** Failed questions in a row while the build runs. */
+    private var failures = 0
 
     /** Returns the downloaded ZIP file. An existing file with this name is replaced. */
     fun run(payload: PayloadSource, folder: StorageFolder, name: String, operation: Operation): StorageFile = try {
@@ -102,11 +104,11 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
         operation.begin(t("Starting the build"))
         val list = "$workflow/runs?branch=$branch&event=workflow_dispatch&per_page=30"
         val before = runs(get(list, operation)).mapTo(HashSet()) { it.id }
-        send("POST", "$workflow/dispatches", operation, JsonObject(mapOf("ref" to JsonPrimitive(repository.branch)))).use { check(it, t("The build could not be started.")) }
+        send("POST", "$workflow/dispatches", operation, JsonObject(mapOf("ref" to JsonPrimitive(repository.branch)))) { check(it, t("The build could not be started.")) }
         repeat(15) { round ->
             operation.sleep(if (round == 0) pause / 4 else pause)
             // The newest run comes first. The oldest new one belongs to this start.
-            val run = runs(get(list, operation)).lastOrNull { it.id !in before } ?: return@repeat
+            val run = ask(list, operation)?.let(::runs)?.lastOrNull { it.id !in before } ?: return@repeat
             operation.log(t("Build {0} has started. {1}", run.id.toString(), run.address))
             return run
         }
@@ -115,16 +117,9 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
 
     private fun await(run: Run, operation: Operation) {
         operation.begin(t("Building the payload"))
-        var failures = 0
         val end = System.nanoTime() + limit * 1_000_000
         while (System.nanoTime() < end) {
-            val state = try {
-                get("actions/runs/${run.id}", operation).also { failures = 0 }
-            } catch (error: IOException) {
-                // The build goes on while this device changes its network or has no connection for a moment.
-                if (++failures >= MOST_FAILURES) throw error
-                null
-            }
+            val state = ask("actions/runs/${run.id}", operation)
             if (state?.get("status").asText() == "completed") {
                 val conclusion = state?.get("conclusion").asText().orEmpty()
                 if (conclusion != "success") throw PayloadBuildException(t("The build on GitHub ended with \"{0}\". Its log shows the reason.", conclusion), run.address)
@@ -135,11 +130,20 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
         throw PayloadBuildException(t("The build is still not finished after {0} minutes.", limit / 60_000), run.address)
     }
 
+    /** Asks for something while the build runs. Null after a failure, because the build goes on while this device changes its network or GitHub has a short disturbance. */
+    private fun ask(path: String, operation: Operation): JsonObject? = try {
+        get(path, operation).also { failures = 0 }
+    } catch (error: Exception) {
+        val isShort = error is IOException || error is UserException && error.cause is HttpStatusException
+        if (!isShort || ++failures >= MOST_FAILURES) throw error
+        null
+    }
+
     private fun download(run: Run, folder: StorageFolder, name: String, operation: Operation): StorageFile {
         operation.begin(t("Downloading the payload"))
         val artifact = (get("actions/runs/${run.id}/artifacts", operation)["artifacts"] as? JsonArray)?.firstOrNull() as? JsonObject
             ?: throw UserException(t("The build is finished, but it has no payload to download."))
-        return operation.guard(send("GET", "actions/artifacts/${artifact["id"].asLong()}/zip", operation)) { answer ->
+        return send("GET", "actions/artifacts/${artifact["id"].asLong()}/zip", operation) { answer ->
             check(answer, t("The payload could not be downloaded."))
             folder.write(name) { output ->
                 val stream = answer.stream()
@@ -163,8 +167,8 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
     }
 
     /** Null when the file does not exist. */
-    private fun readFile(path: String, operation: Operation): SourceFile? = send("GET", "contents/$path?ref=${encode(repository.branch)}", operation).use { answer ->
-        if (answer.status == HttpURLConnection.HTTP_NOT_FOUND) return null
+    private fun readFile(path: String, operation: Operation): SourceFile? = send("GET", "contents/$path?ref=${encode(repository.branch)}", operation) { answer ->
+        if (answer.status == HttpURLConnection.HTTP_NOT_FOUND) return@send null
         check(answer, t("{0} could not be read.", path))
         val file = parse(answer)
         val content = try {
@@ -177,11 +181,11 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
 
     private fun writeFile(path: String, text: String, sha: String, operation: Operation) {
         val body = mapOf("message" to "Update using PS Multi Tools", "content" to Base64.getEncoder().encodeToString(text.toByteArray()), "sha" to sha, "branch" to repository.branch)
-        send("PUT", "contents/$path", operation, JsonObject(body.mapValues { JsonPrimitive(it.value) })).use { check(it, t("{0} could not be changed.", path)) }
+        send("PUT", "contents/$path", operation, JsonObject(body.mapValues { JsonPrimitive(it.value) })) { check(it, t("{0} could not be changed.", path)) }
     }
 
     /** @param file The file that is missing when GitHub does not find the address. */
-    private fun get(path: String, operation: Operation, file: String? = null): JsonObject = send("GET", path, operation).use { answer ->
+    private fun get(path: String, operation: Operation, file: String? = null): JsonObject = send("GET", path, operation) { answer ->
         if (answer.status == HttpURLConnection.HTTP_NOT_FOUND && file != null) {
             throw UserException(t("The repository {0} or its file {1} does not exist, or the token has no access to it.", repository.name, file))
         }
@@ -189,24 +193,22 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
         parse(answer)
     }
 
-    private fun send(method: String, path: String, operation: Operation, body: JsonObject? = null): WebAnswer {
-        val open = AtomicReference<HttpURLConnection?>()
-        return operation.watch(Closeable { open.get()?.disconnect() }) {
-            Web.open(root + path, operation, method) { connection ->
-                open.set(connection)
-                connection.setRequestProperty("Accept", "application/vnd.github+json")
-                connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
-                // Downloads lead to another server. The access token must not get there.
-                if (connection.url.authority == authority) connection.setRequestProperty("Authorization", "Bearer ${repository.token}")
-                if (body != null) {
-                    val data = body.toString().toByteArray()
-                    connection.doOutput = true
-                    connection.setRequestProperty("Content-Type", "application/json")
-                    connection.setFixedLengthStreamingMode(data.size)
-                    connection.outputStream.use { it.write(data) }
-                }
+    /** Sends a request and reads its answer. Cancelling the job also ends a connection that hangs. */
+    private fun <T> send(method: String, path: String, operation: Operation, body: JsonObject? = null, read: (WebAnswer) -> T): T {
+        val answer = Web.open(root + path, operation, method) { connection ->
+            connection.setRequestProperty("Accept", "application/vnd.github+json")
+            connection.setRequestProperty("X-GitHub-Api-Version", "2022-11-28")
+            // Downloads lead to another server. The access token must not get there.
+            if (connection.url.authority == authority) connection.setRequestProperty("Authorization", "Bearer ${repository.token}")
+            if (body != null) {
+                val data = body.toString().toByteArray()
+                connection.doOutput = true
+                connection.setRequestProperty("Content-Type", "application/json")
+                connection.setFixedLengthStreamingMode(data.size)
+                connection.outputStream.use { it.write(data) }
             }
         }
+        return operation.guard(answer, read)
     }
 
     /** Turns error codes into messages. The answers of GitHub never contain the token. */
@@ -221,6 +223,8 @@ class PayloadBuild(private val repository: PayloadRepository, server: String = "
                 HttpURLConnection.HTTP_CONFLICT -> Texts.sentences(what, t("Another change was made at the same time. Try again."))
                 else -> Texts.sentences(what, t("GitHub answered with error {0}.", answer.status), reason)
             },
+            // From 500 on the fault is at the server.
+            if (answer.status >= 500) HttpStatusException(answer.status) else null,
         )
     }
 

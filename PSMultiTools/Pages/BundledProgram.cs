@@ -20,7 +20,6 @@ public sealed record BundledProgram(string Name, string By, string UsedFor, stri
         new("pfsshell and pfsfuse", "ps2homebrew", Mark("Partitions and files on the drive of the PSX"), "https://github.com/ps2homebrew/pfsshell", "pfsshell", "pfsfuse"),
         new("pkg2zip", "mmozeiko, lusid1", Mark("Unpacking PS Vita packages"), "https://github.com/lusid1/pkg2zip", "pkg2zip"),
         new("PPPwn", "TheOfficialFloW, xfangfang", Mark("PPPwn for the PS4"), "https://github.com/xfangfang/PPPwn_cpp", "pppwn"),
-        new("ps3dec", "Redrrx", Mark("Decrypting PS3 disc images"), "https://github.com/Redrrx/ps3dec", "PS3Dec"),
         new("ps3mca-ps1", "paolo-caroni", Mark("Reading PS1 memory cards"), "https://github.com/paolo-caroni/ps3mca-ps1", "ps3mca-ps1"),
         new("ps3mca-tool", "jimmikaelkael", Mark("Reading and writing PS2 memory cards"), null, "ps3mca-tool"),
         new("ps3netsrv", "Cobra team, aldostools", Mark("Sharing backups with the PS3"), "https://github.com/aldostools/webMAN-MOD", "ps3netsrv"),
@@ -42,7 +41,6 @@ public sealed record BundledProgram(string Name, string By, string UsedFor, stri
     private static bool IsHere(string file)
     {
         string name = OperatingSystem.IsWindows() ? file + ".exe" : file;
-        // Linux tells upper and lower case apart, and the name of ps3dec differs between the systems.
-        return new[] { name, name.ToLowerInvariant() }.Any(n => File.Exists(AppPaths.Tool(n)) || File.Exists(AppPaths.Tool(file, n)));
+        return File.Exists(AppPaths.Tool(name)) || File.Exists(AppPaths.Tool(file, name));
     }
 }

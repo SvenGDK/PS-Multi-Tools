@@ -52,6 +52,9 @@ public abstract class ReadOnlyStream : Stream
 /// <summary>One or several parts of another stream as one stream.</summary>
 public sealed class PartStream : ReadOnlyStream
 {
+    /// <summary>The offset of a part that is not stored. It reads as zeros.</summary>
+    internal const long Zeros = -1;
+
     private readonly Stream source;
     private readonly (long Offset, long Length)[] parts;
     private readonly bool ownsSource;
@@ -74,8 +77,12 @@ public sealed class PartStream : ReadOnlyStream
         foreach (var (offset, length) in parts)
         {
             if (position >= length) { position -= length; continue; }
+            buffer = buffer[..(int)Math.Min(buffer.Length, length - position)];
+            if (offset == Zeros) { buffer.Clear(); return buffer.Length; }
+            // The table of a damaged disc can name places behind the end of the image.
+            if (offset + position >= source.Length) throw new EndOfStreamException();
             source.Position = offset + position;
-            int read = source.Read(buffer[..(int)Math.Min(buffer.Length, length - position)]);
+            int read = source.Read(buffer);
             return read > 0 ? read : throw new EndOfStreamException();
         }
         return 0;

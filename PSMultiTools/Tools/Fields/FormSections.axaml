@@ -6,7 +6,7 @@
       <StackPanel Spacing="6">
         <TextBlock Classes="label" Text="{Binding Label}" />
         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-          <TextBox Classes="path" Text="{Binding Path}" PlaceholderText="{Binding Placeholder}" DragDrop.AllowDrop="True" />
+          <TextBox Classes="path" Text="{Binding Text}" PlaceholderText="{Binding Placeholder}" DragDrop.AllowDrop="True" />
           <Button Grid.Column="1" Content="{Binding BrowseLabel}" Command="{Binding BrowseCommand}" />
         </Grid>
         <TextBlock Classes="error" Text="{Binding Error}" IsVisible="{Binding HasError}" />

@@ -10,9 +10,11 @@ import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.RandomSource
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
+import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.at
 import java.io.ByteArrayOutputStream
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -49,9 +51,33 @@ class LargeImageTest {
 
         val head = head(game)
         val image = Ps3Iso.open("Game.iso", JoinedSource(listOf<RandomSource>(MemorySource(head), ZeroSource(parts.sumOf { it.size } - head.size))))
+        // What an earlier extraction has left of the same files would be read with the new ones.
+        val folder = target.folder("PS3_GAME").folder("USRDIR")
+        fun FakeFolder.put(name: String) = entries.put(name, FakeFile(name, onDelete = { entries.remove(name) }) { ZeroSource(9) })
+        for (name in listOf("big.dat", "big.dat.66603", "big.dat.66604", "big.dat.66650", "other.dat.66600", "big.dat.iso.7")) folder.put(name)
+        target.folder("PS3_GAME").put("PARAM.SFO.66600")
         assertEquals(2, Ps3IsoTools.extract(image, target, true, Operation()))
-        val files = (target.at("PS3_GAME/USRDIR") as StorageFolder).list().associate { it.name to (it as StorageFile).size }
-        assertEquals(mapOf("big.dat.66600" to 0x40000000L, "big.dat.66601" to 0x40000000L, "big.dat.66602" to 0x40000000L, "big.dat.66603" to 0x3FFF0001L), files)
+        fun files() = (target.at("PS3_GAME/USRDIR") as StorageFolder).list().associate { it.name to (it as StorageFile).size }.toSortedMap()
+        val others = mapOf("other.dat.66600" to 9L, "big.dat.iso.7" to 9L)
+        val new = mapOf("big.dat.66600" to 0x40000000L, "big.dat.66601" to 0x40000000L, "big.dat.66602" to 0x40000000L, "big.dat.66603" to 0x3FFF0001L)
+        assertEquals((new + others).toSortedMap(), files())
+        assertEquals(listOf("USRDIR", "PARAM.SFO"), target.folder("PS3_GAME").list().map { it.name })
+
+        // Without parts the complete file takes their place.
+        for (name in new.keys) folder.put(name)
+        assertEquals(2, Ps3IsoTools.extract(image, target, false, Operation()))
+        assertEquals((mapOf("big.dat" to SplitFiles.GAME_FILE_LIMIT) + others).toSortedMap(), files())
+    }
+
+    /** A disc image has at most 0xFFFFFFFF sectors. */
+    @Test
+    fun `refuses a folder that is too large`() {
+        val game = FakeFolder("game")
+        game.folder("PS3_GAME").entries["PARAM.SFO"] = FakeFile("PARAM.SFO", Samples.resource("ps3/PARAM.SFO"))
+        game.folder("PS3_GAME").folder("USRDIR").entries["big.dat"] = FakeFile("big.dat") { ZeroSource(0x100000000L * 2048) }
+        val message = "The folder is too large for a disc image."
+        assertEquals(message, assertThrows(UserException::class.java) { Ps3IsoBuilder.create(game, FakeFolder("target"), "Game.iso", true, Operation()) }.message)
+        assertEquals(message, assertThrows(UserException::class.java) { FolderDisc.create(listOf(game), "Game", isGame = true).close() }.message)
     }
 
     @Test

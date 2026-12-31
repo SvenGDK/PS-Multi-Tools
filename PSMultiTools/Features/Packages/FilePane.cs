@@ -166,6 +166,9 @@ public abstract partial class FilePane : ObservableObject
 
     protected abstract string Clean(string path);
 
+    /// <summary>The path in a typed text. Names can end with a space, but around a text it only comes from copying.</summary>
+    protected virtual string FromInput(string text) => text.Trim();
+
     protected virtual void OnShown() { }
 
     /// <summary>Clears the list. The answer of a running request is dropped.</summary>
@@ -214,7 +217,7 @@ public abstract partial class FilePane : ObservableObject
     public Task RefreshAsync() => GoToAsync(Path);
 
     [RelayCommand]
-    private Task GoAsync() => GoToAsync(PathInput);
+    private Task GoAsync() => GoToAsync(PathInput == Path ? Path : FromInput(PathInput));
 
     [RelayCommand]
     private void SortBy(PaneSort sort)
@@ -257,11 +260,12 @@ public sealed class LocalPane() : FilePane(OperatingSystem.IsWindows() ? StringC
 
     protected override string Clean(string path)
     {
-        string text = path.Trim().Trim('"');
-        if (text.Length == 0) return OperatingSystem.IsWindows() ? "" : "/";
-        if (!System.IO.Path.IsPathFullyQualified(text)) throw new UserException(T("Enter the full path of a folder."));
-        return System.IO.Path.GetFullPath(text);
+        if (path.Length == 0) return OperatingSystem.IsWindows() ? "" : "/";
+        if (!System.IO.Path.IsPathFullyQualified(path)) throw new UserException(T("Enter the full path of a folder."));
+        return System.IO.Path.GetFullPath(path);
     }
+
+    protected override string FromInput(string text) => FileNames.FromInput(text);
 
     protected override void OnShown()
     {

@@ -79,8 +79,12 @@ class FinderState {
 
 /** The search as a window over a page. */
 object ConsoleSearch {
-    class Request(val console: ConsoleId?) {
+    /** @property consoles The ones that the page works with. */
+    class Request(val consoles: List<ConsoleId>) {
         internal val answer = CompletableDeferred<FoundConsole?>()
+
+        /** Not every console says what it is, so the user can also choose an unknown device. */
+        fun fits(item: FoundConsole): Boolean = item.console == null || item.console in consoles
 
         fun close(value: FoundConsole?) {
             answer.complete(value)
@@ -92,14 +96,17 @@ object ConsoleSearch {
     var request by mutableStateOf<Request?>(null)
         private set
 
-    /** Lets the user choose one of the consoles in the network. Null when they cancel. */
-    suspend fun choose(console: ConsoleId?): String? {
+    /**
+     * Lets the user choose one of the consoles in the network. Null when they cancel.
+     * @param consoles The ones that the page works with. Others are listed, too, but the user cannot choose them.
+     */
+    suspend fun choose(consoles: List<ConsoleId>): FoundConsole? {
         if (request != null) return null
-        val next = Request(console)
+        val next = Request(consoles)
         request = next
         finder.start()
         return try {
-            next.answer.await()?.address
+            next.answer.await()
         } finally {
             request = null
             finder.stop()

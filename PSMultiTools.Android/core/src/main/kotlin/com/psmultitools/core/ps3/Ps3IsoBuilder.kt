@@ -1,6 +1,5 @@
 package com.psmultitools.core.ps3
 
-import com.psmultitools.core.discs.Neighbours
 import com.psmultitools.core.discs.OrderedWork
 import com.psmultitools.core.discs.compareCapitals
 import com.psmultitools.core.discs.openJoined
@@ -95,25 +94,16 @@ class Ps3IsoBuilder private constructor(gameFolder: StorageFolder, private val t
         val folder = Folder(name, parent, timeOf(source.modified))
         folders += folder
 
+        val isLeftOut = name.equals("PS3_UPDATE", ignoreCase = true)
         val content = source.list().sortedWith { a, b -> compareCapitals(a.name, b.name) }
-        val found = content.filterIsInstance<StorageFile>()
-        val neighbours = Neighbours(files = found)
-        for (file in found) {
-            if (!SplitFiles.isPart(file.name) || SplitFiles.joinedName(file.name).endsWith(".iso", ignoreCase = true)) {
-                folder.files += SourceFile(file.name, listOf(file), file.size, timeOf(file.modified))
-            } else if (!SplitFiles.isLaterPart(file.name)) {
-                // "file.66600" and the following parts become one file on the disc.
-                val parts = SplitFiles.partsOf(file, neighbours)
-                folder.files += SourceFile(SplitFiles.joinedName(file.name), parts, parts.sumOf { it.size }, timeOf(file.modified))
-            }
-        }
+        for (file in SplitFiles.joinParts(content, isLeftOut)) folder.files += SourceFile(file.name, file.parts, file.size, timeOf(file.modified))
         val subfolders = content.filterIsInstance<StorageFolder>()
         val basicNames = subfolders.map { basicBytes(it.name) }
         val wideNames = subfolders.map { wideBytes(it.name) }
         // makeps3iso reserves the space for the update files although it leaves them out.
         folder.basicSectors = sectorsOf(folder.files, basicNames, isWide = false)
         folder.wideSectors = sectorsOf(folder.files, wideNames, isWide = true)
-        if (name.equals("PS3_UPDATE", ignoreCase = true)) folder.files.clear()
+        if (isLeftOut) folder.files.clear()
 
         basicTableSize = even(basicTableSize) + basicNames.sumOf { even(8 + it.size) }
         wideTableSize = even(wideTableSize) + wideNames.sumOf { even(8 + it.size) }
@@ -155,7 +145,7 @@ class Ps3IsoBuilder private constructor(gameFolder: StorageFolder, private val t
         }
         firstFileSector = next
         sectorCount = placeFiles(folders[0], next)
-        check(sectorCount <= 0xFFFFFFFFL) { "The image has too many sectors." }
+        if (sectorCount > 0xFFFFFFFFL) throw UserException(t("The folder is too large for a disc image."))
     }
 
     /** Places the files of a folder and everything below it. Returns the next free sector. */

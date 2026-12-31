@@ -109,6 +109,10 @@ class SenderTool(info: ToolInfo) : Tool(info) {
 
     private class Status(val isReady: Boolean, val text: String)
 
+    override fun useConsole(console: ConsoleId) {
+        if (!isBusy) this.console.choose(console)
+    }
+
     override fun open(files: List<StorageEntry>) = launch {
         val found = read { PackageReader.fromFiles(files.onlyFiles(), Operation()) }
         add(found.packages, found.problems)
@@ -190,8 +194,10 @@ class SenderTool(info: ToolInfo) : Tool(info) {
             result = ToolResult(portError, ResultState.Bad)
             return@launch
         }
+        log.clear()
         val installer = choose(address.host) ?: return@launch
         status = null
+        val before = job
         val title = if (waiting.size == 1) t("Sending {0}", waiting[0].content.title) else t("Sending packages")
         perform(title, JobKind.Console, keepLog = true) { operation ->
             operation.log(installer.kind.label)
@@ -199,7 +205,7 @@ class SenderTool(info: ToolInfo) : Tool(info) {
             summary(queue.run(address.host, installer, own, ownPort, operation))
         }
         // The list shows which packages were canceled.
-        if (job?.state == JobState.Cancelled) result = null
+        if (job !== before && job?.state == JobState.Cancelled) result = null
     }
 
     private fun summary(items: Set<SendItem>): ToolResult {

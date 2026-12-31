@@ -52,7 +52,7 @@ public sealed partial class FormToolView : UserControl
         {
             if (control.DataContext is FileListField list)
             {
-                e.Handled = list.Add(MainWindow.DroppedPaths(e)) > 0;
+                e.Handled = list.TryDrop(MainWindow.DroppedPaths(e));
                 return;
             }
             if (control.DataContext is not PathField field) continue;

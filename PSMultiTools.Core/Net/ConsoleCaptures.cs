@@ -124,7 +124,7 @@ public static class ConsoleCaptures
     }
 
     /// <summary>True for a copy of a video that the console was still recording. A file that the user has changed has another time.</summary>
-    private static bool IsIncomplete(string file, Capture capture) => new FileInfo(file).Length < capture.Size && (File.GetLastWriteTime(file) - capture.Taken).Duration() < TimeSpan.FromSeconds(3);
+    private static bool IsIncomplete(string file, Capture capture) => ByteSize.OfFile(file) < capture.Size && (File.GetLastWriteTime(file) - capture.Taken).Duration() < TimeSpan.FromSeconds(3);
 
     private static async Task ConvertAsync(ConsoleFtp ftp, Capture capture, string file, Operation operation)
     {

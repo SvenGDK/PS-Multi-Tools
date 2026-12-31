@@ -88,6 +88,7 @@ public sealed partial class PayloadTool : ToolViewModel
         var console = AppHost.Settings.Values.GetValueOrDefault(ConsoleKey) == nameof(ConsoleId.PS4) ? ConsoleId.PS4 : ConsoleId.PS5;
         ConsoleChoice = new ChoiceField(T("Console"), [new Choice("PS4", ConsoleId.PS4), new Choice("PS5", ConsoleId.PS5)], console == ConsoleId.PS4 ? 0 : 1) { AsButtons = true };
         Address = ConsoleAddressField.Payload(console);
+        Address.Consoles = ConsoleChoice;
         ConsoleChoice.Changed += c =>
         {
             if (c?.Value is not ConsoleId id) return;

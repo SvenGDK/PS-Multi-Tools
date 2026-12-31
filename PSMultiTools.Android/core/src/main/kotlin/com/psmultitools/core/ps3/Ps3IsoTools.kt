@@ -9,9 +9,11 @@ import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.FolderWriter
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.RandomSource
+import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.copyTo
+import com.psmultitools.core.io.fileAt
 import com.psmultitools.core.io.hasAt
 import com.psmultitools.core.io.i64be
 import com.psmultitools.core.io.putI64be
@@ -51,6 +53,7 @@ object Ps3IsoTools {
         val entries = iso.allEntries()
         val total = entries.sumOf { it.size }
         folder.requireSpace(total)
+        val oldParts = findOldParts(folder, entries, operation)
         val writer = FolderWriter(folder)
         for (entry in entries) if (entry.isFolder) {
             operation.throwIfCancelled()
@@ -63,11 +66,15 @@ object Ps3IsoTools {
         // Reading in the order of the disc is faster than in the order of the names.
         for (entry in entries.filter { !it.isFolder }.sortedBy { it.firstSector }) {
             val source = if (entry.size < SMALL_FILE) entry.openIn(small) else iso.openFile(entry)
+            var parts = 0
             if (splitLargeFiles && entry.size >= SplitFiles.GAME_FILE_LIMIT) {
-                extractInParts(source, writer, entry, operation, done, total)
+                parts = extractInParts(source, writer, entry, operation, done, total)
+                // An earlier extraction may have written the complete file.
+                folder.fileAt(placeOf(entry))?.delete()
             } else {
                 writer.write(entry.path) { source.copyTo(it, operation, 0, entry.size, done, maxOf(1, total), t("Extracting {0}", entry.name)) }
             }
+            for (old in oldParts[placeOf(entry).lowercase()].orEmpty()) if (old.number >= parts) old.file.delete()
             operation.log(Texts.listOf(listOf(entry.path, ByteSize.format(entry.size))))
             done += entry.size
             count++
@@ -158,12 +165,40 @@ object Ps3IsoTools {
         throw EOFException()
     }
 
-    private fun extractInParts(source: RandomSource, writer: FolderWriter, entry: DiscEntry, operation: Operation, done: Long, total: Long) {
-        for ((part, position) in (0 until entry.size step SplitFiles.GAME_FILE_PART_SIZE).withIndex()) {
+    /** @return Number of parts. */
+    private fun extractInParts(source: RandomSource, writer: FolderWriter, entry: DiscEntry, operation: Operation, done: Long, total: Long): Int {
+        val positions = 0 until entry.size step SplitFiles.GAME_FILE_PART_SIZE
+        for ((part, position) in positions.withIndex()) {
             val length = minOf(SplitFiles.GAME_FILE_PART_SIZE, entry.size - position)
             writer.write("${entry.path}.666${two(part)}") { source.copyTo(it, operation, position, length, done + position, total, t("Extracting {0}, part {1}", entry.name, part + 1)) }
         }
+        return positions.count()
     }
+
+    private class OldPart(val number: Int, val file: StorageFile)
+
+    /**
+     * The parts of split files that an earlier extraction has left in a folder, by the place of the complete file in small letters. Backup managers would read them together
+     * with the new files. Files of the image itself can have such a name, too, and are no old parts.
+     */
+    private fun findOldParts(folder: StorageFolder, entries: List<DiscEntry>, operation: Operation): Map<String, List<OldPart>> {
+        val own = entries.mapTo(HashSet()) { placeOf(it).lowercase() }
+        val parts = HashMap<String, MutableList<OldPart>>()
+        fun search(folder: StorageFolder, prefix: String) {
+            operation.throwIfCancelled()
+            for (entry in folder.list()) {
+                val place = prefix + entry.name.lowercase()
+                // Nothing is written into other folders, so they do not matter.
+                if (entry is StorageFolder && place in own) search(entry, "$place/")
+                if (entry is StorageFile && place !in own) SplitFiles.gamePartOf(place)?.let { parts.getOrPut(it.whole) { ArrayList() } += OldPart(it.number, entry) }
+            }
+        }
+        search(folder, "")
+        return parts
+    }
+
+    /** The path of a file below the target folder. Names that a drive cannot store look different there. */
+    private fun placeOf(entry: DiscEntry): String = FileNames.partsInside(entry.path).joinToString("/")
 }
 
 /**

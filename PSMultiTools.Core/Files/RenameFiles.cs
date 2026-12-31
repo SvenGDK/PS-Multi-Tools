@@ -2,6 +2,7 @@ using System.Text;
 using System.Text.RegularExpressions;
 using PSMultiTools.Core.Discs;
 using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Packages;
 
 namespace PSMultiTools.Core.Files;
 
@@ -22,12 +23,14 @@ internal static partial class RenameFiles
     public static IReadOnlyList<string> PartsOf(string path, IEnumerable<string> filesOfFolder)
     {
         string name = Path.GetFileName(path);
-        if (StemOfPart(name) is not { } stem) return [];
         bool isPackage = name.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase);
-        var parts = filesOfFolder.Where(f => StemOfPart(Path.GetFileName(f)) is { } other && other.Equals(stem, StringComparison.OrdinalIgnoreCase) && f.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase) == isPackage)
-            .Order(StringComparer.OrdinalIgnoreCase).ToList();
-        if (!isPackage) return parts;
-        return parts.Count > 1 && parts.Exists(f => f.EndsWith("_0.pkg", StringComparison.OrdinalIgnoreCase)) ? parts : [];
+        if (StemOfPart(name) is { } stem)
+        {
+            var parts = filesOfFolder.Where(f => StemOfPart(Path.GetFileName(f)) is { } other && other.Equals(stem, StringComparison.OrdinalIgnoreCase) && f.EndsWith(".pkg", StringComparison.OrdinalIgnoreCase) == isPackage)
+                .Order(StringComparer.OrdinalIgnoreCase).ToList();
+            if (!isPackage || (parts.Count > 1 && parts.Exists(f => f.EndsWith("_0.pkg", StringComparison.OrdinalIgnoreCase)))) return parts;
+        }
+        return isPackage ? PackageMerger.PairOf(path, filesOfFolder) : [];
     }
 
     /// <summary>Covers, keys and similar files with the same name: "Game.jpg" and "Game.iso.jpg".</summary>

@@ -10,6 +10,7 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.Base64
+import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 /**
@@ -38,8 +39,11 @@ internal class DraftStore(tool: String) {
     private val file = AtomicFile(File(AppHost.context.filesDir, "drafts/$tool.json"))
     private var last: Draft? = null
 
-    fun read(): Draft? = try {
-        Json.decodeFromString<Draft>(file.readFully().toString(Charsets.UTF_8)).also { last = it }
+    /** The changes of the last visit. The user can come back while they are still being written. Reading at the same time would delete them, so it waits for its turn. */
+    fun read(): Draft? = writer.submit(Callable { load() }).get()?.also { last = it }
+
+    private fun load(): Draft? = try {
+        Json.decodeFromString<Draft>(file.readFully().toString(Charsets.UTF_8))
     } catch (_: FileNotFoundException) {
         null
     } catch (error: IOException) {

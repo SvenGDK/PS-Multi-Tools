@@ -168,6 +168,35 @@ class DiscSourcesTest {
         val error = assertThrows(UserException::class.java) { FolderDisc.create(folders, "Movie", isGame = true).close() }
         assertTrue(error.message!!.startsWith("Movie is not a disc game."))
         FolderDisc.create(listOf(DiskFolder(folder.newFolder("empty"))), "empty", isGame = null).use { assertEquals(34L * 2048, it.size) }
+        // Long names and letters with a longer capital form stay in their place.
+        FolderDisc.create(folders, "ß".repeat(16), isGame = false).use { disc ->
+            val image = disc.readAll()
+            assertEquals("S".repeat(32) + "\u0000", String(image, 16 * 2048 + 40, 33, Charsets.US_ASCII))
+            assertEquals("ß".repeat(16), String(image, 17 * 2048 + 40, 32, Charsets.UTF_16BE))
+        }
+        FolderDisc.create(folders, "ΐ".repeat(16), isGame = false).use { assertEquals("_".repeat(32) + "\u0000", String(it.readAt(16L * 2048 + 40, 33), Charsets.US_ASCII)) }
+    }
+
+    /** Lists can join folders from different drives. */
+    @Test
+    fun `several folders become one disc`() {
+        val game = DiscSamples.createGame(folder.root)
+        val other = folder.newFolder("Other")
+        for ((path, size) in listOf("ps3_game/USRDIR/eboot.bin" to 5, "ps3_game/USRDIR/more.dat" to 6, "more/last.bin" to 7, "PS3_DISC.SFB/no folder here.txt" to 8)) {
+            File(other, path).apply { parentFile!!.mkdirs() }.writeBytes(ByteArray(size))
+        }
+        fun open(vararg folders: File) = Ps3Iso.open("disc", FolderDisc.create(folders.map { DiskFolder(it) }, "Game", isGame = true))
+        val count = open(game).use { it.allEntries().size }
+        assertTrue(File(game, "PS3_DISC.SFB").isFile)
+        open(game, other).use { iso ->
+            val files = iso.allEntries()
+            assertEquals(files.size, files.distinctBy { it.path.lowercase() }.size)
+            // Of files with the same name the first one counts, as in the listings of the server.
+            assertEquals(10_000L, iso.find("PS3_GAME/USRDIR/EBOOT.BIN")?.size)
+            assertEquals(6L, iso.find("PS3_GAME/USRDIR/more.dat")?.size)
+            assertEquals(7L, iso.find("more/last.bin")?.size)
+            assertEquals(count + 3, files.size)
+        }
     }
 
     @Test
@@ -268,7 +297,8 @@ class DiscSourcesTest {
     @Test
     fun `joins the parts of split files`() {
         val root = folder.newFolder("parts")
-        for ((name, size) in listOf("Game.iso.0" to 3000, "Game.iso.1" to 3000, "Game.iso.2" to 500, "Game.iso.4" to 9, "data.66600" to 10, "data.66601" to 5, "single.iso.0" to 7)) File(root, name).writeBytes(DiscSamples.content(size))
+        for ((name, size) in listOf("Game.iso.0" to 3000, "Game.iso.1" to 3000, "Game.iso.2" to 500, "Game.iso.4" to 9, "data.66600" to 10, "data.66601" to 5, "single.iso.0" to 7, "gap.66600" to 3, "gap.66602" to 3,
+            "lone.66601" to 6, "lone.iso.1" to 8, "two.iso.00" to 4, "two.iso.0" to 3, "two.iso.1" to 2, "plain.0" to 1)) File(root, name).writeBytes(DiscSamples.content(size))
         val tree = SharedTree(NetServerShare(DiskFolder(root)))
         fun size(name: String) = tree.open(listOf(name))?.source?.use { it.size }
         assertEquals(6500L, size("Game.iso.0"))
@@ -278,6 +308,15 @@ class DiscSourcesTest {
         assertEquals(15L, size("data"))
         assertEquals(7L, size("single.iso"))
         assertEquals(null, size("Game"))
+        // An image tells the console how large it is. For other files a missing part would not be noticed.
+        for (name in listOf("gap", "gap.66600")) assertEquals("Part gap.66601 is missing.", assertThrows(UserException::class.java) { size(name) }.message)
+        // Parts behind a gap and parts without a first one are files of their own.
+        assertEquals(listOf(3L, 9L, 6L, null, 8L, null), listOf("gap.66602", "Game.iso.4", "lone.66601", "lone", "lone.iso.1", "lone.iso").map(::size))
+        // This name does not belong to the parts with one digit.
+        assertEquals(4L, size("two.iso.00"))
+        assertEquals(5L, size("two.iso.0"))
+        // Only images have parts with this ending.
+        assertEquals(listOf(1L, null), listOf("plain.0", "plain").map(::size))
         assertEquals(listOf("a.iso.0", "a.iso.1"), SharedTree.partNames("a.iso.0").take(2).toList())
         assertEquals("a.66699", SharedTree.partNames("a.66600").last())
         assertEquals("a.iso.66601", SharedTree.partNames("a.iso.66600").elementAt(1))

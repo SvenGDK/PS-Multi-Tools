@@ -13,6 +13,8 @@ import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.asInputStream
 import com.psmultitools.core.io.quietly
 import com.psmultitools.core.io.requireSpace
+import com.psmultitools.core.io.sha256
+import com.psmultitools.core.io.toHex
 import com.psmultitools.core.io.write
 import java.io.File
 
@@ -27,7 +29,9 @@ internal class KeptFiles(private val name: String) {
     fun keep(file: StorageFile): Pair<String, StorageFile> {
         val address = Documents.addressOf(file)
         if (address != null && stays(file, address)) return address.toString() to file
-        val folder = DiskFolder(copies.apply { mkdirs() })
+        // Files of different apps can have the same name, so every copy has a folder of its own. The same file always gets the same one.
+        val id = sha256((address?.toString() ?: file.location).toByteArray()).toHex(0, 8)
+        val folder = DiskFolder(File(copies, id).apply { mkdirs() })
         folder.requireSpace(file.size)
         val copy = folder.write(FileNames.clean(file.name)) { output -> file.open().use { it.asInputStream().copyTo(output, 1 shl 18) } } as DiskFile
         return Uri.fromFile(copy.file).toString() to copy
@@ -43,8 +47,8 @@ internal class KeptFiles(private val name: String) {
 
     /** Deletes the copy of a file when the app has made one. */
     fun forget(address: String) {
-        val file = File(address.toUri().path.orEmpty())
-        if (file.parentFile == copies) quietly { DiskFile(file).delete() }
+        val folder = File(address.toUri().path.orEmpty()).parentFile
+        if (folder?.parentFile == copies) quietly { DiskFolder(folder).delete() }
     }
 
     /** Whether the app can still read a file after a restart. The user has to have chosen a document itself or a folder above it. */

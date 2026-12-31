@@ -159,6 +159,8 @@ public abstract partial class LibraryViewModel : ObservableObject
     /// <summary>The first visit loads the folders of the last session.</summary>
     public void OnShown()
     {
+        // The user can turn on the covers in the settings while the list has its entries already.
+        foreach (var entry in entries) AskForCover(entry);
         if (loadedOnce) return;
         loadedOnce = true;
         if (Folders.Count > 0) _ = LoadFoldersAsync(Folders.ToList());
@@ -386,13 +388,22 @@ public abstract partial class LibraryViewModel : ObservableObject
         {
             entries.Add(entry);
             added = true;
-            if ((!entry.HasCover || entry.Item.PrefersOnlineCover) && entry.Item.CoverUrls.Count > 0 && AppHost.Settings.Library.DownloadCovers) _ = LoadCoverAsync(entry);
+            AskForCover(entry);
             OnAdded(entry);
         }
         while (sink.Skipped.TryDequeue(out var problem)) skipped.Add(problem);
         if (!added) return;
         RefreshGroups();
         RefreshVisible();
+    }
+
+    /// <summary>Looks once on the internet for the cover of an entry that has none.</summary>
+    private static void AskForCover(LibraryEntry entry)
+    {
+        bool needsCover = !entry.HasCover || entry.Item.PrefersOnlineCover;
+        if (!needsCover || entry.HasAskedForCover || entry.Item.CoverUrls.Count == 0 || !AppHost.Settings.Library.DownloadCovers) return;
+        entry.HasAskedForCover = true;
+        _ = LoadCoverAsync(entry);
     }
 
     private static async Task LoadCoverAsync(LibraryEntry entry)

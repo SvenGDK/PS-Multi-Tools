@@ -96,7 +96,7 @@ public sealed class FakeSignTool : FormTool
 
     private ToolResult Restore(Operation operation)
     {
-        var files = FolderTree.Paths(folder.Value, "*" + Backup).ToList();
+        var files = Originals(folder.Value);
         if (files.Count == 0) throw new UserException(T("There are no backups (.esbak) in this folder."));
         foreach (string file in files)
         {
@@ -108,6 +108,9 @@ public sealed class FakeSignTool : FormTool
         return new ToolResult(T(files.Count, $"{files.Count} program was restored.", $"{files.Count} programs were restored.")) { OutputPath = folder.Value };
     }
 
+    /// <summary>The originals of earlier runs. A file that only has the ending as its name is none.</summary>
+    private static List<string> Originals(string path) => [.. FolderTree.Paths(path, "*" + Backup).Where(f => Path.GetFileName(f).Length > Backup.Length)];
+
     private static List<string> Decrypted(string path) => [.. Ps5Executables.Find(path).Where(f => Ps5Executables.Identify(f) == Ps5ExecutableKind.Decrypted)];
 
     private async Task CountAsync(string path)
@@ -117,7 +120,7 @@ public sealed class FakeSignTool : FormTool
         try
         {
             var (kinds, backups) = await Task.Run(() => (Ps5Executables.Find(path).Select(Ps5Executables.Identify).ToList(),
-                FolderTree.Paths(path, "*" + Backup).Count()));
+                Originals(path).Count));
             if (folder.Value != path) return;
             int decrypted = kinds.Count(k => k == Ps5ExecutableKind.Decrypted), signed = kinds.Count(k => k == Ps5ExecutableKind.Signed);
             programs.Text = ListOf([T(decrypted, $"{decrypted} decrypted", $"{decrypted} decrypted"), T(signed, $"{signed} signed", $"{signed} signed"), backups > 0 ? T(backups, $"{backups} backup", $"{backups} backups") : ""]);

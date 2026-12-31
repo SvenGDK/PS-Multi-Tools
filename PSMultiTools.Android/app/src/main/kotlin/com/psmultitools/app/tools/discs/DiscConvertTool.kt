@@ -52,6 +52,7 @@ import com.psmultitools.core.discs.Neighbours
 import com.psmultitools.core.discs.TrackExporter
 import com.psmultitools.core.io.ByteSize
 import com.psmultitools.core.io.FileNames
+import com.psmultitools.core.io.JobFolder
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile
@@ -202,15 +203,15 @@ internal class DiscConvertTool(info: ToolInfo) : DiscTool(info) {
         val answer = if (existing == null) Existing.Replace else AppHost.dialogs.askToReplace(title, existing.question) ?: return@start
         run(if (chosen.size == 1) Texts.titled(t("Converting the image"), chosen[0].file.name) else task.label) { operation ->
             val output = JobFolder(AppHost.output.open())
-            val target = output.folder(folderName).folder
+            val target = output.shared(folderName).folder
             val folders = chosen.map { JobFolder(target) }
             try {
                 converter.run(chosen.mapIndexed { i, image -> DiscConvertJob(image.file, image.near, folders[i]) }, operation, answer == Existing.KeepBoth)
             } finally {
                 // Finished images stay when a later one fails or the user cancels. An incomplete image leaves nothing behind.
-                val incomplete = folders.filterIndexed { i, folder -> folder.fileCount < counts[i] }
-                incomplete.forEach { it.undo() }
-                if (incomplete.size == folders.size) output.undo()
+                folders.forEachIndexed { i, folder -> if (folder.fileCount < counts[i]) folder.undo() }
+                // A new folder for the results goes again when nothing is in it.
+                output.undo()
             }
         }
     }

@@ -89,10 +89,24 @@ object ResourceFiles {
     /** True when the output folder has extracted files of these resource files already. They would be replaced. */
     fun isExtracted(files: List<ResourceFile>, output: StorageFolder): Boolean = files.any { output.at("$OUTPUT_FOLDER/${it.target}") is StorageFolder }
 
+    /** Names the damaged entries of an open file, or null when all are fine. */
+    fun damageOf(file: RcoFile): String? = damageText(file.entries.filter { it.isDamaged }.map { it.path })
+
+    private fun damageText(names: List<String>): String? =
+        if (names.isEmpty()) null else t(names.size, "{0} part could not be read: {1}.", "{0} parts could not be read: {1}.", names.size, Texts.firstOf(names))
+
+    /** Extracts some entries of an open file into a folder. */
+    fun extract(file: RcoFile, entries: List<RcoEntry>, folder: StorageFolder, options: RcoOptions, operation: Operation): Outcome {
+        val count = file.extract(folder, entries, options, operation)
+        val damage = damageText(entries.filter { it.isDamaged }.map { it.path })
+        return Outcome(Texts.sentences(t(count, "{0} file was extracted.", "{0} files were extracted.", count), damage), if (damage == null) OutcomeState.Good else OutcomeState.Warning, listOf(folder))
+    }
+
     /** Extracts everything into a folder for each resource file. A damaged one does not stop the others. */
     fun extract(files: List<ResourceFile>, output: StorageFolder, options: RcoOptions, operation: Operation): Outcome {
         val folder = output.folder(OUTPUT_FOLDER)
         val writer = FolderWriter(folder)
+        val damaged = ArrayList<String>()
         var count = 0
         var failed = 0
         files.forEachIndexed { index, item ->
@@ -102,6 +116,7 @@ object ResourceFiles {
                 val written = opened.extract(writer.folder(item.target), opened.entries, options, part)
                 operation.log(Texts.titled(item.path, Counts.files(written)))
                 count += written
+                opened.entries.filter { it.isDamaged }.mapTo(damaged) { if (files.size == 1) it.path else "${item.target}/${it.path}" }
             } catch (error: UserException) {
                 val reason = error.message.orEmpty()
                 operation.log(if (item.path in reason) reason else Texts.titled(item.path, reason))
@@ -109,13 +124,14 @@ object ResourceFiles {
             }
         }
         val text = t(count, "{0} file was extracted.", "{0} files were extracted.", count)
-        if (failed == 0) return Outcome(text, files = listOf(folder))
-        val problem = t(failed, "{0} resource file could not be read. See the log.", "{0} resource files could not be read. See the log.", failed)
-        return Outcome(Texts.sentences(text, problem), if (failed == files.size) OutcomeState.Bad else OutcomeState.Warning, listOf(folder))
+        if (failed == 0 && damaged.isEmpty()) return Outcome(text, files = listOf(folder))
+        val problem = if (failed == 0) null else t(failed, "{0} resource file could not be read. See the log.", "{0} resource files could not be read. See the log.", failed)
+        return Outcome(Texts.sentences(text, damageText(damaged), problem), if (failed == files.size) OutcomeState.Bad else OutcomeState.Warning, listOf(folder))
     }
 
     /** Never fails: the note tells why there is no preview. */
     fun preview(file: RcoFile, entry: RcoEntry): ResourcePreview = try {
+        if (entry.isDamaged) throw UserException(RcoFile.damageOf(entry.name))
         when (entry.extension) {
             ".png", ".jpg" -> file.read(entry).let { data -> ResourcePreview(pictureFile = data, note = Pictures.sizeOf(data).let { "${it.width} x ${it.height}" }) }
             ".dds" -> DdsImage.decode(file.read(entry)).let { ResourcePreview(picture = it.smaller(MAX_SIDE), note = "${it.width} x ${it.height}") }

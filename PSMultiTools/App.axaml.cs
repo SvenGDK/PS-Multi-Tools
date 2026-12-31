@@ -61,7 +61,13 @@ public sealed partial class App : Application
             if (macMenu is { } menu) window.Opened += (_, _) => menu.Translate();
             var closing = new CancellationTokenSource();
             _ = new RunningInstance().ListenAsync(files => Dispatcher.UIThread.Post(() => { ShowWindow(window); OpenArguments(files); }), closing.Token);
-            desktop.Exit += (_, _) => { closing.Cancel(); AppHost.Sound.Dispose(); };
+            desktop.Exit += (_, _) =>
+            {
+                closing.Cancel();
+                // The page ends what it has started, for example the server that adb leaves in the background.
+                AppHost.Navigator.Current?.OnHidden();
+                AppHost.Sound.Dispose();
+            };
             OpenArguments(desktop.Args ?? []);
             // Files from Finder arrive as an event, not as arguments.
             if (this.TryGetFeature<IActivatableLifetime>() is { } activatable) activatable.Activated += OnActivated;
@@ -123,7 +129,8 @@ public sealed partial class App : Application
         var paths = new List<string>();
         foreach (string argument in arguments)
         {
-            string path = argument.Trim('"');
+            // Windows leaves a quote behind when a quoted path ends with a backslash. Elsewhere quotes belong to the name.
+            string path = OperatingSystem.IsWindows() ? argument.Trim('"') : argument;
             if (path.StartsWith("file://", StringComparison.OrdinalIgnoreCase) && Uri.TryCreate(path, UriKind.Absolute, out var uri)) path = uri.LocalPath;
             if (File.Exists(path) || Directory.Exists(path)) paths.Add(Path.GetFullPath(path));
         }

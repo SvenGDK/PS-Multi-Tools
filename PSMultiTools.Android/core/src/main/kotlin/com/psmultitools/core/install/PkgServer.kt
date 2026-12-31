@@ -24,10 +24,23 @@ import java.util.BitSet
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.Executors
 
-/** A package that the server offers. The source stays open until the package is removed. */
-class SharedPackage internal constructor(val id: String, val name: String, internal val source: RandomSource, internal val icon: ByteArray?) {
+/** The open file of a package. After its release it closes as soon as nobody reads any more. */
+private class SharedSource(val source: RandomSource) {
+    var readers = 0
+    var isReleased = false
+
+    fun closeWhenUnused() {
+        if (isReleased && readers == 0) quietly { source.close() }
+    }
+}
+
+/** A package that the server offers. Its file stays open until the package is removed. */
+class SharedPackage internal constructor(val id: String, val name: String, source: RandomSource, internal val icon: ByteArray?) {
     val size: Long = source.size
 
+    /** Also protects [sent]. */
+    private val lock = Any()
+    private var shared = SharedSource(source)
     private val blocks = ((size + BLOCK_SIZE - 1) / BLOCK_SIZE).toInt()
     private val sent = BitSet(blocks)
     private var count = 0
@@ -38,20 +51,44 @@ class SharedPackage internal constructor(val id: String, val name: String, inter
         private set
 
     /** Part of the file that the console has loaded, 0 to 1. Repeated requests do not count twice. */
-    val progress: Double get() = if (blocks == 0) 1.0 else synchronized(sent) { count.toDouble() / blocks }
+    val progress: Double get() = if (blocks == 0) 1.0 else synchronized(lock) { count.toDouble() / blocks }
 
     val loaded: Long get() = (size * progress).toLong()
 
-    /** Forgets the time of the last block, so a new try can wait for the console again. */
-    internal fun restart() {
+    /** Begins a new try. It waits for the console again and reads from the new file, because the old one can belong to a drive that was unplugged. */
+    internal fun restart(source: RandomSource) = synchronized(lock) {
         lastRequest = 0
+        if (shared.source !== source) {
+            release()
+            shared = SharedSource(source)
+        }
+    }
+
+    internal fun release() = synchronized(lock) {
+        shared.isReleased = true
+        shared.closeWhenUnused()
+    }
+
+    internal fun read(position: Long, buffer: ByteArray, count: Int): Int {
+        val open = synchronized(lock) {
+            if (shared.isReleased) throw IOException("The file is closed.")
+            shared.also { it.readers++ }
+        }
+        try {
+            return open.source.read(position, buffer, 0, count)
+        } finally {
+            synchronized(lock) {
+                open.readers--
+                open.closeWhenUnused()
+            }
+        }
     }
 
     internal fun markSent(offset: Long, length: Int) {
         lastRequest = System.currentTimeMillis()
         val end = offset + length
         var block = (offset / BLOCK_SIZE).toInt()
-        synchronized(sent) {
+        synchronized(lock) {
             // A block counts when its last byte was sent.
             while (block < blocks && minOf(size, (block + 1L) * BLOCK_SIZE) <= end) {
                 if (!sent[block]) {
@@ -87,8 +124,7 @@ class PkgServer private constructor(private val listener: ServerSocket, private 
         val id = sha256("$key|$name|${source.size}".toByteArray()).toHex(0, 6).lowercase()
         val known = files[id]
         if (known != null && known.loaded < known.size) {
-            if (known.source !== source) quietly { source.close() }
-            known.restart()
+            known.restart(source)
             return known
         }
         known?.let(::remove)
@@ -96,7 +132,7 @@ class PkgServer private constructor(private val listener: ServerSocket, private 
     }
 
     fun remove(item: SharedPackage) {
-        if (files.remove(item.id) != null) quietly { item.source.close() }
+        files.remove(item.id)?.release()
     }
 
     /** The address of a package for a console that reaches this device under [host]. */
@@ -116,7 +152,7 @@ class PkgServer private constructor(private val listener: ServerSocket, private 
         quietly { listener.close() }
         clients.forEach { quietly { it.close() } }
         workers.shutdownNow()
-        files.values.forEach { quietly { it.source.close() } }
+        files.values.forEach { it.release() }
         files.clear()
     }
 
@@ -234,7 +270,7 @@ class PkgServer private constructor(private val listener: ServerSocket, private 
         var done = 0L
         while (done < length) {
             val read = try {
-                file.source.read(range.from + done, buffer, 0, minOf(buffer.size.toLong(), length - done).toInt())
+                file.read(range.from + done, buffer, minOf(buffer.size.toLong(), length - done).toInt())
             } catch (error: Exception) {
                 // The offer of a cancelled package ends in the middle of a transfer.
                 if (files[file.id] === file) log("${file.name}: ${describe(error)}")
@@ -274,20 +310,27 @@ class PkgServer private constructor(private val listener: ServerSocket, private 
 
     private fun escape(text: String) = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;")
 
-    /** One range: "bytes=0-99", "bytes=100-" or "bytes=-500". Several ranges and other units are ignored, which HTTP allows. */
+    /** One range: "bytes=0-99", "bytes=100-" or "bytes=-500". Several ranges, other units and everything that is no range are ignored, as HTTP wants it. */
     private class Range(val from: Long, val to: Long, val isPartial: Boolean) {
         companion object {
             /** Null when the file does not have the range. */
             fun parse(text: String?, size: Long): Range? {
                 val all = Range(0, size - 1, isPartial = false)
-                if (text == null || !text.startsWith("bytes=", ignoreCase = true) || ',' in text) return all
-                val parts = text.substring(6).split('-', limit = 2).map { part -> part.trim().takeIf { digits -> digits.isNotEmpty() && digits.all { it in '0'..'9' } }?.toLongOrNull() }
+                if (text == null || !text.startsWith("bytes=", ignoreCase = true)) return all
+                val parts = text.substring(6).split('-', limit = 2).map { it.trim() }
                 if (parts.size != 2) return all
-                val (from, to) = parts
-                if (from == null) return if (to == null) all else if (to == 0L || size == 0L) null else Range(maxOf(0, size - to), size - 1, isPartial = true)
-                val end = if (to == null || to >= size) size - 1 else to
-                return if (from >= size || from > end) null else Range(from, end, isPartial = true)
+                val (first, last) = parts
+                if (first.isEmpty()) {
+                    val count = number(last) ?: return all
+                    return if (count == 0L || size == 0L) null else Range(maxOf(0, size - count), size - 1, isPartial = true)
+                }
+                val from = number(first) ?: return all
+                val to = minOf(size - 1, if (last.isEmpty()) Long.MAX_VALUE else number(last) ?: return all)
+                return if (from > to) null else Range(from, to, isPartial = true)
             }
+
+            /** Null when the text has other signs than digits. A number that is too large stands behind the end of every file. */
+            private fun number(text: String): Long? = if (text.isEmpty() || text.any { it !in '0'..'9' }) null else text.toLongOrNull() ?: Long.MAX_VALUE
         }
     }
 

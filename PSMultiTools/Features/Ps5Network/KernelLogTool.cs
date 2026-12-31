@@ -323,8 +323,10 @@ public sealed partial class KernelLogTool : ToolViewModel
         var text = new StringBuilder();
         foreach (string line in fresh)
         {
-            if ((wanted.Length > 0 && !Contains(line, wanted)) || Contains(line, unwanted)) continue;
-            text.Append(HidePriority ? KernelLogReader.WithoutPriority(line) : line).Append('\n');
+            // The filters look at the text on the page.
+            string shown = HidePriority ? KernelLogReader.WithoutPriority(line) : line;
+            if ((wanted.Length > 0 && !Contains(shown, wanted)) || Contains(shown, unwanted)) continue;
+            text.Append(shown).Append('\n');
         }
         if (text.Length == 0) return;
         Document.Insert(Document.TextLength, text.ToString());

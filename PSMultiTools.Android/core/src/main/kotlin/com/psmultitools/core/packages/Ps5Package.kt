@@ -1,6 +1,7 @@
 package com.psmultitools.core.packages
 
 import com.psmultitools.core.imaging.Pictures
+import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.FolderWriter
 import com.psmultitools.core.io.FormatException
 import com.psmultitools.core.io.Operation
@@ -279,11 +280,13 @@ class Ps5Package private constructor(
             val container = Ps5Container.read(source)
             container.header?.let { return create(source, container, it, container, name, name) }
 
-            // The end of the package is another file.
-            if (part == null) throw UserException(t("{0} is incomplete. Its details are in the missing end of the file.", name))
-            val last = "${part}_sc.pkg"
-            if (neighbor == null) throw UserException(t("{0} is incomplete. Its details are in {1}. Open that file.", name, last))
-            val metadata = neighbor(last) ?: throw UserException(t("{0} is incomplete. Its details are in {1}, which is not in the same folder.", name, last))
+            // The end of the package is another file. When it has only two, the first one has no number in its name.
+            val last = "${part ?: FileNames.stem(name)}_sc.pkg"
+            val metadata = neighbor?.invoke(last) ?: throw UserException(
+                if (part == null) t("{0} is incomplete. Its details are in the missing end of the file.", name)
+                else if (neighbor == null) t("{0} is incomplete. Its details are in {1}. Open that file.", name, last)
+                else t("{0} is incomplete. Its details are in {1}, which is not in the same folder.", name, last),
+            )
             return metadata.closeOnError {
                 val end = ReadAheadSource.of(metadata)
                 val details = Ps5Container.read(end)

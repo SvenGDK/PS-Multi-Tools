@@ -116,8 +116,16 @@ public sealed partial class ShellClient : IDisposable
         int length = 0;
         for (int i = 0; i < source.Length; i++)
         {
-            if (source[i] == Command && i + 1 < source.Length && source[i + 1] != Command) { i += source[i + 1] is >= 0xFB and <= 0xFE ? 2 : 1; continue; }
-            if (source[i] is not ((byte)'\r' or 0)) text[length++] = source[i];
+            if (source[i] != Command)
+            {
+                if (source[i] is not ((byte)'\r' or 0)) text[length++] = source[i];
+                continue;
+            }
+            // The rest of the command can still be on its way.
+            if (++i == source.Length) break;
+            // The byte 0xFF itself is sent twice. Four commands have an option behind them.
+            if (source[i] == Command) text[length++] = Command;
+            else if (source[i] is >= 0xFB and <= 0xFE) i++;
         }
         return Encoding.UTF8.GetString(text, 0, length);
     }

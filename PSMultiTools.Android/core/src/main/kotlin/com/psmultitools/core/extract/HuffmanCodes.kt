@@ -1,6 +1,6 @@
 // The codes in the packed blocks of PS5 packages (Kraken).
 //
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK. License: GPL-3.0
 // Its decoder is a translation of "ooz" by Powzix, https://github.com/powzix/ooz. License: GPL-3.0
 package com.psmultitools.core.extract

@@ -125,6 +125,20 @@ class GameUpdatesTest {
         assertEquals(emptyList<String>(), temporary.root.list()!!.toList())
     }
 
+    /** An address of the user can lead to a package without the name of an update. */
+    @Test
+    fun `keeps the file of another package`() {
+        val added = updates.addAddress("https://b.example/homebrew.pkg")!!
+        updates.load(added.id, folder) { _, name -> folder.write(name, ByteArray(100)) }
+        assertEquals("homebrew.pkg", updates.state.value.items.single().file?.name)
+        updates.scan(folder, operation)
+        assertEquals(listOf("homebrew.pkg" to "Downloaded"), updates.state.value.items.map { it.fileName to it.state.text })
+        assertEquals("Choose a downloaded part of the update, for example the last one with _sc.pkg.", errorOf { updates.pieces(added.id).size.let {} })
+        assertNotNull(updates.deleteQuestion(listOf(added.id)))
+        assertEquals(emptyList<String>(), updates.delete(listOf(added.id)))
+        assertEquals(emptyList<String>(), temporary.root.list()!!.toList())
+    }
+
     @Test
     fun `finds the packages of the download folder`() {
         for (name in listOf("${SET}_0.pkg", "sub/${SET}_1.pkg", "$OTHER-merged.pkg", "${OTHER}_0.pkg", "game.pkg")) put(name)
@@ -202,6 +216,37 @@ class GameUpdatesTest {
         File(temporary.root, "${SET}_sc.pkg").writeBytes(ByteArray(100))
         val error = errorOf { updates.merge(id, folder, operation).message.let {} }
         assertTrue(error, error.startsWith("$SET cannot be merged. The last part"))
+    }
+
+    /** Some updates have only two files, and the first one has no number in its name. */
+    @Test
+    fun `joins an update with two files`() {
+        val parts = SplitSamples.packages()
+        val first = parts.getValue("x_0.pkg") + parts.getValue("x_1.pkg")
+        val last = parts.getValue("x_sc.pkg")
+        File(temporary.root, "$SET.pkg").writeBytes(first)
+        updates.scan(folder, operation)
+        val item = updates.state.value.items.single()
+        assertEquals("Not merged", item.mergeText)
+        assertEquals("${SET}_sc.pkg is missing. On the site it is the button SC.", errorOf { updates.pieces(item.id).size.let {} })
+        // The last piece comes from the site.
+        val waiting = updates.addText("https://b.example/${SET}_sc.pkg").single()
+        updates.load(waiting.id, folder) { _, name -> folder.write(name, last) }
+        updates.scan(folder, operation)
+        for (chosen in updates.state.value.items) {
+            assertEquals(listOf("${SET}_0.pkg" to first.size.toLong(), "${SET}_1.pkg" to last.size.toLong()), updates.pieces(chosen.id).map { it.name to it.size })
+            assertEquals("2 parts were merged into $SET-merged.pkg.", updates.merge(chosen.id, folder, operation).message)
+            assertArrayEquals(first + last, File(temporary.root, "$SET-merged.pkg").readBytes())
+        }
+        assertEquals(setOf("$SET.pkg", "${SET}_sc.pkg", "$SET-merged.pkg"), temporary.root.list()!!.toSet())
+        updates.scan(folder, operation)
+        assertTrue(updates.state.value.items.all { it.mergeText == "Merged" })
+
+        // A complete package is no piece, whatever is next to it. That includes one that was loaded a moment ago.
+        File(temporary.root, "$OTHER.pkg").writeBytes(first + last)
+        File(temporary.root, "${OTHER}_sc.pkg").writeBytes(last)
+        assertEquals("$OTHER.pkg is not part of a split update.", errorOf { piecesOf("$OTHER.pkg").size.let {} })
+        assertEquals("${OTHER}_0.pkg is missing. Download all pieces of the update first.", errorOf { piecesOf("${OTHER}_sc.pkg").size.let {} })
     }
 
     @Test

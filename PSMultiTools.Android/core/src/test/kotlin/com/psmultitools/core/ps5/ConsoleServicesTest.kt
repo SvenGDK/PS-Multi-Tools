@@ -58,6 +58,19 @@ class ConsoleServicesTest {
     }
 
     @Test
+    fun `takes telnet commands out of the text`() {
+        // A command is cut in two, and the byte 0xFF itself is sent twice.
+        val pieces = listOf(listOf(0xFF), listOf(0xFB), listOf(1, 65, 0xFF, 0xF1, 66, 0, 13), listOf(10, 0xFF, 0xFF, 67, 10, 0x24), listOf(32))
+        TestTcpServer { socket ->
+            for (piece in pieces) {
+                socket.getOutputStream().write(ByteArray(piece.size) { piece[it].toByte() })
+                Thread.sleep(50)
+            }
+            socket.getInputStream().read()
+        }.use { server -> ShellClient.connect("127.0.0.1", operation, server.port).use { assertEquals("AB\n\uFFFDC", it.greeting) } }
+    }
+
+    @Test
     fun `shows the values of the console`() {
         shell { "" }.use { server ->
             val rows = StatusReader.readConsole("127.0.0.1", operation, server.port)
@@ -74,6 +87,11 @@ class ConsoleServicesTest {
         val info = DiscInfo.parse(values["disc.0.in"].toByteArray())
         assertEquals(listOf("PPSA01325-01", "install", "1 of 2", "01.00", "04.00 (0x0400000000000000)", "03.20 (0x0320000000000000)"), info.toRows().map { it.value })
         assertEquals("error: The disc has no readable disc information.", TestValues.result { DiscInfo.parse("{".repeat(2_000_000).toByteArray()).role })
+        // The object can also stand behind many others. All of its values count.
+        for (text in listOf("{", "{\"a\":{}}")) {
+            val late = DiscInfo.parse((text.repeat(10_000) + "{\"discNumber\":1,\"disc\":[{\"role\":\"install\"}],\"discTotal\":2}").toByteArray())
+            assertEquals(listOf("install", "1", "2"), listOf(late.role, late.number, late.total))
+        }
         for (value in listOf("", "abc", "0x", "0x0", "0x+900")) assertEquals(value, DiscInfo.versionText(value))
         val versions = listOf("09.00 (0x09000000)", "10.01 (0x1001000000000000)", "04.03.12.34 (0x0403123400000000)")
         assertEquals(versions, versions.map { DiscInfo.versionText(it.substringAfter('(').trimEnd(')')) })

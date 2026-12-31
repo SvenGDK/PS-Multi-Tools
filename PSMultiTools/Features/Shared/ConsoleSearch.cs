@@ -111,12 +111,16 @@ public sealed partial class ConsoleSearch : ObservableObject
     }
 }
 
-/// <summary>Searches for consoles and returns the address of the chosen one.</summary>
-public sealed partial class ConsoleSearchDialog : DialogViewModel<FoundConsole>
+/// <summary>Searches for consoles and returns the chosen one.</summary>
+/// <param name="consoles">The ones that the page works with. Others are listed, too, but the user cannot choose them.</param>
+public sealed partial class ConsoleSearchDialog(IReadOnlyList<ConsoleId> consoles) : DialogViewModel<FoundConsole>
 {
     public ConsoleSearch Search { get; } = new();
 
-    [RelayCommand]
+    /// <summary>Not every console says what it is, so the user can also choose an unknown device.</summary>
+    private bool Fits(FoundLine? line) => line?.Found.Console is not { } console || consoles.Contains(console);
+
+    [RelayCommand(CanExecute = nameof(Fits))]
     private void Choose(FoundLine line)
     {
         Search.Stop();
@@ -130,9 +134,10 @@ public sealed partial class ConsoleSearchDialog : DialogViewModel<FoundConsole>
     }
 
     /// <summary>Shows the dialog and searches at once. Null when the user closes it.</summary>
-    public static async Task<FoundConsole?> AskAsync()
+    /// <param name="consoles">The ones that the page works with.</param>
+    public static async Task<FoundConsole?> AskAsync(IReadOnlyList<ConsoleId> consoles)
     {
-        var dialog = new ConsoleSearchDialog { Title = T("Find consoles"), Width = 520 };
+        var dialog = new ConsoleSearchDialog(consoles) { Title = T("Find consoles"), Width = 520 };
         _ = dialog.Search.ToggleAsync();
         return await AppHost.Dialogs.ShowAsync(dialog);
     }

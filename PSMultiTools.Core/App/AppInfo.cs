@@ -17,6 +17,9 @@ public static class AppInfo
 
     public static string VersionText => Version.ToString(3);
 
+    /// <summary>The copyright notice of the program file.</summary>
+    public static string? Copyright => typeof(AppInfo).Assembly.GetCustomAttribute<AssemblyCopyrightAttribute>()?.Copyright;
+
     private static Version ReadVersion()
     {
         var assembly = typeof(AppInfo).Assembly;

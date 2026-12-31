@@ -165,6 +165,13 @@ class JsonForm(val type: JsonFileType, private val onError: (String) -> Unit = {
     /** The group that shows a key, for example of a [JsonIssue]. */
     fun groupOf(path: String): JsonRowGroup? = current.value.groups.firstOrNull { group -> group.rows.any { it.keyName == path } }
 
+    /** The number of the group that shows a value, and its row. A value in a group that the app does not know is a part of the row for the whole group. */
+    fun placeOf(keyName: String): Pair<Int, JsonRow>? {
+        val groups = current.value.groups
+        fun find(fits: (JsonRow) -> Boolean) = groups.withIndex().firstNotNullOfOrNull { (i, group) -> group.rows.firstOrNull(fits)?.let { i to it } }
+        return find { it.keyName == keyName } ?: find { keyName.startsWith(it.keyName + ".") }
+    }
+
     /** Changes the file for a row, whose text stays as it was typed. The other rows are read again. Without a row all of them are read again. */
     internal fun change(row: JsonRow?, edit: (JsonGroup) -> Unit) {
         if (isUnread) read()
@@ -277,8 +284,8 @@ class JsonForm(val type: JsonFileType, private val onError: (String) -> Unit = {
         refresh()
     }
 
-    /** False when another program changed the file since it was opened or saved here. [present] is its content now. */
-    fun isUntouched(present: ByteArray): Boolean = savedData.isEmpty() || present.contentEquals(savedData)
+    /** False when another program changed the file since it was opened or saved here, or created it where a new one belongs. [present] is its content now. */
+    fun isUntouched(present: ByteArray): Boolean = present.contentEquals(savedData)
 
     /** The line below the title. [place] is where the file is stored, null for a new one. */
     fun placeText(place: String?, isReadOnly: Boolean = false): String = (place ?: t("New {0}, not saved yet", type.fileName)) +

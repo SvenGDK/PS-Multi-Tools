@@ -36,6 +36,7 @@ import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.t
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlin.coroutines.coroutineContext
 
 /** A backup from the list that webMAN MOD writes when it scans for games. */
@@ -150,6 +151,7 @@ internal class WebManTool(info: ToolInfo) : Tool(info) {
 
     override fun onHidden() {
         watcher?.cancel()
+        isRefreshing = false
     }
 
     /** The app only asks by itself when the address is complete and Android allows it already. */
@@ -158,6 +160,7 @@ internal class WebManTool(info: ToolInfo) : Tool(info) {
     /** Forgets everything about the console, because the address has changed. */
     fun forget() {
         watcher?.cancel()
+        isRefreshing = false
         link = Link.Unknown
         games = null
         pictures = null
@@ -219,7 +222,8 @@ internal class WebManTool(info: ToolInfo) : Tool(info) {
             // A console that mounts a game can miss one question. After a restart it needs its time.
             if (link != Link.Away && (link !is Link.Online || misses > 1)) link = Link.Problem(error.message.orEmpty())
         } finally {
-            isRefreshing = false
+            // When a new question has taken the place of this one, the user still waits.
+            if (coroutineContext.isActive) isRefreshing = false
         }
     }
 

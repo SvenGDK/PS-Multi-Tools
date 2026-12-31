@@ -254,6 +254,13 @@ internal class InflaterPair : Closeable {
             inflater.setInput(PADDING)
             isPadded = true
         }
+        // zlib data ends with a checksum, which is only compared at its end. The last block can have more data than the image needs.
+        if (hasHeader && done == wanted && !inflater.finished()) {
+            val rest = ByteArray(1024)
+            do {
+                val count = inflater.inflate(rest)
+            } while (count > 0)
+        }
         return done
     }
 

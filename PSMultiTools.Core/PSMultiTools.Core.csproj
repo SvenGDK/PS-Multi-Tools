@@ -8,7 +8,6 @@
     <PackageReference Include="FluentFTP" />
     <PackageReference Include="HtmlAgilityPack" />
     <PackageReference Include="LTRData.DiscUtils.Iso9660" />
-    <PackageReference Include="LTRData.DiscUtils.Udf" />
     <PackageReference Include="Microsoft.Data.Sqlite" />
     <PackageReference Include="SharpCompress" />
     <PackageReference Include="System.IO.Hashing" />

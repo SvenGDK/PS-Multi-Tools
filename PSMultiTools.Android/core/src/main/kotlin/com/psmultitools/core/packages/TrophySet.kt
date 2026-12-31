@@ -1,4 +1,4 @@
-// The part that reads UCP archives is ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// The part that reads UCP archives is based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 package com.psmultitools.core.packages

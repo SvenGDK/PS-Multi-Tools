@@ -294,6 +294,19 @@ class CardTest {
         assertEquals("data", folder.files.single().name)
     }
 
+    /** A name on a card can begin and end with a space. It must not lead to another file. */
+    @Test
+    fun `keeps names with spaces apart`() {
+        val card = open(newCard())
+        card.createFolder("SAVE ", Operation())
+        val names = listOf("a", "a ", " a")
+        card.add("SAVE ", *names.map { MemoryFile(it, "[$it]".toByteArray()) }.toTypedArray())
+        assertEquals(names, card.names("SAVE "))
+        card.delete(card.list("SAVE ")[1], Operation())
+        assertEquals(listOf("[a]", "[ a]"), card.list("SAVE ").map { String(card.read(it.path)) })
+        assertEquals("A / b", CardPath.clean("/A / b"))
+    }
+
     @Test
     fun `checks all names before the first change`() {
         val card = open(newCard())
@@ -362,6 +375,87 @@ class CardTest {
     /** Position of an entry in an image without error correction data. */
     private fun placeOf(data: ByteArray, name: String): Int =
         (0 until data.size step 512).first { at -> data[at + 1] == 0x84.toByte() && String(data, at + 64, name.length + 1, Charsets.ISO_8859_1) == name + "\u0000" }
+
+    /** Lets an entry lead to the clusters of another one, as on a damaged card. */
+    private fun link(file: MemoryFile, entry: String, target: String) =
+        System.arraycopy(file.data, placeOf(file.data, target), file.data, placeOf(file.data, entry), 20)
+
+    /** On a damaged card two entries can lead to the same folder. Its files are there only once, so they are free after they were deleted. */
+    @Test
+    fun `frees the files of a folder with two entries`() {
+        val file = MemoryFile("card.bin", newCard(withEcc = false))
+        val card = ImageCard.open(file, changes)
+        fun free() = card.info().free
+        fun delete(path: String) = card.delete(CardEntry(path, true, null, null), Operation())
+        card.createFolder("FIRST", Operation())
+        val empty = free()
+        card.createFolder("FIRST/SUB", Operation())
+        card.add("FIRST", file("large", 300_000))
+        card.add("FIRST/SUB", file("small", 5000, 2))
+        card.createFolder("SECOND", Operation())
+        link(file, "SECOND", "FIRST")
+        assertArrayEquals(CardRuns.content(300_000, 1), card.read("SECOND/large"))
+        var free = free()
+
+        // It only fits when the old file makes room.
+        card.add("SECOND", file("large", 800_000, 3))
+        assertEquals(800_000L, card.list("FIRST").single { it.name == "large" }.size)
+        delete("FIRST/large")
+        assertEquals(listOf("SUB"), card.names("SECOND"))
+        assertEquals(free + 293 * 1024, free())
+
+        // The content stays as long as one of the entries leads to it.
+        free = free()
+        delete("FIRST")
+        assertEquals(free to listOf("SECOND"), free() to card.names())
+        card.add("", file("other", 300_000))
+        assertArrayEquals(CardRuns.content(5000, 2), card.read("SECOND/SUB/small"))
+        assertArrayEquals(CardRuns.content(300_000, 1), card.read("other"))
+        delete("SECOND")
+        delete("other")
+        // The cluster of FIRST is free now. In its place counts the one that SECOND had before the damage, because nothing leads to it anymore.
+        assertEquals(empty to emptyList<String>(), free() to card.names())
+    }
+
+    @Test
+    fun `deletes a folder inside of itself without the folder around it`() {
+        val file = MemoryFile("card.bin", newCard(withEcc = false))
+        val card = ImageCard.open(file, changes)
+        fun delete(path: String) = card.delete(CardEntry(path, true, null, null), Operation())
+        card.createFolder("OUTER", Operation())
+        val empty = card.info().free
+        card.add("OUTER", file("file", 50_000))
+        card.createFolder("OUTER/LOOP", Operation())
+        card.createFolder("OUTER/TOP", Operation())
+        card.add("", file("note", 3))
+        link(file, "LOOP", "OUTER")
+        link(file, "TOP", ".")
+        assertEquals(listOf("OUTER", "note"), card.names("OUTER/TOP"))
+        delete("OUTER/LOOP")
+        delete("OUTER/file")
+        assertEquals(3, card.read("OUTER/TOP/note").size)
+        delete("OUTER")
+        assertArrayEquals(CardRuns.content(3, 1), card.read("note"))
+        delete("note")
+        // The cluster of OUTER is free now, but nothing leads to those that LOOP and TOP had before the damage.
+        assertEquals(empty + 1024 - 2 * 1024 to emptyList<String>(), card.info().free to card.names())
+    }
+
+    /** Free MC Boot stores one program under several names. */
+    @Test
+    fun `keeps data with several names`() {
+        val file = MemoryFile("card.bin", newCard(withEcc = false))
+        val card = ImageCard.open(file, changes)
+        val empty = card.info().free
+        card.add("", file("a.elf", 20_000), file("b.elf", 0))
+        link(file, "b.elf", "a.elf")
+        val free = card.info().free
+        card.delete(card.list("")[0], Operation())
+        assertEquals(free, card.info().free)
+        assertArrayEquals(CardRuns.content(20_000, 1), card.read("b.elf"))
+        card.delete(card.list("").single(), Operation())
+        assertEquals(empty - 1024, card.info().free)
+    }
 
     @Test
     fun `ends with folders that lead back to each other`() {

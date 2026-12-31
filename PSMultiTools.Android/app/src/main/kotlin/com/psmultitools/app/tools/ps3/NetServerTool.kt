@@ -9,6 +9,8 @@ import androidx.core.net.toUri
 import com.psmultitools.app.AppHost
 import com.psmultitools.app.jobs.JobKind
 import com.psmultitools.app.jobs.JobState
+import com.psmultitools.app.jobs.ResultState
+import com.psmultitools.app.jobs.ToolResult
 import com.psmultitools.app.net.HomeNetwork
 import com.psmultitools.app.shell.DialogChoice
 import com.psmultitools.app.storage.Documents
@@ -221,7 +223,12 @@ internal class NetServerTool(info: ToolInfo) : Tool(info) {
             folder.require()
             return@launch
         }
-        val only = if (isOnlyForPs3) console.require()?.host ?: return@launch else null
+        val only = if (isOnlyForPs3) console.require()?.host else null
+        if (isOnlyForPs3 && only == null) {
+            // The field with the address is in a card that can be closed.
+            result = ToolResult(console.hostError.orEmpty(), ResultState.Bad)
+            return@launch
+        }
         val port = port ?: 0
         val writes = allowsChanges
         scan = null

@@ -117,6 +117,7 @@ class ConsoleFtp private constructor(private val address: FtpAddress) : Closeabl
             writer.folder(RemotePath.relative(root, it.path))
         }
 
+        val targets = FileNames.distinct(files.map { FileNames.partsInside(RemotePath.relative(root, it.path)).joinToString("/") })
         val status = TransferStatus(operation, total)
         val failures = mutableListOf<FtpFailure>()
         var copied = 0L
@@ -124,9 +125,8 @@ class ConsoleFtp private constructor(private val address: FtpAddress) : Closeabl
         var skipped = 0
         files.forEachIndexed { i, file ->
             operation.throwIfCancelled()
-            val relative = RemotePath.relative(root, file.path)
-            val folder = writer.folder(FileNames.partsInside(relative).dropLast(1).joinToString("/"))
-            val name = FileNames.partsInside(relative).last()
+            val folder = writer.folder(targets[i].substringBeforeLast('/', ""))
+            val name = targets[i].substringAfterLast('/')
             if (skipComplete && (folder.find(name) as? StorageFile)?.size == file.size) {
                 skipped++
                 status.skip(file.size)

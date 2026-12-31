@@ -17,6 +17,7 @@ import org.junit.Test
 import java.net.HttpURLConnection
 import java.net.ServerSocket
 import java.net.URI
+import java.util.concurrent.CancellationException
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
@@ -84,7 +85,8 @@ class PackageQueueTest {
                 while (queue.items.value.any { it.progress.value.state != SendState.Done }) Thread.sleep(50)
                 operation.cancel()
             }
-            quietly { queue.run("127.0.0.1", FoundInstaller(InstallerKind.RemoteInstaller, console.server.port), "127.0.0.1", 0, operation) }
+            val handled = queue.run("127.0.0.1", FoundInstaller(InstallerKind.RemoteInstaller, console.server.port), "127.0.0.1", 0, operation)
+            assertEquals(queue.items.value.toSet(), handled)
             assertEquals(4, console.order.size)
             assertArrayEquals(data("Game", 2_000_000), console.loaded[1])
             assertArrayEquals(data("Other", 2_000_000), console.loaded[4])
@@ -110,7 +112,7 @@ class PackageQueueTest {
                 while (second.progress.value.loaded == 0L) Thread.sleep(20)
                 operation.cancel()
             }
-            quietly { queue.run("127.0.0.1", FoundInstaller(InstallerKind.RemoteInstaller, console.server.port), "127.0.0.1", 0, operation) }
+            assertThrows(CancellationException::class.java) { queue.run("127.0.0.1", FoundInstaller(InstallerKind.RemoteInstaller, console.server.port), "127.0.0.1", 0, operation) }
             assertEquals(SendState.Cancelled, first.progress.value.state)
             assertEquals(SendState.Cancelled, second.progress.value.state)
             assertEquals(listOf("/api/pause_task", "/api/resume_task"), console.calls.filter { "pause" in it || "resume" in it })
@@ -168,6 +170,42 @@ class PackageQueueTest {
             assertEquals(SendState.Failed, bad.progress.value.state)
             assertEquals(SendState.Done, good.progress.value.state)
             assertTrue("example.invalid/Good.pkg" in server.requests.last().text)
+        }
+    }
+
+    /** The web server waits a moment at the end. What the user adds or tries again in this time has its turn, too. */
+    @Test
+    fun `sends packages that arrive while the server waits`() {
+        val asked = CopyOnWriteArrayList<String>()
+        TestHttpServer { request ->
+            val address = request.text.substringAfter("name=\"url\"\r\n\r\n").substringBefore("\r\n")
+            asked += address
+            // The first package only works with the second try.
+            if (asked.size == 1) return@TestHttpServer TestAnswer(200, "ERROR")
+            thread(isDaemon = true) { quietly { URI(address).toURL().openStream().use { while (it.read(ByteArray(1 shl 16)) >= 0) continue } } }
+            TestAnswer(200, "SUCCESS: ok")
+        }.use { server ->
+            val queue = PackageQueue()
+            val (first, second) = queue.add(listOf(content("One"), content("Two", order = 1)))
+            val operation = Operation()
+            fun waitFor(item: SendItem) {
+                while (item.progress.value.state != SendState.Done || !operation.progress.value.status.startsWith("The console has loaded everything.")) Thread.sleep(20)
+            }
+            thread(isDaemon = true) {
+                waitFor(second)
+                assertEquals(SendState.Failed, first.progress.value.state)
+                queue.retry(first)
+                waitFor(first)
+                waitFor(queue.add(listOf(content("Three", order = 2))).single())
+                // The console has everything, so "Stop" only ends the wait. It also ends the turn of packages that come later.
+                operation.cancel()
+                queue.add(listOf(content("Four", order = 3)))
+            }
+            val handled = queue.run("127.0.0.1", FoundInstaller(InstallerKind.EtaHen2, server.port), "127.0.0.1", 0, operation)
+            while (queue.items.value.size < 4) Thread.sleep(20)
+            assertEquals(List(3) { SendState.Done } + SendState.Waiting, queue.items.value.map { it.progress.value.state })
+            assertEquals(queue.items.value.take(3).toSet(), handled)
+            assertEquals(4, asked.size)
         }
     }
 

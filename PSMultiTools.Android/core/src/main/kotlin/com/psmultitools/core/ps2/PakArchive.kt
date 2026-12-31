@@ -65,12 +65,10 @@ class PakArchive private constructor(private val file: StorageFile, private val 
 
     /** Paths of the extracted files below the target folder, in the order of the entries. Names that would leave the target folder are refused. */
     fun targets(): List<String> {
+        // Without a name an entry has the path of a folder.
+        if (entries.any { parts(it.path).lastOrNull() in listOf(null, "..") }) throw damagedList(file.name)
         val start = parts(baseFolder)
-        return entries.map { entry ->
-            val path = FileNames.partsInside(resolve(start, entry.path).joinToString("/"))
-            if (path.isEmpty()) throw damagedList(file.name)
-            path.joinToString("/")
-        }
+        return entries.map { FileNames.partsInside(resolve(start, it.path).joinToString("/")).joinToString("/") }
     }
 
     /** Writes the plain data of a file. Returns false when its checksum is wrong. */

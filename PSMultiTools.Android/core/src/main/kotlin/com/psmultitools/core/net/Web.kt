@@ -37,25 +37,28 @@ object Web {
     private const val MAX_REDIRECTS = 10
 
     /**
-     * Opens an address and follows redirections, also from http to https. An address with https never leads to one without.
+     * Opens an address and follows redirections, also from http to https. An address with https never leads to one without. Cancelling the operation ends the
+     * wait for the server. For the content of the answer, [Operation.guard] does the same.
      * @param prepare Changes the connection before it is opened, for example its headers.
      */
     fun open(url: String, operation: Operation? = null, method: String = "GET", connectTime: Int = 15_000, answerTime: Int = 25_000, prepare: (HttpURLConnection) -> Unit = {}): WebAnswer {
         var address = WebAddress.clean(url) ?: throw UserException(t("The address has to start with http:// or https://."))
+        val job = operation ?: Operation()
         repeat(MAX_REDIRECTS) {
-            operation?.throwIfCancelled()
+            job.throwIfCancelled()
             val connection = URI(address).toURL().openConnection() as HttpURLConnection
             connection.requestMethod = method
             connection.instanceFollowRedirects = false
             connection.connectTimeout = connectTime
             connection.readTimeout = answerTime
             connection.setRequestProperty("User-Agent", userAgent)
-            prepare(connection)
             val answer = try {
-                WebAnswer(connection, address)
+                job.watch(Closeable { connection.disconnect() }) {
+                    prepare(connection)
+                    WebAnswer(connection, address)
+                }
             } catch (error: IOException) {
                 connection.disconnect()
-                operation?.throwIfCancelled()
                 throw error
             }
             val target = if (answer.status in setOf(301, 302, 303, 307, 308)) answer.header("Location") else null
@@ -76,21 +79,24 @@ object Web {
     fun text(url: String, operation: Operation? = null, maxSize: Int = 32 shl 20): String? = bytes(url, operation, maxSize)?.toString(Charsets.UTF_8)
 
     /** A small file such as a cover, or null when it does not exist. */
-    fun bytes(url: String, operation: Operation? = null, maxSize: Int = 32 shl 20): ByteArray? = open(url, operation).use { answer ->
-        if (answer.status == 404) return null
-        if (answer.status !in 200..299) throw HttpStatusException(answer.status)
-        val data = ByteArrayOutputStream(maxOf(0, minOf(answer.length, maxSize.toLong())).toInt())
-        val buffer = ByteArray(1 shl 16)
-        answer.stream().use { stream ->
-            while (true) {
-                operation?.throwIfCancelled()
-                val read = stream.read(buffer)
-                if (read < 0) break
-                data.write(buffer, 0, read)
-                if (data.size() > maxSize) throw UserException(t("The file at {0} is too large.", url))
+    fun bytes(url: String, operation: Operation? = null, maxSize: Int = 32 shl 20): ByteArray? {
+        val job = operation ?: Operation()
+        return job.guard(open(url, job)) { answer ->
+            if (answer.status == 404) return@guard null
+            if (answer.status !in 200..299) throw HttpStatusException(answer.status)
+            val data = ByteArrayOutputStream(maxOf(0, minOf(answer.length, maxSize.toLong())).toInt())
+            val buffer = ByteArray(1 shl 16)
+            answer.stream().use { stream ->
+                while (true) {
+                    job.throwIfCancelled()
+                    val read = stream.read(buffer)
+                    if (read < 0) break
+                    data.write(buffer, 0, read)
+                    if (data.size() > maxSize) throw UserException(t("The file at {0} is too large.", url))
+                }
             }
+            data.toByteArray()
         }
-        data.toByteArray()
     }
 
     fun json(url: String, operation: Operation? = null): JsonElement {

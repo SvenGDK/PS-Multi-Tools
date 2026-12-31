@@ -156,6 +156,19 @@ object FileNames {
         if (parts.any { it == "." || it == ".." }) throw UserException(t("The entry \"{0}\" points outside of the target folder.", relative))
         return parts.map { clean(it, "_") }
     }
+
+    /**
+     * The paths in the same order, each of them only once. Two files of a console can get the same name on this device, for example "a" and "a ".
+     * Then the second one becomes "a (2)".
+     */
+    fun distinct(paths: List<String>): List<String> {
+        val used = HashSet<String>()
+        return paths.map { path ->
+            val (stem, extension) = split(path.substringAfterLast('/'))
+            val folder = path.substring(0, path.lastIndexOf('/') + 1)
+            generateSequence(1) { it + 1 }.map { if (it == 1) path else "$folder$stem ($it)$extension" }.first { used.add(it.lowercase()) }
+        }
+    }
 }
 
 /** Creates files at relative paths below a folder. It remembers the folders, because looking them up again and again is slow on Android. */

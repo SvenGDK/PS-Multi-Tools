@@ -33,12 +33,7 @@ internal class CardRuns {
             val step = parts.dropLast(1)
             val result = result(step)
             steps++
-            val isSame = when {
-                // The desktop version ends here with an error that is none for the user. This one must have a text.
-                expected.startsWith("?") -> result.startsWith("!") || step[0] == "list"
-                else -> result == expected
-            }
-            if (!isSame) differences += "$case: $line\n    $result"
+            if (result != expected) differences += "$case: $line\n    $result"
         }
         check(changes.entries.isEmpty()) { "Something is left: ${changes.entries.keys}" }
     }

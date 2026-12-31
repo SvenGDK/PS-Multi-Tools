@@ -3,6 +3,7 @@ package com.psmultitools.core.media
 import com.psmultitools.core.OutcomeState
 import com.psmultitools.core.imaging.DdsImage
 import com.psmultitools.core.imaging.Picture
+import com.psmultitools.core.imaging.shrinkInto
 import com.psmultitools.core.imaging.smaller
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.net.ConsoleFtp
@@ -17,6 +18,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.ByteArrayOutputStream
 import java.io.DataOutputStream
+import java.util.Random
 
 class GameAssetsTest {
     private fun game(): MemoryFolder = MemoryFolder("PPSA01234-app0").also { game ->
@@ -61,6 +63,24 @@ class GameAssetsTest {
         assertEquals(1, picture.height)
         assertArrayEquals(intArrayOf(red, 0x40FF0000), picture.argb)
         assertEquals(1, Picture(100, 3, IntArray(300)).smaller(10).height)
+    }
+
+    @Test
+    fun `makes large pictures smaller strip by strip`() {
+        val random = Random(7)
+        val picture = Picture(60, 44, IntArray(60 * 44) { random.nextInt() })
+        val result = IntArray(20 * 14)
+        for (row in 0 until 44 step 12) {
+            val lines = minOf(12, 44 - row)
+            Picture(60, lines, picture.argb.copyOfRange(row * 60, (row + lines) * 60)).shrinkInto(result, 20, row / 3, 3)
+        }
+        assertArrayEquals(picture.smaller(20).argb, result)
+
+        // The short side of a flat texture has fewer pixels than one square. Its small picture was completely transparent.
+        val green = 0xFF00FF00.toInt()
+        val flat = IntArray(204)
+        Picture(2048, 8, IntArray(2048 * 8) { green }).shrinkInto(flat, 204, 0, 10)
+        assertArrayEquals(IntArray(204) { green }, flat)
     }
 
     /** A font file that only has names. */

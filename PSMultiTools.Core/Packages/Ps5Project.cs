@@ -82,16 +82,8 @@ public sealed class Ps5Project
     /// <summary>Encrypted programs of a dump that <see cref="FromFolder"/> replaced by their readable copies, as paths in the package.</summary>
     public IReadOnlyList<string> ReplacedPrograms { get; private set; } = [];
 
-    /// <summary>All files and folders, with the ones inside of virtual folders.</summary>
-    public IReadOnlyList<Ps5ProjectEntry> Entries
-    {
-        get
-        {
-            var entries = new List<Ps5ProjectEntry>();
-            Read(Content, "", 0, entries);
-            return entries;
-        }
-    }
+    /// <summary>All files and folders, with the ones inside of virtual folders. Folders that only hold other entries are left out.</summary>
+    public IReadOnlyList<Ps5ProjectEntry> Entries => [.. ReadEntries().Where(e => !(e.Element.HasElements && IsHolder(e.Element)))];
 
     /// <summary>True when the project leaves out files of all folders.</summary>
     public bool HasGlobalFilter => document.Root!.Element("global_exclude") is { } filter && (filter.HasElements || filter.Value.Trim().Length > 0);
@@ -222,48 +214,66 @@ public sealed class Ps5Project
         if (parts.Length == 0)
         {
             // The content of the folder becomes the root of the package.
-            parent.SetAttributeValue("virtual", null);
-            parent.SetAttributeValue("src_path", source);
-            parent.SetAttributeValue("chunk", chunk > 0 ? chunk : null);
-            return Entries.First(e => e.Element == parent);
+            ChangeFolder(parent, () =>
+            {
+                parent.SetAttributeValue("virtual", null);
+                parent.SetAttributeValue("src_path", source);
+                parent.SetAttributeValue("chunk", chunk > 0 ? chunk : null);
+            });
+            return ReadEntries().First(e => e.Element == parent);
         }
         foreach (string part in parts[..^1])
         {
             var next = Find(parent, part);
             if (next?.Name.LocalName == "file") throw new UserException(T($"{part} is already a file in the project."));
-            if (next is null) parent.Add(next = new XElement("dir", new XAttribute("dst_path", part), new XAttribute("virtual", "true")));
+            if (next is null)
+            {
+                parent.Add(next = CreateHolder(parent, part));
+                // Projects of version 16 have the folders of a file in its name: "data\level.txt".
+                foreach (var inside in parent.Elements().Where(e => NameOf(e).StartsWith(part + "/", StringComparison.OrdinalIgnoreCase)).ToList())
+                {
+                    inside.Remove();
+                    inside.SetAttributeValue("dst_path", NameOf(inside)[(part.Length + 1)..]);
+                    next.Add(inside);
+                }
+            }
             parent = next;
         }
-        var children = Find(parent, parts[^1])?.Name.LocalName == "dir" && isFolder ? Find(parent, parts[^1])!.Elements().ToList() : [];
-        Find(parent, parts[^1])?.Remove();
-        foreach (var child in children) child.Remove();
-        var element = new XElement(isFolder ? "dir" : "file", new XAttribute("dst_path", parts[^1]), new XAttribute("src_path", source), children);
+        var element = new XElement(isFolder ? "dir" : "file", new XAttribute("dst_path", parts[^1]), new XAttribute("src_path", source));
         if (chunk > 0) element.SetAttributeValue("chunk", chunk);
-        parent.Add(element);
-        return Entries.First(e => e.Element == element);
+        if (Find(parent, parts[^1]) is { } existing && existing.Name == element.Name)
+        {
+            // Entries inside of a folder stay.
+            ChangeFolder(existing, () => existing.ReplaceAttributes(element.Attributes()));
+            element = existing;
+        }
+        else
+        {
+            Find(parent, parts[^1])?.Remove();
+            parent.Add(element);
+        }
+        return ReadEntries().First(e => e.Element == element);
     }
 
     /// <summary>Takes an entry out of the project. The file itself stays.</summary>
     public void Remove(Ps5ProjectEntry entry)
     {
         var element = entry.Element;
-        if (element == Content)
+        if (element == Content || element.HasElements)
         {
-            foreach (string name in (string[])["src_path", "file_include", "file_exclude", "dir_include", "dir_exclude", "chunk"]) element.SetAttributeValue(name, null);
-            element.SetAttributeValue("virtual", "true");
-            return;
-        }
-        if (element.HasElements)
-        {
-            // Other entries are inside of this folder.
-            foreach (string name in (string[])["src_path", "file_include", "file_exclude", "dir_include", "dir_exclude"]) element.SetAttributeValue(name, null);
-            element.SetAttributeValue("virtual", "true");
+            // Other entries can be inside of this folder.
+            ChangeFolder(element, () =>
+            {
+                foreach (string name in (string[])["src_path", "file_include", "file_exclude", "dir_include", "dir_exclude"]) element.SetAttributeValue(name, null);
+                if (element == Content) element.SetAttributeValue("chunk", null);
+                element.SetAttributeValue("virtual", "true");
+            });
             return;
         }
         for (var parent = element.Parent; ; parent = parent.Parent)
         {
             element.Remove();
-            if (parent is null || parent == Content || parent.HasElements || parent.Attribute("src_path") is not null) return;
+            if (parent is null || parent == Content || parent.HasElements || (parent.Attribute("src_path") is not null && !IsHolder(parent))) return;
             element = parent;
         }
     }
@@ -304,7 +314,49 @@ public sealed class Ps5Project
     }
 
     private static XElement? Find(XElement parent, string name)
-        => parent.Elements().FirstOrDefault(e => string.Equals((string?)e.Attribute("dst_path"), name, StringComparison.OrdinalIgnoreCase));
+        => parent.Elements().FirstOrDefault(e => string.Equals(NameOf(e), name, StringComparison.OrdinalIgnoreCase));
+
+    private static string NameOf(XElement element) => ((string?)element.Attribute("dst_path") ?? "").Replace('\\', '/').Trim('/');
+
+    /// <summary>
+    /// A folder that only holds other entries. In a package such an entry takes the place of everything with its name in the folder around it. So this one
+    /// takes its files from there, with the same settings. Otherwise they would be missing in the package.
+    /// </summary>
+    private XElement CreateHolder(XElement parent, string name)
+    {
+        if (FindOnDisk(parent, name) is not { } found) return new XElement("dir", new XAttribute("dst_path", name), new XAttribute("virtual", "true"));
+        // A path that is relative to the project stays relative.
+        string around = (string)parent.Attribute("src_path")!;
+        return new XElement("dir", new XAttribute("dst_path", found), new XAttribute("src_path", around.TrimEnd('\\', '/') + (around.Contains('\\') ? '\\' : '/') + found),
+            parent.Attributes().Where(a => a.Name.LocalName is not ("dst_path" or "src_path" or "virtual")));
+    }
+
+    /// <summary>The real name of a folder that <paramref name="parent"/> takes from the disk. Null when it has no such folder, or leaves it out.</summary>
+    private string? FindOnDisk(XElement parent, string name)
+    {
+        if ((string?)parent.Attribute("src_path") is not { Length: > 0 } source || (bool.TryParse((string?)parent.Attribute("recurse"), out bool isDeep) && !isDeep)) return null;
+        var left = Patterns(parent, "dir_exclude").Concat((document.Root!.Element("global_exclude")?.Elements("dir_exclude") ?? []).SelectMany(e => Patterns(e, "value")));
+        if (left.Any(p => FileSystemName.MatchesSimpleExpression(p, name) || (!name.Contains('.') && FileSystemName.MatchesSimpleExpression(p, name + ".")))) return null;
+        var folder = new DirectoryInfo(Resolve(source));
+        return folder.Exists ? folder.EnumerateDirectories().FirstOrDefault(d => d.Name.Equals(name, StringComparison.OrdinalIgnoreCase) && !FolderTree.LeadsBack(d))?.Name : null;
+    }
+
+    /// <summary>True for a folder that <see cref="CreateHolder"/> has made. Folders in projects of the publishing tools can look the same.</summary>
+    private bool IsHolder(XElement folder)
+    {
+        return folder.Name == "dir" && folder.Parent is { } parent && Settings(folder).ToHashSet().SetEquals(Settings(CreateHolder(parent, NameOf(folder))));
+
+        IEnumerable<(string, string)> Settings(XElement element)
+            => element.Attributes().Where(a => a.Name != "dst_path").Select(a => (a.Name.LocalName, a.Name == "src_path" ? Resolve(a.Value) : a.Value));
+    }
+
+    /// <summary>Changes a folder. The folders in it that only hold other entries follow, because their files come from the same place.</summary>
+    private void ChangeFolder(XElement folder, Action change)
+    {
+        var holders = folder.Elements().Where(IsHolder).ToList();
+        change();
+        foreach (var holder in holders) ChangeFolder(holder, () => holder.ReplaceAttributes(CreateHolder(folder, NameOf(holder)).Attributes()));
+    }
 
     private static XElement GetOrAdd(XElement parent, string name)
     {
@@ -341,13 +393,20 @@ public sealed class Ps5Project
         foreach (var scenario in scenarios.Elements("scenario")) scenario.Value = string.Join(' ', known.Order());
     }
 
+    private List<Ps5ProjectEntry> ReadEntries()
+    {
+        var entries = new List<Ps5ProjectEntry>();
+        Read(Content, "", 0, entries);
+        return entries;
+    }
+
     private void Read(XElement parent, string prefix, int chunk, List<Ps5ProjectEntry> entries)
     {
         if (parent == Content && (string?)parent.Attribute("src_path") is { Length: > 0 } root)
             entries.Add(new Ps5ProjectEntry("", Resolve(root), true, Number(parent, "chunk"), FilterText(parent)) { Element = parent });
         foreach (var element in parent.Elements())
         {
-            string kind = element.Name.LocalName, name = ((string?)element.Attribute("dst_path") ?? "").Replace('\\', '/').Trim('/');
+            string kind = element.Name.LocalName, name = NameOf(element);
             if (kind is not ("file" or "dir") || name.Length == 0) continue;
             string target = prefix + name;
             int number = element.Attribute("chunk") is null ? chunk : Number(element, "chunk");

@@ -14,6 +14,7 @@ import com.psmultitools.app.ui.onlyFiles
 import com.psmultitools.core.discs.ExistingFiles
 import com.psmultitools.core.discs.JobOutcome
 import com.psmultitools.core.io.FileNames
+import com.psmultitools.core.io.JobFolder
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile

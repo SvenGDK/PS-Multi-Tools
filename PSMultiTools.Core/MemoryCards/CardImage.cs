@@ -18,7 +18,6 @@ public sealed class CardImage
     private const int NumbersPerCluster = ClusterSize / 4;
     private const int EntrySize = 512;
     private const int NameSize = 32;
-    private const int MaxDepth = 32;
     private const uint InUse = 0x80000000;
     private const uint LastCluster = 0xFFFFFFFF;
     private const uint FreeCluster = 0x7FFFFFFF;
@@ -185,7 +184,7 @@ public sealed class CardImage
         CardPath.CheckName(name);
         var existing = Find(path);
         if (existing is { IsFolder: true }) throw new UserException(T($"{name} is already a folder on the memory card."));
-        int clusters = (content.Length + ClusterSize - 1) / ClusterSize, freed = existing is null || IsShared(existing) ? 0 : Chain(existing.Cluster).Count();
+        int clusters = (content.Length + ClusterSize - 1) / ClusterSize, freed = existing is null ? 0 : OnlyIn(existing).Clusters.Count;
         // The folder itself may need one more cluster for its list.
         if (clusters + 1 > FreeClusters() + freed)
             throw new UserException(T($"The memory card does not have enough space for {name}. Needed: {ByteSize.Format(content.Length)}, free: {ByteSize.Format(FreeSpace)}."));
@@ -301,6 +300,7 @@ public sealed class CardImage
     private int AddEntry(Entry folder, string name, ushort mode, int length, uint cluster, DateTime time)
     {
         var entries = Entries(folder).ToList();
+        if (entries.Count < 2) throw new UserException(T("The memory card image is damaged."));
         int index = entries.FindIndex(2, e => !e.IsUsed), place;
         if (index >= 0) place = entries[index].Place;
         else
@@ -328,27 +328,47 @@ public sealed class CardImage
     /// <summary>The length of a folder is in its entry in the folder above. The root keeps it in its own first entry.</summary>
     private static int LengthPlace(Entry folder) => folder.Place;
 
-    private void Remove(Entry entry, int depth = 0)
+    private void Remove(Entry entry)
     {
-        if (entry.IsFolder && depth < MaxDepth) foreach (var child in Entries(entry).Skip(2).Where(e => e.IsUsed).ToList()) Remove(child, depth + 1);
-        bool isShared = IsShared(entry);
-        BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(entry.Place), (ushort)(entry.Mode & ~Exists));
-        TouchPlace(entry.Place);
-        if (!isShared) foreach (int cluster in Chain(entry.Cluster).ToList()) SetFat(cluster, GetFat(cluster) & ~InUse);
+        var (clusters, entries) = OnlyIn(entry);
+        foreach (var gone in entries.Prepend(entry))
+        {
+            BinaryPrimitives.WriteUInt16LittleEndian(data.AsSpan(gone.Place), (ushort)(gone.Mode & ~Exists));
+            TouchPlace(gone.Place);
+        }
+        foreach (int cluster in clusters) SetFat(cluster, GetFat(cluster) & ~InUse);
         searchFrom = 0;
     }
 
-    /// <summary>Free MC Boot stores one program under several names. The data has to stay until the last name is deleted.</summary>
-    private bool IsShared(Entry entry) => !entry.IsFolder && entry.Length > 0 && AllFiles(Root, 0).Count(e => e.Cluster == entry.Cluster) > 1;
-
-    private IEnumerable<Entry> AllFiles(Entry folder, int depth)
+    /// <summary>
+    /// The clusters and entries that nobody reaches without this entry. Free MC Boot stores one program under several names, and on a damaged card two entries can
+    /// lead to the same folder. The data has to stay until the last of them is deleted.
+    /// </summary>
+    private (List<int> Clusters, List<Entry> Entries) OnlyIn(Entry entry)
     {
-        if (depth > MaxDepth) yield break;
-        foreach (var entry in Entries(folder).Skip(2).Where(e => e.IsUsed))
+        var knownClusters = new HashSet<int>();
+        HashSet<int> knownPlaces = [entry.Place];
+        Follow(Root, knownClusters, knownPlaces);
+        return Follow(entry, knownClusters, knownPlaces);
+    }
+
+    /// <summary>All clusters of a file, or of a folder with everything inside. What is known already is left out, so a folder that contains itself has an end, too.</summary>
+    private (List<int> Clusters, List<Entry> Entries) Follow(Entry start, HashSet<int> knownClusters, HashSet<int> knownPlaces)
+    {
+        var clusters = new List<int>();
+        var entries = new List<Entry>();
+        var waiting = new Stack<Entry>([start]);
+        while (waiting.TryPop(out var entry))
         {
-            if (!entry.IsFolder) { yield return entry; continue; }
-            foreach (var file in AllFiles(entry, depth + 1)) yield return file;
+            clusters.AddRange(Chain(entry.Cluster).Where(knownClusters.Add));
+            if (!entry.IsFolder) continue;
+            foreach (var child in Entries(entry).Skip(2).Where(e => e.IsUsed && knownPlaces.Add(e.Place)))
+            {
+                entries.Add(child);
+                waiting.Push(child);
+            }
         }
+        return (clusters, entries);
     }
 
     // --- Clusters ---

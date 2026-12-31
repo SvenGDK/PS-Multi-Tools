@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 // The library names LibOrbisPkg as the source of this part, Copyright (c) 2018-2020 Maxton. License: LGPL-3.0

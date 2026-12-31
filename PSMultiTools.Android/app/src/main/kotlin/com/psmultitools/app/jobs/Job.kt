@@ -79,6 +79,10 @@ class Job internal constructor(val toolId: String, val title: String, val icon: 
     var isStopping by mutableStateOf(false)
         internal set
 
+    /** False for the first moment of a short job. Most of them are done before anybody could read their title, so the page does not change for them. */
+    var isShown by mutableStateOf(kind != JobKind.Short)
+        internal set
+
     var result by mutableStateOf<ToolResult?>(null)
         internal set
 

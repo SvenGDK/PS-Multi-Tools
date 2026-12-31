@@ -50,6 +50,7 @@ public sealed class CompressedIsoStream : ReadOnlyStream
             BlockSize = DaxBlockSize;
             uint version = head.U32Le(8), areas = head.U32Le(12);
             if (version > 1) throw new UserException(T($"DAX version {version} is not supported."));
+            if (Length == 0) throw new UserException(T("The header of the compressed image is damaged."));
             int frames = (int)((Length + DaxBlockSize - 1) / DaxBlockSize);
             index = ReadNumbers(DaxHeaderSize, frames);
             daxSizes = new ushort[frames];
@@ -172,7 +173,11 @@ public sealed class CompressedIsoStream : ReadOnlyStream
                     if (!System.Runtime.InteropServices.MemoryMarshal.TryGetArray(packed, out var array)) array = packed.ToArray();
                     using (var memory = new MemoryStream(array.Array!, array.Offset, array.Count, writable: false))
                     using (Stream unpacker = method == Packing.Zlib ? new ZLibStream(memory, CompressionMode.Decompress) : new DeflateStream(memory, CompressionMode.Decompress))
+                    {
                         written = unpacker.ReadAtLeast(target[..wanted], wanted, throwOnEndOfStream: false);
+                        // zlib data ends with a checksum, which is only compared at its end.
+                        if (method == Packing.Zlib) unpacker.CopyTo(Stream.Null);
+                    }
                     break;
             }
         }

@@ -10,6 +10,8 @@ import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.putI32le
 import com.psmultitools.core.io.putI64be
 import com.psmultitools.core.io.putI64le
+import com.psmultitools.core.io.u8
+import com.psmultitools.core.io.zeroTerminated
 import com.psmultitools.core.ps3.Ps3PupExtractor
 import com.psmultitools.core.ps3.Ps3PupFile
 import com.psmultitools.core.ps3.SelfFile
@@ -69,6 +71,70 @@ class FirmwareTest {
         assertEquals(OutcomeState.Warning, result.state)
         assertTrue("${first.name} could not be unpacked: The compressed block is damaged." in log)
         assertEquals(4, (folder.entries.getValue("parts") as MemoryFolder).entries.size)
+    }
+
+    private class Part(val flags: Int, val stored: ByteArray, val size: Int)
+
+    /** A decrypted update of the PS4. */
+    private fun update(vararg parts: Part): MemoryFile {
+        val start = 32 + parts.size * 32
+        val data = ByteArray(start + parts.sumOf { (it.stored.size + 15) / 16 * 16 })
+        data.putI32le(0, 0x1D3D154F)
+        data[24] = parts.size.toByte()
+        var at = start
+        for ((i, part) in parts.withIndex()) {
+            val entry = 32 + i * 32
+            data.putI32le(entry, part.flags)
+            data.putI64le(entry + 8, at.toLong())
+            data.putI64le(entry + 16, part.stored.size.toLong())
+            data.putI64le(entry + 24, part.size.toLong())
+            part.stored.copyInto(data, at)
+            at += (part.stored.size + 15) / 16 * 16
+        }
+        return MemoryFile("a", data)
+    }
+
+    private fun pack(data: ByteArray, withWrongChecksum: Boolean): ByteArray {
+        val deflater = java.util.zip.Deflater(9).apply { setInput(data) }.apply { finish() }
+        val packed = ByteArray(data.size + 1000)
+        return packed.copyOf(deflater.deflate(packed)).also { if (withWrongChecksum) it[it.size - 1] = (it.last() + 1).toByte() }
+    }
+
+    /** One part, and the same data as a block of [blockSize] bytes with its table. */
+    private fun updateWith(data: ByteArray, blockSize: Int, isWrong: Boolean): MemoryFile {
+        val packed = pack(data, isWrong)
+        val fill = -packed.size and 15
+        val table = ByteArray(40).also { it.putI32le(36, packed.size + fill or fill) }
+        val shift = Integer.numberOfTrailingZeros(blockSize) - 12
+        return update(Part(5 shl 20 or 8, packed, data.size), Part(6 shl 20 or 0x808 or (shift shl 12), packed.copyOf(packed.size + fill), data.size), Part(1 shl 20 or 1, table, table.size))
+    }
+
+    private fun noise(count: Int, size: Int, seed: Int = 0) = ByteArray(size).also { data -> kotlin.random.Random(count + seed * 1_000_000).nextBytes(count).copyInto(data) }
+
+    private fun problemsOf(file: MemoryFile): List<String> = ArrayList<String>().also { log -> PupExtractor.extract(file, MemoryFolder(), false, Operation(log::add)) }.filter { "could not be unpacked" in it }
+
+    /** zlib data ends with a checksum of four bytes. It has to be compared for every size, also when it begins exactly where the buffer for reading ends. */
+    @Test
+    fun `finds wrong checksums at every size`() {
+        val buffer = 1 shl 16
+        val ends = HashSet<Int>()
+        for (i in 0 until 900) {
+            val data = noise(buffer - 400 + i % 150, 2 * buffer, i / 150)
+            val size = pack(data, false).size
+            if (size !in buffer - 2..buffer + 6 || !ends.add(size - 4 - buffer)) continue
+            assertEquals("$size", emptyList<String>(), problemsOf(updateWith(data, 2 * buffer, false)))
+            assertEquals("$size", listOf("secure_modules.bin", "system_fs_image.img").map { "$it could not be unpacked: The compressed block is damaged." }, problemsOf(updateWith(data, 2 * buffer, true)))
+        }
+        assertTrue(ends.toString(), ends.containsAll((-4..1).toList()))
+    }
+
+    /** A short last block can have the same number in its table as one that is stored as it is. A wrong checksum must not turn packed data into plain data. */
+    @Test
+    fun `does not take packed data for plain data`() {
+        // 992 packed bytes with 8 bytes of filling look like the size 1000.
+        val data = (900 until 1000).map { noise(it, 1000) }.first { pack(it, false).size == 984 }
+        assertEquals(emptyList<String>(), problemsOf(updateWith(data, 4096, false)))
+        assertEquals(2, problemsOf(updateWith(data, 4096, true)).size)
     }
 
     @Test
@@ -193,6 +259,69 @@ class FirmwareTest {
         assertArrayEquals(before, archive.data)
         assertEquals(2, folder.entries.size)
     }
+
+    /** Real archives of the firmware versions 1.50 to 4.82. They stay as they are, and a replaced entry gets the owner that the rest of its archive has. */
+    @Test
+    fun `keeps the owner that the firmware of an archive has`() {
+        val archives = firmwareArchives()
+        assertEquals(21, archives.size)
+        for ((name, headers) in archives) {
+            val real = archiveOf(headers)
+            val file = MemoryFile("real.tar", real.clone())
+            assertEquals(headers.map { it.zeroTerminated(0, 100) }, TarFixer.fix(file, Operation()))
+            assertArrayEquals(name, real, file.data)
+            if (headers.size == 1) continue
+            for ((user, id) in listOf("user" to 1000, "root" to 0)) {
+                val changed = MemoryFile("real.tar", archiveOf(listOf(withOwner(headers[0], user, id, user, id)) + headers.drop(1)))
+                TarFixer.fix(changed, Operation())
+                assertArrayEquals("$name with an entry of $user", real, changed.data)
+            }
+        }
+    }
+
+    /** An archive that no longer has an entry with the owner of its firmware gets the one of 3.55. */
+    @Test
+    fun `gives other archives the owner of firmware 3_55`() {
+        val headers = firmwareArchives().getValue("3.55 update_files.tar")
+        // Older programs wrote the rights 0644 (420) in the place of the user ID.
+        for ((user, group) in listOf(("user" to 1000) to ("users" to 1000), ("root" to 0) to ("root" to 0), ("make_pup2" to 420) to ("psnes" to 700), ("pup_tool" to 420) to ("psnes" to 700))) {
+            val file = MemoryFile("new.tar", archiveOf(headers.map { withOwner(it, user.first, user.second, group.first, group.second) }))
+            TarFixer.fix(file, Operation())
+            assertArrayEquals(user.toString(), archiveOf(headers), file.data)
+        }
+    }
+
+    /** Headers of real firmware files. The tests of the desktop program read the same list. */
+    private fun firmwareArchives(): Map<String, List<ByteArray>> = table("firmware-headers.txt").groupBy({ it[0] }) { parts ->
+        val header = ByteArray(512)
+        val places = listOf(0, 0x64, 0x6C, 0x74, 0x7C, 0x88, 0x94, 0x9C, 0x109, 0x129, 0x149)
+        for ((place, text) in places.zip(parts.drop(1))) header.put(place, text)
+        header.put(0x94, parts[7] + "\u0000 ")
+        header.put(0x101, "ustar  ")
+        header.put(0x151, parts[11])
+        assertEquals(parts[7], checksumOf(header))
+        header
+    }
+
+    /** An archive with these headers. The files in it are empty space. */
+    private fun archiveOf(headers: List<ByteArray>): ByteArray =
+        headers.fold(ByteArray(0)) { data, header -> data + header + ByteArray((header.zeroTerminated(0x7C, 12).toInt(8) + 511) / 512 * 512) } + ByteArray(1024)
+
+    /** The header with an owner as the tar programs of today write it. */
+    private fun withOwner(source: ByteArray, user: String, userId: Int, group: String, groupId: Int): ByteArray = source.clone().also { header ->
+        header.fill(0, 0x101, 0x159)
+        header.put(0x6C, userId.toString(8).padStart(6, '0') + " \u0000" + groupId.toString(8).padStart(6, '0') + " \u0000")
+        header.put(0x101, "ustar\u000000$user")
+        header.put(0x129, group)
+        header.put(0x94, checksumOf(header) + "\u0000 ")
+    }
+
+    private fun ByteArray.put(offset: Int, text: String) {
+        text.toByteArray(Charsets.ISO_8859_1).copyInto(this, offset)
+    }
+
+    private fun checksumOf(header: ByteArray): String =
+        (header.indices.sumOf { if (it in 0x94 until 0x9C) 0 else header.u8(it) } + 8 * ' '.code).toString(8).padStart(6, '0')
 
     @Test
     fun `changes nothing in an archive that is damaged`() {

@@ -231,20 +231,22 @@ public sealed partial class JsonListRow(JsonEditorTool editor, JsonKey key) : Js
     {
         int index = Items.IndexOf(entry);
         if (IsReading || index < 0) return;
-        Editor.Change(this, root => ((JsonArray)root.Find(Path)!)[index] = text.Trim().PadRight(Key.EntryLength));
+        Editor.Change(this, root => root.List(Path)[index] = text.Trim().PadRight(Key.EntryLength));
         CheckItems();
     }
 
     internal void RemoveEntry(JsonListEntry entry)
     {
         int index = Items.IndexOf(entry);
+        // The second click of a double click comes after the entry is gone.
+        if (index < 0) return;
         // Lists with a fixed number of places keep the place.
         if (Key.EntryLength > 0) entry.Text = "";
-        else Editor.Change(null, root => ((JsonArray)root.Find(Path)!).RemoveAt(index));
+        else Editor.Change(null, root => root.List(Path).RemoveAt(index));
     }
 
     [RelayCommand]
-    private void AddEntry() => Editor.Change(null, root => ((JsonArray)root.Find(Path)!).Add((JsonNode?)new string(' ', Key.EntryLength)));
+    private void AddEntry() => Editor.Change(null, root => root.List(Path).Add((JsonNode?)new string(' ', Key.EntryLength)));
 
     private void CheckItems()
     {
@@ -296,7 +298,7 @@ public sealed partial class JsonIntentsRow(JsonEditorTool editor, JsonKey key) :
         if (IsReading || index < 0) return;
         Editor.Change(this, root =>
         {
-            var list = (JsonArray)root.Find(Path)!;
+            var list = root.List(Path);
             if (list[index] is JsonObject item) item[KindOfIntent] = JsonNode.Parse(choice.Json);
             else list[index] = new JsonObject { [KindOfIntent] = JsonNode.Parse(choice.Json) };
         });
@@ -305,11 +307,11 @@ public sealed partial class JsonIntentsRow(JsonEditorTool editor, JsonKey key) :
     internal void RemoveEntry(JsonIntentEntry entry)
     {
         int index = Items.IndexOf(entry);
-        Editor.Change(null, root => ((JsonArray)root.Find(Path)!).RemoveAt(index));
+        if (index >= 0) Editor.Change(null, root => root.List(Path).RemoveAt(index));
     }
 
     [RelayCommand]
-    private void AddEntry() => Editor.Change(null, root => ((JsonArray)root.Find(Path)!).Add((JsonNode?)new JsonObject { [KindOfIntent] = JsonNode.Parse(Key.Choices[0].Json) }));
+    private void AddEntry() => Editor.Change(null, root => root.List(Path).Add((JsonNode?)new JsonObject { [KindOfIntent] = JsonNode.Parse(Key.Choices[0].Json) }));
 }
 
 /// <summary>The title in one language.</summary>

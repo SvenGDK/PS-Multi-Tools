@@ -27,6 +27,9 @@ object Homebrew {
     private val pictureExtensions = listOf(".jpg", ".jpeg", ".png")
     private val drive = Regex("(usb|ext)[0-9]")
 
+    /** The beginnings of paths outside of the folder of a homebrew. */
+    private val ownPlaces = listOf("/mnt/", "/user/", "/system", "/data/homebrew/")
+
     /** All installed homebrew, the internal drive first. */
     fun list(ftp: ConsoleFtp, operation: Operation): List<HomebrewItem> {
         val roots = ArrayList<String>()
@@ -53,8 +56,15 @@ object Homebrew {
         return HomebrewItem(target, hasFile(folder, SCRIPT_NAME))
     }
 
-    /** Folder of the ROM or media files: the value of the script below the folder of the homebrew, which can stand in front of the value in the script, too. */
-    fun contentFolder(item: HomebrewItem, value: String): String = RemotePath.combine(item.path, value.removePrefix("\${window.workingDir}"))
+    /**
+     * Folder of the ROM or media files. Normally the value of the script is a path below the folder of the homebrew. With [isComplete] nothing stands in front of it in
+     * the script. In that case it can also be a place of its own on the console, for example "/mnt/usb0/roms".
+     */
+    fun contentFolder(item: HomebrewItem, value: String, isComplete: Boolean): String =
+        if (isOwnPlace(value, isComplete)) RemotePath.clean(value) else RemotePath.combine(item.path, value)
+
+    /** True for a path of a script that leads out of the folder of the homebrew, see [contentFolder]. */
+    fun isOwnPlace(value: String, isComplete: Boolean): Boolean = isComplete && ownPlaces.any { value.startsWith(it) }
 
     /** All files of a content folder with its subfolders. Pictures that belong to a ROM can be left out. */
     fun listContent(ftp: ConsoleFtp, folder: String, withoutPictures: Boolean, operation: Operation): List<FtpEntry> {

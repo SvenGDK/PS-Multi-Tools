@@ -83,17 +83,13 @@ import com.psmultitools.app.ui.TextInput
 import com.psmultitools.app.ui.WidePage
 import com.psmultitools.app.ui.jobPanel
 import com.psmultitools.app.ui.showJobPanel
-import com.psmultitools.core.Outcome
 import com.psmultitools.core.downloads.FileDownload
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageEntry
-import com.psmultitools.core.io.StorageFile
-import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.describe
 import com.psmultitools.core.net.UntrustedHost
 import com.psmultitools.core.net.Web
-import com.psmultitools.core.packages.PackageMerger
 import com.psmultitools.core.ps5.GameUpdates
 import com.psmultitools.core.ps5.UpdateItem
 import com.psmultitools.core.ps5.UpdatePackage
@@ -299,7 +295,7 @@ class UpdatesTool(info: ToolInfo) : Tool(info) {
         merged = update.name
         perform(t("Merge parts")) { operation ->
             val target = AppHost.output.open()
-            val outcome = if (update.single == null) updates.merge(part.id, target, operation) else update.mergeSingle(target, operation)
+            val outcome = updates.merge(part.id, target, operation)
             ToolResult(outcome.message, files = outcome.files, actions = if (AppHost.tools.find(SENDER) == null) emptyList() else listOf(ResultAction(t("Send to console"), { AppIcons.Send }) { send(outcome.files) }))
         }
         scan()
@@ -505,12 +501,7 @@ class UpdatesTool(info: ToolInfo) : Tool(info) {
 private class UpdateSet(val name: String, val items: List<UpdateItem>) {
     val titleId: String = items.first().titleId
 
-    /** The only piece of a small update. It has no number in its name, so only the last part tells that it is not a whole package. */
-    val single: UpdateItem? = items.firstOrNull { it.fileName.equals("$name.pkg", ignoreCase = true) }?.takeIf {
-        val parts = items.mapNotNull { item -> item.update }.filter { update -> update.part.isNotEmpty() }
-        parts.isNotEmpty() && parts.all { update -> update.isSource }
-    }
-    val parts: List<UpdateItem> = items.filter { it === single || !it.update?.part.isNullOrEmpty() }
+    val parts: List<UpdateItem> = items.filter { it.isPiece || isFirstOfTwo(it) }
     val isMerged: Boolean = items.any { it.isMerged }
 
     /** True when all listed parts are on this device. */
@@ -522,12 +513,11 @@ private class UpdateSet(val name: String, val items: List<UpdateItem>) {
     /** For example "01.10" in "UP9000-PPSA01325_00-ASTROBOT00000000-A0110-V0100". */
     val version: String? = versionInName.find(name)?.let { "${it.groupValues[1]}.${it.groupValues[2]}" }
 
-    /** Joins [single] and the last part. The merger knows the first piece of an update by its number. */
-    fun mergeSingle(target: StorageFolder, operation: Operation): Outcome {
-        val files = parts.mapNotNull { it.file }.map { file -> if (file.name.equals("$name.pkg", ignoreCase = true)) object : StorageFile by file { override val name = "${this@UpdateSet.name}_0.pkg" } else file }
-        val set = PackageMerger.find(files).sets.single()
-        val file = PackageMerger.merge(set, target, operation)
-        return Outcome(t(set.parts.size, "{0} part was merged into {1}.", "{0} parts were merged into {1}.", set.parts.size, set.outputName), files = listOf(file))
+    /** The first part of an update with only two has no number in its name. Before its download only the last part tells that it is not a whole package. */
+    private fun isFirstOfTwo(item: UpdateItem): Boolean {
+        if (item.file != null || !item.fileName.equals("$name.pkg", ignoreCase = true)) return false
+        val numbered = items.filter { it.isPiece }
+        return numbered.isNotEmpty() && numbered.all { it.update?.isSource == true }
     }
 
     /** The name of the update stands above all files, so only their ends are different. */

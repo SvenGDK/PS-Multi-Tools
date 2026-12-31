@@ -53,6 +53,7 @@ import com.psmultitools.app.ui.Bitmaps
 import com.psmultitools.app.ui.Hint
 import com.psmultitools.app.ui.IconAction
 import com.psmultitools.app.ui.Text
+import com.psmultitools.core.text.mark
 import com.psmultitools.core.text.t
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -104,7 +105,7 @@ internal fun PictureViewer(pictures: List<PackagePicture>, index: Int, onIndex: 
                 IconAction(AppIcons.X, t("Close"), tint = Color.White, onClick = onClose)
                 Text(shown.shortName, Modifier.weight(1f).padding(horizontal = 8.dp), style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 IconAction(AppIcons.Save, t("Save picture"), tint = Color.White) { onSave(shown) }
-                IconAction(AppIcons.Share2, t("Share"), tint = Color.White) { onShare(shown) }
+                IconAction(AppIcons.Share2, t(mark("button", "Share")), tint = Color.White) { onShare(shown) }
             }
             if (message.isNotEmpty()) {
                 val place = Modifier.align(Alignment.BottomCenter).windowInsetsPadding(WindowInsets.safeDrawing).padding(16.dp)

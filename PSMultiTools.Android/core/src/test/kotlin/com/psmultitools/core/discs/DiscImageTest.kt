@@ -6,8 +6,17 @@ import com.psmultitools.core.io.DiskFile
 import com.psmultitools.core.io.DiskFolder
 import com.psmultitools.core.io.MemorySource
 import com.psmultitools.core.io.Operation
+import com.psmultitools.core.io.UserException
+import com.psmultitools.core.io.i64le
+import com.psmultitools.core.io.putI32le
+import com.psmultitools.core.io.putI64le
 import com.psmultitools.core.io.readAll
+import com.psmultitools.core.io.u16le
+import com.psmultitools.core.io.u32le
+import com.psmultitools.core.io.u8
+import java.io.EOFException
 import java.io.File
+import kotlin.random.Random
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -35,9 +44,27 @@ class DiscImageTest {
     fun `lists the files of UDF images`() {
         for (name in listOf("udf", "udf2", "udf250")) {
             val image = MemorySource(Samples.resource("$name.iso.gz"))
-            // The list of parts of this file continues in another block. The library of the desktop program does not read that correctly.
+            // The list of parts of this file continues in another block.
             assertArrayEquals(name, Samples.numbers(2000, 5000), DiscImage.open(image).readFile("more.bin"))
-            assertEquals(name, expected.getValue(name).without("more.bin"), dump(DiscImage.open(image)).without("more.bin"))
+            assertEquals(name, expected[name], dump(DiscImage.open(image)))
+        }
+    }
+
+    /** PS2 discs have files over 1 GB in one part, although its length only has 30 bits. The two bits above tell the kind of the part, for example that it is empty. */
+    @Test
+    fun `finds large files of PS2 discs`() {
+        for (size in listOf(1L shl 30, 0x60001234L, 0xFDCBA987L)) {
+            val image = Samples.resource("udf.iso.gz").copyOf()
+            fun read() = DiscImage.open(MemorySource(image)).find("long.bin")!!
+            val part = read().parts.single()
+            // Its size stands in the entry and in the list of parts, which is at the end of the entry.
+            val entry = (0 until image.size step 2048).single { image.u16le(it) in listOf(261, 266) && image.i64le(it + 56) == part.length && image.u8(it + 34) and 7 < 2 }
+            val fields = entry + if (image.u16le(entry) == 261) 168 else 208
+            val list = fields + 8 + image.u32le(fields).toInt()
+            assertEquals(part.length, image.u32le(list))
+            image.putI64le(entry + 56, size)
+            image.putI32le(list, size.toInt())
+            assertEquals(size to listOf(DiscPart(part.offset, size)), read().let { it.size to it.parts })
         }
     }
 
@@ -111,7 +138,41 @@ class DiscImageTest {
         assertEquals(40L, files.sectorCount)
     }
 
-    private fun String.without(file: String) = lines().filterNot { it.startsWith("$file|") }
+    /** Whatever is damaged in the tables of a disc, its files are read or the message says what is wrong. */
+    @Test
+    fun `names the damage of discs`() {
+        for (name in listOf("udf", "udf250", "ps1")) {
+            val image = Samples.resource("$name.iso.gz").copyOf()
+            val random = Random(5)
+            val results = sortedMapOf<String, Int>()
+            for (sector in 16 until minOf(400, image.size / 2048)) {
+                val before = image.copyOfRange(sector * 2048, sector * 2048 + 2048)
+                val used = before.indexOfLast { it != 0.toByte() } + 1
+                if (used == 0) continue
+                repeat(60) {
+                    repeat(random.nextInt(1, 4)) {
+                        val value = when (random.nextInt(4)) { 0 -> 0; 1 -> 255; 2 -> random.nextInt(16); else -> random.nextInt(256) }
+                        image[sector * 2048 + random.nextInt(used)] = value.toByte()
+                    }
+                    val result = try {
+                        DiscImage.open(MemorySource(image)).use { disc ->
+                            for (entry in disc.files(recursive = true).take(1000)) if (!entry.isFolder) disc.readFile(entry.path, 1 shl 16)
+                        }
+                        "read"
+                    } catch (error: UserException) {
+                        error.message.orEmpty()
+                    } catch (_: EOFException) {
+                        "end"
+                    } catch (error: Exception) {
+                        "! $error ${error.stackTrace.first { "Files" in it.className || "Disc" in it.className }}"
+                    }
+                    results.merge(result, 1, Int::plus)
+                    before.copyInto(image, sector * 2048)
+                }
+            }
+            assertTrue("$name: $results", results.keys.none { it.startsWith("!") } && results.size > 1)
+        }
+    }
 
     private fun dump(disc: DiscImage): String = disc.use {
         buildString {

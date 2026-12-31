@@ -29,17 +29,43 @@ public static class FileNames
         return clean.Length <= 200 ? clean : Path.GetFileNameWithoutExtension(clean)[..Math.Min(180, Path.GetFileNameWithoutExtension(clean).Length)] + Path.GetExtension(clean);
     }
 
+    /// <summary>
+    /// The path in a typed or pasted text. Spaces and quotes around it come from copying. A chosen or dropped path must not go through here, because its name can end with one of them.
+    /// </summary>
+    public static string FromInput(string text)
+    {
+        text = text.Trim();
+        // Windows has no names with quotes. Elsewhere they only stand around the path when the text starts with one.
+        return OperatingSystem.IsWindows() || text.StartsWith('"') ? text.Trim('"') : text;
+    }
+
     /// <summary>The path itself, or "name (2).ext" when it is taken.</summary>
     public static string MakeUnique(string path)
     {
-        if (!File.Exists(path) && !Directory.Exists(path)) return path;
-        string folder = Path.GetDirectoryName(path)!, stem = Path.GetFileNameWithoutExtension(path), extension = Path.GetExtension(path);
-        for (int i = 2; ; i++)
-        {
-            string candidate = Path.Combine(folder, $"{stem} ({i}){extension}");
-            if (!File.Exists(candidate) && !Directory.Exists(candidate)) return candidate;
-        }
+        string candidate = path;
+        for (int i = 2; File.Exists(candidate) || Directory.Exists(candidate); i++) candidate = WithNumber(path, i);
+        return candidate;
     }
+
+    /// <summary>
+    /// The paths in the same order, each of them only once. Two files of a console can get the same name on this computer, for example "a" and "a ". Then the
+    /// second one becomes "a (2)".
+    /// </summary>
+    public static IReadOnlyList<string> Distinct(IEnumerable<string> paths)
+    {
+        var used = new HashSet<string>(OperatingSystem.IsLinux() ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase);
+        var result = new List<string>();
+        foreach (string path in paths)
+        {
+            string candidate = path;
+            for (int i = 2; !used.Add(candidate); i++) candidate = WithNumber(path, i);
+            result.Add(candidate);
+        }
+        return result;
+    }
+
+    private static string WithNumber(string path, int number)
+        => Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)} ({number}){Path.GetExtension(path)}");
 
     /// <summary>
     /// Joins a folder and a path that comes from a package, archive or server. Paths that would leave the folder are refused.

@@ -1,6 +1,5 @@
 package com.psmultitools.app.tools.connection
 
-import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,8 +35,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -74,21 +71,12 @@ import com.psmultitools.core.captures.Capture
 import com.psmultitools.core.captures.CaptureCopy
 import com.psmultitools.core.captures.ConsoleCaptures
 import com.psmultitools.core.io.ByteSize
-import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageFile
-import com.psmultitools.core.io.UserException
-import com.psmultitools.core.io.quietly
 import com.psmultitools.core.net.ConsoleFtp
-import com.psmultitools.core.net.FtpAddress
 import com.psmultitools.core.net.RemotePath
 import com.psmultitools.core.text.Dates
 import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.t
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.withContext
-import java.io.IOException
 
 /** Copies the screenshots and videos of a PS4 or PS5 to the device. */
 class CapturesTool(info: ToolInfo) : Tool(info) {
@@ -103,7 +91,7 @@ class CapturesTool(info: ToolInfo) : Tool(info) {
     private var game by mutableStateOf<String?>(null)
     private var selected by mutableStateOf(emptySet<Capture>())
     private var converts by mutableStateOf(AppHost.settings.value(CONVERTS) != "false")
-    private var previews: Previews? = null
+    private var previews: CapturePreviews? = null
     private val grid = LazyGridState()
 
     override fun onHidden() {
@@ -123,7 +111,7 @@ class CapturesTool(info: ToolInfo) : Tool(info) {
             }
         } ?: return@launch
         previews?.close()
-        previews = Previews(address)
+        previews = CapturePreviews(address)
         captures = found.first
         names = found.second
         kind = Kind.All
@@ -277,56 +265,9 @@ class CapturesTool(info: ToolInfo) : Tool(info) {
         }
     }
 
-    /** Loads the small pictures over a connection of its own and remembers the last ones. */
-    private class Previews(private val address: FtpAddress) {
-        private val cache = object : LruCache<String, ImageBitmap>(MEMORY) {
-            override fun sizeOf(key: String, value: ImageBitmap): Int = value.width * value.height * 4
-        }
-        private val missing = HashSet<String>()
-        private val lock = Mutex()
-        private var operation = Operation()
-        private var ftp: ConsoleFtp? = null
-
-        fun cached(capture: Capture): ImageBitmap? = cache.get(capture.path)
-
-        /** Tiles that scroll out of sight before their turn are cancelled while they wait. */
-        suspend fun load(capture: Capture): ImageBitmap? = lock.withLock {
-            withContext(Dispatchers.IO) {
-                cached(capture) ?: if (capture.path in missing) null else read(capture)
-            }
-        }
-
-        /** Ends the connection. The next tile opens a new one. */
-        fun close() {
-            operation.cancel()
-        }
-
-        private fun read(capture: Capture): ImageBitmap? {
-            if (operation.isCancelled) {
-                quietly { ftp?.close() }
-                ftp = null
-                operation = Operation()
-            }
-            val current = operation
-            try {
-                val connection = ftp ?: ConsoleFtp.connectToAny(address, current).also { ftp = it }
-                val data = current.watch(connection) { ConsoleCaptures.preview(it, capture, current) }
-                val picture = data?.let { Bitmaps.decode(it, WIDTH) }?.asImageBitmap()
-                if (picture == null) missing += capture.path else cache.put(capture.path, picture)
-                return picture
-            } catch (error: Exception) {
-                // The tile keeps its symbol. Copying works without the small pictures.
-                if (error is UserException || error is IOException) missing += capture.path
-                return null
-            }
-        }
-    }
-
     private companion object {
         /** Place of progress and result in the list. */
         const val PANEL = 2
         const val CONVERTS = "captures.converts"
-        const val WIDTH = 480
-        const val MEMORY = 64 shl 20
     }
 }

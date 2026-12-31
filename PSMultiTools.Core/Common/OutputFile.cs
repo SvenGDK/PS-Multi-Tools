@@ -14,6 +14,7 @@ public sealed class OutputFile : IDisposable
         // The new file takes the place of the old one. With a link it has to be the file behind it, otherwise the link would be gone and its
         // file unchanged.
         if (File.Exists(FinalPath) && File.ResolveLinkTarget(FinalPath, returnFinalTarget: true) is { Exists: true } file) FinalPath = file.FullName;
+        if (Directory.Exists(FinalPath)) throw new UserException(T($"{FinalPath} is a folder, not a file."));
         string folder = Path.GetDirectoryName(FinalPath)!;
         Folders.Create(folder);
         if (expectedSize > 0) DiskSpace.Require(folder, expectedSize);

@@ -20,6 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.io.IOException
 import java.util.concurrent.CancellationException
 
 /** What the comparison with the desktop version in [PackagePartsTest] does not show. */
@@ -74,14 +75,69 @@ class SplitFilesTest {
 
     @Test
     fun `a damaged first part does not hide the other packages`() {
-        // The desktop version stops with an error for all packages here.
         val wrong = SplitSamples.packages().also { SplitSamples.change(it, "change x_0.pkg 58=0000000000000080") }
         val sets = PackageMerger.find(wrong.map { (name, data) -> MemoryFile(name, data) }).sets
         assertEquals(listOf("x", "y"), sets.map { it.name })
         assertEquals("The last part (_sc.pkg) does not match the others, or a part is missing or incomplete.", sets[0].problem)
         // The size of the content is so large that the end cannot be a number any more.
         val large = SplitSamples.packages().also { SplitSamples.change(it, "change x_sc.pkg 20=7FFFFFFFFFFFFFFF") }
-        assertEquals("The last part (_sc.pkg) does not match the others, or a part is missing or incomplete.", PackageMerger.find(large.map { (name, data) -> MemoryFile(name, data) }, "x").sets[0].problem)
+        assertTrue(PackageMerger.find(large.map { (name, data) -> MemoryFile(name, data) }, "x").sets[0].problem.orEmpty().startsWith("The last part is incomplete: "))
+    }
+
+    /** The size of the content and the place of the last part are damaged in many ways. As a negative number each of them would look like a small one. */
+    @Test
+    fun `damaged numbers do not look like a complete package`() {
+        val none = "FFFFFFFFFFFFFFFF"
+        val most = "7FFFFFFFFFFFFFFF"
+        val changes = listOf("x_sc.pkg 20=$none", "x_sc.pkg 28=$none", "x_sc.pkg 28=$most", "x_sc.pkg 20=$most;change x_sc.pkg 28=$most", "x_sc.pkg 20=$none;change x_sc.pkg 28=$none")
+        for (change in changes) {
+            val files = SplitSamples.packages().also { SplitSamples.change(it, "change $change") }
+            val problem = PackageMerger.find(files.map { (name, data) -> MemoryFile(name, data) }, "x").sets.single().problem.orEmpty()
+            assertTrue("$change: $problem", problem.startsWith("The last part is incomplete: "))
+        }
+        val place = SplitSamples.packages().also { SplitSamples.change(it, "change x_0.pkg 58=$none") }
+        val sets = PackageMerger.find(place.map { (name, data) -> MemoryFile(name, data) }).sets
+        assertEquals("The last part (_sc.pkg) does not match the others, or a part is missing or incomplete.", sets[0].problem)
+        // The size in the header of a PS4 package.
+        val ps4 = SplitSamples.packages().also { SplitSamples.change(it, "change y_0.pkg 430=$none") }
+        assertTrue(PackageMerger.find(ps4.map { (name, data) -> MemoryFile(name, data) }, "y").sets.single().problem.orEmpty().startsWith("The parts are smaller than the package: "))
+    }
+
+    @Test
+    fun `a file without access does not hide the other packages`() {
+        val lost = object : StorageFile by MemoryFile("a_0.pkg", ByteArray(5000)) {
+            override fun open(): RandomSource = throw IOException("The drive is gone.")
+        }
+        val sets = PackageMerger.find(listOf(lost, MemoryFile("a_1.pkg", ByteArray(10))) + files("x_0.pkg", "x_1.pkg", "x_sc.pkg")).sets
+        assertEquals(listOf("a", "x"), sets.map { it.name })
+        assertEquals("The drive is gone." to null, sets[0].problem to sets[1].problem)
+    }
+
+    /** Some updates, for example of YouTube, have only two files. The first one has no number in its name. */
+    @Test
+    fun `two files are a package`() {
+        val data = TestData.read("ps5.pkg").copyOf(0xF0000)
+        val first = MemoryFile("Tube.PKG", data.copyOf(0xD0000))
+        val last = MemoryFile("tube_sc.pkg", data.copyOfRange(0xD0000, data.size))
+        val all = listOf(last, MemoryFile("other.pkg", ByteArray(9)), first)
+        val found = PackageMerger.find(all)
+        assertEquals(listOf("other.pkg"), found.skipped)
+        val set = found.sets.single()
+        assertEquals(listOf(first, last) to null, set.parts to set.problem)
+        for (part in set.parts) assertEquals(set.parts, PackageMerger.findWith(part, all)?.parts)
+        assertArrayEquals(data, set.open().use { it.readAll() })
+        val folder = save(temporary.newFolder(), mapOf(first.name to first.open().use { it.readAll() }, last.name to last.open().use { it.readAll() }))
+        assertArrayEquals(data, (PackageMerger.merge(PackageMerger.find(folder).sets.single(), folder, Operation()) as DiskFile).file.readBytes())
+
+        // An incomplete last file, and none at all.
+        assertTrue(PackageMerger.find(listOf(first, MemoryFile("Tube_sc.pkg", data.copyOfRange(0xD0000, 0xD1000)))).sets.single().problem.orEmpty().startsWith("The last part is incomplete"))
+        assertEquals(0 to listOf("Tube.PKG"), PackageMerger.find(listOf(first)).let { it.sets.size to it.skipped })
+        assertNull(PackageMerger.findWith(first, listOf(first)))
+        // A complete package next to a last part, and one with the usual parts, is no part.
+        val complete = PackageMerger.find(listOf(MemoryFile("tube.pkg", data), last))
+        assertEquals(listOf("tube.pkg") to "The first part tube_0.pkg is missing.", complete.skipped to complete.sets.single().problem)
+        val usual = PackageMerger.find(listOf(first, MemoryFile("Tube_0.pkg", data.copyOf(0xD0000)), last))
+        assertEquals(listOf("Tube.PKG") to null, usual.skipped to usual.sets.single().problem)
     }
 
     @Test

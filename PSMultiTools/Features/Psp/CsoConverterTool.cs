@@ -26,14 +26,13 @@ public sealed class CsoConverterTool : FormTool
         var options = AddSection(T("Options"), format, level, blockSize);
         AddSection(null, target);
         mode.Changed += _ => UpdateMode();
+        source.Changed += SelectMode;
         UpdateMode();
     }
 
     public override void UseFiles(IReadOnlyList<string> files)
     {
-        if (files.FirstOrDefault(File.Exists) is not { } path) return;
-        source.TryDrop(path);
-        mode.Select(!FileNames.HasExtension(path, ".iso"));
+        if (files.FirstOrDefault(File.Exists) is { } path) source.TryDrop(path);
     }
 
     protected override async Task<string?> ValidateAsync()
@@ -66,6 +65,18 @@ public sealed class CsoConverterTool : FormTool
         string folder = target.IsEmpty ? Path.GetDirectoryName(Path.GetFullPath(source.Value))! : target.Value;
         string extension = IsCompress ? format.ValueAs<CompressedIsoFormat>() == CompressedIsoFormat.Zso ? ".zso" : ".cso" : ".iso";
         return Path.Combine(folder, Path.GetFileNameWithoutExtension(source.Value) + extension);
+    }
+
+    /// <summary>Compressed files get unpacked, all others compressed. The first bytes decide, because the name of a file can be wrong.</summary>
+    private void SelectMode(string path)
+    {
+        if (!File.Exists(path)) return;
+        try
+        {
+            using var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite);
+            mode.Select(!CompressedIsoStream.IsCompressed(file.ReadUpTo(0, 4)));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* The conversion says what is wrong with the file. */ }
     }
 
     private void UpdateMode()

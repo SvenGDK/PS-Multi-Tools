@@ -19,8 +19,8 @@ internal class ZeroSource(override val size: Long) : RandomSource {
 }
 
 /** A file without a drive. Large ones consist of zeros. */
-internal class FakeFile(override val name: String, override val modified: Long = 0, private val open: () -> RandomSource) : StorageFile {
-    constructor(name: String, data: ByteArray) : this(name, 0, { MemorySource(data) })
+internal class FakeFile(override val name: String, override val modified: Long = 0, private val onDelete: (() -> Unit)? = null, private val open: () -> RandomSource) : StorageFile {
+    constructor(name: String, data: ByteArray) : this(name, open = { MemorySource(data) })
 
     override val size: Long = open().size
     override val location: String get() = name
@@ -33,7 +33,7 @@ internal class FakeFile(override val name: String, override val modified: Long =
 
     override fun rename(name: String): StorageEntry = throw UnsupportedOperationException()
 
-    override fun delete() = throw UnsupportedOperationException()
+    override fun delete() = onDelete?.invoke() ?: throw UnsupportedOperationException()
 }
 
 /** A folder without a drive. New files are only counted, their bytes are lost. */

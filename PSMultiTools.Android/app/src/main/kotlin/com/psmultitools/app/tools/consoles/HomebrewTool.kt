@@ -101,6 +101,7 @@ import com.psmultitools.core.net.ConsoleFtp
 import com.psmultitools.core.net.FtpEntry
 import com.psmultitools.core.net.RemotePath
 import com.psmultitools.core.ps5.Homebrew
+import com.psmultitools.core.ps5.HomebrewCommand
 import com.psmultitools.core.ps5.HomebrewContent
 import com.psmultitools.core.ps5.HomebrewEntry
 import com.psmultitools.core.ps5.HomebrewManager
@@ -125,16 +126,17 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
     private val console = ConsoleState(ConsoleId.PS5)
     private val manager = HomebrewManager()
     private val pictures = RomPictures(manager)
-    private val backups = BackupList(TOOL_ID)
+    internal val backups = BackupList(TOOL_ID)
 
     /** The console of the list. All tools share the address field, so it can name another one by now. */
     private var connected by mutableStateOf<ConsoleAddress?>(null)
 
-    /** True while the app reads the list once more. A wide page keeps its two columns meanwhile. */
-    private var isReadingAgain by mutableStateOf(false)
+    /** The old list while the app reads it once more. */
+    private var old by mutableStateOf<HomebrewState?>(null)
 
     /** Folder of the open homebrew on the console, null for the list. */
-    private var opened by mutableStateOf<String?>(null)
+    internal var opened by mutableStateOf<String?>(null)
+        private set
     private var tab by mutableStateOf(Tab.Settings)
     private var listing by mutableStateOf<Listing?>(null)
     private var openFile by mutableStateOf<String?>(null)
@@ -147,13 +149,15 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
     private var fileProblem by mutableStateOf<String?>(null)
 
     /** Changed values by the folder of their homebrew. They stay until the user saves or undoes them. */
-    private var drafts by mutableStateOf(emptyMap<String, Map<ScriptField, String>>())
+    internal var drafts by mutableStateOf(emptyMap<String, Map<ScriptField, String>>())
+        private set
 
     override fun onShown() = launch { backups.refresh() }
 
-    private fun connect() = launch {
+    internal fun connect() = launch {
         val address = addressOf(console, isHidden = manager.state.value.isConnected) ?: return@launch
-        if (address.host != connected?.host) {
+        val isSame = address.host == connected?.host
+        if (!isSame) {
             // The changes belong to the console of the old list.
             val count = drafts.values.sumOf { it.size }
             val question = t(count, "{0} change on this page will be lost.", "{0} changes on this page will be lost.", count)
@@ -162,22 +166,31 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
             opened = null
         }
         connected = address
-        isReadingAgain = manager.state.value.isConnected
+        old = manager.state.value.takeIf { isSame && it.isConnected }
         perform(t("Connecting"), JobKind.Console) {
             manager.connect(address.ftp, it)
             null
         }
-        isReadingAgain = false
+        old = null
         manager.state.value.entries?.let { entries -> drafts = drafts.filterKeys { path -> entries.any { it.item.path == path } } }
         listing = null
         tab = Tab.Settings
         pictures.clear()
     }
 
+    internal val state: HomebrewState get() = shown(manager.state.value)
+
+    /** What the page shows. While the app reads the list once more, the old names and icons stay until the new ones arrive one after the other. */
+    private fun shown(state: HomebrewState): HomebrewState {
+        val before = old ?: return state
+        val entries = state.entries ?: return before
+        return state.copy(entries = entries.map { entry -> if (entry.values.isEmpty() && entry.icon == null) before.entries.orEmpty().firstOrNull { it.item == entry.item } ?: entry else entry })
+    }
+
     /** The console of the list. Without a list it is the one of the address field. */
     private fun currentAddress(): ConsoleAddress? = if (manager.state.value.isConnected) connected else addressOf(console, isHidden = false)
 
-    private fun open(entry: HomebrewEntry) {
+    internal fun open(entry: HomebrewEntry) {
         if (opened == entry.item.path) return
         forgetResult()
         opened = entry.item.path
@@ -219,7 +232,7 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
         if (listing === current) listing = found
     }
 
-    private fun edit(entry: HomebrewEntry, field: ScriptField, text: String) {
+    internal fun edit(entry: HomebrewEntry, field: ScriptField, text: String) {
         val path = entry.item.path
         val values = drafts[path].orEmpty().let { if (text == entry.values[field]) it - field else it + (field to text) }
         drafts = if (values.isEmpty()) drafts - path else drafts + (path to values)
@@ -238,36 +251,37 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
     private suspend fun confirmReplacement(title: String, path: String, host: String, action: String): Boolean =
         AppHost.dialogs.confirm(title, t("This replaces {0} on the PS5 at {1}. The app saves the original on this device first.", path, host), action)
 
-    private fun save(entry: HomebrewEntry) = launch {
-        val address = connected?.ftp ?: return@launch
+    internal fun save(entry: HomebrewEntry) = launch {
+        val host = connected?.host ?: return@launch
         val changes = drafts[entry.item.path].orEmpty()
-        if (changes.any { (field, text) -> problemOf(field, text) != null } || !confirmReplacement(t("Save homebrew.js"), entry.item.scriptPath, address.host, t("Save"))) return@launch
-        perform(t("Save homebrew.js"), JobKind.Console) { operation ->
-            val original = operation.guard(ConsoleFtp.connectToAny(address, operation)) { it.read(entry.item.scriptPath, operation) }
-            if (original != null) AppHost.backups.create(address.host, TOOL_ID, t("homebrew.js of {0} changed", entry.name)).add(Homebrew.SCRIPT_NAME, entry.item.scriptPath, original)
+        if (changes.any { (field, text) -> problemOf(field, text) != null } || !confirmReplacement(t("Save homebrew.js"), entry.item.scriptPath, host, t("Save"))) return@launch
+        val isSaved = perform(t("Save homebrew.js"), JobKind.Console) { operation ->
+            manager.keepOriginal(entry.item.scriptPath, TOOL_ID, t("homebrew.js of {0} changed", entry.name), AppHost.backups, operation)
             ToolResult(manager.save(entry, entry.values + changes, operation))
-        } ?: return@launch
-        drafts = drafts - entry.item.path
+        } != null
+        if (isSaved) drafts = drafts - entry.item.path
+        // Also after a failure, because the backup can be there already.
         backups.refresh()
     }
 
-    private fun replaceIcon(entry: HomebrewEntry, file: StorageFile) = launch {
-        val address = connected?.ftp ?: return@launch
-        if (!confirmReplacement(t("Replace icon"), entry.item.iconPath, address.host, t("Replace"))) return@launch
+    internal fun replaceIcon(entry: HomebrewEntry, file: StorageFile) = launch {
+        val host = connected?.host ?: return@launch
+        if (!confirmReplacement(t("Replace icon"), entry.item.iconPath, host, t("Replace"))) return@launch
         perform(t("Replace icon"), JobKind.Console) { operation ->
             val png = HomebrewPictures.convert(read(file), isPng = true, HomebrewPictures.ICON)
-            entry.icon?.let { AppHost.backups.create(address.host, TOOL_ID, t("icon of {0} replaced", entry.name)).add("icon0.png", entry.item.iconPath, it) }
+            manager.keepOriginal(entry.item.iconPath, TOOL_ID, t("icon of {0} replaced", entry.name), AppHost.backups, operation)
             ToolResult(manager.replaceIcon(entry, png, operation))
         }
         backups.refresh()
     }
 
-    private fun restore() = launch {
+    internal fun restore() = launch {
         val address = currentAddress()?.ftp ?: return@launch
         val backup = backups.choose() ?: return@launch
         val question = t("The files from the backup \"{0}\" will be written to the PS5 at {1}. Changes that the console has made since then will be lost.", backup.title, address.host)
         if (!AppHost.dialogs.confirm(t("Restore the backup"), question, t("Restore"), isDangerous = true)) return@launch
         val isConnected = manager.state.value.isConnected
+        old = manager.state.value.takeIf { isConnected }
         perform(t(mark("name of a running job", "Restore a backup")), JobKind.Console) { operation ->
             // Without a guard: after "Cancel" the connection still has to remove the unfinished file.
             ConsoleFtp.connectToAny(address, operation).use { backup.restore(it, operation) }
@@ -275,6 +289,7 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
             if (isConnected) manager.connect(address, operation)
             ToolResult(t("The original files are back on the PS5."))
         }
+        old = null
         pictures.clear()
     }
 
@@ -343,16 +358,13 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
     }
 
     private fun replacePicture(entry: HomebrewEntry, rom: FtpEntry, file: StorageFile) = launch {
-        val address = connected?.ftp ?: return@launch
         val isNew = pictures.cached(rom) == null
         val title = if (isNew) t("Add picture") else t("Replace picture")
         val question = t("{0} will be the picture of {1} on the PS5.", file.name, rom.name) + if (isNew) "" else " " + t("The app saves the old picture on this device first.")
         if (!AppHost.dialogs.confirm(title, question, t("Save"))) return@launch
         performFor(rom, title) { operation ->
             val picture = HomebrewPictures.convert(read(file), entry.pictureExtension == ".png", HomebrewPictures.ROM)
-            val path = Homebrew.picturePath(rom.path, entry.pictureExtension)
-            val original = operation.guard(ConsoleFtp.connectToAny(address, operation)) { it.read(path, operation) }
-            if (original != null) AppHost.backups.create(address.host, TOOL_ID, t("picture of {0} replaced", rom.name)).add(RemotePath.nameOf(path), path, original)
+            manager.keepOriginal(Homebrew.picturePath(rom.path, entry.pictureExtension), TOOL_ID, t("picture of {0} replaced", rom.name), AppHost.backups, operation)
             manager.replacePicture(entry, rom, picture, operation)
             ToolResult(t("The PS5 has the new picture of {0}.", rom.name))
         }
@@ -373,23 +385,14 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
         load(t("Open websrv")) { WebSrv.pageAddress(address.host, path) }?.let(FileActions::browse)
     }
 
-    private fun start(entry: HomebrewEntry, command: Pair<String, List<String>>) = launch {
+    private fun start(entry: HomebrewEntry, command: HomebrewCommand) = launch {
         val address = connected ?: return@launch
-        perform(t("Start {0}", entry.name), JobKind.Console) {
-            WebSrv.start(address.host, command.first, entry.item.path, command.second, it)
+        val title = t("Start {0}", entry.name)
+        if (!command.isBackground && !AppHost.dialogs.confirm(title, t("A running game ends without saving."), t("Start"))) return@launch
+        perform(title, JobKind.Console) {
+            WebSrv.start(address.host, command, it)
             ToolResult(t("{0} is starting on the console.", entry.name))
         }
-    }
-
-    /** Program and arguments of a homebrew. Null when its script decides them, for example from a list of ROMs. Then only the page of websrv can start it. */
-    private fun commandOf(entry: HomebrewEntry): Pair<String, List<String>>? {
-        if (!entry.item.hasScript) return RemotePath.combine(entry.item.path, Homebrew.PROGRAM_NAME) to emptyList()
-        val values = entry.values
-        val program = values[ScriptField.Program]?.takeIf { it.isNotEmpty() && !isCalculated(it) } ?: return null
-        if (listOf(ScriptField.Environment, ScriptField.RomFolder, ScriptField.MediaFolder).any { !values[it].isNullOrEmpty() }) return null
-        val list = values[ScriptField.Arguments].orEmpty()
-        if (!plainArguments.matches(list)) return null
-        return RemotePath.combine(entry.item.path, program) to argument.findAll(list).map { it.groupValues[1] + it.groupValues[2] }.toList()
     }
 
     /** True for a template text with variables, for example "${window.workingDir}/media". Only the script knows its value. */
@@ -397,9 +400,10 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
 
     @Composable
     override fun Page() {
-        val state by manager.state.collectAsStateWithLifecycle()
+        val current by manager.state.collectAsStateWithLifecycle()
+        val state = shown(current)
         val entry = state.entries?.firstOrNull { it.item.path == opened }
-        val isWide = LocalPageWidth.current >= WidePage && (state.isConnected || isReadingAgain)
+        val isWide = LocalPageWidth.current >= WidePage && state.isConnected
         // Both lists keep their places when a homebrew opens or closes and when the user turns the device.
         val list = rememberLazyListState()
         val details = key(opened) { rememberLazyListState() }
@@ -549,7 +553,7 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
     @Composable
     private fun Header(entry: HomebrewEntry) {
         val picker = rememberLauncherForActivityResult(ChooseFile) { uri -> readFiles(listOfNotNull(uri), AppHost::toast) { replaceIcon(entry, it.single()) } }
-        val command = commandOf(entry)
+        val command = entry.command
         AppCard {
             Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 GameIcon(entry.icon, AppIcons.Gamepad2, 84.dp)
@@ -587,7 +591,7 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
                 text,
                 { edit(entry, field, it) },
                 field.label,
-                help = field.help,
+                help = entry.helpOf(field, text),
                 error = if (field in drafts) problemOf(field, text) else null,
                 enabled = !isBusy,
                 isCode = field.isCode,
@@ -670,9 +674,5 @@ class HomebrewTool(info: ToolInfo) : Tool(info) {
         const val TOOL_ID = "ps5.websrv"
         const val MAX_PICTURE = 64 shl 20
         const val MANY_FILES = 15
-
-        /** A list that only consists of texts, for example "'-fullscreen', '-joy'". Only the script understands texts with a backslash or a variable. */
-        val argument = Regex("""'([^'\\]*)'|"([^"\\]*)"""")
-        val plainArguments = Regex("""\s*(?:(?:'[^'\\]*'|"[^"\\]*")\s*(?:,\s*(?:'[^'\\]*'|"[^"\\]*")\s*)*,?\s*)?""")
     }
 }

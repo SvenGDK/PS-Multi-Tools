@@ -24,6 +24,7 @@ import com.psmultitools.app.ui.Text
 import com.psmultitools.core.imaging.DdsImage
 import com.psmultitools.core.imaging.Picture
 import com.psmultitools.core.imaging.Pictures
+import com.psmultitools.core.imaging.shrinkInto
 import com.psmultitools.core.imaging.smaller
 import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.RandomSource
@@ -272,7 +273,7 @@ private class TextureReader(private val source: RandomSource, private val header
         val rows = step * 4 * maxOf(1, 16 / step)
         for (row in 0 until height step rows) {
             val strip = decode(width, minOf(rows, height - row), start + row / 4 * line)
-            shrink(strip, step, result, maxOf(1, width / step), row / step)
+            strip.shrinkInto(result, maxOf(1, width / step), row / step, step)
         }
         return Picture(maxOf(1, width / step), maxOf(1, height / step), result)
     }
@@ -288,30 +289,6 @@ private class TextureReader(private val source: RandomSource, private val header
         if (source.size - start < size) throw UserException(t("The DDS picture is incomplete."))
         source.readFully(start, part, dataStart, size)
         return DdsImage.decode(part)
-    }
-
-    /** Writes the mean color of each square into the result. Colors count as much as they are visible, so transparent parts leave no dark edges. */
-    private fun shrink(strip: Picture, step: Int, result: IntArray, width: Int, firstRow: Int) {
-        for (y in 0 until strip.height / step) {
-            if ((firstRow + y + 1) * width > result.size) return
-            for (x in 0 until width) {
-                var alpha = 0L
-                var red = 0L
-                var green = 0L
-                var blue = 0L
-                for (row in y * step until y * step + step) {
-                    for (i in row * strip.width + x * step until row * strip.width + minOf(x * step + step, strip.width)) {
-                        val pixel = strip.argb[i]
-                        val part = pixel ushr 24
-                        alpha += part
-                        red += (pixel ushr 16 and 255) * part
-                        green += (pixel ushr 8 and 255) * part
-                        blue += (pixel and 255) * part
-                    }
-                }
-                if (alpha > 0) result[(firstRow + y) * width + x] = ((alpha / (step * step)).toInt() shl 24) or ((red / alpha).toInt() shl 16) or ((green / alpha).toInt() shl 8) or (blue / alpha).toInt()
-            }
-        }
     }
 
     private companion object {

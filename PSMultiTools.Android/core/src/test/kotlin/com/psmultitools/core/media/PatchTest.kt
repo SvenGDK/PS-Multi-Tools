@@ -111,6 +111,13 @@ class PatchTest {
     }
 
     @Test
+    fun `names new patches`() {
+        for ((name, wanted) in listOf("" to "libc.bps", "  " to "libc.bps", ".bps" to "libc.bps", "fix" to "fix.bps", " fix.bps " to "fix.bps", "a/b" to "a-b.bps")) {
+            assertEquals(wanted, LibraryPatcher.patchName(name, "libc.prx"))
+        }
+    }
+
+    @Test
     fun `changes the import of libc`() {
         val missing = "4h6F1LLbTiw#A#B".toByteArray()
         val replacement = "IWIBBdTHit4#A#B".toByteArray()

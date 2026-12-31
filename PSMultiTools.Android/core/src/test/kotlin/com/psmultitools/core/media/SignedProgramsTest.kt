@@ -75,6 +75,18 @@ class SignedProgramsTest {
         assertEquals(listOf(0, 3, 0, 0), countsOf(game))
     }
 
+    /** A file that only has the ending as its name is no original. The others have to come back all the same. */
+    @Test
+    fun `leaves out a file without a name`() {
+        val game = game()
+        (game.folder("sce_module") as MemoryFolder).put(".esbak", signed)
+        (game.folder("x") as MemoryFolder).put("y.prx.esbak", library)
+        assertEquals(listOf(2, 1, 1, 0), countsOf(game))
+        assertEquals("1 program was restored.", SignedPrograms.restore(game, Operation()).message)
+        assertArrayEquals(library, game.file("x/y.prx").data)
+        assertArrayEquals(signed, game.file("sce_module/.esbak").data)
+    }
+
     @Test
     fun `leaves a damaged program unchanged`() {
         val game = game()

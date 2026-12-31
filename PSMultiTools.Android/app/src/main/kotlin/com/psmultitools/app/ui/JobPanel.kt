@@ -72,7 +72,6 @@ import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.mark
 import com.psmultitools.core.text.t
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.takeWhile
 import kotlinx.coroutines.launch
 
@@ -122,7 +121,7 @@ private fun rememberPagePart(): PagePart {
 }
 
 /** True when there is a progress, a result or a log to show. */
-val Tool.hasPanel: Boolean get() = isBusy || result?.isEmpty == false || hasLog
+val Tool.hasPanel: Boolean get() = (isBusy && job?.isShown == true) || result?.isEmpty == false || hasLog
 
 /** False for a log that only repeats the result. It says nothing new. */
 private val Tool.hasLog: Boolean
@@ -151,13 +150,7 @@ fun Modifier.scrolledTo(isNew: Boolean): Modifier {
 
 @Composable
 fun ProgressCard(job: Job, onCancel: () -> Unit) {
-    // A short job is mostly done before anybody could read its title.
-    var isShown by remember(job) { mutableStateOf(job.kind != JobKind.Short) }
-    LaunchedEffect(job) {
-        delay(400)
-        isShown = true
-    }
-    if (!isShown) return
+    if (!job.isShown) return
     AppCard {
         Row(Modifier.semantics { liveRegion = LiveRegionMode.Polite }, Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
             Column(Modifier.weight(1f), Arrangement.spacedBy(2.dp)) {

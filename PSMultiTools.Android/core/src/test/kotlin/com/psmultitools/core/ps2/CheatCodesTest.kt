@@ -41,6 +41,19 @@ class CheatCodesTest {
     }
 
     @Test
+    fun `tells pasted text from typed text`() {
+        val pnach = "patch=1,EE,2012ABCD,extended,00000001\n"
+        val raw = "2012ABCD 00000001\n"
+        for ((before, after) in listOf("" to pnach, pnach to raw, raw to pnach, raw to raw + raw, raw to "2012ABCE 00000001\n".replace("ABCE", "FFFF"), "\n" to raw)) {
+            assertEquals("$before -> $after", true, CheatCodes.isPasted(before, after))
+        }
+        // One letter more, one less, another one, or a deleted line
+        for ((before, after) in listOf("" to "p", raw to raw + "2", raw to raw.dropLast(1), raw to raw.replace('D', 'E'), raw + raw to raw, raw to "", raw to raw, "11" to "111")) {
+            assertEquals("$before -> $after", false, CheatCodes.isPasted(before, after))
+        }
+    }
+
+    @Test
     fun `suggests names for files`() {
         assertEquals(expected["pnachname"], CheatCodes.pnachName("SLUS-20062", 0x1A2B3C) + "|" + CheatCodes.pnachName("", 0xFFFFFFFF))
         val game = Ps2Program("SLUS-20062", 0x1A2B3C4D)

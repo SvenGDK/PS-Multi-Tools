@@ -100,6 +100,7 @@ public sealed partial class PkgSenderTool : ToolViewModel
         var console = AppHost.Settings.Values.GetValueOrDefault(ConsoleKey) == nameof(ConsoleId.PS4) ? ConsoleId.PS4 : ConsoleId.PS5;
         ConsoleChoice = new ChoiceField(T("Console"), [new Choice("PS4", ConsoleId.PS4), new Choice("PS5", ConsoleId.PS5)], console == ConsoleId.PS4 ? 0 : 1) { AsButtons = true };
         Address = ConsoleAddressField.HostOnly(console);
+        Address.Consoles = ConsoleChoice;
         Installer = new ChoiceField(T("Installer"), InstallersOf(console));
         OwnAddress = new ChoiceField(T("Address of this computer"), [new Choice(T("Automatic"), null)]);
         Port = new NumberField(T("Port of the web server"), 1024, 65534, int.TryParse(AppHost.Settings.Values.GetValueOrDefault(PortKey), NumberStyles.None, CultureInfo.InvariantCulture, out int port) ? port : PkgServer.DefaultPort)

@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.psmultitools.app.AppHost
 import com.psmultitools.app.jobs.JobKind
+import com.psmultitools.app.jobs.ResultState
 import com.psmultitools.app.jobs.ToolResult
 import com.psmultitools.app.shell.Existing
 import com.psmultitools.app.shell.askToReplace
@@ -116,6 +117,7 @@ internal class ResourceTool(info: ToolInfo) : MediaTool(info) {
         current = file
         content = opened
         browser.show(opened?.entries.orEmpty().map { EntryItem(opened!!, it) })
+        opened?.let(ResourceFiles::damageOf)?.let { result = ToolResult(it, ResultState.Warning) }
     }
 
     private fun choose(file: ResourceFile) {
@@ -153,8 +155,7 @@ internal class ResourceTool(info: ToolInfo) : MediaTool(info) {
                 val files = placesFor(order.files, output, operation)
                 if (order.entries == null || opened == null) return@perform ResourceFiles.extract(files, output, options, operation).toResult()
                 val folder = foldersOf(files[0]).fold(output) { folder, name -> folder.folder(FileNames.clean(name)) }
-                val count = opened.extract(folder, order.entries, options, operation)
-                ToolResult(t(count, "{0} file was extracted.", "{0} files were extracted.", count), files = listOf(folder))
+                ResourceFiles.extract(opened, order.entries, folder, options, operation).toResult()
             }
             if (done != null && order.entries != null) browser.selectNone()
         }

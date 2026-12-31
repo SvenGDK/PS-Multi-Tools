@@ -3,6 +3,7 @@ package com.psmultitools.core.net
 import com.psmultitools.core.io.DiskFolder
 import com.psmultitools.core.io.MemorySource
 import com.psmultitools.core.io.Operation
+import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.fileAt
 import com.psmultitools.core.io.quietly
@@ -424,6 +425,19 @@ class ConsoleFtpTest {
         assertEquals("short", server.text("/data/a"))
         ftp.deleteFolder("/data/dir ", operation)
         assertEquals(listOf("/data", "/data/ b", "/data/a"), server.paths)
+    }
+
+    /** Such files have the same name on this device. None may take the place of the other, also not when the download continues later. */
+    @Test
+    fun `downloads files whose names differ only in a space`() {
+        val paths = listOf("/data/a", "/data/a ", "/data/ a", "/data/A", "/data/dir/x.txt", "/data/dir /x.txt")
+        for (path in paths) server.put(path, path)
+        for (run in 0 until 2) {
+            val result = ftp.downloadFolder("/data", local, operation, skipComplete = true)
+            assertEquals(if (run == 0) 6 to 0 else 0 to 6, result.files to result.skipped)
+            val files = local.walk().map { it.second }.filterIsInstance<StorageFile>().toList()
+            assertEquals(paths.sorted(), files.map { file -> file.open().use { String(it.readAll()) } }.sorted())
+        }
     }
 
     @Test

@@ -16,12 +16,11 @@ import com.psmultitools.core.discs.JobOutcome
 import com.psmultitools.core.discs.MissingFilesException
 import com.psmultitools.core.discs.Neighbours
 import com.psmultitools.core.io.FileNames
+import com.psmultitools.core.io.JobFolder
 import com.psmultitools.core.io.Operation
-import com.psmultitools.core.io.PendingFile
 import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
-import com.psmultitools.core.io.quietly
 import com.psmultitools.core.io.uniqueName
 import com.psmultitools.core.text.t
 import kotlinx.coroutines.Dispatchers
@@ -99,7 +98,7 @@ internal abstract class DiscTool(info: ToolInfo) : Tool(info) {
 
     /** Like [run] for jobs that write into the folder for results. Deletes the new files again when the job fails or the user cancels it. */
     protected suspend fun write(title: String, actions: (JobOutcome) -> List<ResultAction> = { emptyList() }, kind: JobKind = JobKind.Work, work: (Operation, JobFolder) -> JobOutcome): ToolResult? =
-        run(title, kind, actions) { operation -> JobFolder(AppHost.output.open()).orNothing { work(operation, it.folder(folderName)) } }
+        run(title, kind, actions) { operation -> JobFolder(AppHost.output.open()).orNothing { work(operation, it.shared(folderName)) } }
 
     /**
      * Gives the name for a new file, which can be another one when the user keeps an existing file. Null when the user cancels.
@@ -111,49 +110,6 @@ internal abstract class DiscTool(info: ToolInfo) : Tool(info) {
             showError(it)
             null
         }
-    }
-}
-
-/** A folder that remembers what a job creates in it. */
-internal class JobFolder private constructor(val folder: StorageFolder, private val record: Record, private val isNew: Boolean) : StorageFolder by folder {
-    private class Record {
-        val made = mutableListOf<StorageEntry>()
-        var files = 0
-    }
-
-    constructor(folder: StorageFolder) : this(folder, Record(), false)
-
-    /** Number of files that are complete. */
-    val fileCount: Int get() = record.files
-
-    override fun folder(name: String): JobFolder {
-        val isMissing = !isNew && folder.find(name) == null
-        val child = folder.folder(name)
-        if (isMissing) record.made += child
-        return JobFolder(child, record, isNew || isMissing)
-    }
-
-    override fun create(name: String): PendingFile {
-        // A new folder goes as a whole. A file that replaces another one stays, because nothing brings the older one back.
-        val isKept = isNew || folder.find(name) != null
-        val file = folder.create(name)
-        return object : PendingFile by file {
-            override fun commit(): StorageFile = file.commit().also {
-                record.files++
-                if (!isKept) record.made += it
-            }
-        }
-    }
-
-    /** Deletes the new files and folders. */
-    fun undo() = record.made.asReversed().forEach { quietly { it.delete() } }
-
-    /** Runs a job that writes into this folder. When it fails, it leaves nothing behind. */
-    inline fun <T> orNothing(block: (JobFolder) -> T): T = try {
-        block(this)
-    } catch (error: Throwable) {
-        undo()
-        throw error
     }
 }
 

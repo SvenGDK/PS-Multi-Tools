@@ -51,5 +51,6 @@ public enum FileKind
     RawCheats,
     MemoryCard,
     Tar,
+    MobileApp,
     Archive,
 }

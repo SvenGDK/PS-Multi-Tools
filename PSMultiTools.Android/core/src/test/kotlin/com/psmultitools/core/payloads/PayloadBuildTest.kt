@@ -46,6 +46,9 @@ class PayloadBuildTest {
     private inner class GitHub(private val conclusion: String = "success", private val files: MutableMap<String, String>) : AutoCloseable {
         val zip = ByteArray(70_000) { (it * 7).toByte() }
         val states = AtomicInteger()
+
+        /** Questions for the build that fail before the next one gets its answer. */
+        val disturbances = AtomicInteger()
         val started = AtomicInteger()
         val storage = TestHttpServer { TestAnswer(200, zip, "application/zip") }
         val api = TestHttpServer(answer = ::answer)
@@ -68,6 +71,7 @@ class PayloadBuildTest {
                     ?: TestAnswer(404, """{"message":"Not Found"}""")
                 path.endsWith("/dispatches") -> TestAnswer(204, "").also { started.incrementAndGet() }
                 "status=in_progress" in path -> TestAnswer(200, """{"workflow_runs":[]}""")
+                started.get() > 0 && "/runs" in path && "/artifacts" !in path && disturbances.getAndDecrement() > 0 -> TestAnswer(502, "<html>Bad gateway</html>")
                 "event=workflow_dispatch" in path -> {
                     val new = if (started.get() > 0) """{"id":78,"html_url":"https://github.com/me/payloads/actions/runs/78"},{"id":77,"html_url":"https://github.com/me/payloads/actions/runs/77"},""" else ""
                     TestAnswer(200, """{"workflow_runs":[$new{"id":5}]}""")
@@ -132,6 +136,19 @@ class PayloadBuildTest {
                 "The source in the repository does not have the setting \"PC_IP\". It is not the version that this page knows.",
                 errorOf { build(server, SelfDecrypterSource("10.0.0.9", null, toUsb = false, withSystem = false)) },
             )
+        }
+    }
+
+    @Test
+    fun `waits for the end of a disturbance`() {
+        val payload = SelfDecrypterSource(null, null, toUsb = false, withSystem = false)
+        gitHub("success", "PS5-SELF-Decrypter/source/main.c" to decrypter).use { server ->
+            server.disturbances.set(9)
+            assertArrayEquals(server.zip, build(server, payload).open().use { it.readAll() })
+        }
+        gitHub("success", "PS5-SELF-Decrypter/source/main.c" to decrypter).use { server ->
+            server.disturbances.set(10)
+            assertEquals("The request to GitHub failed. GitHub answered with error 502.", errorOf { build(server, payload) })
         }
     }
 

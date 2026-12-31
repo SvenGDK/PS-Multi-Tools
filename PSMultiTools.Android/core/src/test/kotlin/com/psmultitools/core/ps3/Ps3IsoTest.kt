@@ -89,6 +89,49 @@ class Ps3IsoTest {
         assertEquals("! Game.ISO has no second part. All parts have to be in the same folder.", attempt { SplitFiles.join(iso, Neighbours(folder), folder, "joined.iso", Operation()).name })
     }
 
+    /** An image without a part of a file would only fail in the game, so it is not created at all. A console that reads the folder over the network does not get it, either. */
+    @Test
+    fun `names the missing parts of a file`() {
+        val first = "! The first part of extra.dat.66601 is missing. All parts have to be in the same folder."
+        val cases = mapOf(
+            listOf("66601") to first, listOf("66601", "66602") to first,
+            listOf("66600", "66602") to "! Part extra.dat.66601 is missing.", listOf("66600", "66601", "66699") to "! Part extra.dat.66602 is missing.",
+        )
+        for ((numbers, message) in cases) {
+            val root = temporary.newFolder()
+            val game = Ps3Samples.writeGame("game", root)
+            fun put(place: String) = numbers.forEach { root.with("$place/extra.dat.$it", byteArrayOf(1, 2, 3)) }
+            fun create(name: String) = attempt { Ps3IsoBuilder.create(game, folder, name, false, Operation()).single().name }
+            fun share() = attempt { FolderDisc.create(listOf(game), "Game", isGame = true).use { "shared" } }
+            // The files of the update are left out anyway, and "file.iso.1" is a normal file in a game.
+            put("PS3_UPDATE")
+            root.with("PS3_GAME/USRDIR/video.iso.1", byteArrayOf(1))
+            assertEquals(listOf("good.iso", "shared"), listOf(create("good.iso"), share()))
+            put("PS3_GAME/USRDIR")
+            assertEquals(listOf(message, message), listOf(create("bad.iso"), share()))
+            assertEquals(null, folder.find("bad.iso"))
+        }
+    }
+
+    @Test
+    fun `names the missing parts of an image`() {
+        val target = temporary.newFolder("gap")
+        val parts = SplitFiles.splitIso(DiskFile(temporary.root.with("Game.iso", createGame())), DiskFolder(target), Operation(), 20L * 2048).map { (it as DiskFile).file }
+        fun near() = Neighbours(DiskFolder(target))
+        fun join(part: File) = attempt { SplitFiles.join(DiskFile(part), near(), folder, "joined.iso", Operation()).name }
+        val second = parts[1].readBytes()
+        parts[1].delete()
+        for (part in listOf(parts[0], parts[2])) {
+            assertEquals("! Part Game.iso.1 is missing.", join(part))
+            Ps3Iso.open(DiskFile(part), near()).use { assertEquals(false, it.isComplete) }
+        }
+        assertEquals(null, folder.find("joined.iso"))
+        // A part of an older image behind a gap does not make a complete image useless.
+        parts[1].writeBytes(second)
+        File(target, "Game.iso.99").writeText("old")
+        Ps3Iso.open(DiskFile(parts[0]), near()).use { assertEquals(true, it.isComplete) }
+    }
+
     @Test
     fun `knows the names of parts`() {
         val names = listOf(

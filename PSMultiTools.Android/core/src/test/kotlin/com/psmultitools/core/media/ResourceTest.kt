@@ -152,6 +152,74 @@ class ResourceTest {
         assertEquals("This is not a PS Vita, PS4 or PS5 resource file.", errorOf { RcoDocument.parse("RCOF".toByteArray()) })
     }
 
+    private fun pack(data: ByteArray): ByteArray = java.io.ByteArrayOutputStream().also { packed -> java.util.zip.DeflaterOutputStream(packed).use { it.write(data) } }.toByteArray()
+
+    /** A resource file whose entries have these values. */
+    private fun resourceOf(vararg entries: List<Pair<String, Any>>): ByteArray =
+        SampleRco.build(SampleRco.Node("resource", emptyList(), SampleRco.Node("filetable", emptyList(), *entries.map { SampleRco.Node("file", it) }.toTypedArray())))
+
+    /** A packed file that cannot be unpacked completely is named. Its packed bytes are no good to anybody, but all other files are. */
+    @Test
+    fun `names damaged entries and extracts the others`() {
+        val text = ("{ \"list\": [" + (0 until 400).joinToString { "${it * it}" } + "] }").toByteArray()
+        for ((damage, hasSize) in listOf("middle", "checksum", "cut").flatMap { listOf(it to true, it to false) } + ("start" to true)) {
+            var packed = pack(text)
+            when (damage) {
+                "middle" -> packed[packed.size / 2] = (packed[packed.size / 2].toInt() xor 0xFF).toByte()
+                "checksum" -> packed[packed.size - 1]++
+                "cut" -> packed = packed.copyOf(packed.size - 20)
+                else -> packed.fill(0, 0, 2)
+            }
+            val size = if (hasSize) listOf("compress" to "on", "origsize" to text.size) else emptyList()
+            val data = resourceOf(listOf("src" to text, "id" to "first"), size + listOf("src" to packed, "id" to "lost"), listOf("src" to pack(text), "id" to "last"))
+            val file = RcoFile.open(MemoryFile("home.rco", data))
+            // The kind of a file is in its first bytes.
+            val name = if (damage == "start") "lost.bin" else "lost.json"
+            assertEquals("$damage $hasSize", listOf("first.json", name, "last.json"), file.entries.map { it.name })
+            assertEquals("$name is damaged or uses an unknown compression method.", errorOf { file.read(file.entries[1]) })
+            assertEquals("No preview. $name is damaged or uses an unknown compression method.", ResourceFiles.preview(file, file.entries[1]).note)
+            assertEquals("1 part could not be read: filetable/$name.", ResourceFiles.damageOf(file))
+            val some = ResourceFiles.extract(file, file.entries.take(2), MemoryFolder(), RcoOptions(), Operation())
+            assertEquals("1 file was extracted. 1 part could not be read: filetable/$name." to OutcomeState.Warning, some.message to some.state)
+
+            val output = MemoryFolder()
+            val log = ArrayList<String>()
+            val result = ResourceFiles.extract(ResourceFiles.of(listOf(MemoryFile("home.rco", data), system())), output, RcoOptions(), Operation(log::add))
+            assertEquals("22 files were extracted. 1 part could not be read: home/filetable/$name.", result.message)
+            assertEquals(OutcomeState.Warning, result.state)
+            assertEquals(listOf("filetable/$name is damaged or uses an unknown compression method.", "home.rco: 2 files", "system.rco: 20 files"), log)
+            for (good in listOf("first", "last")) assertArrayEquals(text, output.file("Converted/home/filetable/$good.json").data)
+            assertEquals(22, count(output))
+        }
+    }
+
+    /** Some files only look like packed ones, and some packed ones are fine although a value next to them is wrong. */
+    @Test
+    fun `does not call files damaged that are fine`() {
+        val text = "{ \"list\": [1, 2, 3] }".toByteArray()
+        val other = byteArrayOf(0x08, 0x1D) + "nothing that is packed".toByteArray()
+        val same = byteArrayOf(0x78, 0x9C.toByte()) + "nothing that is packed".toByteArray()
+        val data = resourceOf(
+            listOf("src" to other, "id" to "other"), listOf("origsize" to same.size, "src" to same, "id" to "same"), listOf("origsize" to 7, "src" to pack(text), "id" to "size"),
+            listOf("src" to pack(text) + ByteArray(20), "id" to "filled"), listOf("origsize" to 0, "src" to pack(ByteArray(0)), "id" to "empty"),
+        )
+        val file = RcoFile.open(MemoryFile("a.rco", data))
+        assertEquals(listOf("other.bin", "same.bin", "size.json", "filled.json", "empty.bin"), file.entries.map { it.name })
+        for ((entry, expected) in file.entries.zip(listOf(other, same, text, text, ByteArray(0)))) assertArrayEquals(entry.name, expected, file.read(entry))
+        val log = ArrayList<String>()
+        assertEquals(5, file.extract(MemoryFolder(), file.entries, RcoOptions(), Operation(log::add)))
+        assertEquals(emptyList<String>(), log)
+    }
+
+    /** The size in the table can be damaged, too. */
+    @Test
+    fun `does not show impossible sizes`() {
+        for (size in listOf(-5, Int.MAX_VALUE)) {
+            val entry = RcoFile.open(MemoryFile("a.rco", resourceOf(listOf("origsize" to size, "src" to ByteArray(100), "id" to "a")))).entries.single()
+            assertEquals(true to 100L, entry.isDamaged to entry.size)
+        }
+    }
+
     @Test
     fun `answers damaged resource files with an error`() {
         checkDamaged(resource("system.rco"), 1500) { data ->

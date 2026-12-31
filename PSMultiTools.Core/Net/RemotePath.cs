@@ -3,8 +3,11 @@ namespace PSMultiTools.Core.Net;
 /// <summary>Paths on a console. They always use "/" and start at the root, on every operating system.</summary>
 public static class RemotePath
 {
-    /// <summary>Full path without double and trailing slashes: "data//homebrew/" becomes "/data/homebrew".</summary>
-    public static string Clean(string path) => "/" + string.Join('/', path.Trim().Split('/', StringSplitOptions.RemoveEmptyEntries).Where(p => p != "."));
+    /// <summary>
+    /// Full path without double and trailing slashes: "data//homebrew/" becomes "/data/homebrew". Spaces stay, because a name can end with one.
+    /// Text that the user has typed has to be trimmed first.
+    /// </summary>
+    public static string Clean(string path) => "/" + string.Join('/', path.Split('/', StringSplitOptions.RemoveEmptyEntries).Where(p => p != "."));
 
     /// <summary>Joins a folder and a name or relative path. Backslashes of a local relative path are converted.</summary>
     public static string Combine(string folder, string name) => Clean(folder + "/" + (Path.DirectorySeparatorChar == '\\' ? name.Replace('\\', '/') : name));

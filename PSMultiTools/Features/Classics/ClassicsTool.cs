@@ -1,6 +1,7 @@
 using PSMultiTools.Core.Classics;
 using PSMultiTools.Core.App;
 using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Discs;
 using PSMultiTools.Core.Formats;
 using PSMultiTools.Core.Packages;
 using PSMultiTools.Services;
@@ -53,6 +54,7 @@ public sealed class ClassicsTool : FormTool
 
     public override void UseFiles(IReadOnlyList<string> files)
     {
+        files = CueSheet.WithoutOwnFiles(files);
         var kind = FileInspector.Identify(files[0]);
         ClassicConsole? found = kind switch
         {

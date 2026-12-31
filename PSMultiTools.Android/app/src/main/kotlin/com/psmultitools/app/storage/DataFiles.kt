@@ -20,6 +20,7 @@ import com.psmultitools.core.io.readAll
 import com.psmultitools.core.io.write
 import com.psmultitools.core.text.mark
 import com.psmultitools.core.text.t
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
@@ -42,9 +43,7 @@ class DataFiles(private val folder: StorageFolder, private val assets: AssetMana
     private val own = mutableStateSetOf<DataFile>()
     private val included = assets.list(FOLDER).orEmpty().toSet()
 
-    /** False until the lists are read after the start of the app. */
-    var isLoaded by mutableStateOf(false)
-        private set
+    private val firstRead = CompletableDeferred<Unit>()
 
     /** Number of games in a list, null when there is none. */
     fun countOf(kind: DataFile): Int? = counts[kind]
@@ -58,9 +57,15 @@ class DataFiles(private val folder: StorageFolder, private val assets: AssetMana
 
     /** Reads the lists in the background. */
     suspend fun load() {
-        for (kind in DataFile.entries) load(kind)
-        isLoaded = true
+        try {
+            for (kind in DataFile.entries) load(kind)
+        } finally {
+            firstRead.complete(Unit)
+        }
     }
+
+    /** Waits until the lists are read after the start of the app. Backups that are read before would only have the names of their files. */
+    suspend fun awaitLoaded() = firstRead.await()
 
     private suspend fun load(kind: DataFile) {
         val (count, isOwn) = withContext(Dispatchers.IO) {

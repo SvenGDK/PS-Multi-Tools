@@ -45,6 +45,16 @@ class FileInspectorTest {
     }
 
     @Test
+    fun `a CUE sheet makes sound tracks a part of its disc`() {
+        fun kinds(vararg names: String) = FileInspector.identify(names.map { FakeFile(it, ByteArray(2352 * 4)) }).map { it.second }
+
+        assertEquals(listOf(FileKind.Payload, FileKind.Payload), kinds("Game (Track 02).bin", "Game (Track 03).img"))
+        assertEquals(listOf(FileKind.RawImage, FileKind.RawImage, FileKind.Cue), kinds("Game (Track 02).bin", "Game (Track 03).IMG", "Game.cue"))
+        // Other files next to a sheet stay what they are.
+        assertEquals(listOf(FileKind.Cue, FileKind.Payload, FileKind.Unknown), kinds("Game.cue", "loader.jar", "Game.66600"))
+    }
+
+    @Test
     fun `never fails`() {
         val unreadable = object : RandomSource {
             override val size = 100000L

@@ -147,7 +147,7 @@ public sealed partial class FtpBrowserTool : ToolViewModel
         try
         {
             var ftp = connection!;
-            var items = entries.Select(e => (Entry: e, Target: FileNames.CombineInside(folder, e.Name))).ToList();
+            var items = entries.Zip(FileNames.Distinct(entries.Select(e => FileNames.CombineInside(folder, e.Name))), (e, t) => (Entry: e, Target: t)).ToList();
             var existing = items.Where(i => File.Exists(i.Target) || Directory.Exists(i.Target)).ToList();
             bool skip = false;
             if (existing.Count > 0)
@@ -384,7 +384,12 @@ public sealed partial class FtpBrowserTool : ToolViewModel
         var entry = Remote.Selected[0];
         if (await AppHost.Dialogs.AskTextAsync(T("Rename"), T($"New name of {entry.Name}"), entry.Name, T("Rename"), validate: n => CheckName(n, Remote, entry.Name)) is not { } name || name == entry.Name) return;
         string path = RemotePath.Combine(RemotePath.FolderOf(entry.Path), name);
-        await ChangeAsync(ftp => ftp.RenameAsync(entry.Path, path, CancellationToken.None), path);
+        await ChangeAsync(async ftp =>
+        {
+            // The console can have made a file with this name since the folder was read. Renaming would replace it.
+            if (!name.Equals(entry.Name, StringComparison.OrdinalIgnoreCase) && await ftp.ExistsAsync(path, CancellationToken.None)) throw new UserException(T($"{name} already exists."));
+            await ftp.RenameAsync(entry.Path, path, CancellationToken.None);
+        }, path);
     }
 
     [RelayCommand(CanExecute = nameof(HasRemoteSelection))]

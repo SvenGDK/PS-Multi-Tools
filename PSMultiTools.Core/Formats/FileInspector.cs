@@ -90,6 +90,7 @@ public static class FileInspector
         ".star" => FileKind.StarArchive,
         ".tar" => FileKind.Tar,
         ".vm2" or ".mc2" or ".mcd" => FileKind.MemoryCard,
+        ".ipa" or ".apk" => FileKind.MobileApp,
         ".zip" or ".7z" or ".rar" => FileKind.Archive,
         _ => FileKind.Unknown,
     };
@@ -195,6 +196,7 @@ public static class FileInspector
         FileKind.RawCheats => T("Cheat codes"),
         FileKind.MemoryCard => T("PS2 memory card"),
         FileKind.Tar => T("TAR archive"),
+        FileKind.MobileApp => T("App for iPhone, iPad or Android"),
         FileKind.Archive => T("Archive"),
         _ => T("Unknown file"),
     };

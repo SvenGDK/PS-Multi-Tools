@@ -44,29 +44,33 @@ class UpdateItem internal constructor(
     val titleId: String,
     /** Null for files that were in the folder before. */
     val address: String?,
+    /** The file as part of an update. Null when its name is not the one of an update. */
     internal val found: UpdateFile? = null,
     /** 0 while it is not known. */
     val size: Long = 0,
     val state: UpdateState = UpdateState.Waiting,
     /** True when all pieces are joined already. */
     val isMerged: Boolean = false,
+    /** The file on this device. */
+    val file: StorageFile? = found?.file,
 ) {
     val update: UpdatePackage? = UpdatePackage.parse(fileName)
 
-    /** The file on this device. */
-    val file: StorageFile? get() = found?.file
+    /** True for a file that has to be merged with others. Without a number in its name only the file itself tells that, so it is known after the download. */
+    val isPiece: Boolean get() = found?.isPiece ?: !update?.part.isNullOrEmpty()
 
     val canLoad: Boolean get() = address != null && (state == UpdateState.Waiting || state == UpdateState.Failed)
 
     val sizeText: String get() = if (size > 0) ByteSize.format(size) else ""
 
-    val mergeText: String get() = if (isMerged) t("Merged") else if (update?.part.isNullOrEmpty()) "" else t("Not merged")
+    val mergeText: String get() = if (isMerged) t("Merged") else if (isPiece) t("Not merged") else ""
 
     /** True for the last part of an update. Its server is known for certificates that the system does not trust. */
     val mayHaveCertificateProblem: Boolean get() = update?.isSource == true
 
-    internal fun with(found: UpdateFile? = this.found, size: Long = this.size, state: UpdateState = this.state, isMerged: Boolean = this.isMerged): UpdateItem =
-        UpdateItem(id, fileName, titleId, address, found, size, state, isMerged)
+    internal fun with(
+        found: UpdateFile? = this.found, size: Long = this.size, state: UpdateState = this.state, isMerged: Boolean = this.isMerged, file: StorageFile? = found?.file ?: this.file,
+    ): UpdateItem = UpdateItem(id, fileName, titleId, address, found, size, state, isMerged, file)
 }
 
 /** What the page of the game updates shows. */
@@ -167,7 +171,8 @@ class GameUpdates {
         change(id) { it.with(state = UpdateState.Loading) }
         try {
             val file = download(item.address!!, item.fileName)
-            change(id) { it.with(found = it.update?.let { update -> UpdateFile(update, file, folder) }, size = file.size, state = UpdateState.Loaded) }
+            val found = item.update?.let { UpdateFile(it, file, folder) }
+            change(id) { it.with(found = found, size = file.size, state = UpdateState.Loaded, file = file) }
             return file
         } catch (error: CancellationException) {
             change(id) { it.with(state = UpdateState.Waiting) }
@@ -188,7 +193,7 @@ class GameUpdates {
         val locations = files.associateBy { it.file.location }
         current.update { before ->
             // Files that were deleted with another app leave the list, new ones come in.
-            var state = before.copy(items = before.items.filter { item -> item.state != UpdateState.Loaded || item.file == null || item.file!!.location in locations })
+            var state = before.copy(items = before.items.filter { item -> item.state != UpdateState.Loaded || item.found == null || item.found.file.location in locations })
             for (file in files) {
                 if (state.items.any { it.file?.location == file.file.location }) continue
                 val listed = state.items.firstOrNull { it.file == null && it.state != UpdateState.Loading && it.fileName.equals(file.file.name, ignoreCase = true) }
@@ -212,7 +217,7 @@ class GameUpdates {
     fun pieces(id: Long): List<StorageFile> {
         val item = find(id)
         val file = item?.found
-        if (file == null || file.update.part.isEmpty()) {
+        if (file == null || !file.isPiece) {
             throw UserException(if (item?.isMerged == true) t("{0} is already merged.", item.fileName) else t("Choose a downloaded part of the update, for example the last one with _sc.pkg."))
         }
         if (current.value.items.any { it.state == UpdateState.Loading && it.update?.set == file.update.set }) throw UserException(t("Wait until all parts of this update are downloaded."))

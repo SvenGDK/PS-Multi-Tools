@@ -223,7 +223,8 @@ internal class MemoryCardTool(info: ToolInfo) : Tool(info) {
     private suspend fun run(title: String, kind: JobKind, work: (ImageCard, Operation) -> ToolResult?) {
         val card = card ?: return
         if (isBusy || isReading) return
-        if (perform(title, kind) { work(card, it) } != null) selection = emptySet()
+        // A result without a message comes from a question that the user has canceled. Then the selection stays.
+        if (perform(title, kind) { work(card, it) }?.isEmpty == false) selection = emptySet()
         reload()
     }
 
@@ -267,7 +268,7 @@ internal class MemoryCardTool(info: ToolInfo) : Tool(info) {
 
     fun createFolder() = launch {
         val content = folder ?: return@launch
-        val name = AppHost.dialogs.prompt(t("New folder"), t("Name"), "", t("Create folder"), t("Name of the folder. Saved games use names such as BASLUS-20062."), content::problem) ?: return@launch
+        val name = AppHost.dialogs.prompt(t("New folder"), t("Name"), "", t("Create folder"), t("Name of the folder. Saved games use names such as BASLUS-20062.")) { content.problem(it.trim()) }?.trim() ?: return@launch
         run(t("Creating the folder"), JobKind.Short) { card, operation -> CardJobs.createFolder(card, content.path, name, operation).toResult() }
     }
 

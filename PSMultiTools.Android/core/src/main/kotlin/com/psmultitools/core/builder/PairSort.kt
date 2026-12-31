@@ -1,4 +1,4 @@
-// Ported from the .NET runtime, https://github.com/dotnet/runtime, file ArraySortHelper.cs
+// Based on the .NET runtime, https://github.com/dotnet/runtime, file ArraySortHelper.cs
 // Copyright (c) .NET Foundation and Contributors
 // License: MIT
 package com.psmultitools.core.builder

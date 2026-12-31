@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 package com.psmultitools.core.builder

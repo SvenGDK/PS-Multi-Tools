@@ -211,7 +211,7 @@ class CueSheet private constructor(
             }
             if (tracks.isEmpty()) throw UserException(t("Could not read {0}: it contains no tracks. It is not a CUE sheet.", file.name))
             for (track in tracks) if (track.indexes.none { it.number == 1 }) throw UserException(t("Could not read {0}: track {1} has no INDEX 01.", file.name, track.number))
-            for ((name, type) in names) resolve(name, names.size == 1)?.let { files += it to type } ?: run { missing += name.split('/', '\\').last() }
+            for ((name, type) in names) resolve(name, names.size == 1)?.let { files += it to type } ?: run { missing += name.split('/', '\\').last().replace("\u0000", "") }
         }
 
         private fun splitFile(rest: String): Pair<String, CueFileType> {

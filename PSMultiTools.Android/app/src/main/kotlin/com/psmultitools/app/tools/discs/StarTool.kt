@@ -6,6 +6,7 @@ import com.psmultitools.app.tools.ToolInfo
 import com.psmultitools.app.ui.FolderState
 import com.psmultitools.core.discs.ExistingFiles
 import com.psmultitools.core.discs.JobOutcome
+import com.psmultitools.core.io.JobFolder
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder

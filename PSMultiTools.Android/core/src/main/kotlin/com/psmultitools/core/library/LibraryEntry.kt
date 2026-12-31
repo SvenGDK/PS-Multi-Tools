@@ -88,8 +88,8 @@ class LibraryEntry internal constructor(
     /** True when the picture from the internet is better than the one in the backup. The icon of a PS Vita game is round and small. */
     val prefersOnlineCover: Boolean get() = console == ConsoleId.Vita && covers.isNotEmpty()
 
-    /** ID and size for the line below the title. */
-    val subtitle: String get() = listOf(id, if (size > 0) ByteSize.format(size) else "").filter { it.isNotEmpty() }.joinToString("  ")
+    /** ID and size for the line below the title. The size stays in one piece when both do not fit into it. */
+    val subtitle: String get() = listOf(id, if (size > 0) ByteSize.format(size).replace(' ', '\u00A0') else "").filter { it.isNotEmpty() }.joinToString("  ")
 
     /** Two letters for entries without cover. */
     val initials: String get() = title.split(' ').filter { it.isNotEmpty() && it[0].isLetterOrDigit() }.take(2).joinToString("") { it[0].uppercase() }

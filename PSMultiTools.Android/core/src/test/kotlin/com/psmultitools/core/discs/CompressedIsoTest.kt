@@ -4,9 +4,12 @@ import com.psmultitools.core.discs.Samples.attempt
 import com.psmultitools.core.discs.Samples.with
 import com.psmultitools.core.io.DiskFile
 import com.psmultitools.core.io.DiskFolder
+import com.psmultitools.core.io.FormatException
 import com.psmultitools.core.io.MemorySource
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.i32le
+import com.psmultitools.core.io.putI32le
+import com.psmultitools.core.io.putU16le
 import com.psmultitools.core.io.readAll
 import com.psmultitools.core.io.readAt
 import java.io.File
@@ -52,6 +55,29 @@ class CompressedIsoTest {
                     }
                 }
                 assertEquals(-1, source.read(data.size.toLong(), ByteArray(10), 0, 10))
+            }
+        }
+    }
+
+    /** The checksum behind each block of a DAX file has to be compared, also in the last block, which can have more data than the image needs. */
+    @Test
+    fun `finds wrong checksums in DAX files`() {
+        for (size in listOf(8192, 8191, 5000, 1)) {
+            for (noise in listOf(0, 100, 8100, 8192)) {
+                val image = ByteArray(8192).also { kotlin.random.Random(noise).nextBytes(noise).copyInto(it) }
+                val deflater = java.util.zip.Deflater(9).apply { setInput(image) }.apply { finish() }
+                val packed = ByteArray(9000).let { it.copyOf(deflater.deflate(it)) }
+                fun open(block: ByteArray): CompressedIsoSource {
+                    val head = ByteArray(38)
+                    "DAX".toByteArray().copyInto(head)
+                    head.putI32le(4, size)
+                    head.putI32le(32, 38)
+                    head.putU16le(36, block.size)
+                    return CompressedIsoSource(MemorySource(head + block))
+                }
+                assertArrayEquals(image.copyOf(size), open(packed).readAt(0, size))
+                packed[packed.size - 1] = (packed.last() + 1).toByte()
+                assertEquals("$size $noise", "The compressed image is damaged in block 0.", assertThrows(FormatException::class.java) { open(packed).readAt(0, size) }.message)
             }
         }
     }

@@ -20,9 +20,9 @@ object WebSrv {
     const val FILE_BROWSER = "/fs/"
     private const val CHECK_TIME = 4000
 
-    /** Starts a program in the background with a working folder. */
-    fun start(host: String, program: String, folder: String, arguments: List<String>, operation: Operation, port: Int = PORT) =
-        send(host, port, startPath(program, folder, arguments), t("{0} could not be started. Check that the file is on the console and not already running.", RemotePath.nameOf(program)), operation)
+    /** Starts a homebrew with the same request as the page of websrv. A program with a picture ends the running game. */
+    fun start(host: String, command: HomebrewCommand, operation: Operation, port: Int = PORT) =
+        send(host, port, startPath(command), t("{0} could not be started. Check that the file is on the console and not already running.", RemotePath.nameOf(command.program)), operation)
 
     /** Starts a title that is registered on the console. */
     fun launch(host: String, titleId: String, operation: Operation, port: Int = PORT) =
@@ -40,10 +40,12 @@ object WebSrv {
         return "http://$name:$port$path"
     }
 
-    /** Path that runs a program. The first argument is the program itself, as programs expect it. */
-    internal fun startPath(program: String, folder: String, arguments: List<String>): String {
-        val line = (listOf(program) + arguments).joinToString(" ") { escape(it) }
-        return "/hbldr?pipe=0&daemon=1&path=${ConsoleHttp.encode(program)}&args=${ConsoleHttp.encode(line)}&cwd=${ConsoleHttp.encode(folder)}"
+    internal fun startPath(command: HomebrewCommand): String {
+        val values = linkedMapOf("pipe" to "0", "daemon" to if (command.isBackground) "1" else "0", "path" to command.program)
+        if (command.arguments.isNotEmpty()) values["args"] = command.arguments.joinToString(" ") { escape(it) }
+        if (command.environment.isNotEmpty()) values["env"] = command.environment.entries.joinToString(" ") { escape("${it.key}=${it.value}") }
+        command.folder?.let { values["cwd"] = it }
+        return "/hbldr?" + values.entries.joinToString("&") { "${it.key}=${ConsoleHttp.encode(it.value)}" }
     }
 
     internal fun launchPath(titleId: String): String = "/launch?titleId=${ConsoleHttp.encode(titleId)}"

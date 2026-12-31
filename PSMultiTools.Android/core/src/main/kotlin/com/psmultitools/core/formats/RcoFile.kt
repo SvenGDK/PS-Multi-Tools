@@ -43,8 +43,9 @@ enum class RcoKind {
  * @param path Table and name with extension, for example "texturetable/icon_ok.png".
  * @param offset Position in the file area.
  * @param storedSize Size in the container.
+ * @param isDamaged True for a packed file that cannot be decompressed completely.
  */
-data class RcoEntry(val path: String, val kind: RcoKind, val offset: Long, val storedSize: Long, val size: Long, val isPacked: Boolean) {
+data class RcoEntry(val path: String, val kind: RcoKind, val offset: Long, val storedSize: Long, val size: Long, val isPacked: Boolean, val isDamaged: Boolean = false) {
     val name: String get() = path.substringAfterLast('/')
     val folder: String get() = path.substringBeforeLast('/', "")
 
@@ -76,12 +77,16 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
         return document.toXml { names[it.offset].orEmpty() }
     }
 
-    /** Writes files into a folder and returns their number. Files that cannot be converted are named in the log. */
+    /** Writes files into a folder and returns their number. Damaged files are left out. The log names them and those that cannot be converted. */
     fun extract(folder: StorageFolder, entries: List<RcoEntry>, options: RcoOptions, operation: Operation): Int = file.open().use { source ->
         val writer = FolderWriter(folder)
         entries.forEachIndexed { index, entry ->
             val part = operation.part(index.toDouble() / entries.size, (index + 1.0) / entries.size)
             part.report(0, 1, t("Extracting {0}", entry.name))
+            if (entry.isDamaged) {
+                operation.log(damageOf(entry.path))
+                return@forEachIndexed
+            }
             writer.write(entry.path) { output -> write(source, entry, output, part) }
             if (options.texturesAsPng && entry.extension == ".dds") {
                 convert(entry, operation) { writer.write(entry.path + ".png", DdsImage.decode(read(source, entry)).toPng()) }
@@ -91,7 +96,7 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
             }
         }
         if (options.textAsXml) writer.write("entries.xml", toXml().toByteArray())
-        entries.size
+        entries.count { !it.isDamaged }
     }
 
     private fun convert(entry: RcoEntry, operation: Operation, write: () -> Unit) {
@@ -103,6 +108,7 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
     }
 
     private fun read(source: RandomSource, entry: RcoEntry): ByteArray {
+        if (entry.isDamaged) throw UserException(damageOf(entry.name))
         if (entry.size > MAX_IN_MEMORY) throw UserException(t("The file is too large."))
         return ByteArrayOutputStream(entry.size.toInt()).also { write(source, entry, it, Operation()) }.toByteArray()
     }
@@ -139,6 +145,9 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
                 RcoFile(file, document, EntryReader(source, document, operation).entries)
             }
         }
+
+        /** Without the header of a packed file nobody can tell a damage from another way to pack it. */
+        internal fun damageOf(name: String): String = t("{0} is damaged or uses an unknown compression method.", name)
 
         /** Kind and extension of a file by its first bytes. */
         internal fun recognize(start: ByteArray, size: Long): Pair<RcoKind, String> {
@@ -184,13 +193,12 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
 
         private fun add(node: RcoNode, file: RcoAttribute, folder: String) {
             operation.throwIfCancelled()
-            // "origsize" is the decompressed size. When it is the stored size, the file is not packed.
-            val isPlain = file.name == "src" && node["origsize"].trim().toLongOrNull() == file.size
+            // "origsize" is the decompressed size of "src". When it is the stored size, the file is not packed.
+            val size = if (file.name == "src") node["origsize"].trim().toLongOrNull() else null
             val position = document.filesStart + file.offset
             val stored = source.readUpTo(position, minOf(file.size, START_SIZE.toLong()).toInt())
-            val start = ByteArrayOutputStream()
-            val decompressed = if (isPlain) null else plainSize(position, file.size, stored, start)
-            val (kind, extension) = if (decompressed == null) recognize(stored, file.size) else recognize(start.toByteArray(), decompressed)
+            val plain = if (size == file.size) null else decompress(position, file.size, size, stored)
+            val (kind, extension) = if (plain == null || plain.size == 0L) recognize(stored, file.size) else recognize(plain.start, plain.size)
 
             var name = node["id"]
             if (name.isEmpty()) {
@@ -204,20 +212,35 @@ class RcoFile private constructor(private val file: StorageFile, private val doc
             var path = stem + extension
             var number = 2
             while (!used.add(path.lowercase())) path = "$stem (${number++})$extension"
-            entries += RcoEntry(path, kind, file.offset, file.size, decompressed ?: file.size, decompressed != null)
+            val isDamaged = plain?.isComplete == false
+            // The size of a damaged file can be damaged, too.
+            val shown = if (isDamaged) size?.takeIf { it in 0..MAX_ENTRY } else plain?.size
+            entries += RcoEntry(path, kind, file.offset, file.size, shown ?: file.size, plain != null, isDamaged)
         }
 
-        /** PS Vita packs files with zlib. Null when the content is not packed. The first bytes go to [start]. */
-        private fun plainSize(position: Long, size: Long, stored: ByteArray, start: ByteArrayOutputStream): Long? {
-            if (size < 7 || stored[0].toInt() and 0x0F != 8 || stored.u16be(0) % 31 != 0) return null
+        /**
+         * PS Vita packs files with zlib. Null when the content is not packed.
+         * @param plainSize The size that the file has to get, or null when it is not known.
+         * @param stored The first bytes in the container.
+         */
+        private fun decompress(position: Long, size: Long, plainSize: Long?, stored: ByteArray): PlainFile? {
+            val isZlib = size >= 7 && stored[0].toInt() and 0x0F == 8 && stored.u16be(0) % 31 == 0
+            // With another size than the stored one a file has to be packed. All others only are when they start like zlib data of the usual kind.
+            val isPacked = plainSize != null || isZlib && stored[0].toInt() == 0x78
+            if (!isZlib) return if (isPacked) PlainFile(ByteArray(0), 0, isComplete = false) else null
+            val start = ByteArrayOutputStream()
             var total = 0L
-            val decompressed = ZlibReader.read(source, position, size) { buffer, count ->
+            val result = ZlibReader.read(source, position, size, START_SIZE) { buffer, count ->
                 operation.throwIfCancelled()
                 if (start.size() < START_SIZE) start.write(buffer, 0, minOf(count, START_SIZE - start.size()))
                 total += count
                 if (total > MAX_ENTRY) throw FormatException(t("The resource file is damaged. An entry is larger than allowed."))
             }
-            return decompressed.takeIf { it > 0 }
+            val isComplete = result >= 0 || result == ZlibReader.INCOMPLETE && total == plainSize
+            return if (isComplete || isPacked) PlainFile(start.toByteArray(), total, isComplete) else null
         }
+
+        /** The first bytes and the size of a file that was packed. For a damaged one only what comes before the damage. */
+        private class PlainFile(val start: ByteArray, val size: Long, val isComplete: Boolean)
     }
 }

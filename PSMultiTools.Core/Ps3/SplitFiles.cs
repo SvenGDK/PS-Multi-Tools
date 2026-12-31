@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Discs;
 
 namespace PSMultiTools.Core.Ps3;
 
@@ -18,6 +19,9 @@ public static partial class SplitFiles
     /// <summary>Files from this size on do not fit on a FAT32 drive.</summary>
     public const long GameFileLimit = 0xFFFF0001;
 
+    /// <summary>The numbers have two digits at most.</summary>
+    internal const int MaxParts = 100;
+
     /// <summary>True for the first part and for all other parts.</summary>
     public static bool IsPart(string path) => PartName().IsMatch(Path.GetFileName(path));
 
@@ -25,20 +29,27 @@ public static partial class SplitFiles
     public static bool IsLaterPart(string path) => PartName().Match(Path.GetFileName(path)) is { Success: true } match && NumberOf(match) != 0;
 
     /// <summary>All parts of a split file in their order. A file that is not split is returned alone.</summary>
-    public static IReadOnlyList<string> PartsOf(string path)
+    /// <param name="path">Any part.</param>
+    /// <param name="withoutGap">Stops when there are more parts behind a missing one. A disc image tells itself whether it is complete, other files do not.</param>
+    public static IReadOnlyList<string> PartsOf(string path, bool withoutGap = false)
     {
-        string folder = Path.GetDirectoryName(path) ?? "", name = Path.GetFileName(path);
-        if (PartName().Match(name) is not { Success: true } match) return !File.Exists(path) && File.Exists(path + ".0") ? PartsOf(path + ".0") : [path];
-        var parts = new List<string>();
-        for (int i = 0; i < 100; i++)
-        {
-            string part = Path.Combine(folder, match.Groups["name"].Value
-                + (match.Groups["iso"].Success ? "." + i.ToString(CultureInfo.InvariantCulture) : ".666" + i.ToString("00", CultureInfo.InvariantCulture)));
-            if (!File.Exists(part)) break;
-            parts.Add(part);
-        }
-        return parts.Count > 0 ? parts : throw new UserException(T($"The first part of {name} is missing. All parts have to be in the same folder."));
+        string name = Path.GetFileName(path);
+        if (PartName().Match(name) is not { Success: true } match) return !File.Exists(path) && IsPart(path + ".0") && File.Exists(path + ".0") ? PartsOf(path + ".0", withoutGap) : [path];
+        // "game.iso.00" is another name than "game.iso.0", so the parts of "game.iso" do not belong to it.
+        if (Path.GetFileName(PathOf(path, match, NumberOf(match))) != name) return [path];
+        var all = Enumerable.Range(0, MaxParts).Select(i => PathOf(path, match, i)).ToList();
+        var parts = all.TakeWhile(File.Exists).ToList();
+        if (parts.Count == 0) throw new UserException(T($"The first part of {name} is missing. All parts have to be in the same folder."));
+        if (withoutGap && all.Skip(parts.Count + 1).Any(File.Exists)) throw new UserException(T($"Part {Path.GetFileName(all[parts.Count])} is missing."));
+        return parts;
     }
+
+    /// <summary>The path of the first part: "file.66605" becomes "file.66600". A file that is not split keeps its path.</summary>
+    public static string FirstPartOf(string path) => PartName().Match(Path.GetFileName(path)) is { Success: true } match ? PathOf(path, match, 0) : path;
+
+    /// <summary>The path of the complete file and the number of a part of a game file: "file.66601" belongs to "file" and has the number 1. Null for everything else, also for parts of disc images.</summary>
+    internal static (string Whole, int Number)? GamePartOf(string path) => PartName().Match(Path.GetFileName(path)) is { Success: true } match && !match.Groups["iso"].Success
+        ? (Path.Combine(Path.GetDirectoryName(path) ?? "", match.Groups["name"].Value), NumberOf(match)) : null;
 
     /// <summary>The name of the complete file: "game.iso.0" becomes "game.iso".</summary>
     public static string JoinedName(string path) => PartName().Match(Path.GetFileName(path)) is { Success: true } match ? match.Groups["name"].Value : Path.GetFileName(path);
@@ -57,7 +68,7 @@ public static partial class SplitFiles
     /// <summary>Puts the parts of a split file together. The parts stay.</summary>
     public static string Join(string firstPart, string targetFile, Operation operation)
     {
-        var parts = PartsOf(firstPart);
+        var parts = PartsToJoin(firstPart);
         if (parts.Count < 2) throw new UserException(T($"{Path.GetFileName(firstPart)} has no second part. All parts have to be in the same folder."));
         using var source = new SplitFileStream(parts);
         using var target = new OutputFile(targetFile, source.Length);
@@ -65,9 +76,28 @@ public static partial class SplitFiles
         return target.Commit();
     }
 
+    /// <summary>An older, larger image with the same name can have left parts behind a gap. A new image that is complete does not need them.</summary>
+    private static IReadOnlyList<string> PartsToJoin(string firstPart)
+    {
+        var parts = PartsOf(firstPart);
+        return IsCompleteImage(parts) ? parts : PartsOf(firstPart, withoutGap: true);
+    }
+
+    /// <summary>True when the file system of an image says that nothing is missing.</summary>
+    private static bool IsCompleteImage(IReadOnlyList<string> parts)
+    {
+        if (!PartName().Match(Path.GetFileName(parts[0])).Groups["iso"].Success) return false;
+        using var source = new SplitFileStream(parts);
+        return Iso9660Files.Read(source) is { SectorCount: > 0 } files && files.SectorCount * Ps3Iso.SectorSize <= source.Length;
+    }
+
     private static int NumberOf(Match match) => int.Parse(match.Groups["number"].Value, CultureInfo.InvariantCulture);
 
-    [GeneratedRegex(@"^(?<name>.+\.iso)(?<iso>\.)(?<number>\d{1,2})$|^(?<name>.+)\.666(?<number>\d\d)$", RegexOptions.IgnoreCase)]
+    /// <summary>The path of another part next to the one with this name.</summary>
+    private static string PathOf(string path, Match match, int number)
+        => Path.Combine(Path.GetDirectoryName(path) ?? "", match.Groups["name"].Value + (match.Groups["iso"].Success ? $".{number}" : $".666{number:00}"));
+
+    [GeneratedRegex(@"^(?<name>.+\.iso)(?<iso>\.)(?<number>[0-9]{1,2})$|^(?<name>.+)\.666(?<number>[0-9]{2})$", RegexOptions.IgnoreCase)]
     private static partial Regex PartName();
 }
 
@@ -221,7 +251,7 @@ public sealed class SplitWriter : Stream
     public IReadOnlyList<string> Commit()
     {
         var names = parts.Select(p => p.Commit()).ToList();
-        for (int i = parts.Count; isSplit && i < 100 && File.Exists($"{path}.{i}"); i++) File.Delete($"{path}.{i}");
+        for (int i = parts.Count; isSplit && i < SplitFiles.MaxParts; i++) if (File.Exists($"{path}.{i}")) File.Delete($"{path}.{i}");
         return names;
     }
 

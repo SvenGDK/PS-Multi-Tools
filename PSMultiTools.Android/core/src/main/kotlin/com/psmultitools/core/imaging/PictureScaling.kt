@@ -10,8 +10,18 @@ fun Picture.smaller(maxSide: Int): Picture {
     val newWidth = maxOf(1, width / step)
     val newHeight = maxOf(1, height / step)
     val pixels = IntArray(newWidth * newHeight)
-    for (y in 0 until newHeight) {
-        for (x in 0 until newWidth) {
+    shrinkInto(pixels, newWidth, 0, step)
+    return Picture(newWidth, newHeight, pixels)
+}
+
+/**
+ * Writes the mean color of each square of [step] x [step] pixels into [result], which has lines of [lineWidth] pixels, from line [firstLine] on. So a
+ * large picture can be made smaller strip by strip. Very wide or high pictures can have fewer pixels than a square on their short side.
+ */
+fun Picture.shrinkInto(result: IntArray, lineWidth: Int, firstLine: Int, step: Int) {
+    val lines = minOf((height + step - 1) / step, result.size / lineWidth - firstLine)
+    for (y in 0 until lines) {
+        for (x in 0 until lineWidth) {
             var alpha = 0L
             var red = 0L
             var green = 0L
@@ -30,8 +40,7 @@ fun Picture.smaller(maxSide: Int): Picture {
             }
             if (alpha == 0L) continue
             fun mean(sum: Long) = ((sum + alpha / 2) / alpha).toInt()
-            pixels[y * newWidth + x] = (((alpha + count / 2) / count).toInt() shl 24) or (mean(red) shl 16) or (mean(green) shl 8) or mean(blue)
+            result[(firstLine + y) * lineWidth + x] = (((alpha + count / 2) / count).toInt() shl 24) or (mean(red) shl 16) or (mean(green) shl 8) or mean(blue)
         }
     }
-    return Picture(newWidth, newHeight, pixels)
 }

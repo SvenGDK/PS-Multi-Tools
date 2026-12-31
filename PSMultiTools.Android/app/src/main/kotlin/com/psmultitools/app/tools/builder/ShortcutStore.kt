@@ -11,6 +11,7 @@ import java.io.File
 import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.Callable
 import java.util.concurrent.Executors
 
 /**
@@ -23,23 +24,31 @@ internal class ShortcutStore {
     private val file = AtomicFile(File(folder, "shortcuts.json"))
     private var last = ShortcutList()
 
-    /** Reads the list and deletes the copies that no shortcut needs anymore. */
+    /**
+     * Reads the list and deletes the copies that no shortcut needs anymore. The user can come back while the list is still being written. Reading at the same time
+     * would delete it, so this waits for its turn.
+     */
     fun read(): ShortcutList {
-        last = try {
+        writer.submit(Callable { load() }).get()?.let { last = it }
+        return last
+    }
+
+    /** Null after an error. */
+    private fun load(): ShortcutList? {
+        val list = try {
             json.decodeFromString<ShortcutList>(file.readFully().decodeToString())
         } catch (_: FileNotFoundException) {
             ShortcutList()
         } catch (error: IOException) {
             AppLog.error(TAG, "The shortcuts could not be read", error)
-            return last
+            return null
         } catch (error: SerializationException) {
             AppLog.error(TAG, "The list of shortcuts is damaged", error)
-            return last
+            return null
         }
-        val needed = (last.projects + listOfNotNull(last.form)).flatMap { listOfNotNull(it.icon, it.background, it.music) }.mapTo(HashSet()) { it.copy }
-        val old = copies.listFiles().orEmpty().filter { it.name !in needed }
-        if (old.isNotEmpty()) writer.execute { old.forEach { it.delete() } }
-        return last
+        val needed = (list.projects + listOfNotNull(list.form)).flatMap { listOfNotNull(it.icon, it.background, it.music) }.mapTo(HashSet()) { it.copy }
+        copies.listFiles().orEmpty().filter { it.name !in needed }.forEach { it.delete() }
+        return list
     }
 
     fun write(list: ShortcutList) {

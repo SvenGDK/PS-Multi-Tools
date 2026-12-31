@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK. License: GPL-3.0
 //
 // The parts of a package and the way to its files:
@@ -76,10 +76,12 @@ internal class Ps5ImageOpener(private val source: RandomSource, private val cont
         }
 
         operation.log(t(mark("LibProsperoPkg", "Opening the image. It is encrypted.")))
-        if (container.contentId.length != PackageKeys.CONTENT_ID_LENGTH) throw UserException(t(mark("LibProsperoPkg", "The package has no content ID. It is needed together with the passcode.")))
+        val contentId = container.contentId
+        if (contentId.isEmpty()) throw UserException(t(mark("LibProsperoPkg", "The package has no content ID. It is needed together with the passcode.")))
+        if (contentId.length != PackageKeys.CONTENT_ID_LENGTH) throw UserException(t("The content ID {0} has {1} instead of 36 characters.", contentId, contentId.length))
         // Older packages use SHA-256 and make the keys of the image in a simpler way.
         for (hash in listOf(PackageKeys.SHA3, PackageKeys.SHA256)) {
-            val candidate = PackageKeys.fromPasscode(container.contentId, passcode, PackageKeys.IMAGE, hash)
+            val candidate = PackageKeys.fromPasscode(contentId, passcode, PackageKeys.IMAGE, hash)
             for (isNew in listOf(true, false)) {
                 operation.throwIfCancelled()
                 val layer = if (seed != null) openFilesFirst(superblock, PackageKeys.ofImage(candidate, seed, isNew)) else first?.let { openSuperblockFirst(it, candidate, isNew) }

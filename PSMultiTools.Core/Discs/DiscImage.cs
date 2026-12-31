@@ -138,7 +138,7 @@ public sealed class DiscImage : IDisposable
             {
                 yield return entry;
                 // A damaged image may contain a folder that is its own parent.
-                if (recursive && entry.IsFolder && (entry.FirstSector < 0 || seen.Add(entry.FirstSector))) waiting.Enqueue(entry.Path);
+                if (recursive && entry.IsFolder && entry.Parts.Count > 0 && seen.Add(entry.Parts[0].Offset)) waiting.Enqueue(entry.Path);
             }
         }
     }

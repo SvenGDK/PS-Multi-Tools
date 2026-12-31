@@ -5,11 +5,13 @@ import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.UserException
+import com.psmultitools.core.packages.PackageMerger
 import com.psmultitools.core.text.t
 import java.io.IOException
 
 /**
  * The name of an official update package: "content ID-version_part.pkg", where the part is a number, "sc" for the last part of a set, or something else.
+ * When an update has only two files, the first one is "content ID-version.pkg".
  * @property set Common part of the names of all pieces.
  * @property part "0", "1", "sc", or "" when the file is no piece.
  */
@@ -58,12 +60,15 @@ data class UpdatePackage(val fileName: String, val titleId: String, val set: Str
 
 /** An update package on this device and the folder it is in. */
 class UpdateFile internal constructor(val update: UpdatePackage, val file: StorageFile, internal val folder: StorageFolder) {
+    /** True for a piece of a set. A file without a number is one when it is only the start of a package. */
+    val isPiece: Boolean = update.part.isNotEmpty() || !update.isMerged && PackageMerger.isFirstOfTwo(file)
+
     /**
      * All pieces of the set in their order, as the merger expects them. The last part, "_sc", gets the next number as its name.
      * On the drive nothing changes. Pieces can also be in a folder with the name of the set, where the desktop program collects them.
      */
     fun pieces(): List<StorageFile> {
-        if (update.part.isEmpty()) throw UserException(t("{0} is not part of a split update.", file.name))
+        if (!isPiece) throw UserException(t("{0} is not part of a split update.", file.name))
         val set = update.set
         // After a try of the desktop program the last part has its number already.
         var isPrepared = folder.name.equals(set, ignoreCase = true)
@@ -72,11 +77,16 @@ class UpdateFile internal constructor(val update: UpdatePackage, val file: Stora
         class Piece(val file: StorageFile, val folder: StorageFolder)
         val pieces = HashMap<Int, Piece>()
         var last: Piece? = null
+        var single: Piece? = null
         for (place in listOfNotNull(target, folder).distinct()) {
             for (entry in place.list()) {
                 val found = (entry as? StorageFile)?.let { UpdatePackage.parse(it.name) } ?: continue
-                if (found.part.isEmpty() || !found.set.equals(set, ignoreCase = true)) continue
+                if (found.isMerged || !found.set.equals(set, ignoreCase = true)) continue
                 val piece = Piece(entry, place)
+                if (found.part.isEmpty()) {
+                    if (single == null && PackageMerger.isFirstOfTwo(entry)) single = piece
+                    continue
+                }
                 if (found.isSource) {
                     last = piece
                     continue
@@ -87,6 +97,7 @@ class UpdateFile internal constructor(val update: UpdatePackage, val file: Stora
                 else if (other.file.size != entry.size) throw UserException(t("{0} exists twice with different sizes: in {1} and in {2}. Delete the wrong one.", entry.name, other.folder.location, place.location))
             }
         }
+        if (pieces.isEmpty()) single?.let { pieces[0] = it }
         for (i in 0 until pieces.size) if (i !in pieces) throw UserException(t("{0}_{1}.pkg is missing. Download all pieces of the update first.", set, i))
         if (pieces.isEmpty()) throw UserException(t("{0}_0.pkg is missing. Download all pieces of the update first.", set))
         // The last part was downloaded again after an earlier try, where it got its number already.

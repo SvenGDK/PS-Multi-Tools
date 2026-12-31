@@ -157,8 +157,9 @@ class PackageQueue(private val log: (String) -> Unit = {}) {
     }
 
     /**
-     * Sends all waiting packages, also the ones that are added in the meantime, and returns when the console has loaded everything.
-     * A package that fails does not stop the others, except when the installer cannot be reached at all.
+     * Sends all waiting packages, also the ones that are added or tried again in the meantime, and returns when the console has loaded everything.
+     * A package that fails does not stop the others, except when the installer cannot be reached at all. Cancelling the operation while the console loads a
+     * package fails with a [CancellationException]. Afterwards it only stops the web server.
      * @param ownAddress Address of this device in the network of the console.
      * @return the packages whose turn came.
      */
@@ -167,39 +168,51 @@ class PackageQueue(private val log: (String) -> Unit = {}) {
         startServer(port).use { server ->
             log(t("The web server is running on port {0}.", server.port))
             PackageInstaller.create(host, installer, ownAddress).use { service ->
-                while (true) {
-                    val item = list.value.firstOrNull { it.progress.value.state == SendState.Waiting } ?: break
-                    handled += item
-                    try {
-                        operation.branch { transfer ->
-                            item.transfer = transfer
-                            if (item.isCancelled) transfer.cancel()
-                            send(item, server, service, installer, ownAddress, transfer)
+                do {
+                    while (true) {
+                        val item = firstWaiting ?: break
+                        handled += item
+                        try {
+                            operation.branch { transfer ->
+                                item.transfer = transfer
+                                if (item.isCancelled) transfer.cancel()
+                                send(item, server, service, installer, ownAddress, transfer)
+                            }
+                        } catch (error: CancellationException) {
+                            cancel(item)
+                            if (operation.isCancelled) throw error
+                        } catch (error: Exception) {
+                            log("${item.content.title}: ${describe(error)}")
+                            item.change { it.copy(state = SendState.Failed, message = describe(error), speed = 0.0, secondsLeft = null) }
+                            if (error is UserException && error.cause is IOException) throw error
+                        } finally {
+                            item.task = null
+                            item.transfer = null
                         }
-                    } catch (error: CancellationException) {
-                        cancel(item)
-                        if (operation.isCancelled) throw error
-                    } catch (error: Exception) {
-                        log("${item.content.title}: ${describe(error)}")
-                        item.change { it.copy(state = SendState.Failed, message = describe(error), speed = 0.0, secondsLeft = null) }
-                        if (error is UserException && error.cause is IOException) throw error
-                    } finally {
-                        item.task = null
-                        item.transfer = null
                     }
-                }
+                } while (linger(server, operation))
             }
-            linger(server, operation)
         }
         return handled
     }
 
-    /** The console can read parts of the last package again, so the server stays a moment. */
-    private fun linger(server: PkgServer, operation: Operation) {
-        if (server.packages.none { it.lastRequest > 0 }) return
-        operation.begin(t("The console has loaded everything. The web server stops in a moment."))
-        val end = System.currentTimeMillis() + LINGER_MOST
-        while (System.currentTimeMillis() < end && System.currentTimeMillis() - server.packages.maxOf { it.lastRequest } < LINGER_TIME) operation.sleep(200)
+    private val firstWaiting: SendItem? get() = list.value.firstOrNull { it.progress.value.state == SendState.Waiting }
+
+    /**
+     * The console can read parts of the last package again, so the server stays a moment. The connection to the installer stays open, too.
+     * @return true as soon as the user has added another package or tries one again.
+     */
+    private fun linger(server: PkgServer, operation: Operation): Boolean {
+        if (server.packages.any { it.lastRequest > 0 }) {
+            try {
+                operation.begin(t("The console has loaded everything. The web server stops in a moment."))
+                val end = System.currentTimeMillis() + LINGER_MOST
+                while (firstWaiting == null && System.currentTimeMillis() < end && System.currentTimeMillis() - server.packages.maxOf { it.lastRequest } < LINGER_TIME) operation.sleep(200)
+            } catch (_: CancellationException) {
+                // The console has everything, so cancelling only ends the wait. The transfer itself is complete.
+            }
+        }
+        return !operation.isCancelled && firstWaiting != null
     }
 
     private fun startServer(port: Int): PkgServer = try {

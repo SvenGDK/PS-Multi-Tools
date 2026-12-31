@@ -85,6 +85,13 @@ object CheatCodes {
     /** True when a text contains PNACH patches, false when it contains RAW codes. */
     fun isPnach(text: String): Boolean = lines(text).any { patch.containsMatchIn(it) }
 
+    /** True when more than one letter was added at once. Such a text comes from the clipboard, so its content knows the direction. */
+    fun isPasted(before: String, after: String): Boolean {
+        val start = before.commonPrefixWith(after).length
+        val end = before.substring(start).commonSuffixWith(after.substring(start)).length
+        return after.length - start - end > 1
+    }
+
     /** File name that PCSX2 looks for: "SLUS-20062_1A2B3C4D.pnach". */
     fun pnachName(id: String, crc: Long): String = "${if (id.isEmpty()) "" else "${id}_"}${crc.toString(16).uppercase().padStart(8, '0')}.pnach"
 

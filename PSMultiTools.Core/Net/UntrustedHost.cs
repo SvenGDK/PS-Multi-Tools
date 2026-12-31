@@ -1,33 +1,41 @@
 using System.Collections.Concurrent;
 using System.Net.Security;
-using System.Security.Authentication;
+using System.Security.Cryptography;
+using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Downloads;
 
 namespace PSMultiTools.Core.Net;
 
 /// <summary>
-/// For downloads from one server whose certificate the system does not trust. The user has to agree for this server first.
-/// All other servers, also after a redirection, are checked as usual.
+/// One server with a certificate that the system does not trust, for example because it has expired. The user has to agree to exactly this certificate first.
+/// All other servers and certificates, also after a redirection, are checked as usual.
 /// </summary>
-public static class UntrustedHost
+/// <param name="Host">Name of the server.</param>
+/// <param name="Fingerprint">SHA-256 value of its certificate.</param>
+public sealed record UntrustedHost(string Host, string Fingerprint)
 {
-    private static readonly ConcurrentDictionary<string, HttpClient> Clients = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentDictionary<UntrustedHost, HttpClient> Clients = new();
 
-    /// <summary>True when a request failed because of the certificate of the server.</summary>
-    public static bool IsCertificateProblem(Exception error)
+    /// <summary>A client that accepts this certificate from this server. It is kept, so it must not be disposed.</summary>
+    public HttpClient Client => Clients.GetOrAdd(this, known => CreateClient(host => host == known));
+
+    /// <summary>Looks for a server with an untrusted certificate behind an address. The connection ends before anything is sent to this server.</summary>
+    /// <returns>Null when all certificates are fine. The download itself reports other problems.</returns>
+    public static async Task<UntrustedHost?> FindAsync(Uri address, CancellationToken token = default)
     {
-        for (var current = error; current is not null; current = current.InnerException)
-            if (current is AuthenticationException || current is HttpRequestException { HttpRequestError: HttpRequestError.SecureConnectionError }) return true;
-        return false;
+        UntrustedHost? found = null;
+        using var client = CreateClient(host => { found = host; return false; });
+        try { await new FileDownload(client).ProbeAsync(address, token).ConfigureAwait(false); }
+        catch (Exception ex) when (ex is HttpRequestException or UserException or IOException or OperationCanceledException) { token.ThrowIfCancellationRequested(); }
+        return found;
     }
 
-    /// <summary>A client that accepts any certificate from <paramref name="host"/> and only from there. It is kept, so it must not be disposed.</summary>
-    public static HttpClient ClientFor(string host) => Clients.GetOrAdd(host, Create);
-
-    private static HttpClient Create(string host)
+    /// <param name="accept">Decides about certificates that the system refuses.</param>
+    private static HttpClient CreateClient(Predicate<UntrustedHost> accept)
     {
         var handler = new SocketsHttpHandler { ConnectTimeout = TimeSpan.FromSeconds(15), PooledConnectionLifetime = TimeSpan.FromMinutes(5) };
-        handler.SslOptions.RemoteCertificateValidationCallback = (sender, _, _, errors)
-            => errors == SslPolicyErrors.None || (sender is SslStream stream && stream.TargetHostName.Equals(host, StringComparison.OrdinalIgnoreCase));
+        handler.SslOptions.RemoteCertificateValidationCallback = (sender, certificate, _, errors) => errors == SslPolicyErrors.None
+            || (sender is SslStream stream && certificate is not null && accept(new UntrustedHost(stream.TargetHostName.ToLowerInvariant(), certificate.GetCertHashString(HashAlgorithmName.SHA256))));
         return new HttpClient(handler) { Timeout = Timeout.InfiniteTimeSpan };
     }
 }

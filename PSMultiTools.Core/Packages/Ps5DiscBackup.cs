@@ -109,5 +109,5 @@ public sealed class Ps5DiscBackup
         catch (ArgumentException ex) { throw new UserException(T("The new package cannot have the name of a part. Choose another name."), ex); }
     }
 
-    private DirectProgress Progress(Operation operation, string text) => new(done => operation.Report(done, Size, text));
+    private DirectProgress<long> Progress(Operation operation, string text) => new(done => operation.Report(done, Size, text));
 }

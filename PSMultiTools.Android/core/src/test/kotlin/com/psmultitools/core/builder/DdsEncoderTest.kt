@@ -6,6 +6,7 @@ import com.psmultitools.core.io.Operation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import kotlin.concurrent.thread
 import kotlin.math.abs
 
 /** Encodes generated pictures (BC7) and compares them with the ones of the C# library. */
@@ -20,6 +21,22 @@ class DdsEncoderTest {
                 assertEquals(line, line.substringAfterLast(' '), TestPackages.hash(DdsEncoder.encode(picture, workers, Operation())))
             }
         }
+    }
+
+    /** The progress counts the pixels of all pictures. It never goes back, also when several threads write pictures. */
+    @Test
+    fun `the progress of several pictures only goes forward`() {
+        val progress = Operation()
+        val pictures = DdsPictures(Operation()).also { it.progress = progress }
+        val files = List(4) { i -> pictures.create(SourceFile("a.png", SamplePng.make("256:${128 + i * 64}:soft:6:8:0", i)), "a.dds")!! }
+        val writers = files.map { file -> thread { file.open().close() } }
+        var last = 0L
+        while (writers.any { it.isAlive }) {
+            val done = progress.progress.value.done
+            assertTrue("$done after $last", done >= last)
+            last = done
+        }
+        assertEquals(pictures.pixels, progress.progress.value.done)
     }
 
     @Test

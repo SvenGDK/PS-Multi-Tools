@@ -1,4 +1,4 @@
-// Ported from LibOrbisPkg, a library for reading and writing PS4 packages, and from LibProsperoPkg, a library for building and inspecting PS5 packages.
+// Based on LibOrbisPkg, a library for reading and writing PS4 packages, and from LibProsperoPkg, a library for building and inspecting PS5 packages.
 // LibOrbisPkg: Copyright (C) maxton and contributors. License: GNU Lesser General Public License, version 3
 // LibProsperoPkg: Copyright (C) 2026 SvenGDK. License: GNU General Public License, version 3
 package com.psmultitools.core.packages

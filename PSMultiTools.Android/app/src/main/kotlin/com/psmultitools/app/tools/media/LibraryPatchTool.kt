@@ -171,7 +171,7 @@ internal class LibraryPatchTool(info: ToolInfo) : Tool(info) {
     }
 
     private suspend fun createPatch(original: StorageFile, changed: StorageFile) {
-        val wanted = FileNames.clean(name.trim()).removeSuffix(".bps").ifEmpty { FileNames.stem(original.name) } + ".bps"
+        val wanted = LibraryPatcher.patchName(name, original.name)
         perform(t("Creating the patch")) { operation ->
             val target = AppHost.output.open().folder(OUTPUT)
             LibraryPatcher.createPatch(original, changed, target, freeName(target, wanted, operation), operation).toResult()

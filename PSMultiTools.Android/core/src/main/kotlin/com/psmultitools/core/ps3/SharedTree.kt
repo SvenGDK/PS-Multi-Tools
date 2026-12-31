@@ -74,13 +74,21 @@ internal class SharedTree(private val share: NetServerShare) {
         return read(names.joinToString("") { "/" + it.lowercase() }, entry).entries
     }
 
-    /** Opens a file. The parts of a split file are joined, no matter whether its first part or the complete file is wanted. Null when it does not exist. */
+    /**
+     * Opens a file. The parts of a split file are joined, no matter whether its first part or the complete file is wanted. Every other part is a file of its own.
+     * A disc image tells the console how large it is. For other files nobody would notice a missing part, so they are not opened without it.
+     * Null when the file does not exist.
+     */
     fun open(names: List<String>): OpenFile? {
-        if (names.isEmpty()) return null
+        val last = names.lastOrNull() ?: return null
         val folder = names.dropLast(1)
-        val first = find(names) ?: find(folder + (names.last() + ".0")) ?: find(folder + (names.last() + ".66600"))
+        // "game.iso.0" stands for "game.iso", but "data.0" has nothing to do with "data".
+        val first = find(names) ?: listOf("$last.0", "$last.66600").filter { SplitFiles.isPart(it) }.firstNotNullOfOrNull { find(folder + it) }
         val file = first?.file ?: return null
-        val parts = partNames(first.name).map { find(folder + it)?.file }.takeWhile { it != null }.filterNotNull().toList()
+        val partNames = partNames(first.name).toList()
+        val parts = partNames.asSequence().map { find(folder + it)?.file }.takeWhile { it != null }.filterNotNull().toList()
+        val isImage = SplitFiles.joinedName(first.name).endsWith(".iso", ignoreCase = true)
+        if (!isImage && partNames.drop(parts.size + 1).any { find(folder + it)?.file != null }) throw SplitFiles.missingPart(partNames[parts.size])
         return OpenFile(parts.ifEmpty { listOf(file) }.openJoined(), first.modified)
     }
 
@@ -145,11 +153,12 @@ internal class SharedTree(private val share: NetServerShare) {
 
         /** The names of all possible parts of a split file in their order. Empty when the name does not belong to a first part. */
         fun partNames(first: String): Sequence<String> {
-            if (!SplitFiles.isPart(first) || SplitFiles.isLaterPart(first)) return emptySequence()
             val whole = SplitFiles.joinedName(first)
             // "game.iso.0", "game.iso.1" ... for images and "file.66600", "file.66601" ... for files of a game.
             val isImage = first.length <= whole.length + 3
-            return (0 until SplitFiles.MAX_PARTS).asSequence().map { if (isImage) "$whole.$it" else "$whole.666${two(it)}" }
+            val names = (0 until SplitFiles.MAX_PARTS).asSequence().map { if (isImage) "$whole.$it" else "$whole.666${two(it)}" }
+            // Later parts have another name, and so has "game.iso.00".
+            return if (names.first() == first) names else emptySequence()
         }
     }
 }

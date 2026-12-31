@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 package com.psmultitools.core.builder
@@ -48,8 +48,8 @@ internal class PngDecoder private constructor(private val file: ByteArray) {
             else -> 1
         }
         if (data.sumOf { it.size.toLong() } < 2) throw FormatException(t(mark("LibProsperoPkg", "The PNG picture has no data.")))
-        // The console has no larger pictures than 3840 x 2160, and one that fills the memory of the app cannot be used either.
-        if (width.toLong() * height * 4 > minOf(Runtime.getRuntime().maxMemory() / 3, Int.MAX_VALUE.toLong())) {
+        // The console has no larger pictures than 3840 x 2160, and one that fills the memory of the app cannot be used either. A pixel needs 4 bytes.
+        if (width.toLong() * height > minOf(Runtime.getRuntime().maxMemory() / 3, Int.MAX_VALUE.toLong()) / 4) {
             throw FormatException(t(mark("LibProsperoPkg", "The PNG picture is too large.")))
         }
 

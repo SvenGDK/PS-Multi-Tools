@@ -79,8 +79,28 @@ class ArchiveTest {
             val file = DiskFile(temporary.root.with("damaged.pak", damage("plain.pak", key.substringAfter(' '))))
             val target = temporary.newFolder()
             val result = attempt { PakArchive.open(file).use { "${it.extract(DiskFolder(target), Operation())} ${listing(target)}" } }
-            // The desktop program tries to write a file without a name.
-            assertEquals(key, if ("UnauthorizedAccess" in value) "! The list of files in damaged.pak is damaged." else value, result)
+            assertEquals(key, value, result)
+        }
+    }
+
+    /** A damaged archive can have a file without a name. Its path is the one of a folder, also when the archive has names above its folder. */
+    @Test
+    fun `names archives with files without a name`() {
+        for ((other, name) in listOf("b.bin" to "", "b.bin" to "/", "b.bin" to "a/..", "../FONT/b.bin" to "", "../FONT/b.bin" to "\\", "../FONT/b.bin" to "..")) {
+            val data = Samples.resource("plain.pak")
+            for ((i, path) in listOf(name, other).withIndex()) {
+                val place = 16 + i * 0x120 + 0x20
+                data.fill(0, place, place + 0x100)
+                data[place] = path.length.toByte()
+                path.toByteArray().copyInto(data, place + 1)
+            }
+            val file = DiskFile(temporary.root.with("damaged.pak", data))
+            val target = temporary.newFolder()
+            PakArchive.open(file).use { archive ->
+                assertEquals(listOf(name, other), archive.entries.take(2).map { it.path })
+                assertEquals("$other, $name", "! The list of files in damaged.pak is damaged.", attempt { archive.extract(DiskFolder(target), Operation()).toString() })
+            }
+            assertEquals(0, target.list()!!.size)
         }
     }
 

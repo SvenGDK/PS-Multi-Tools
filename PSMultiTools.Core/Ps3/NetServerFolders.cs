@@ -158,7 +158,8 @@ public sealed class NetServerFolders(string root)
         string text;
         try { text = new UTF8Encoding(false, throwOnInvalidBytes: true).GetString(data); }
         catch (DecoderFallbackException) { text = ServerEncoding().GetString(data); }
-        return [.. text.TrimStart('\uFEFF').Split('\n').Select(l => l.Trim()).Where(l => l.Length > 0).Distinct(PathComparer)];
+        // Like ps3netsrv. A name can end with a space, except on Windows.
+        return [.. text.TrimStart('\uFEFF').Split('\n').Select(l => OperatingSystem.IsWindows() ? l.Trim() : l.TrimStart().TrimEnd('\r')).Where(l => l.Length > 0).Distinct(PathComparer)];
     }
 
     internal static byte[] Encode(IReadOnlyList<string> folders)

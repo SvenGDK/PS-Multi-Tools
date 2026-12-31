@@ -22,14 +22,12 @@ import com.psmultitools.core.net.WebAddress
 import com.psmultitools.core.net.WebAnswer
 import com.psmultitools.core.text.Texts
 import com.psmultitools.core.text.t
-import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
 import java.security.MessageDigest
 import java.util.concurrent.CancellationException
-import java.util.concurrent.atomic.AtomicReference
 
 /** What a server says about a file before the transfer. [size] is null when the server does not tell it. */
 data class RemoteFile(val url: String, val fileName: String, val size: Long?, val canResume: Boolean)
@@ -149,16 +147,12 @@ class FileDownload internal constructor(private val accepted: UntrustedHost?, pr
 
     private fun request(url: String, operation: Operation, answerTime: Int, isRangeErrorFine: Boolean = false, prepare: (HttpURLConnection) -> Unit): WebAnswer {
         val address = WebAddress.clean(url) ?: throw UserException(t("The address has to start with http:// or https://."))
-        val open = AtomicReference<HttpURLConnection?>()
         val answer = try {
-            operation.watch(Closeable { open.get()?.disconnect() }) {
-                Web.open(address, operation, answerTime = answerTime) {
-                    open.set(it)
-                    // Otherwise Android asks for a packed answer, and its size would not be the one of the file.
-                    it.setRequestProperty("Accept-Encoding", "identity")
-                    prepare(it)
-                    accepted?.accept(it)
-                }
+            Web.open(address, operation, answerTime = answerTime) {
+                // Otherwise Android asks for a packed answer, and its size would not be the one of the file.
+                it.setRequestProperty("Accept-Encoding", "identity")
+                prepare(it)
+                accepted?.accept(it)
             }
         } catch (error: IOException) {
             throw ConnectionProblem(error, isTemporary = !UntrustedHost.isCertificateProblem(error))

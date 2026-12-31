@@ -40,12 +40,17 @@ public sealed partial class HomebrewEntry(HomebrewItem item) : ObservableObject
 /// <summary>A value of the script. It can only be edited when the script contains it as text.</summary>
 public sealed partial class ScriptValue(string label, string? help = null, bool isCode = false) : ObservableObject
 {
+    private bool isComplete;
+
     public string Label => label;
-    public string? Help => help;
-    public bool HasHelp => help is not null;
+
+    /// <summary>Explanation, null when none is needed. The one for paths only fits those in the folder of the homebrew.</summary>
+    public string? Help => Homebrew.IsOwnPlace(Text.Trim(), isComplete) ? null : help;
+
     public bool IsCode => isCode;
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(Help))]
     public partial string Text { get; set; } = "";
 
     [ObservableProperty]
@@ -54,7 +59,14 @@ public sealed partial class ScriptValue(string label, string? help = null, bool 
 
     public string Placeholder => IsKnown ? "" : T("Not in this script");
 
-    internal void Load(string? value) => (IsKnown, Text) = (value is not null, value ?? "");
+    /// <param name="isComplete">True for a path that has nothing in front of it in the script.</param>
+    internal void Load(string? value, bool isComplete = false)
+    {
+        this.isComplete = isComplete;
+        (IsKnown, Text) = (value is not null, value ?? "");
+        // Another script can have the same text.
+        OnPropertyChanged(nameof(Help));
+    }
 
     /// <summary>The text for the script, null when the script has no such value.</summary>
     internal string? Value => IsKnown ? Text.Trim() : null;
@@ -217,7 +229,8 @@ public sealed partial class WebsrvTool : ToolViewModel
     private async Task SaveAsync()
     {
         if (ftp is not { } console || Selected is not { Script: { } current } entry) return;
-        var script = HomebrewScript.Parse(current.ToString());
+        byte[] before = current.ToBytes();
+        var script = HomebrewScript.Parse(before);
         try
         {
             script.Name = NameValue.Value;
@@ -229,7 +242,7 @@ public sealed partial class WebsrvTool : ToolViewModel
             script.MediaFolder = MediaValue.Value;
         }
         catch (UserException ex) { Result = new ToolResult(ex.Message) { IsError = true }; return; }
-        if (script.ToString() == current.ToString()) { AppHost.Toasts.Info(T("Nothing has changed.")); return; }
+        if (script.ToBytes().AsSpan().SequenceEqual(before)) { AppHost.Toasts.Info(T("Nothing has changed.")); return; }
         await QuickAsync(async token =>
         {
             await console.WriteAsync(entry.Item.ScriptPath, script.ToBytes(), token);
@@ -316,7 +329,8 @@ public sealed partial class WebsrvTool : ToolViewModel
         }, join: true);
     }
 
-    private string? ContentFolder => Selected is { } entry && (IsRomPage ? RomValue.Value : MediaValue.Value) is { Length: > 0 } value ? Homebrew.ContentFolder(entry.Item, value) : null;
+    private string? ContentFolder => Selected is { Script: { } script } entry && (IsRomPage ? RomValue.Value : MediaValue.Value) is { Length: > 0 } value
+        ? Homebrew.ContentFolder(entry.Item, value, IsRomPage ? script.IsRomFolderComplete : script.IsMediaFolderComplete) : null;
 
     private Task LoadFilesAsync() => QuickAsync(async token =>
     {
@@ -387,11 +401,11 @@ public sealed partial class WebsrvTool : ToolViewModel
         var script = entry.Script;
         NameValue.Load(script?.Name);
         DescriptionValue.Load(script?.Description);
-        PayloadValue.Load(script?.Payload);
+        PayloadValue.Load(script?.Payload, script?.IsPayloadComplete == true);
         ArgumentsValue.Load(script?.Arguments);
         EnvironmentValue.Load(script?.Environment);
-        RomValue.Load(script?.RomFolder);
-        MediaValue.Load(script?.MediaFolder);
+        RomValue.Load(script?.RomFolder, script?.IsRomFolderComplete == true);
+        MediaValue.Load(script?.MediaFolder, script?.IsMediaFolderComplete == true);
         HasRoms = !string.IsNullOrEmpty(script?.RomFolder);
         HasMedia = !string.IsNullOrEmpty(script?.MediaFolder);
         OnPropertyChanged(nameof(HasScript));

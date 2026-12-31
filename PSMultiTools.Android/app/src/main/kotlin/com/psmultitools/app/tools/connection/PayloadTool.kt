@@ -152,6 +152,10 @@ class PayloadTool(info: ToolInfo) : Tool(info) {
         }
     }
 
+    override fun useConsole(console: ConsoleId) {
+        if (!isBusy) this.console.choose(console)
+    }
+
     override fun open(files: List<StorageEntry>) = launch {
         val payloads = mutableListOf<StorageFile>()
         for (file in files.onlyFiles()) {

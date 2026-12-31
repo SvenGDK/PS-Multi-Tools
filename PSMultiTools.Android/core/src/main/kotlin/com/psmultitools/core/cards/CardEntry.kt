@@ -27,9 +27,9 @@ data class CardInfo(val size: Long, val free: Long, val pageSize: Int, val pages
 object CardPath {
     const val MAX_NAME_LENGTH = 31
 
-    internal fun parts(path: String): List<String> = path.split('/', '\\').map { it.trim() }.filter { it.isNotEmpty() }
+    internal fun parts(path: String): List<String> = path.split('/', '\\').filter { it.isNotEmpty() }
 
-    /** "/A//B/" becomes "A/B". */
+    /** "/A//B/" becomes "A/B". Names can begin and end with a space, so spaces stay. */
     fun clean(path: String): String = parts(path).joinToString("/")
 
     fun join(folder: String, name: String): String = if (folder.isEmpty()) name else "$folder/$name"

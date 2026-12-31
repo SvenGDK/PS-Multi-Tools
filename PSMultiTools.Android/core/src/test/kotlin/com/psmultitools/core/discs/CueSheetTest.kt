@@ -73,6 +73,20 @@ class CueSheetTest {
         }
     }
 
+    /** A damaged sheet can have a NUL character in a name. No file is called like that, and the message must not have this character. */
+    @Test
+    fun `misses files whose names have NUL characters`() {
+        for ((name, missing) in listOf("a\u0000b.bin" to "ab.bin", "discs/a\u0000b.bin" to "ab.bin", "di\u0000scs/x.bin" to "x.bin")) {
+            val root = temporary.newFolder()
+            val sheet = DiskFile(root.with("game.cue", "FILE \"$name\" BINARY\nTRACK 01 MODE2/2352\nINDEX 01 00:00:00\n".toByteArray()))
+            fun load() = attempt { CueSheet.load(sheet, Neighbours(DiskFolder(root))).files.joinToString { it.name } }
+            assertEquals("! Could not read game.cue: the file \"$missing\" is missing. It has to be in the folder of the CUE sheet.", load())
+            // A file with the name of the sheet takes its place, as for every other wrong name.
+            root.with("game.bin", ByteArray(2352 * 200))
+            assertEquals("game.bin", load())
+        }
+    }
+
     @Test
     fun `formats and reads positions`() {
         assertEquals(expected["msf"], listOf(0, 1, 74, 75, 4499, 4500, 333000, 450000, 460000).joinToString(" ") { Msf.format(it) })

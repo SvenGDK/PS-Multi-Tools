@@ -25,6 +25,7 @@ import java.io.InputStream
 import java.net.InetAddress
 import java.net.ServerSocket
 import java.net.Socket
+import java.net.SocketTimeoutException
 import java.net.URI
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
@@ -191,6 +192,9 @@ class InstallersTest {
         val listener = ServerSocket(0, 5, InetAddress.getByName("127.0.0.1"))
         val packages = CopyOnWriteArrayList<Package>()
         @Volatile var programs = 0
+
+        /** Packages whose connection has ended before the program was ready for the next one. */
+        @Volatile var closedEarly = 0
         private val end = CountDownLatch(1)
 
         /** Waits until the program has got the number 0. */
@@ -220,6 +224,13 @@ class InstallersTest {
                     }
                     fun data() = read(input, read(input, 4).i32le(0))
                     packages += Package(String(data()), String(data()), String(data()), String(data()), read(input, 8).i64le(0), data())
+                    // The PS4 needs a moment to accept the download. The connection has to stay open until then.
+                    socket.soTimeout = 300
+                    try {
+                        if (input.read() < 0) closedEarly++
+                    } catch (_: SocketTimeoutException) {
+                        // Still open.
+                    }
                 }
                 Thread.sleep(100)
             }
@@ -243,6 +254,7 @@ class InstallersTest {
             }
             assertEquals(1, console.programs)
             assertTrue(console.hasEnded())
+            assertEquals(0, console.closedEarly)
             val (first, second) = console.packages
             assertEquals(listOf("http://a/1.json", "Überraschung", "ID1", "PS4GD"), listOf(first.url, first.name, first.id, first.type))
             assertEquals(5_000_000_000, first.size)

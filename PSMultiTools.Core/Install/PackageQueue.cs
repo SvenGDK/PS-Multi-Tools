@@ -115,8 +115,9 @@ public sealed class PackageQueue(Action<string> log)
     }
 
     /// <summary>
-    /// Sends all waiting packages, also the ones that are added in the meantime, and returns when the console has loaded everything.
-    /// A package that fails does not stop the others, except when the installer cannot be reached at all.
+    /// Sends all waiting packages, also the ones that are added or tried again in the meantime, and returns when the console has loaded everything.
+    /// A package that fails does not stop the others, except when the installer cannot be reached at all. Cancelling the operation while the console loads a
+    /// package fails with an <see cref="OperationCanceledException"/>. Afterwards it only stops the web server.
     /// </summary>
     /// <param name="ownAddress">Address of this computer in the network of the console.</param>
     /// <returns>The packages whose turn came.</returns>
@@ -127,38 +128,48 @@ public sealed class PackageQueue(Action<string> log)
         log(T($"The web server is running on port {server.Port}."));
         await using (var service = PackageInstaller.Create(host, installer, ownAddress, port == 0 ? 0 : SecondPort(port)))
         {
-            while (Items.FirstOrDefault(i => i.Progress.State == SendState.Waiting) is { } item)
+            do
             {
-                handled.Add(item);
-                using var stop = item.Stop = CancellationTokenSource.CreateLinkedTokenSource(operation.Token);
-                try { await SendAsync(item, server, service, installer.Kind, ownAddress, operation, stop.Token).ConfigureAwait(false); }
-                catch (OperationCanceledException) when (stop.IsCancellationRequested)
+                while (FirstWaiting is { } item)
                 {
-                    await CancelAsync(item).ConfigureAwait(false);
-                    operation.ThrowIfCancelled();
+                    handled.Add(item);
+                    using var stop = item.Stop = CancellationTokenSource.CreateLinkedTokenSource(operation.Token);
+                    try { await SendAsync(item, server, service, installer.Kind, ownAddress, operation, stop.Token).ConfigureAwait(false); }
+                    catch (OperationCanceledException) when (stop.IsCancellationRequested)
+                    {
+                        await CancelAsync(item).ConfigureAwait(false);
+                        operation.ThrowIfCancelled();
+                    }
+                    catch (Exception ex)
+                    {
+                        string message = UserException.Describe(ex);
+                        log($"{item.Content.Title}: {message}");
+                        item.Change(p => p with { State = SendState.Failed, Message = message, Speed = 0, TimeLeft = null });
+                        bool isExpected = ex is UserException or IOException or HttpRequestException or TimeoutException or UnauthorizedAccessException;
+                        if (!isExpected || ex is UserException { InnerException: HttpRequestException or System.Net.Sockets.SocketException or TimeoutException or OperationCanceledException }) throw;
+                    }
+                    finally { (item.Job, item.Stop) = (null, null); }
                 }
-                catch (Exception ex)
-                {
-                    string message = UserException.Describe(ex);
-                    log($"{item.Content.Title}: {message}");
-                    item.Change(p => p with { State = SendState.Failed, Message = message, Speed = 0, TimeLeft = null });
-                    bool isExpected = ex is UserException or IOException or HttpRequestException or TimeoutException or UnauthorizedAccessException;
-                    if (!isExpected || ex is UserException { InnerException: HttpRequestException or System.Net.Sockets.SocketException or TimeoutException or OperationCanceledException }) throw;
-                }
-                finally { (item.Job, item.Stop) = (null, null); }
             }
+            while (await LingerAsync(server, operation).ConfigureAwait(false));
         }
-        await LingerAsync(server, operation).ConfigureAwait(false);
         return handled;
     }
 
-    /// <summary>The console can read parts of the last package again, so the server stays a moment.</summary>
-    private static async Task LingerAsync(PkgServer server, Operation operation)
+    private SendItem? FirstWaiting => Items.FirstOrDefault(i => i.Progress.State == SendState.Waiting);
+
+    /// <summary>The console can read parts of the last package again, so the server stays a moment. The connection to the installer stays open, too.</summary>
+    /// <returns>True as soon as the user has added another package or tries one again.</returns>
+    private async Task<bool> LingerAsync(PkgServer server, Operation operation)
     {
-        if (server.Files.All(f => f.LastRequest == 0)) return;
-        operation.Begin(T("The console has loaded everything. The web server stops in a moment."));
-        long start = Stopwatch.GetTimestamp();
-        while (Stopwatch.GetElapsedTime(start) < LingerMost && Stopwatch.GetElapsedTime(server.Files.Max(f => f.LastRequest)) < LingerTime) await Task.Delay(200, operation.Token).ConfigureAwait(false);
+        if (server.Files.Any(f => f.LastRequest != 0))
+        {
+            operation.Begin(T("The console has loaded everything. The web server stops in a moment."));
+            long start = Stopwatch.GetTimestamp();
+            try { while (FirstWaiting is null && Stopwatch.GetElapsedTime(start) < LingerMost && Stopwatch.GetElapsedTime(server.Files.Max(f => f.LastRequest)) < LingerTime) await Task.Delay(200, operation.Token).ConfigureAwait(false); }
+            catch (OperationCanceledException) { /* The console has everything, so cancelling only ends the wait. The transfer itself is complete. */ }
+        }
+        return !operation.Token.IsCancellationRequested && FirstWaiting is not null;
     }
 
     private PkgServer StartServer(int port)

@@ -27,6 +27,7 @@ import com.psmultitools.app.tools.ConsoleInfo
 import com.psmultitools.core.ConsoleId
 import com.psmultitools.core.io.UserException
 import com.psmultitools.core.net.Connections
+import com.psmultitools.core.net.FoundConsole
 import com.psmultitools.core.net.HostNames
 import com.psmultitools.core.text.t
 import kotlinx.coroutines.Dispatchers
@@ -80,6 +81,12 @@ class ConsoleState(val choices: List<ConsoleId>, val port: ConsolePort = Console
         AppHost.settings.setConsole(console, if (port == ConsolePort.Ftp) address.copy(ftpPort = number) else address.copy(payloadPort = number))
     }
 
+    /** Takes over a console that the search has found: its address, and also which console it is, when the device says that. */
+    fun use(found: FoundConsole) {
+        found.console?.let(::choose)
+        setHost(found.address)
+    }
+
     /** The address, or null with an error at the field when something is missing. */
     fun require(): ConsoleAddress? {
         val address = address
@@ -107,7 +114,9 @@ fun ConsoleField(state: ConsoleState, enabled: Boolean = true, help: String = ""
         if (state.choices.size > 1) {
             ChipChoice(state.console, state.choices, { state.choose(it); onChange() }, enabled = enabled) { ConsoleInfo.of(it).name }
         }
-        val host = @Composable { modifier: Modifier -> HostInput(state.console, state.host, { state.setHost(it); onChange() }, state.hostError, modifier, enabled) }
+        val host = @Composable { modifier: Modifier ->
+            HostInput(state.console, state.host, { state.setHost(it); onChange() }, state.hostError, modifier, enabled, state.choices) { state.use(it); onChange() }
+        }
         val port = @Composable { modifier: Modifier ->
             if (state.port != ConsolePort.None) PortInput(state.portNumber, { state.setPort(it); onChange() }, if (state.port == ConsolePort.Ftp) t("FTP port") else t("Payload port"), state.portError, modifier, enabled)
         }
@@ -164,9 +173,22 @@ private suspend fun testConnection(state: ConsoleState, show: (Pair<Boolean, Str
     show(isOpen to if (isOpen) t("Reachable") else t("No answer on port {0}", state.portNumber))
 }
 
-/** The IP address of a console, with a button that searches the network. */
+/**
+ * The IP address of a console, with a button that searches the network.
+ * @param choices The consoles that the search offers.
+ * @param onFound Gets the result of the search.
+ */
 @Composable
-fun HostInput(console: ConsoleId, host: String, onChange: (String) -> Unit, error: String?, modifier: Modifier = Modifier, enabled: Boolean = true) {
+fun HostInput(
+    console: ConsoleId,
+    host: String,
+    onChange: (String) -> Unit,
+    error: String?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    choices: List<ConsoleId> = listOf(console),
+    onFound: (FoundConsole) -> Unit = { onChange(it.address) },
+) {
     val scope = rememberCoroutineScope()
     TextInput(
         host,
@@ -179,7 +201,7 @@ fun HostInput(console: ConsoleId, host: String, onChange: (String) -> Unit, erro
         keyboard = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
         trailing = {
             IconAction(AppIcons.SatelliteDish, t("Find consoles"), enabled = enabled, tint = palette.accentText) {
-                scope.launch { ConsoleSearch.choose(console)?.let(onChange) }
+                scope.launch { ConsoleSearch.choose(choices)?.let(onFound) }
             }
         },
     )

@@ -37,6 +37,9 @@ public static class JsonNodes
         public long? Number(params ReadOnlySpan<string> path) => Find(root, path) is JsonValue value
             && value.GetValueKind() == JsonValueKind.Number && value.TryGetValue(out long number) ? number : null;
 
+        /// <summary>A list that is going to be changed. Fails with a clear message when the file has something else in its place.</summary>
+        public JsonArray List(params ReadOnlySpan<string> path) => Find(root, path) as JsonArray ?? throw HoldsSingleValue(path);
+
         /// <summary>
         /// Sets a value. An existing key keeps its place. A new key is sorted in when the other keys are sorted, as in the files of the PS5, else it comes last.
         /// </summary>
@@ -46,7 +49,7 @@ public static class JsonNodes
             for (int i = 0; i < path.Length - 1; i++)
             {
                 if (!item.TryGetPropertyValue(path[i], out var child)) Insert(item, path[i], child = new JsonObject());
-                item = child as JsonObject ?? throw new UserException(T($"\"{string.Join('.', path[..(i + 1)])}\" holds a single value in this file. Remove it first."));
+                item = child as JsonObject ?? throw HoldsSingleValue(path[..(i + 1)]);
             }
             if (item.ContainsKey(path[^1])) item[path[^1]] = value;
             else Insert(item, path[^1], value);
@@ -73,6 +76,8 @@ public static class JsonNodes
             catch (InvalidOperationException) { return value.TryGetValue(out JsonElement element) ? element.GetRawText().Trim('"') : ""; }
         }
     }
+
+    private static UserException HoldsSingleValue(ReadOnlySpan<string> path) => new(T($"\"{string.Join('.', path)}\" holds a single value in this file. Remove it first."));
 
     private static void Insert(JsonObject item, string key, JsonNode? value)
     {

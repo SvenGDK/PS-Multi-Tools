@@ -9,7 +9,7 @@ import com.psmultitools.core.text.t
 import java.io.Closeable
 
 /** Closes the source when the block fails, so nobody has to know how far the opening of a file came. */
-internal inline fun <C : Closeable, R> C.closeOnError(block: (C) -> R): R {
+inline fun <C : Closeable, R> C.closeOnError(block: (C) -> R): R {
     try {
         return block(this)
     } catch (error: Throwable) {

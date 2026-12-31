@@ -236,7 +236,8 @@ class NetServerTest {
         val plain = DiscSamples.discWithProgram(80, 45)
         val areas = listOf(0..30, 70..79)
         val encrypted = file("PS3ISO/Locked.iso", DiscSamples.encrypt(plain, key, areas))
-        file("REDKEY/Locked.key", key)
+        for (part in 0..1) file("PS3ISO/Cut.iso.$part", encrypted)
+        for (name in listOf("Locked", "Cut")) file("REDKEY/$name.key", key)
         val image = plain.copyOf().also { encrypted.copyInto(it, 0, 0, 2048) }
         DiscSamples.createGame(File(root, "GAMES"))
         raw().use { raw ->
@@ -244,6 +245,11 @@ class NetServerTest {
             assertArrayEquals(parts[0].copyOfRange(9000, 10_000) + parts[1] + parts[2].copyOf(1000), raw.read(9000, 12_000))
             assertEquals(image.size.toLong(), raw.open("/PS3ISO/Locked.iso"))
             assertArrayEquals(image, raw.read(0, image.size))
+            // The list of the encrypted areas is at the start of an image, so a later part is sent as it is.
+            assertEquals(2L * image.size, raw.open("/PS3ISO/Cut.iso.0"))
+            assertArrayEquals(image, raw.read(0, image.size))
+            assertEquals(image.size.toLong(), raw.open("/PS3ISO/Cut.iso.1"))
+            assertArrayEquals(encrypted, raw.read(0, image.size))
             // Without the key the image stays as it is.
             assertTrue(File(root, "REDKEY/Locked.key").delete())
         }
@@ -374,9 +380,18 @@ class NetServerTest {
                     assertEquals(5, client.open("/PS3ISO/RPG/y.iso")!!.size)
                     assertEquals(if (share.folder == null) 1 else 14, client.list("/")!!.size)
                 }
+                // The second "a.iso" is hidden, so its two bytes do not count.
+                raw(joined).use { assertEquals(if (share.folder == null) 13 else 19, it.send(0x1231, "/PS3ISO").input.readLong()) }
             }
             assertEquals("/PS3ISO/rpg/y.iso", share.pathOf(com.psmultitools.core.io.DiskFile(File(second, "rpg/y.iso"))))
             assertNull(share.pathOf(com.psmultitools.core.io.DiskFile(File(folder.root, "y.iso"))))
+        }
+        // A file hides a folder with the same name and everything in it. The lists also belong to the size of the whole share.
+        File(first, "Same").writeBytes(ByteArray(10))
+        File(second, "same").mkdir()
+        File(second, "same/inside.iso").writeBytes(ByteArray(100))
+        NetServer.start(NetServerOptions(NetServerShare(lists = lists), port = 0)).use { joined ->
+            raw(joined).use { raw -> assertEquals(listOf(23L, 23L), listOf("/PS3ISO", "/").map { raw.send(0x1231, it).input.readLong() }) }
         }
         assertEquals("/PS3ISO/c.iso", NetServerShare(DiskFolder(root)).pathOf(com.psmultitools.core.io.DiskFile(File(root, "PS3ISO/c.iso"))))
     }

@@ -43,6 +43,10 @@ class JobCenter(private val context: Context) {
         }
         val watcher = scope.launch {
             launch {
+                delay(SHORT)
+                job.isShown = true
+            }
+            launch {
                 val meter = SpeedMeter()
                 while (true) {
                     job.amount = meter.describe(job.progress)
@@ -97,6 +101,8 @@ class JobCenter(private val context: Context) {
     }
 
     private companion object {
+        /** Milliseconds before a page shows a short job. */
+        const val SHORT = 400L
         const val MOST_JOBS = 60
         const val LINES_IN_FILE = 40
     }

@@ -57,7 +57,7 @@ public sealed class PakArchive : IDisposable
             }
             uint blockSize = header.Bytes.U32Le(8), count = header.Bytes.U32Le(12);
             if (blockSize is 0 or > 1 << 20 || count > MaxEntries || HeaderSize + ((long)count * EntrySize) > file.Length)
-                throw new UserException(T($"The list of files in {name} is damaged."));
+                throw DamagedList(name);
 
             byte[] table = file.ReadAt(HeaderSize, (int)count * EntrySize);
             if (isEncrypted) cipher.WithKey(count + FileEncrypted).Apply(table);
@@ -109,6 +109,8 @@ public sealed class PakArchive : IDisposable
     /// <summary>Paths of the extracted files, in the order of the entries. Names that would leave the target folder are refused.</summary>
     public IReadOnlyList<string> TargetsIn(string targetFolder)
     {
+        // Without a name an entry has the path of a folder.
+        if (Entries.Any(e => Parts(e.Path).LastOrDefault() is null or "..")) throw DamagedList(Path.GetFileName(file.Name));
         string start = Path.GetRelativePath(targetFolder, BaseFolder(targetFolder));
         return [.. Entries.Select(e => FileNames.CombineInside(targetFolder, Resolve(start, e.Path)))];
     }
@@ -235,6 +237,8 @@ public sealed class PakArchive : IDisposable
     }
 
     public void Dispose() => file.Dispose();
+
+    private static UserException DamagedList(string name) => new(T($"The list of files in {name} is damaged."));
 
     /// <summary>How far a name leaves the folder it starts in: "../A" is 1, "A/../B" is 0.</summary>
     private static int LevelsUp(string name)

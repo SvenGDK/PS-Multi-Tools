@@ -1,4 +1,4 @@
-// Ported from LibProsperoPkg - A library for building and inspecting PS5 packages.
+// Based on LibProsperoPkg - A library for building and inspecting PS5 packages.
 // Copyright (C) 2026 SvenGDK
 // License: GNU General Public License, version 3
 package com.psmultitools.core.builder
@@ -144,16 +144,21 @@ internal class KrakenOptimalParser(private val block: KrakenBlock) {
 
     /** Finds the cheapest end of the last command. All bytes behind it are literals. */
     private fun findEnd(from: Int): Int {
+        val differences = prices.differences
         var best = from
         var lowest = UNKNOWN
+        // The price of the literals up to the end. Differences depend on the last distance, so every position needs its own sum.
+        var literals = if (differences) 0 else prices.ofLiterals(data, from, end - from, 0)
         for (position in from..minOf(ready, limit)) {
-            var cost = costs[position - start]
-            if (cost == UNKNOWN) continue
-            cost += prices.ofLiterals(data, position, end - position, KrakenCommand.distance(steps[position - start]))
-            if (cost < lowest) {
-                best = position
-                lowest = cost
+            val known = costs[position - start]
+            if (known != UNKNOWN) {
+                if (differences) literals = prices.ofLiterals(data, position, end - position, KrakenCommand.distance(steps[position - start]))
+                if (known + literals < lowest) {
+                    best = position
+                    lowest = known + literals
+                }
             }
+            if (!differences) literals -= prices.ofLiteral(data, position, 0)
         }
         return best
     }

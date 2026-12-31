@@ -1,5 +1,6 @@
 package com.psmultitools.core.ps3
 
+import com.psmultitools.core.discs.Iso9660Files
 import com.psmultitools.core.discs.MissingFilesException
 import com.psmultitools.core.discs.Neighbours
 import com.psmultitools.core.discs.openJoined
@@ -10,6 +11,7 @@ import com.psmultitools.core.io.ByteSize
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.PendingFile
 import com.psmultitools.core.io.RandomTarget
+import com.psmultitools.core.io.StorageEntry
 import com.psmultitools.core.io.StorageFile
 import com.psmultitools.core.io.StorageFolder
 import com.psmultitools.core.io.TargetStream
@@ -46,20 +48,68 @@ object SplitFiles {
         fun nameOf(index: Int): String = if (isIso) "$whole.$index" else "$whole.666${two(index)}"
     }
 
+    /** A part of a game file: "file.66601" has the number 1 and belongs to "file". */
+    internal data class GamePart(val whole: String, val number: Int)
+
+    /** A file of a folder as it is on a disc. It has several parts when it was split for a FAT32 drive. */
+    internal class DiscFile(val name: String, val parts: List<StorageFile>) {
+        val size: Long get() = parts.sumOf { it.size }
+        val modified: Long get() = parts[0].modified
+    }
+
     /** True for the first part and for all other parts. */
     fun isPart(name: String): Boolean = parse(name) != null
 
     /** True for "game.iso.1" or "file.66601", but not for the first part. */
     fun isLaterPart(name: String): Boolean = parse(name)?.let { it.number != 0 } == true
 
-    /** All parts of a split file in their order. A file that is not split is returned alone. */
-    fun partsOf(file: StorageFile, near: Neighbours = Neighbours.None): List<StorageFile> {
-        val name = parse(file.name) ?: return listOf(file)
+    /** Null for everything that is no part of a game file, also for parts of disc images. */
+    internal fun gamePartOf(path: String): GamePart? = parse(path)?.takeIf { !it.isIso }?.let { GamePart(it.whole, it.number) }
+
+    /**
+     * All parts of a split file in their order. A file that is not split is returned alone.
+     * @param withoutGap Stops when there are more parts behind a missing one. A disc image tells itself whether it is complete, other files do not.
+     */
+    fun partsOf(file: StorageFile, near: Neighbours = Neighbours.None, withoutGap: Boolean = false): List<StorageFile> {
+        // "game.iso.00" is another name than "game.iso.0", so the parts of "game.iso" do not belong to it.
+        val name = parse(file.name)?.takeIf { it.nameOf(it.number) == file.name } ?: return listOf(file)
         // One part is of no use, and nothing tells how many there are.
         if (near.isUnknown) throw MissingFilesException(listOf(name.nameOf(if (name.number == 0) 1 else 0)), unseenText(file.name))
         val all = near.with(file)
         val parts = (0 until MAX_PARTS).asSequence().map { all.find(name.nameOf(it)) }.takeWhile { it != null }.filterNotNull().toList()
-        return parts.ifEmpty { throw MissingFilesException(listOf(name.nameOf(0)), t("The first part of {0} is missing. All parts have to be in the same folder.", file.name)) }
+        if (parts.isEmpty()) throw MissingFilesException(listOf(name.nameOf(0)), t("The first part of {0} is missing. All parts have to be in the same folder.", file.name))
+        if (withoutGap && (parts.size + 1 until MAX_PARTS).any { all.find(name.nameOf(it)) != null }) throw missingPart(name.nameOf(parts.size))
+        return parts
+    }
+
+    internal fun missingPart(name: String) = MissingFilesException(listOf(name), t("Part {0} is missing.", name))
+
+    /**
+     * The files of a folder as they are on a disc: "file.66600" and the following parts become one file with the name "file". Parts of disc images stay files of their own,
+     * and so do parts next to the complete file, because a disc cannot have two entries with the same name. Stops when a part is missing, because otherwise only the game
+     * would notice it.
+     * @param content All files and folders of the folder.
+     * @param isLeftOut True for files that only leave space for their names on the disc. They do not have to be complete.
+     */
+    internal fun joinParts(content: List<StorageEntry>, isLeftOut: Boolean): List<DiscFile> {
+        val files = content.filterIsInstance<StorageFile>()
+        val near = Neighbours(files = files)
+        val names by lazy { content.mapTo(HashSet()) { it.name.lowercase() } }
+        return files.mapNotNull { file ->
+            val part = parse(file.name)?.takeIf { !it.whole.endsWith(".iso", ignoreCase = true) && it.whole.lowercase() !in names }
+            when {
+                part == null -> DiscFile(file.name, listOf(file))
+                isLeftOut -> if (part.number == 0) DiscFile(part.whole, listOf(file)) else null
+                part.number != 0 && near.find(part.nameOf(0)) != null -> null
+                else -> DiscFile(part.whole, partsOf(file, near, withoutGap = true))
+            }
+        }
+    }
+
+    /** Deletes the parts of a larger file with the same name. They would be read with the new ones. */
+    internal fun deleteLeftovers(folder: StorageFolder, names: List<String>) {
+        val old = names.mapTo(HashSet()) { it.lowercase() }
+        folder.list().filter { it is StorageFile && it.name.lowercase() in old }.forEach { it.delete() }
     }
 
     /** The name of the complete file: "game.iso.0" becomes "game.iso". */
@@ -76,13 +126,25 @@ object SplitFiles {
 
     /** Puts the parts of a split file together. The parts stay. */
     fun join(firstPart: StorageFile, near: Neighbours, folder: StorageFolder, name: String, operation: Operation): StorageFile {
-        val parts = partsOf(firstPart, near)
+        val parts = partsToJoin(firstPart, near)
         if (parts.size < 2) throw UserException(t("{0} has no second part. All parts have to be in the same folder.", firstPart.name))
         if (folder.wouldReplace(name, parts)) throw UserException(t("The new files would have the same names as the source files. Choose another name or folder."))
         return parts.openJoined().use { source ->
             folder.requireSpace(source.size)
             folder.write(name) { source.copyTo(it, operation, status = t(parts.size, "Joining {0} part", "Joining {0} parts", parts.size)) }
         }
+    }
+
+    /** An older, larger image with the same name can have left parts behind a gap. A new image that is complete does not need them. */
+    private fun partsToJoin(file: StorageFile, near: Neighbours): List<StorageFile> {
+        val parts = partsOf(file, near)
+        return if (isCompleteImage(parts)) parts else partsOf(file, near, withoutGap = true)
+    }
+
+    /** True when the file system of an image says that nothing is missing. */
+    private fun isCompleteImage(parts: List<StorageFile>): Boolean = parse(parts[0].name)?.isIso == true && parts.openJoined().use { source ->
+        val sectors = Iso9660Files.read(source)?.sectorCount ?: 0
+        sectors > 0 && sectors * Ps3Iso.SECTOR_SIZE <= source.size
     }
 
     private fun parse(name: String): PartName? {
@@ -180,7 +242,7 @@ internal class SplitWriter(private val folder: StorageFolder, private val name: 
     fun commit(): List<StorageFile> {
         output.flush()
         val files = parts.map { it.commit() }
-        if (isSplit) for (i in parts.size until SplitFiles.MAX_PARTS) (folder.find("$name.$i") ?: break).delete()
+        if (isSplit) SplitFiles.deleteLeftovers(folder, (parts.size until SplitFiles.MAX_PARTS).map { "$name.$it" })
         return files
     }
 

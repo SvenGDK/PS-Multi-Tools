@@ -125,6 +125,20 @@ class DamagedFilesTest {
         }
     }
 
+    /** A content ID ends at its first NUL character, so a damaged one is too short. A console does not install such a package. */
+    @Test
+    fun `a content ID that is too short`() {
+        val expected = mapOf(9 to "The content ID UP0002-PP has 9 instead of 36 characters.", 35 to "The content ID UP0002-PPSA54321_00-SAMPLEGAME00000 has 35 instead of 36 characters.", 0 to "The package has no content ID.")
+        for ((length, text) in expected) {
+            val data = TestData.read("ps5.pkg").copyOf().also { it[0xD0000 + 0x40 + length] = 0 }
+            for (contentId in listOf("", "UP0002-PPSA54321_00-SAMPLEGAME000005")) {
+                val report = Ps5Package.open(MemorySource(data), "ps5.pkg").use { Ps5PackageCheck.run(it, contentId, withContent = false, Operation()) }
+                assertEquals(CheckState.Wrong to "A console cannot install this package.", report.state to report.summary)
+                assertEquals(listOf(text), report.lines.filter { it.name == "Content ID" }.map { it.text })
+            }
+        }
+    }
+
     @Test
     fun `split packages and disc backups`() {
         val disc = SplitSamples.disc()

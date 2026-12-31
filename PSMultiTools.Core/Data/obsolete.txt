@@ -335,6 +335,9 @@ Tools/fix_tar
 Tools/fix_tar.exe
 Tools/fix_tar_v3.exe
 Tools/hexdump.exe
+Tools/libps3dec.dylib
+Tools/libps3dec.rlib
+Tools/libps3dec.so
 Tools/makeps3iso
 Tools/makeps3iso.exe
 Tools/maxcso
@@ -352,6 +355,8 @@ Tools/pkg_merge
 Tools/pkg_merge.exe
 Tools/PS2_pnach_converter
 Tools/PS2_pnach_converter.exe
+Tools/ps3dec
+Tools/PS3Dec.exe
 Tools/ps5_pkg.exe
 Tools/PSN_get_pkg_info
 Tools/PSN_get_pkg_info.exe

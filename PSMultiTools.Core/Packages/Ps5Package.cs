@@ -28,6 +28,7 @@ public sealed record Ps5Entry(string Name, uint Id, long Offset, long Size, bool
 /// <summary>PS5 package (CNT metadata package or FIH image). Built on LibProsperoPkg. Reads the metadata, never the encrypted game files.</summary>
 public sealed partial class Ps5Package : IDisposable
 {
+    internal const int ContentIdLength = 36;
     private const uint AddOnType = 0x21;
 
     /// <summary>An add-on without files. It only unlocks something in its game.</summary>
@@ -74,6 +75,9 @@ public sealed partial class Ps5Package : IDisposable
     public long Size { get; }
 
     public string ContentId => package.Header?.ContentId ?? "";
+
+    /// <summary>What is wrong with the content ID, or null. It ends at the first NUL character, so a damaged one is too short.</summary>
+    public string? ContentIdProblem => ContentId.Length is 0 or ContentIdLength ? null : T($"The content ID {ContentId} has {ContentId.Length} instead of 36 characters.");
 
     public string TitleId => Ps5ParamInfo.TitleIdOf(ContentId) is { Length: > 0 } id ? id : param?.TitleId ?? "";
 
@@ -134,10 +138,12 @@ public sealed partial class Ps5Package : IDisposable
             var kind = type switch { ProsperoPkgType.Meta => Ps5PackageType.Metadata, ProsperoPkgType.FullDebug => Ps5PackageType.Debug, _ => Ps5PackageType.Retail };
             if (package.Header is null)
             {
-                string last = SplitPart().Replace(name, "${base}_sc.pkg");
+                // A package with only two files has no number in the name of the first one.
+                var part = SplitPart().Match(name);
+                string last = (part.Success ? part.Groups["base"].Value : System.IO.Path.GetFileNameWithoutExtension(name)) + "_sc.pkg";
                 string expected = System.IO.Path.Combine(System.IO.Path.GetDirectoryName(path) ?? "", last);
-                if (last == name || !File.Exists(expected))
-                    throw new UserException(last == name ? T($"{name} is incomplete. Its details are in the missing end of the file.") : T($"{name} is incomplete. Its details are in {last}, which is not in the same folder."));
+                if (!File.Exists(expected))
+                    throw new UserException(part.Success ? T($"{name} is incomplete. Its details are in {last}, which is not in the same folder.") : T($"{name} is incomplete. Its details are in the missing end of the file."));
                 metadata = new FileStream(expected, FileMode.Open, FileAccess.Read, FileShare.Read);
                 package = ProsperoPkgReader.Read(metadata);
                 if (package.Header is null) throw new UserException(T($"{last} contains no package details."));

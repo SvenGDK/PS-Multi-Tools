@@ -284,6 +284,20 @@ class JsonFormTest {
     }
 
     @Test
+    fun `finds the row of a value`() {
+        open(real)
+        val groups = form.state.value.groups
+        fun placeOf(name: String) = form.placeOf(name)?.let { (index, row) -> groups[index].name to row.keyName }
+        assertEquals("General" to "contentId", placeOf("contentId"))
+        assertEquals("Sharing" to "savedata.titleIdForTransferringPs4", placeOf("savedata.titleIdForTransferringPs4"))
+        assertNull(placeOf("missing"))
+        // A new value in a group without a row of its own is a part of the row for the whole group.
+        assertNull(form.addValue("own.group.value", "1"))
+        assertEquals(form.state.value.groups.lastIndex to "own", form.placeOf("own.group.value")?.let { (index, row) -> index to row.keyName })
+        assertNull(form.placeOf("owner"))
+    }
+
+    @Test
     fun `keeps names with dots apart from groups`() {
         open("""{"a.b":1,"a":{"b":2}}""")
         val (first, second) = form.state.value.groups.last().rows.map { it as JsonRawRow }
@@ -360,7 +374,8 @@ class JsonFormTest {
         assertEquals("Homebrew  PPSA99999", form.state.value.title)
         assertFalse(form.state.value.isChanged)
         assertEquals("New param.json, not saved yet", form.placeText(null))
-        assertTrue(form.isUntouched("{}".toByteArray()))
+        // Another program was faster and has written a file at the place of the new one.
+        assertFalse(form.isUntouched("{}".toByteArray()))
         row<JsonTextRow>("titleId").set("PPSA00001")
         assertEquals("/a/param.json (read-only) (changed)", form.placeText("/a/param.json", isReadOnly = true))
         for (type in listOf(JsonFileType.param, JsonFileType.manifest)) for (template in type.templates) {

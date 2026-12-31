@@ -4,6 +4,7 @@ import com.psmultitools.core.Outcome
 import com.psmultitools.core.formats.BpsPatch
 import com.psmultitools.core.formats.LibcPatch
 import com.psmultitools.core.io.ByteSize
+import com.psmultitools.core.io.FileNames
 import com.psmultitools.core.io.Operation
 import com.psmultitools.core.io.PendingFile
 import com.psmultitools.core.io.RandomSource
@@ -58,6 +59,9 @@ object LibraryPatcher {
         }
         return Outcome(t("libc was patched."), files = listOf(saved))
     }
+
+    /** The file name for a new patch. Without a [name] from the user it gets the one of the library. */
+    fun patchName(name: String, library: String): String = FileNames.clean(name.trim(), "").removeSuffix(".bps").ifEmpty { FileNames.stem(library) } + ".bps"
 
     /** Creates a patch that turns the original library into the changed one. */
     fun createPatch(original: StorageFile, changed: StorageFile, folder: StorageFolder, name: String, operation: Operation): Outcome {

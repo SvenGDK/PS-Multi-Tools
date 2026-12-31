@@ -96,14 +96,17 @@ class StatusTool(info: ToolInfo) : Tool(info) {
 
     /** Reads new values. When that fails, the old ones are out of date, for example because the disc is gone. */
     private suspend fun read(title: String, old: List<DetailRow>, work: (Operation) -> List<DetailRow>): List<DetailRow> {
+        val before = job
         val rows = loadQuietly(title, JobKind.Console, work)
-        return rows ?: if (job?.state == JobState.Cancelled) old else emptyList()
+        return rows ?: if (job !== before && job?.state == JobState.Cancelled) old else emptyList()
     }
 
     /** After "Cancel" there is nothing to tell, because the job has only read something. */
     private suspend fun <T : Any> loadQuietly(title: String, kind: JobKind, work: (Operation) -> T): T? {
+        val before = job
         val value = load(title, kind, work)
-        if (job?.state == JobState.Cancelled) {
+        // Without the permission for the network there is no new job, but a message.
+        if (job !== before && job?.state == JobState.Cancelled) {
             log.clear()
             result = null
         }
@@ -120,7 +123,7 @@ class StatusTool(info: ToolInfo) : Tool(info) {
     /** The errors of shsrv and websrv ask for their payload. */
     private fun offerPayloads() {
         val failure = result ?: return
-        if (job?.state != JobState.Failed || AppHost.tools.find(SENDER) == null) return
+        if (job?.state != JobState.Failed || failure !== job?.result || AppHost.tools.find(SENDER) == null) return
         result = ToolResult(failure.message, failure.state, actions = listOf(ResultAction(t("Payload sender"), { AppIcons.Send }) { AppHost.openTool(SENDER) }))
     }
 
@@ -164,7 +167,7 @@ class StatusTool(info: ToolInfo) : Tool(info) {
         if (perform(t("Sending {0}", payload.fileName), JobKind.Console) { ToolResult(action.send(own, target.host, target.payloadPort, AppHost.payloads, it)) } != null) return
         // An own file helps when the download has failed. This error names the project, a console that does not answer has another one.
         val failure = result ?: return
-        if (own == null && job?.state == JobState.Failed && payload.repo.orEmpty() in failure.message) {
+        if (own == null && job?.state == JobState.Failed && failure === job?.result && payload.repo.orEmpty() in failure.message) {
             result = ToolResult(failure.message, failure.state, actions = listOf(ResultAction(t("Choose file"), { AppIcons.FolderOpen }) { launch { chooseFile(action, payload, sendsNext = true) } }))
         }
     }

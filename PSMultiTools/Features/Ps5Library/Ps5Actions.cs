@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.Json.Nodes;
+using System.Text.RegularExpressions;
 using PSMultiTools.Core.App;
 using PSMultiTools.Core.Common;
 using PSMultiTools.Core.Consoles;
@@ -16,7 +17,7 @@ using PSMultiTools.Tools.Fields;
 namespace PSMultiTools.Features.Ps5Library;
 
 /// <summary>Everything that can be done with an entry of the PS5 library.</summary>
-internal sealed class Ps5Actions(Ps5LibraryViewModel library)
+internal sealed partial class Ps5Actions(Ps5LibraryViewModel library)
 {
     private const string PatternKey = "ps5.library.pattern";
     private static readonly FileType Pictures = new(Mark("Pictures"), "*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp", "*.gif", "*.dds");
@@ -500,11 +501,11 @@ internal sealed class Ps5Actions(Ps5LibraryViewModel library)
         return true;
     }
 
-    /// <summary>"Game_0.pkg", "Game_sc.pkg" keep the endings that connect them.</summary>
+    /// <summary>"Game_0.pkg", "Game_sc.pkg" keep the endings that connect them. The first of only two files is "Game.pkg".</summary>
     internal static IReadOnlyList<string> RenameParts(IReadOnlyList<string> parts, string target)
     {
         string stem = Path.ChangeExtension(target, null);
-        var names = parts.Select(p => (Old: p, New: stem + Path.GetFileName(p)[Path.GetFileName(p).LastIndexOf('_')..])).ToList();
+        var names = parts.Select(p => (Old: p, New: stem + PartEnding().Match(p).Value)).ToList();
         if (names.Find(n => n.Old != n.New && File.Exists(n.New)) is { New: { } taken }) throw new UserException(T($"{Path.GetFileName(taken)} already exists."));
         int done = 0;
         try { for (; done < names.Count; done++) File.Move(names[done].Old, names[done].New); }
@@ -540,4 +541,7 @@ internal sealed class Ps5Actions(Ps5LibraryViewModel library)
         AppHost.Sound.Stop();
         await Task.Delay(300);
     }
+
+    [GeneratedRegex(@"(_(\d+|sc))?\.pkg$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex PartEnding();
 }

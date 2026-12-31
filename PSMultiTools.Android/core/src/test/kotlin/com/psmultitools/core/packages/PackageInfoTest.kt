@@ -94,6 +94,12 @@ class PackageInfoTest {
         assertTrue(File(folder.file, "x_sc.pkg").delete())
         assertEquals("x_0.pkg is incomplete. Its details are in x_sc.pkg, which is not in the same folder.", problem { PackageInfo.open(first, FileKind.Ps5Package, folder) })
 
+        // A package with only two files has no number in the name of the first one.
+        val single = DiskFile(File(folder.file, "Tube.pkg").also { it.writeBytes(parts.getValue("x_0.pkg") + parts.getValue("x_1.pkg")) })
+        for (place in listOf(folder, null)) assertEquals("Tube.pkg is incomplete. Its details are in the missing end of the file.", problem { PackageInfo.open(single, FileKind.Ps5Package, place) })
+        File(folder.file, "Tube_sc.pkg").writeBytes(parts.getValue("x_sc.pkg"))
+        PackageInfo.open(single, FileKind.Ps5Package, folder).use { info -> assertEquals("PPSA54321" to "Tube_sc.pkg", info.titleId to info.details.single { it.label == "Details from" }.value) }
+
         // The same with addresses of a web server. All sources are closed at the end.
         val sources = listOf("x_0.pkg", "x_sc.pkg").associateWith { CountingSource(MemorySource(parts.getValue(it))) }
         PackageInfo.open(sources.getValue("x_0.pkg"), "x_0.pkg") { sources[it] }.use { assertEquals("PPSA54321", it.titleId) }

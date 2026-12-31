@@ -19,7 +19,8 @@ public enum RcoKind
 /// <param name="Path">Table and name with extension, for example "texturetable/icon_ok.png".</param>
 /// <param name="Offset">Position in the file area.</param>
 /// <param name="StoredSize">Size in the container.</param>
-public sealed record RcoEntry(string Path, RcoKind Kind, int Offset, int StoredSize, int Size, bool IsPacked)
+/// <param name="IsDamaged">True for a packed file that cannot be unpacked completely.</param>
+public sealed record RcoEntry(string Path, RcoKind Kind, int Offset, int StoredSize, int Size, bool IsPacked, bool IsDamaged = false)
 {
     public string Name => Path[(Path.LastIndexOf('/') + 1)..];
     public string Folder => Path[..Math.Max(0, Path.LastIndexOf('/'))];
@@ -33,6 +34,11 @@ public sealed record RcoOptions(bool TexturesAsPng = false, bool TextAsXml = fal
 /// <summary>Resource container (.rco) of PS Vita, PS4 and PS5 with pictures, sounds, string tables and layouts of system apps.</summary>
 public sealed class RcoFile
 {
+    /// <summary>The kind of a file is in its first bytes.</summary>
+    private const int KindSize = 2048;
+
+    private const int MaxEntry = 1 << 29;
+
     private readonly byte[] data;
     private readonly RcoDocument document;
 
@@ -40,6 +46,9 @@ public sealed class RcoFile
 
     public string Path { get; }
     public IReadOnlyList<RcoEntry> Entries { get; private set; } = [];
+
+    /// <summary>Paths of the files that are damaged.</summary>
+    public IEnumerable<string> Damaged => Entries.Where(e => e.IsDamaged).Select(e => e.Path);
 
     public static RcoFile Open(string path)
     {
@@ -54,7 +63,11 @@ public sealed class RcoFile
     }
 
     /// <summary>The unpacked content of a file.</summary>
-    public byte[] Read(RcoEntry entry) => entry.IsPacked ? Unpack(entry.Offset, entry.StoredSize)! : Stored(entry.Offset, entry.StoredSize).ToArray();
+    public byte[] Read(RcoEntry entry)
+    {
+        if (entry.IsDamaged) throw new UserException(DamageOf(entry.Name));
+        return entry.IsPacked ? Unpack(entry.Offset, entry.StoredSize, entry.Size)!.Value.Data : Stored(entry.Offset, entry.StoredSize).ToArray();
+    }
 
     /// <summary>The list of all entries with their values as XML.</summary>
     public string ToXml()
@@ -63,14 +76,16 @@ public sealed class RcoFile
         return document.ToXml(a => names.GetValueOrDefault(a.Offset, ""));
     }
 
-    /// <summary>Writes files into a folder and returns their number. Files that cannot be converted are named in the log.</summary>
+    /// <summary>Writes files into a folder and returns their number. Damaged files are left out. The log names them and those that cannot be converted.</summary>
     public int Extract(string folder, IReadOnlyCollection<RcoEntry> entries, RcoOptions options, Operation operation)
     {
-        int done = 0;
-        foreach (var entry in entries)
+        int written = 0;
+        foreach (var (index, entry) in entries.Index())
         {
             operation.ThrowIfCancelled();
-            operation.Report(done++, entries.Count, T($"Extracting {entry.Name}"));
+            operation.Report(index, entries.Count, T($"Extracting {entry.Name}"));
+            if (entry.IsDamaged) { operation.Log(DamageOf(entry.Path)); continue; }
+            written++;
             string target = FileNames.CombineInside(folder, entry.Path);
             byte[] content = Read(entry);
             OutputFile.WriteAllBytes(target, content);
@@ -79,8 +94,11 @@ public sealed class RcoFile
                 TryConvert(entry, operation, () => OutputFile.WriteAllText(target + ".xml", RcoDocument.Parse(content).ToXml()));
         }
         if (options.TextAsXml) OutputFile.WriteAllText(System.IO.Path.Combine(folder, "entries.xml"), ToXml());
-        return done;
+        return written;
     }
+
+    /// <summary>Without the header of a packed file nobody can tell a damage from another way to pack it.</summary>
+    private static string DamageOf(string name) => T($"{name} is damaged or uses an unknown compression method.");
 
     private static void TryConvert(RcoEntry entry, Operation operation, Action convert)
     {
@@ -100,17 +118,20 @@ public sealed class RcoFile
         {
             foreach (var file in node.Attributes.Where(a => a.Type == RcoValue.File && a.Size > 0))
             {
-                // "origsize" is the unpacked size. When it is the stored size, the file is not packed.
-                bool isPlain = file.Name == "src" && int.TryParse(node["origsize"], CultureInfo.InvariantCulture, out int original) && original == file.Size;
-                byte[]? unpacked = isPlain ? null : Unpack(file.Offset, file.Size);
-                var (kind, extension) = Recognize(unpacked ?? Stored(file.Offset, file.Size));
+                // "origsize" is the unpacked size of "src". When it is the stored size, the file is not packed.
+                int? size = file.Name == "src" && int.TryParse(node["origsize"], CultureInfo.InvariantCulture, out int original) ? original : null;
+                var unpacked = size == file.Size ? null : Unpack(file.Offset, file.Size, size);
+                var (kind, extension) = Recognize(unpacked is { Data.Length: > 0 } start ? start.Data : Stored(file.Offset, file.Size));
                 string name = node["id"];
                 if (name.Length == 0) name = node.Name + (counters[node.Name] = counters.GetValueOrDefault(node.Name) + 1).ToString(CultureInfo.InvariantCulture);
                 // More sizes of the same picture: src_4k, src_lv1 ...
                 if (file.Name.StartsWith("src_", StringComparison.Ordinal)) name += file.Name[3..];
                 string stem = folder + FileNames.Clean(name), path = stem + extension;
                 for (int i = 2; !used.Add(path); i++) path = $"{stem} ({i}){extension}";
-                entries.Add(new RcoEntry(path, kind, file.Offset, file.Size, unpacked?.Length ?? file.Size, unpacked is not null));
+                bool isDamaged = unpacked is { IsComplete: false };
+                // The size of a damaged file can be damaged, too.
+                int shown = isDamaged ? size is >= 0 and <= MaxEntry ? size.Value : file.Size : unpacked?.Data.Length ?? file.Size;
+                entries.Add(new RcoEntry(path, kind, file.Offset, file.Size, shown, unpacked is not null, isDamaged));
             }
             foreach (var child in node.Children) Walk(child, child.Children.Count > 0 ? folder + FileNames.Clean(child.Name) + "/" : folder);
         }
@@ -118,24 +139,31 @@ public sealed class RcoFile
 
     private ReadOnlySpan<byte> Stored(int offset, int size) => data.AsSpan(document.FilesStart + offset, size);
 
-    /// <summary>PS Vita packs files with zlib. Null when the content is not packed.</summary>
-    private byte[]? Unpack(int offset, int size)
+    /// <summary>PS Vita packs files with zlib. Null when the content is not packed. The data of a damaged file ends where the damage starts.</summary>
+    /// <param name="unpackedSize">The size that the file has to get, or null when it is not known.</param>
+    private (byte[] Data, bool IsComplete)? Unpack(int offset, int size, int? unpackedSize)
     {
         var content = Stored(offset, size);
-        if (size < 7 || (content[0] & 0x0F) != 8 || content.U16Be(0) % 31 != 0) return null;
+        bool isZlib = size >= 7 && (content[0] & 0x0F) == 8 && content.U16Be(0) % 31 == 0;
+        // With another size than the stored one a file has to be packed. All others only are when they start like zlib data of the usual kind.
+        bool isPacked = unpackedSize is not null || (isZlib && content[0] == 0x78);
+        if (!isZlib) return isPacked ? ([], false) : null;
+        var unpacked = new MemoryStream();
+        var packed = new PackedData(data, document.FilesStart + offset, size);
         try
         {
-            using var zlib = new ZLibStream(new MemoryStream(data, document.FilesStart + offset, size), CompressionMode.Decompress);
-            var unpacked = new MemoryStream();
+            using var zlib = new ZLibStream(packed, CompressionMode.Decompress);
             byte[] buffer = new byte[1 << 16];
-            for (int read; (read = zlib.Read(buffer)) > 0;)
+            // The first bytes tell what the file is. They come in small pieces, because a piece with a damage is lost completely.
+            for (int read; (read = zlib.Read(buffer, 0, unpacked.Length < KindSize ? 64 : buffer.Length)) > 0;)
             {
                 unpacked.Write(buffer, 0, read);
-                if (unpacked.Length > 1 << 29) throw new UserException(T("The resource file is damaged. An entry is larger than allowed."));
+                if (unpacked.Length > MaxEntry) throw new UserException(T("The resource file is damaged. An entry is larger than allowed."));
             }
-            return unpacked.Length > 0 ? unpacked.ToArray() : null;
         }
-        catch (InvalidDataException) { return null; }
+        catch (InvalidDataException) { return isPacked ? (unpacked.ToArray(), false) : null; }
+        bool isComplete = !packed.IsTooShort || unpacked.Length == unpackedSize;
+        return isComplete || isPacked ? (unpacked.ToArray(), isComplete) : null;
     }
 
     private static (RcoKind Kind, string Extension) Recognize(ReadOnlySpan<byte> data)
@@ -152,8 +180,21 @@ public sealed class RcoFile
         if (data.StartsWith("UIBL"u8)) return (RcoKind.Other, ".uibl");
         if (data.Length > 12 && data[4..].StartsWith("ftyp"u8)) return (RcoKind.Other, ".mp4");
 
-        string start = Encoding.UTF8.GetString(data[..Math.Min(data.Length, 2048)]).TrimStart('\uFEFF', ' ', '\t', '\r', '\n');
+        string start = Encoding.UTF8.GetString(data[..Math.Min(data.Length, KindSize)]).TrimStart('\uFEFF', ' ', '\t', '\r', '\n');
         if (start.StartsWith('<')) return start.Contains("<svg", StringComparison.OrdinalIgnoreCase) ? (RcoKind.Picture, ".svg") : (RcoKind.Text, ".xml");
         return start.StartsWith('{') || start.StartsWith('[') ? (RcoKind.Text, ".json") : (RcoKind.Other, ".bin");
+    }
+
+    /// <summary>A packed file. It notices when the reader needs more than there is, because .NET gives no error for data that ends too early.</summary>
+    private sealed class PackedData(byte[] data, int offset, int size) : MemoryStream(data, offset, size, writable: false)
+    {
+        public bool IsTooShort { get; private set; }
+
+        public override int Read(byte[] buffer, int offset, int count)
+        {
+            int read = base.Read(buffer, offset, count);
+            if (read == 0 && count > 0) IsTooShort = true;
+            return read;
+        }
     }
 }

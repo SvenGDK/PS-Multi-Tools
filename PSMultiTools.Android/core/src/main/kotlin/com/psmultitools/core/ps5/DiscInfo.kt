@@ -33,6 +33,9 @@ data class DiscInfo(
         /** Where the console shows the game disc. */
         const val REMOTE_PATH = "/mnt/disc/bd/param.json"
         private const val BRACE = '{'.code.toByte()
+
+        /** So many bytes are read in search of the object. In a damaged file every brace could start a new search up to the end of the file. */
+        private const val MAX_WORK = 256 shl 20
         private val hexNumber = Regex("0x[0-9a-f]+", RegexOption.IGNORE_CASE)
 
         /** Reads the file from the console. Fails when no PS5 disc is inserted. */
@@ -43,19 +46,30 @@ data class DiscInfo(
         fun parse(data: ByteArray): DiscInfo {
             val text = String(data, Charsets.ISO_8859_1)
             var start = text.indexOf('{')
-            var attempts = 0
-            while (start >= 0 && attempts++ < 1000) {
-                objectAt(data, start)?.let { read(it) }?.let { return it }
+            var work = 0
+            while (start >= 0 && work < MAX_WORK) {
+                val end = endOfObject(data, start)
+                if (end != null) objectOf(data, start, end)?.let { read(it) }?.let { return it }
+                work += (end ?: data.size) - start
                 start = text.indexOf('{', start + 1)
             }
             // Older dumps of the file have lost the opening brace, only its members are left.
             val member = text.indexOf("\"disc\"")
-            if (member > 0) objectAt(byteArrayOf(BRACE) + data.copyOfRange(member, data.size), 0)?.let { read(it) }?.let { return it }
+            if (member > 0) {
+                val members = byteArrayOf(BRACE) + data.copyOfRange(member, data.size)
+                endOfObject(members, 0)?.let { objectOf(members, 0, it) }?.let { read(it) }?.let { return it }
+            }
             throw UserException(t("The disc has no readable disc information."))
         }
 
-        /** The object that starts at this place. What follows after its end does not matter. */
-        private fun objectAt(data: ByteArray, start: Int): JsonObject? {
+        private fun objectOf(data: ByteArray, start: Int, end: Int): JsonObject? = try {
+            JsonText.parse(String(data, start, end - start, Charsets.UTF_8)) as? JsonObject
+        } catch (_: SerializationException) {
+            null
+        }
+
+        /** The end of the object that starts at this place. What follows behind it does not matter. */
+        private fun endOfObject(data: ByteArray, start: Int): Int? {
             var depth = 0
             var isText = false
             var i = start
@@ -64,11 +78,7 @@ data class DiscInfo(
                     '"' -> isText = !isText
                     '\\' -> if (isText) i++
                     '{' -> if (!isText) depth++
-                    '}' -> if (!isText && --depth == 0) return try {
-                        JsonText.parse(String(data, start, i + 1 - start, Charsets.UTF_8)) as? JsonObject
-                    } catch (_: SerializationException) {
-                        null
-                    }
+                    '}' -> if (!isText && --depth == 0) return i + 1
                 }
                 i++
             }

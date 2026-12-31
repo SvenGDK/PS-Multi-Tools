@@ -105,8 +105,10 @@ object SignedPrograms {
         return Outcome(t(backups.size, "{0} program was restored.", "{0} programs were restored.", backups.size), files = listOf(folder))
     }
 
-    private fun backups(folder: StorageFolder, operation: Operation): List<Pair<String, StorageFile>> =
-        folder.walk(operation).mapNotNull { (path, entry) -> if (entry is StorageFile && path.length > BACKUP.length && path.endsWith(BACKUP, ignoreCase = true)) path to entry else null }.toList()
+    /** The originals of earlier runs. A file that only has the ending as its name is none. */
+    private fun backups(folder: StorageFolder, operation: Operation): List<Pair<String, StorageFile>> = folder.walk(operation)
+        .filter { (path, entry) -> path.endsWith(BACKUP, ignoreCase = true) && entry.name.length > BACKUP.length }
+        .mapNotNull { (path, entry) -> (entry as? StorageFile)?.let { path to it } }.toList()
 
     /** Looks up the folder of each path only once. */
     private class Folders(private val root: StorageFolder) {

@@ -1,11 +1,13 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using PSMultiTools.Core.Common;
+using PSMultiTools.Core.Packages;
 
 namespace PSMultiTools.Core.Ps5;
 
 /// <summary>
 /// The name of an official update package: "content ID-version_part.pkg", where the part is a number, "sc" for the last part of a set, or something else.
+/// When an update has only two files, the first one is "content ID-version.pkg".
 /// </summary>
 /// <param name="Set">Common part of the names of all pieces.</param>
 /// <param name="Part">"0", "1", "sc", or "" when the file is no piece.</param>
@@ -19,6 +21,10 @@ public sealed partial record UpdatePackage(string FileName, string TitleId, stri
     public bool IsMerged => FileName.EndsWith(MergedEnd, StringComparison.OrdinalIgnoreCase);
 
     public string MergedName => Set + MergedEnd;
+
+    /// <summary>True for a piece of a set. A file without a number is one when it is only the start of a package.</summary>
+    /// <param name="path">The file with this name.</param>
+    public bool IsPiece(string path) => Part.Length > 0 || (!IsMerged && PackageMerger.IsFirstOfTwo(path));
 
     /// <summary>Splits a file name. Null when it does not contain a title ID between "-" and "_".</summary>
     public static UpdatePackage? Parse(string fileName)
@@ -51,21 +57,22 @@ public sealed partial record UpdatePackage(string FileName, string TitleId, stri
     /// <returns>The pieces in their order.</returns>
     public static IReadOnlyList<string> PrepareMerge(string file)
     {
-        var package = Parse(Path.GetFileName(file)) is { Part.Length: > 0 } parsed ? parsed : throw new UserException(T($"{Path.GetFileName(file)} is not part of a split update."));
+        var package = Parse(Path.GetFileName(file)) is { } parsed && parsed.IsPiece(file) ? parsed : throw new UserException(T($"{Path.GetFileName(file)} is not part of a split update."));
         string source = Path.GetDirectoryName(Path.GetFullPath(file))!;
         // After an earlier try the pieces are in the folder of the set already.
         bool isPrepared = Path.GetFileName(source).Equals(package.Set, StringComparison.OrdinalIgnoreCase);
         string target = isPrepared ? source : Path.Combine(source, package.Set);
 
         var pieces = new SortedDictionary<int, string>();
-        string? last = null;
+        string? last = null, single = null;
         foreach (string folder in new[] { target, source }.Distinct())
         {
             if (!Directory.Exists(folder)) continue;
             foreach (string path in Directory.EnumerateFiles(folder, "*.pkg", FileNames.TopFiles))
             {
-                if (Parse(Path.GetFileName(path)) is not { Part.Length: > 0 } piece || !piece.Set.Equals(package.Set, StringComparison.OrdinalIgnoreCase)) continue;
+                if (Parse(Path.GetFileName(path)) is not { } piece || !piece.Set.Equals(package.Set, StringComparison.OrdinalIgnoreCase)) continue;
                 if (piece.IsSource) last = path;
+                else if (piece.Part.Length == 0) { if (piece.IsPiece(path)) single ??= path; }
                 else if (int.TryParse(piece.Part, NumberStyles.None, CultureInfo.InvariantCulture, out int number))
                 {
                     if (pieces.TryGetValue(number, out string? other) && ByteSize.OfFile(other) != ByteSize.OfFile(path))
@@ -74,6 +81,7 @@ public sealed partial record UpdatePackage(string FileName, string TitleId, stri
                 }
             }
         }
+        if (pieces.Count == 0 && single is not null) pieces.Add(0, single);
         for (int i = 0; i < pieces.Count; i++)
             if (!pieces.ContainsKey(i)) throw new UserException(T($"{package.Set}_{i}.pkg is missing. Download all pieces of the update first."));
         if (pieces.Count == 0) throw new UserException(T($"{package.Set}_0.pkg is missing. Download all pieces of the update first."));

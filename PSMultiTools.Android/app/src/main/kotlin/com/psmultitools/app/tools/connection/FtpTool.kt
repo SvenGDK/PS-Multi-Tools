@@ -57,6 +57,7 @@ import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import java.util.concurrent.CancellationException
+import java.util.concurrent.atomic.AtomicReference
 
 /** A file manager for the FTP server of a console. The list has its own connection, so the user can go on during a transfer. */
 class FtpTool(info: ToolInfo) : Tool(info) {
@@ -126,6 +127,13 @@ class FtpTool(info: ToolInfo) : Tool(info) {
 
     override fun onHidden() = keepDraft()
 
+    override fun useConsole(console: ConsoleId) {
+        if (isBusy || isTransferring) return
+        this.console.choose(console)
+        // The list still belongs to another console.
+        if (editor == null && session.let { it != null && it.console != console }) disconnect()
+    }
+
     @Composable
     override fun Page() {
         val text = editor
@@ -144,18 +152,19 @@ class FtpTool(info: ToolInfo) : Tool(info) {
         }
         val target = console.console
         val last = AppHost.settings.value(LAST + target.name)
-        val (next, path, entries) = read { operation ->
-            val ftp = ConsoleFtp.connectToAny(address, operation)
-            try {
-                val rights = ftp.list("/", operation, withRights = true).any { it.mode != null }
-                val (path, entries) = firstFolder(ftp, last ?: "/", operation)
-                operation.throwIfCancelled()
-                Triple(Session(target, address.copy(port = ftp.port), ftp, rights), path, folder.sorting.sort(entries))
-            } catch (error: Exception) {
-                ftp.close()
-                throw error
-            }
-        } ?: return@launch
+        val made = AtomicReference<ConsoleFtp>()
+        val found = read { operation ->
+            val ftp = ConsoleFtp.connectToAny(address, operation).also(made::set)
+            val rights = ftp.list("/", operation, withRights = true).any { it.mode != null }
+            val (path, entries) = firstFolder(ftp, last ?: "/", operation)
+            Triple(Session(target, address.copy(port = ftp.port), ftp, rights), path, folder.sorting.sort(entries))
+        }
+        if (found == null) {
+            // Something went wrong, or the user has canceled, perhaps just when the last answer came.
+            made.get()?.let { AppHost.scope.launch(Dispatchers.IO) { it.close() } }
+            return@launch
+        }
+        val (next, path, entries) = found
         session = next
         folder.show(path, entries, emptySet())
         draft?.takeIf { it.address == target.name }?.let(::openDraft)
@@ -227,8 +236,16 @@ class FtpTool(info: ToolInfo) : Tool(info) {
         val entries = read(path) { folder.sorting.sort(current.ftp.list(path, it)) } ?: return
         if (session !== current) return
         folder.show(path, entries, changed)
-        details = details?.let { open -> entries.firstOrNull { it.path == open.path } }
+        updateDetails(entries)
         AppHost.settings.setValue(LAST + current.console.name, path)
+    }
+
+    /** Most lists come without permissions. The known ones stay until the app has asked for them again, because a command can have changed them. */
+    private fun updateDetails(entries: List<FtpEntry>) {
+        val open = details ?: return
+        val entry = entries.firstOrNull { it.path == open.path }
+        details = if (entry?.mode == null) entry?.copy(mode = open.mode, owner = open.owner) else entry
+        if (entry != null) launch { loadRights(entry) }
     }
 
     /** Opens a folder, or shows what can be done with a file. */
@@ -300,8 +317,10 @@ class FtpTool(info: ToolInfo) : Tool(info) {
     }
 
     internal fun rename(entry: FtpEntry) = launch {
-        val name = AppHost.dialogs.prompt(t("Rename"), t("New name"), entry.name, t("Rename"), t("New name of {0}", entry.name)) { checkName(it.trim(), entry.name) }?.trim() ?: return@launch
-        if (name == entry.name) return@launch
+        // An unchanged name stays as it is, also when it begins or ends with a space. A typed one loses these spaces, because keyboards add them.
+        val typed = AppHost.dialogs.prompt(t("Rename"), t("New name"), entry.name, t("Rename"), t("New name of {0}", entry.name)) { if (it == entry.name) null else checkName(it.trim(), entry.name) } ?: return@launch
+        val name = typed.trim()
+        if (typed == entry.name || name == entry.name) return@launch
         details = null
         val path = RemotePath.combine(RemotePath.folderOf(entry.path), name)
         change(setOf(path)) { ftp, operation ->

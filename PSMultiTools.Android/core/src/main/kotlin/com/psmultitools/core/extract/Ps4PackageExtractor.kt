@@ -1,4 +1,4 @@
-// Ported from LibOrbisPkg, Copyright (c) 2018-2020 Maxton. License: LGPL-3.0
+// Based on LibOrbisPkg, Copyright (c) 2018-2020 Maxton. License: LGPL-3.0
 package com.psmultitools.core.extract
 
 import com.psmultitools.core.formats.SfoFile

@@ -177,7 +177,7 @@ public sealed partial class MemoryCardTool : ToolViewModel
     private Task GoUpAsync() => OpenFolderAsync(CardPath.Parent(Folder));
 
     [RelayCommand]
-    private Task GoToPathAsync() => OpenFolderAsync(CardPath.Clean(PathText));
+    private Task GoToPathAsync() => OpenFolderAsync(PathText == "/" + Folder ? Folder : CardPath.Clean(PathText.Trim()));
 
     [RelayCommand]
     private async Task RefreshAsync()

@@ -163,6 +163,12 @@ class Ps5PackageExtractorTest {
             assertEquals(expected, TestPackages.listOf(target))
         }
         target.deleteRecursively()
+        // A package with only two files has no number in the name of the first one.
+        open(first, TestPackages.PASSCODE, "game.pkg", withInstallationData = true).use {
+            it.extract(DiskFolder(target), operation)
+            assertEquals(expected, TestPackages.listOf(target))
+        }
+        target.deleteRecursively()
         // The entries that cannot be read get the name of the part that has them.
         open(last, name = "game_sc.pkg").use {
             assertFalse(it.hasGameFiles)
@@ -196,8 +202,9 @@ class Ps5PackageExtractorTest {
         val container = good.i64le(0x58).toInt()
         assertEquals("test.pkg is damaged or incomplete. The container of the package is damaged. It has too many entries.", messageOf(good.copyOf().also { it[container + 0x11] = 2 }))
         assertEquals("test.pkg is damaged or incomplete. The package is damaged or not complete.", messageOf(good.copyOf().also { it[container + 0x18] = 0x7F }))
-        val noId = good.copyOf().also { it[container + 0x45] = 0 }
-        assertEquals("The package has no content ID. It is needed together with the passcode.", messageOf(noId, TestPackages.PASSCODE))
+        val id = String(good, container + 0x40, 36, Charsets.US_ASCII)
+        assertEquals("The content ID ${id.take(5)} has 5 instead of 36 characters.", messageOf(good.copyOf().also { it[container + 0x45] = 0 }, TestPackages.PASSCODE))
+        assertEquals("The package has no content ID. It is needed together with the passcode.", messageOf(good.copyOf().also { it[container + 0x40] = 0 }, TestPackages.PASSCODE))
 
         val twice = TestPackages.ps5Plain.copyOf()
         val names = (0 until twice.size - 6).filter { twice[it] == 'a'.code.toByte() && String(twice, it, 6, Charsets.ISO_8859_1) == "a.txt\u0000" }

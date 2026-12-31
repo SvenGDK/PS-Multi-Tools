@@ -120,6 +120,12 @@ val copyLicenses = tasks.register<CopyData>("copyLicenses") {
     files.from(repository.resolve("LICENSE"), listOf("0BSD", "Apache-2.0", "BSD-2-Clause", "GPL-3.0", "ISC", "LGPL-3.0", "MIT").map { repository.resolve("Licenses/$it.txt") })
 }
 
+/** The FTP server of the tests in core. The tests of the pages use it on the device. */
+val copyTestServer = tasks.register<CopyData>("copyTestServer") {
+    folder = ""
+    files.from(rootDir.resolve("core/src/test/kotlin/com/psmultitools/core/net/TestFtpServer.kt"))
+}
+
 val copyPictures = tasks.register<CopyPictures>("copyPictures") {
     files.from(fileTree(repository.resolve("PSMultiTools/Assets/Consoles")) { include("*.png") })
 }
@@ -141,6 +147,7 @@ androidComponents {
         variant.sources.res?.addGeneratedSourceDirectory(copyPictures, CopyPictures::output)
         variant.sources.kotlin?.addGeneratedSourceDirectory(generateIcons, GenerateIcons::output)
         variant.sources.kotlin?.addGeneratedSourceDirectory(generatePalettes, GeneratePalettes::output)
+        variant.androidTest?.sources?.kotlin?.addGeneratedSourceDirectory(copyTestServer, CopyData::output)
     }
 }
 

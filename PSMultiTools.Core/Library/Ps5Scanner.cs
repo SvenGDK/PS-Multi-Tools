@@ -175,15 +175,20 @@ public sealed partial class Ps5Scanner(LibrarySettings settings)
     /// <summary>
     /// The parts "_0.pkg", "_1.pkg" ... and "_sc.pkg" of one package become one entry. The first file of a group is the one to open.
     /// </summary>
-    internal static IEnumerable<string[]> GroupParts(IEnumerable<string> files)
+    internal static IEnumerable<string[]> GroupParts(IReadOnlyList<string> files)
     {
         foreach (var group in files.GroupBy(f => PartName().Match(f) is { Success: true } part ? part.Groups["base"].Value : f, StringComparer.OrdinalIgnoreCase))
         {
             string[] all = [.. group.Order(StringComparer.OrdinalIgnoreCase)];
             string? first = Array.Find(all, f => f.EndsWith("_0.pkg", StringComparison.OrdinalIgnoreCase));
-            // Without the first part the files have nothing to do with each other.
-            if (all.Length == 1 || first is null) { foreach (string file in all) yield return [file]; }
-            else yield return [first, .. all.Where(f => f != first)];
+            if (all.Length > 1 && first is not null) { yield return [first, .. all.Where(f => f != first)]; continue; }
+            // Without the first part the files have nothing to do with each other. Only two files of a package are different: their first one has no number.
+            foreach (string file in all)
+            {
+                var pair = PackageMerger.PairOf(file, files);
+                if (pair.Count == 0) yield return [file];
+                else if (pair[0] == file) yield return [.. pair];
+            }
         }
     }
 

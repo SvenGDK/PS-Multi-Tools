@@ -27,6 +27,8 @@ public sealed partial class RenameTool : ToolViewModel
 
     /// <summary>The entries are changed by one worker at a time.</summary>
     private readonly Lock gate = new();
+
+    /// <summary>Chosen and dropped folders and files. Empty when somebody typed a folder.</summary>
     private IReadOnlyList<string> sources = [];
     private CancellationTokenSource planning = new();
     private bool isSelecting;
@@ -143,6 +145,7 @@ public sealed partial class RenameTool : ToolViewModel
     {
         if (await AppHost.Files.OpenFolderAsync(T("Folder with backups"), "files.rename") is not { } folder) return;
         Folder = folder;
+        sources = [folder];
         await ReadAsync();
     }
 
@@ -150,7 +153,7 @@ public sealed partial class RenameTool : ToolViewModel
     private async Task ReadAsync()
     {
         if (IsBusy) return;
-        IReadOnlyList<string> paths = sources.Count > 0 ? sources : [Folder.Trim().Trim('"')];
+        IReadOnlyList<string> paths = sources.Count > 0 ? sources : [FileNames.FromInput(Folder)];
         var options = new FindOptions(WithFolders, WithPackages, WithImages, WithSubFolders);
         if (options is { Folders: false, Packages: false, DiscImages: false }) { Result = new ToolResult(T("Choose at least one kind: folders, packages or disc images.")) { IsError = true }; return; }
         IReadOnlyList<RenameItem> found = [];

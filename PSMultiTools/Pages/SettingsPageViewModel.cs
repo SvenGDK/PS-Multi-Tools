@@ -126,6 +126,9 @@ public sealed partial class SettingsPageViewModel : PageViewModel
         _ = MeasureCacheAsync();
     }
 
+    /// <summary>The guide in the language of the program.</summary>
+    internal static string GuideForTranslations => $"{AppInfo.RepositoryUrl}/blob/main/Docs/{(Texts.Current.Code == "en" ? "" : Texts.Current.Code + "/")}Translations.md";
+
     /// <summary>The page is gone afterwards, a new one takes its place. When the user stops, the list shows the present language again.</summary>
     private async Task ChangeLanguageAsync(string code)
     {
@@ -133,7 +136,7 @@ public sealed partial class SettingsPageViewModel : PageViewModel
     }
 
     [RelayCommand]
-    private static void OpenTranslations() => SystemOpen.Url($"{AppInfo.RepositoryUrl}/blob/main/Docs/Translations.md");
+    private static void OpenTranslations() => SystemOpen.Url(GuideForTranslations);
 
     [RelayCommand]
     private void ChooseTheme(ThemeOption option)

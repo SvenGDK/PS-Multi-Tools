@@ -241,8 +241,9 @@ private fun CoverTile(tool: LibraryTool, entry: LibraryEntry, showsConsole: Bool
             if (showsConsole) Text(entry.console.label, Modifier.padding(6.dp).clip(MaterialTheme.shapes.extraSmall).background(palette.bgPopup).padding(horizontal = 6.dp, vertical = 1.dp), style = MaterialTheme.typography.labelSmall, color = palette.fgDim)
             if (entry.note != null) Icon(AppIcons.TriangleExclamationPoint, null, Modifier.align(Alignment.TopEnd).padding(6.dp).clip(MaterialTheme.shapes.extraSmall).background(palette.bgPopup).padding(3.dp).size(14.dp), palette.warn)
         }
-        Text(entry.title, Modifier.padding(top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = palette.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        Hint(entry.subtitle, maxLines = 1)
+        // The round corners of the tile must not cut the letters.
+        Text(entry.title, Modifier.padding(start = 2.dp, end = 2.dp, top = 4.dp), style = MaterialTheme.typography.bodyMedium, color = palette.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Hint(entry.subtitle, Modifier.padding(start = 2.dp, end = 2.dp, bottom = 4.dp), maxLines = 2)
     }
 }
 

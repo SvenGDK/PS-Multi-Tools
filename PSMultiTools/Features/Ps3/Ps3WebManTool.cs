@@ -119,14 +119,16 @@ public sealed partial class Ps3WebManTool : ToolViewModel
     {
         if (!Address.IsComplete()) return;
         Temperatures = T("Asking the PS3");
-        string host = Address.Address.Host;
+        string host = Address.Address.Host, answer;
         try
         {
             using var client = new WebManClient(host, Ps3Console.WebPort);
-            Temperatures = await Task.Run(() => client.ReadStatusAsync(CancellationToken.None)) is { } status
+            answer = await Task.Run(() => client.ReadStatusAsync(CancellationToken.None)) is { } status
                 ? T($"CPU {status.Cpu} °C, RSX {status.Rsx} °C") : T("webMAN MOD answers, but sends no temperatures.");
         }
-        catch (Exception ex) { Temperatures = UserException.Describe(ex); }
+        catch (Exception ex) { answer = UserException.Describe(ex); }
+        // The user can enter the address of another console meanwhile.
+        if (host == Address.Address.Host) Temperatures = answer;
     }
 
     [RelayCommand]

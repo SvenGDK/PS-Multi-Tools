@@ -66,7 +66,7 @@ class LibraryListTest {
 
     @Test
     fun `describes an entry in short`() {
-        assertEquals("CUSA00003  50 B", games[1].subtitle)
+        assertEquals("CUSA00003  50\u00A0B", games[1].subtitle)
         assertEquals("", discs[3].subtitle)
         assertEquals(listOf("A", "AU", "\u00c9"), listOf(games[1], games[4], games[3]).map { it.initials })
         assertEquals("", entry(ConsoleId.PS1, "!!! ...", "").initials)

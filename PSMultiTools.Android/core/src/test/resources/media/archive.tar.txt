@@ -1,9 +1,9 @@
 = file 0.txt,file 1.txt,folder2/file2.pkg,file 3.txt,././@LongLink,long/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn,file 5.txt
-- file 0.txt: (2406):(674) becomes make_pup2(420):psnes(700)
-- file 1.txt: root(2109):psnes(2193) becomes make_pup2(420):psnes(700)
-- folder2/file2.pkg: make_pup2(528):root(1731) becomes make_pup2(420):psnes(700)
-- file 3.txt: make_pup2(1886):psnes(1715) becomes make_pup2(420):psnes(700)
-- ././@LongLink: make_pup2(2966):psnes(1831) becomes make_pup2(420):psnes(700)
-- long/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: (916):(640) becomes make_pup2(420):psnes(700)
-- file 5.txt: make_pup2(2181):(1329) becomes make_pup2(420):psnes(700)
-+ 85FF4741E23E98086AD2785060B9750F
+- file 0.txt: (2406):(674) becomes pup_tool(1002):psnes(700)
+- file 1.txt: root(2109):psnes(2193) becomes pup_tool(1002):psnes(700)
+- folder2/file2.pkg: make_pup2(528):root(1731) becomes pup_tool(1002):psnes(700)
+- file 3.txt: make_pup2(1886):psnes(1715) becomes pup_tool(1002):psnes(700)
+- ././@LongLink: make_pup2(2966):psnes(1831) becomes pup_tool(1002):psnes(700)
+- long/nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn: (916):(640) becomes pup_tool(1002):psnes(700)
+- file 5.txt: make_pup2(2181):(1329) becomes pup_tool(1002):psnes(700)
++ 287730C0CF05EEAC597AB6B2770466DA

@@ -131,21 +131,27 @@ internal class ChosenPackage private constructor(val file: StorageFile, val part
     }
 
     companion object {
-        fun of(set: PackageSet) = ChosenPackage(set.parts.firstOrNull { it.name.endsWith("_0.pkg", ignoreCase = true) } ?: set.parts.last(), set.parts, set)
+        fun of(set: PackageSet): ChosenPackage {
+            // The parts in the middle have no header. The last one has the details. The first of only two parts has no number in its name.
+            val first = set.parts.first()
+            return ChosenPackage(if (first.name.endsWith("_0.pkg", ignoreCase = true) || !PackageMerger.isPart(first.name)) first else set.parts.last(), set.parts, set)
+        }
 
-        /** Finds the packages in a list of files. The parts of a split package belong together. */
+        /** Finds the packages in a list of files. The parts of a split package belong together. Runs on a worker thread. */
         fun find(files: List<StorageFile>): List<ChosenPackage> {
-            val (parts, others) = files.partition { PackageMerger.isPart(it.name) }
-            // The parts in the middle have no header. The last one has the details.
-            return (PackageMerger.find(parts).sets.map(::of) + others.map { ChosenPackage(it, listOf(it), null) }).sortedBy { it.file.name.lowercase() }
+            val sets = PackageMerger.find(files).sets
+            val others = files.filter { file -> sets.none { file in it } }
+            return (sets.map(::of) + others.map { ChosenPackage(it, listOf(it), null) }).sortedBy { it.file.name.lowercase() }
         }
 
-        /** Adds the parts of the last choice when the new files belong to the same packages. So the user can choose missing parts later. */
+        /** Adds the parts of the last choice when the new files belong to the same packages. So the user can choose missing parts later. Runs on a worker thread. */
         fun complete(files: List<StorageFile>, before: List<StorageFile>): List<StorageFile> {
-            val names = PackageMerger.find(files).sets.mapTo(HashSet()) { it.name.lowercase() }
-            val old = PackageMerger.find(before).sets.filter { it.name.lowercase() in names }.flatMap { it.parts }
-            return files + old.filter { part -> files.none { it.name.equals(part.name, ignoreCase = true) } }
+            val old = before.filter { part -> files.none { it.name.equals(part.name, ignoreCase = true) } }
+            val sets = PackageMerger.find(files + old).sets.filter { set -> files.any { it in set } }
+            return files + old.filter { part -> sets.any { part in it } }
         }
+
+        private operator fun PackageSet.contains(file: StorageFile): Boolean = parts.any { it === file }
     }
 }
 

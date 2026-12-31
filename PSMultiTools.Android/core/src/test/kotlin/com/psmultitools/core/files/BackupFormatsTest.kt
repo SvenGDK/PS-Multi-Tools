@@ -98,6 +98,33 @@ class BackupFormatsTest {
         assertEquals("PKG", entry.format)
     }
 
+    /** The first file of a package with only two has no number in its name. Without the same new name nobody would find the other one. */
+    @Test
+    fun `reads and renames a package with two files`() {
+        val pack = SampleTree.packageOf("ps5")
+        fun write(folder: String) {
+            put("$folder/Tube.pkg", pack.copyOf(0xD0000))
+            put("$folder/Tube_sc.pkg", pack.copyOfRange(0xD0000, 0xF0000))
+        }
+        write("PS5")
+        val backup = find("PS5").single()
+        assertEquals(listOf("Tube.pkg", "Tube_sc.pkg"), backup.files.map { it.name })
+        assertEquals(listOf("Tube", "PPSA54321", 0xF0000L), listOf(backup.stem, backup.info?.id, backup.size))
+        assertEquals("2 files", scan("PS5").single().details().single { it.label == "Files" }.value)
+        val run = RenameRun(listOf(backup), null)
+        run.prepare("{Id}")
+        assertEquals(1, run.run(RenameHistory(DiskFolder(temporary.newFolder("app"))), "PS5", Operation()).renamed)
+        assertEquals(setOf("PPSA54321.pkg", "PPSA54321_sc.pkg"), File(temporary.root, "PS5").list()!!.toSet())
+
+        // A complete package has nothing to do with the last part next to it, and with numbered parts it is another package.
+        write("other")
+        put("other/Tube.pkg", pack)
+        assertEquals(listOf("Tube.pkg", "Tube_sc.pkg"), find("other").map { it.path }.sorted())
+        write("usual")
+        put("usual/Tube_0.pkg", pack.copyOf(0xD0000))
+        assertEquals(listOf("Tube.pkg", "Tube_sc.pkg"), find("usual").map { it.path }.sorted())
+    }
+
     @Test
     fun `reads the files and tracks of a sheet`() {
         for (name in listOf("a.bin", "b.bin")) put("CD/$name", ByteArray(2352 * 200))

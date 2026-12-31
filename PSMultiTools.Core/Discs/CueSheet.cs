@@ -96,6 +96,20 @@ public sealed class CueSheet
         return null;
     }
 
+    /// <summary>Files without the ones that belong to a CUE sheet among them. A sheet and its BIN files are one disc, also when the user chooses all of them.</summary>
+    public static IReadOnlyList<string> WithoutOwnFiles(IReadOnlyList<string> paths)
+    {
+        var own = new HashSet<string>(OperatingSystem.IsLinux() ? StringComparer.Ordinal : StringComparer.OrdinalIgnoreCase);
+        var sheets = paths.Where(p => FileNames.HasExtension(p, ".cue")).ToList();
+        if (sheets.Count == paths.Count) return paths;
+        foreach (string sheet in sheets)
+        {
+            try { own.UnionWith(Load(sheet).Files); }
+            catch (Exception ex) when (ex is UserException or IOException or UnauthorizedAccessException) { /* The page that opens the sheet shows the reason. */ }
+        }
+        return own.Count == 0 ? paths : [.. paths.Where(p => FileNames.HasExtension(p, ".cue") || !own.Contains(System.IO.Path.GetFullPath(p)))];
+    }
+
     private static IEnumerable<string> Decode(byte[] data)
     {
         if (data is [0xFF, 0xFE, ..]) { yield return Encoding.Unicode.GetString(data.AsSpan(2)); yield break; }
@@ -258,7 +272,8 @@ public sealed class CueSheet
             string plain = name.Split('/', '\\')[^1];
             foreach (string candidate in new[] { local, plain })
             {
-                if (candidate.Length == 0) continue;
+                // A damaged sheet can have a NUL character in a name. No file is called like that.
+                if (candidate.Length == 0 || candidate.Contains('\0')) continue;
                 string full = System.IO.Path.GetFullPath(System.IO.Path.Combine(folder, candidate));
                 if (File.Exists(full)) return full;
                 if (System.IO.Path.GetDirectoryName(full) is { } parent && Directory.Exists(parent) && Find(parent, System.IO.Path.GetFileName(full)) is { } found) return found;
@@ -266,7 +281,7 @@ public sealed class CueSheet
             if (isOnlyFile)
                 foreach (string extension in new[] { ".bin", ".img", ".iso" })
                     if (Find(folder, System.IO.Path.GetFileNameWithoutExtension(path) + extension) is { } renamed) return renamed;
-            Missing.Add(plain);
+            Missing.Add(plain.Replace("\0", "", StringComparison.Ordinal));
             return name;
         }
 

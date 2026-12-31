@@ -21,6 +21,9 @@ public static class Homebrew
     public const string MainFolder = "/data/homebrew";
     private static readonly string[] PictureExtensions = [".jpg", ".jpeg", ".png"];
 
+    /// <summary>The beginnings of paths outside of the folder of a homebrew.</summary>
+    private static readonly string[] OwnPlaces = ["/mnt/", "/user/", "/system", "/data/homebrew/"];
+
     /// <summary>All installed homebrew, the internal drive first.</summary>
     public static async Task<IReadOnlyList<HomebrewItem>> ListAsync(ConsoleFtp ftp, CancellationToken token)
     {
@@ -55,8 +58,12 @@ public static class Homebrew
         return new HomebrewItem(target, File.Exists(Path.Combine(folder, ScriptName)));
     }
 
-    /// <summary>Folder of the ROM or media files: the value of the script below the folder of the homebrew.</summary>
-    public static string ContentFolder(HomebrewItem item, string value) => RemotePath.Combine(item.Path, value);
+    /// <summary>Folder of the ROM or media files. Normally the value of the script is a path below the folder of the homebrew.</summary>
+    /// <param name="isComplete">Nothing stands in front of the value in the script. In that case it can also be a place of its own on the console, for example "/mnt/usb0/roms".</param>
+    public static string ContentFolder(HomebrewItem item, string value, bool isComplete) => IsOwnPlace(value, isComplete) ? RemotePath.Clean(value) : RemotePath.Combine(item.Path, value);
+
+    /// <summary>True for a path of a script that leads out of the folder of the homebrew, see <see cref="ContentFolder"/>.</summary>
+    public static bool IsOwnPlace(string value, bool isComplete) => isComplete && OwnPlaces.Any(p => value.StartsWith(p, StringComparison.Ordinal));
 
     /// <summary>All files of a content folder with its sub-folders. Pictures that belong to a ROM are left out when <paramref name="withoutPictures"/> is set.</summary>
     public static async Task<IReadOnlyList<FtpEntry>> ListContentAsync(ConsoleFtp ftp, string folder, bool withoutPictures, Operation operation)

@@ -44,6 +44,9 @@ public sealed partial class LibraryEntry : ObservableObject
 
     public bool HasCover => Cover is not null;
 
+    /// <summary>True when the library has looked for a cover on the internet.</summary>
+    internal bool HasAskedForCover { get; set; }
+
     /// <summary>Two letters shown when there is no cover.</summary>
     public string Initials => string.Concat(Title.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(w => char.IsLetterOrDigit(w[0])).Take(2).Select(w => char.ToUpperInvariant(w[0])));
 

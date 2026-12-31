@@ -35,12 +35,11 @@ fun ConsoleSearchSheet() {
     val finder = ConsoleSearch.finder
     BottomSheet({ request.close(null) }, t("Find consoles")) {
         FinderStatus(finder)
-        // Consoles of another type are listed too, because not every console says what it is.
         if (finder.found.isNotEmpty()) {
             ListCard {
-                finder.found.sortedBy { it.console != request.console }.forEachIndexed { i, item ->
+                finder.found.sortedBy { !request.fits(it) }.forEachIndexed { i, item ->
                     if (i > 0) RowDivider()
-                    ListRow(item.title, text = item.details, leading = { ConsolePicture(item.console) }) { request.close(item) }
+                    ListRow(item.title, text = item.details, leading = { ConsolePicture(item.console) }, enabled = request.fits(item)) { request.close(item) }
                 }
             }
         }

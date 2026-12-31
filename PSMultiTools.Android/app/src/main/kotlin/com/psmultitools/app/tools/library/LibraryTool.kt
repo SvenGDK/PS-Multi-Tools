@@ -19,7 +19,6 @@ import com.psmultitools.app.tools.ToolInfo
 import com.psmultitools.core.ConsoleId
 import com.psmultitools.core.io.DiskFolder
 import com.psmultitools.core.io.Operation
-import com.psmultitools.core.io.UserException
 import com.psmultitools.core.io.describe
 import com.psmultitools.core.library.CoverCache
 import com.psmultitools.core.library.FoundIds
@@ -38,6 +37,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.util.concurrent.CancellationException
 import java.util.concurrent.ConcurrentLinkedQueue
 
 const val LIBRARY = "library"
@@ -168,6 +168,8 @@ class LibraryTool(info: ToolInfo) : Tool(info) {
      * @param replaces What was found before stays visible until everything is read again. New entries are added at once.
      */
     private suspend fun read(chosen: List<LibraryFolder>, replaces: Boolean) {
+        AppHost.dataFiles.awaitLoaded()
+        if (isBusy) return
         val found = ConcurrentLinkedQueue<Item<LibraryEntry>>()
         val unreadable = ConcurrentLinkedQueue<Pair<String, Item<Skipped>>>()
         val isLive = !replaces || items.isEmpty()
@@ -201,7 +203,10 @@ class LibraryTool(info: ToolInfo) : Tool(info) {
                     try {
                         val folder = Documents.folder(AppHost.context, place.address.toUri())
                         scanner.scan(folder, ConsoleId.entries.toSet(), part, { found += Item(origin, it) }) { unreadable += Documents.keyOf(it.entry) to Item(origin, Skipped(it.path, it.reason)) }
-                    } catch (error: UserException) {
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (error: Exception) {
+                        // One folder that is gone must not stop the others.
                         unreadable += place.address to Item(origin, Skipped(place.name, describe(error)))
                     }
                 }

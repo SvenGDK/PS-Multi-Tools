@@ -71,6 +71,7 @@ public sealed partial class CapturesTool : ToolViewModel
         var console = AppHost.Settings.Values.GetValueOrDefault(ConsoleKey) == nameof(ConsoleId.PS4) ? ConsoleId.PS4 : ConsoleId.PS5;
         ConsoleChoice = new ChoiceField(T("Console"), [new Choice("PS4", ConsoleId.PS4), new Choice("PS5", ConsoleId.PS5)], console == ConsoleId.PS4 ? 0 : 1) { AsButtons = true };
         Address = ConsoleAddressField.Ftp(console);
+        Address.Consoles = ConsoleChoice;
         Converts = new CheckField(T("Save HDR screenshots as JPG"), AppHost.Settings.Values.GetValueOrDefault(ConvertKey) != "false") { Help = T("The PS5 saves HDR screenshots as JPEG XR files, which most programs cannot open.") };
         GameChoice = new ChoiceField(T("Game"), [new Choice(T("All games"), null)]);
         ConsoleChoice.Changed += _ => UseConsole(ConsoleChoice.ValueAs<ConsoleId>());

@@ -43,6 +43,9 @@ public sealed partial class ConsoleAddressField : Field
     [ObservableProperty]
     public partial ConsoleId Console { get; set; }
 
+    /// <summary>The choice of the console on a page for several ones. The search changes it to the console that it has found.</summary>
+    public ChoiceField? Consoles { get; set; }
+
     public string PortLabel { get; }
 
     public bool HasPort => readPort is not null;
@@ -111,11 +114,14 @@ public sealed partial class ConsoleAddressField : Field
         Changed?.Invoke();
     }
 
-    /// <summary>Searches the network and takes the address of the chosen console.</summary>
+    /// <summary>Searches the network and takes the address of the chosen console. The page changes to this console when it works with several ones.</summary>
     [RelayCommand]
     private async Task FindAsync()
     {
-        if (await ConsoleSearchDialog.AskAsync() is { } found) Host = found.Address;
+        IReadOnlyList<ConsoleId> choices = Consoles is null ? [Console] : [.. Consoles.Choices.Select(c => c.Value).OfType<ConsoleId>()];
+        if (await ConsoleSearchDialog.AskAsync(choices) is not { } found) return;
+        if (found.Console is { } console) Consoles?.Select(console);
+        Host = found.Address;
     }
 
     [RelayCommand]
@@ -128,10 +134,11 @@ public sealed partial class ConsoleAddressField : Field
             (IsReachable, State) = (false, T("Not tested, because GoldHEN turns its BinLoader off after every connection"));
             return;
         }
-        string host = Host.Trim();
-        int port = PortNumber;
+        (ConsoleId console, string host, int port) = (Console, Host.Trim(), PortNumber);
         State = T("Testing");
-        IsReachable = await PayloadSender.IsOpenAsync(host, port, TimeSpan.FromSeconds(3), CancellationToken.None);
-        State = IsReachable ? T("Reachable") : T($"No answer on port {port}");
+        bool isOpen = await PayloadSender.IsOpenAsync(host, port, TimeSpan.FromSeconds(3), CancellationToken.None);
+        // The answer belongs to the old address when the user has changed it in the meantime.
+        if ((console, host, port) != (Console, Host.Trim(), PortNumber)) return;
+        (IsReachable, State) = (isOpen, isOpen ? T("Reachable") : T($"No answer on port {port}"));
     }
 }

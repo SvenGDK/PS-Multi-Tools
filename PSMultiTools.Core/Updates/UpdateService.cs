@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
+using System.Security;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 using PSMultiTools.Core.App;
@@ -41,11 +42,20 @@ public static partial class UpdateService
     /// <summary>Returns the newer version, or null when this one is up to date.</summary>
     public static async Task<UpdateInfo?> CheckAsync(CancellationToken token)
     {
-        string text = await Http.GetTextAsync(AppInfo.RawUrl + "LatestBuild.json", token).ConfigureAwait(false) ?? throw new UserException(T("The version information is not available."));
-        var manifest = JsonSerializer.Deserialize(text, UpdateJson.Default.UpdateManifest) ?? throw new UserException(T("The version information is damaged."));
+        var manifest = await ReadManifestAsync(token).ConfigureAwait(false);
         if (!Version.TryParse(manifest.Version, out var version) || version <= AppInfo.Version) return null;
         if (!manifest.Packages.TryGetValue(PlatformKey, out var package)) throw new UserException(T($"Version {manifest.Version} has no package for this computer ({PlatformKey}). See {AppInfo.ReleasesUrl}."));
         return new UpdateInfo(version, manifest.Notes, package);
+    }
+
+    /// <summary>Another address of the list, for tests.</summary>
+    internal static string? ManifestForTest { get; set; }
+
+    /// <summary>The list with the packages of the newest release.</summary>
+    internal static async Task<UpdateManifest> ReadManifestAsync(CancellationToken token)
+    {
+        string text = await Http.GetTextAsync(ManifestForTest ?? AppInfo.RawUrl + "LatestBuild.json", token).ConfigureAwait(false) ?? throw new UserException(T("The version information is not available."));
+        return JsonSerializer.Deserialize(text, UpdateJson.Default.UpdateManifest) ?? throw new UserException(T("The version information is damaged."));
     }
 
     /// <summary>Loads the package, checks its SHA-256 value and extracts it. Returns the folder with the new version.</summary>
@@ -57,7 +67,7 @@ public static partial class UpdateService
             : T($"You do not have permission to change the folder {AppPaths.Base}. Move the program into your home folder, or download the new version from {AppInfo.ReleasesUrl}."));
         string folder = AppPaths.CacheFolder("Update");
         string archive = Path.Combine(folder, $"{update.Version.ToString(3)}-{PlatformKey}.zip");
-        var progress = new Progress<TransferState>(s => { if (s.Total is { } total) operation.Part(0, 0.8).Report(s.Done, total, T("Downloading the update")); });
+        var progress = new DirectProgress<TransferState>(s => { if (s.Total is { } total) operation.Part(0, 0.8).Report(s.Done, total, T("Downloading the update")); });
         await new FileDownload().DownloadAsync(new Uri(update.Package.Url), archive, update.Package.Sha256, progress, operation.Token).ConfigureAwait(false);
         string target = Path.Combine(folder, update.Version.ToString(3));
         if (Directory.Exists(target)) Directory.Delete(target, recursive: true);
@@ -100,7 +110,12 @@ public static partial class UpdateService
                 using (var old = TryGetProcess(id)) old?.WaitForExit(TimeSpan.FromSeconds(60));
             UpdateFiles.Replace(AppContext.BaseDirectory, targetFolder);
             ExternalTool.MakeExecutable(program);
-            if (OperatingSystem.IsMacOS()) RenewBundle(targetFolder);
+            if (OperatingSystem.IsMacOS())
+            {
+                // The next start would remove these files as well, but then they are missing in the signed bundle.
+                ObsoleteFiles.RemoveOnce(targetFolder);
+                RenewBundle(targetFolder);
+            }
             isDone = true;
         }
         catch (Exception ex)
@@ -158,15 +173,14 @@ public static partial class UpdateService
     }
 
     /// <summary>
-    /// The program folder of macOS is part of a bundle, whose Info.plist has the version, too. The signature of the bundle covers all files,
-    /// so it is made again. The program also starts without it.
+    /// The program folder of macOS is part of a bundle, whose Info.plist has the version and the copyright, too. The signature of the bundle covers
+    /// all files, so it is made again. The program also starts without it.
     /// </summary>
     private static void RenewBundle(string programFolder)
     {
         string contents = Path.GetFullPath(Path.Combine(programFolder, "..")), plist = Path.Combine(contents, "Info.plist");
         if (!File.Exists(plist)) return;
-        string text = BundleVersion().Replace(File.ReadAllText(plist), m => m.Groups[1].Value + AppInfo.VersionText + m.Groups[2].Value);
-        OutputFile.WriteAllText(plist, text);
+        OutputFile.WriteAllText(plist, RenewInfo(File.ReadAllText(plist)));
         try
         {
             var run = ExternalTool.At("/usr/bin/codesign").RunAsync(["--force", "--sign", "-", Path.GetDirectoryName(contents)!], Operation.None).GetAwaiter().GetResult();
@@ -175,8 +189,18 @@ public static partial class UpdateService
         catch (UserException ex) { AppLog.Info($"The bundle has no complete signature: {ex.Message}"); }
     }
 
+    /// <summary>Writes version and copyright of this program into the text of an Info.plist.</summary>
+    internal static string RenewInfo(string plist)
+    {
+        string text = BundleVersion().Replace(plist, m => m.Groups[1].Value + AppInfo.VersionText + m.Groups[2].Value);
+        return AppInfo.Copyright is { } copyright ? BundleCopyright().Replace(text, m => m.Groups[1].Value + SecurityElement.Escape(copyright) + m.Groups[2].Value) : text;
+    }
+
     [GeneratedRegex(@"(<key>CFBundle(?:Short)?Version(?:String)?</key>\s*<string>)[^<]*(</string>)")]
     private static partial Regex BundleVersion();
+
+    [GeneratedRegex(@"(<key>NSHumanReadableCopyright</key>\s*<string>)[^<]*(</string>)")]
+    private static partial Regex BundleCopyright();
 
     private static Process? TryGetProcess(int id)
     {

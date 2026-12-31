@@ -4,7 +4,7 @@ using PSMultiTools.Core.App;
 namespace PSMultiTools.Core.Updates;
 
 /// <summary>
-/// Removes the files of versions before 17 after an update. They were about 300 files next to the program, now it is one.
+/// Removes the files of earlier versions after an update. Versions before 17 had about 300 files next to the program, now it is one.
 /// Only names of the list Data/obsolete.txt are deleted. Files the user added are never touched.
 /// </summary>
 public static class ObsoleteFiles
@@ -12,19 +12,20 @@ public static class ObsoleteFiles
     /// <summary>Every installation before version 17 has this file, version 17 has not.</summary>
     private const string Mark = "PSMultiTools.runtimeconfig.json";
 
+    /// <summary>Programs that came with version 17.0 and that the program does itself now.</summary>
+    private static readonly string[] Replaced = ["Tools/PS3Dec.exe", "Tools/ps3dec"];
+
     /// <summary>Cleans the folder of the program when an old version was there. Files that are in use stay until the next start.</summary>
     public static void RemoveOnce(string folder)
     {
         // During development the program itself consists of these files.
-        if (!IsSingleFile || !File.Exists(Path.Combine(folder, Mark))) return;
-        int count = Remove(folder);
-        AppLog.Info($"{count} files of an earlier version are removed from {folder}");
+        if (IsSingleFile && Remove(folder) is > 0 and var count) AppLog.Info($"{count} files of an earlier version were removed from {folder}");
     }
 
     internal static int Remove(string folder)
     {
         int count = 0;
-        foreach (string name in ReadList().Where(n => n != Mark))
+        foreach (string name in File.Exists(Path.Combine(folder, Mark)) ? ReadList().Where(n => n != Mark) : Replaced)
         {
             string path = Path.Combine(folder, name.TrimEnd('/'));
             try

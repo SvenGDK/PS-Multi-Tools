@@ -18,6 +18,7 @@ internal class DdsPictures(private val operation: Operation) {
     /** The pictures that are written move this part of the progress bar. */
     var progress = operation
 
+    /** Pixels that are done, also the ones of pictures that are not complete yet. */
     private var finished = 0L
 
     /** Returns the DDS version of a PNG file, or null when the file is not a picture that can be read. */
@@ -37,10 +38,21 @@ internal class DdsPictures(private val operation: Operation) {
     }
 
     private fun encode(picture: Picture): RandomSource = Workers(Workers.countFor(MEMORY)).use { workers ->
-        val size = picture.argb.size
-        val data = DdsEncoder.encode(picture, workers, operation) { part -> progress.report(finished + (part * size).toLong(), pixels) }
-        finished += size
-        MemorySource(data)
+        var counted = 0L
+        MemorySource(
+            DdsEncoder.encode(picture, workers, operation) { part ->
+                val done = (part * picture.argb.size).toLong()
+                count(done - counted)
+                counted = done
+            },
+        )
+    }
+
+    /** Several threads can write pictures at the same time. */
+    @Synchronized
+    private fun count(more: Long) {
+        finished += more
+        progress.report(finished, pixels)
     }
 
     private companion object {

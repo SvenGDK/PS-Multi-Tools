@@ -58,6 +58,9 @@ class TestFtpServer(port: Int = 0) : Closeable {
     /** Number of control connections so far. */
     val connections = AtomicInteger()
 
+    /** Number of control connections that are open now. */
+    val openConnections: Int get() = sessions.size
+
     @Volatile var user = "anonymous"
     @Volatile var password = "anonymous"
 

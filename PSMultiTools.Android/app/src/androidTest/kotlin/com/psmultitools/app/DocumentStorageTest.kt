@@ -1,6 +1,7 @@
 package com.psmultitools.app
 
 import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Environment
 import android.provider.DocumentsContract
@@ -21,6 +22,7 @@ import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
+import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,13 +41,15 @@ class DocumentStorageTest {
     @Before
     fun open() {
         instrumentation.uiAutomation.adoptShellPermissionIdentity(Manifest.permission.MANAGE_DOCUMENTS)
+        // The emulator gives this access to tests. On other devices only the user can choose a folder.
+        assumeTrue(instrumentation.targetContext.checkSelfPermission(Manifest.permission.MANAGE_DOCUMENTS) == PackageManager.PERMISSION_GRANTED)
         val download = Documents.folder(instrumentation.targetContext, DocumentsContract.buildTreeDocumentUri(Documents.SYSTEM, "primary:Download"))
         folder = download.folder("PS Multi Tools storage test")
     }
 
     @After
     fun close() {
-        folder.delete()
+        if (::folder.isInitialized) folder.delete()
         instrumentation.uiAutomation.dropShellPermissionIdentity()
     }
 

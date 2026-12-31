@@ -57,8 +57,9 @@ public sealed class PopsTool : FormTool
 
     public override void UseFiles(IReadOnlyList<string> files)
     {
-        direction.Select(!Images.Matches(files[0]));
-        (IsToVcd ? dump : image).TryDrop(files[0]);
+        string file = CueSheet.WithoutOwnFiles(files)[0];
+        direction.Select(!Images.Matches(file));
+        (IsToVcd ? dump : image).TryDrop(file);
     }
 
     protected override async Task<string?> ValidateAsync()

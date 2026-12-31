@@ -31,12 +31,16 @@ public sealed class Ps5Image : IDisposable
         using (var details = Ps5Package.Open(path))
         {
             contentId = details.ContentId;
+            // Only an encrypted image needs it, together with the passcode.
+            if (!details.IsFakeSigned && details.ContentIdProblem is { } problem) throw new UserException(problem);
             if (details.Type == Ps5PackageType.Metadata) throw new UserException(T("This package contains only metadata, no game files."));
             if (details.Type == Ps5PackageType.Retail)
                 throw new UserException(T("The game files of store packages are encrypted with a key that only a console has. They cannot be extracted."));
         }
         operation.Begin(T("Opening the image"));
-        return Read(() => new Ps5Image(ProsperoPackageReader.Open(path, ProsperoExtractionKey.FromPasscode(contentId, passcode), operation.Log)));
+        // Without a content ID the library looks for the one of the package and has its own message when it is missing.
+        var key = contentId.Length == Ps5Package.ContentIdLength ? ProsperoExtractionKey.FromPasscode(contentId, passcode) : ProsperoExtractionKey.FromPasscode(passcode);
+        return Read(() => new Ps5Image(ProsperoPackageReader.Open(path, key, operation.Log)));
     }
 
     /// <summary>Unpacks files into a folder. Returns the number of files.</summary>
@@ -45,7 +49,7 @@ public sealed class Ps5Image : IDisposable
         var wanted = selection.ToList();
         long total = Math.Max(1, wanted.Sum(f => f.Size));
         string current = "";
-        var progress = new DirectProgress(done => operation.Report(done, total, T($"Extracting {current}")));
+        var progress = new DirectProgress<long>(done => operation.Report(done, total, T($"Extracting {current}")));
         return Read(() => package.Extract(targetFolder, wanted.Select(f => f.Path), line => current = line.Trim(), progress, operation.Token)).Count;
     }
 
@@ -72,7 +76,7 @@ public sealed class Ps5Image : IDisposable
 
     private void Copy(Ps5ImageFile item, Stream target, Operation operation) => Read(() =>
     {
-        package.CopyTo(item.Path, target, new DirectProgress(done => operation.Report(done, item.Size, T($"Extracting {item.Path}"))), operation.Token);
+        package.CopyTo(item.Path, target, new DirectProgress<long>(done => operation.Report(done, item.Size, T($"Extracting {item.Path}"))), operation.Token);
         return true;
     });
 

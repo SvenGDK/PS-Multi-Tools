@@ -42,8 +42,12 @@ public sealed class PayloadBuildException(string message, string logAddress) : E
 public sealed class PayloadBuild(HttpClient client, PayloadRepository repository, Uri? server = null)
 {
     private const string SlotFile = "slot.txt";
+    private const int MostFailures = 10;
     private const string Message = "Update using PS Multi Tools";
     private readonly Uri root = new(server ?? new Uri("https://api.github.com/"), $"repos/{repository.Name}/");
+
+    /// <summary>Failed questions in a row while the build runs.</summary>
+    private int failures;
 
     /// <summary>Time between two questions for the state. Tests make it shorter.</summary>
     public TimeSpan Pause { get; init; } = TimeSpan.FromSeconds(8);
@@ -92,14 +96,14 @@ public sealed class PayloadBuild(HttpClient client, PayloadRepository repository
         operation.Begin(T("Starting the build"));
         string list = $"{workflow}/runs?branch={branch}&event=workflow_dispatch&per_page=30";
         var before = Runs(await GetAsync(list, operation.Token).ConfigureAwait(false)).Select(IdOf).ToHashSet();
-        using (var answer = await SendAsync(HttpMethod.Post, $"{workflow}/dispatches", new JsonObject { ["ref"] = repository.Branch }, operation.Token).ConfigureAwait(false))
-            await CheckAsync(answer, T("The build could not be started."), operation.Token).ConfigureAwait(false);
+        using (var started = await SendAsync(HttpMethod.Post, $"{workflow}/dispatches", new JsonObject { ["ref"] = repository.Branch }, operation.Token).ConfigureAwait(false))
+            await CheckAsync(started, T("The build could not be started."), operation.Token).ConfigureAwait(false);
 
         for (int i = 0; i < 15; i++)
         {
             await Task.Delay(i == 0 ? Pause / 4 : Pause, operation.Token).ConfigureAwait(false);
             // The newest run comes first. The oldest new one belongs to this start.
-            if (Runs(await GetAsync(list, operation.Token).ConfigureAwait(false)).LastOrDefault(r => !before.Contains(IdOf(r))) is { } run)
+            if (await AskAsync(list, operation.Token).ConfigureAwait(false) is { } answer && Runs(answer).LastOrDefault(r => !before.Contains(IdOf(r))) is { } run)
             {
                 string address = (string?)run["html_url"] ?? "";
                 operation.Log(T($"Build {IdOf(run)} has started. {address}"));
@@ -112,16 +116,9 @@ public sealed class PayloadBuild(HttpClient client, PayloadRepository repository
     private async Task WaitAsync((long Id, string Address) run, Operation operation)
     {
         operation.Begin(T("Building the payload"));
-        int failures = 0;
         for (long end = Environment.TickCount64 + (long)Limit.TotalMilliseconds; Environment.TickCount64 < end;)
         {
-            JsonNode? state = null;
-            try
-            {
-                state = await GetAsync($"actions/runs/{run.Id}", operation.Token).ConfigureAwait(false);
-                failures = 0;
-            }
-            catch (HttpRequestException) when (++failures < 5) { /* A short interruption of the connection does not stop the build. */ }
+            var state = await AskAsync($"actions/runs/{run.Id}", operation.Token).ConfigureAwait(false);
             if ((string?)state?["status"] == "completed")
             {
                 string conclusion = (string?)state["conclusion"] ?? "";
@@ -131,6 +128,18 @@ public sealed class PayloadBuild(HttpClient client, PayloadRepository repository
             await Task.Delay(Pause, operation.Token).ConfigureAwait(false);
         }
         throw new PayloadBuildException(T($"The build is still not finished after {Limit.TotalMinutes:0} minutes."), run.Address);
+    }
+
+    /// <summary>Asks for something while the build runs. Null after a failure, because the build goes on while this computer has no connection or GitHub has a short disturbance.</summary>
+    private async Task<JsonNode?> AskAsync(string path, CancellationToken token)
+    {
+        try
+        {
+            var answer = await GetAsync(path, token).ConfigureAwait(false);
+            failures = 0;
+            return answer;
+        }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or UserException { InnerException: HttpRequestException or OperationCanceledException } && ++failures < MostFailures) { return null; }
     }
 
     private async Task<string> DownloadAsync(long run, string targetFile, Operation operation)
@@ -210,13 +219,15 @@ public sealed class PayloadBuild(HttpClient client, PayloadRepository repository
         string reason = "";
         try { reason = (string?)(await ParseAsync(answer, token).ConfigureAwait(false))["message"] ?? ""; }
         catch (Exception ex) when (ex is JsonException or UserException) { /* Not every error has a text. */ }
+        // From 500 on the fault is at the server.
+        var cause = answer.StatusCode >= HttpStatusCode.InternalServerError ? new HttpRequestException(null, null, answer.StatusCode) : null;
         throw new UserException(answer.StatusCode switch
         {
             HttpStatusCode.Unauthorized => T("GitHub refused the access token. It is wrong or has expired."),
             HttpStatusCode.Forbidden => Sentences(what, T($"The access token needs the rights to read and write contents and actions of {repository.Name}."), reason),
             HttpStatusCode.Conflict => Sentences(what, T("Another change was made at the same time. Try again.")),
             _ => Sentences(what, T($"GitHub answered with error {(int)answer.StatusCode}."), reason),
-        });
+        }, cause);
     }
 
     private static async Task<JsonNode> ParseAsync(HttpResponseMessage answer, CancellationToken token)

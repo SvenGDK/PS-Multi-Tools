@@ -236,6 +236,7 @@ public sealed partial class ResourceTool : ToolViewModel
             var opened = await Task.Run(() => RcoFile.Open(value.Path));
             if (SelectedFile != value) return;
             file = opened;
+            if (DamageText([.. opened.Damaged]) is { } damage) Result = new ToolResult(damage) { IsWarning = true };
             ShowItems();
             SelectedItem = Items.FirstOrDefault();
         }
@@ -303,6 +304,7 @@ public sealed partial class ResourceTool : ToolViewModel
         await RunJobAsync(T("Extracting resource files"), operation =>
         {
             int count = 0, failed = 0;
+            var damaged = new List<string>();
             foreach (var (index, item) in files.Index())
             {
                 try
@@ -311,6 +313,7 @@ public sealed partial class ResourceTool : ToolViewModel
                     int written = opened.Extract(TargetOf(item), opened.Entries.ToList(), options, operation.Part((double)index / files.Count, (index + 1d) / files.Count));
                     operation.Log(Titled(item.Name, Counts.Files(written)));
                     count += written;
+                    damaged.AddRange(opened.Damaged.Select(p => files.Count == 1 ? p : $"{Path.ChangeExtension(item.Name, null)}/{p}"));
                 }
                 catch (UserException ex)
                 {
@@ -319,8 +322,13 @@ public sealed partial class ResourceTool : ToolViewModel
                 }
             }
             string text = T(count, $"{count} file was extracted.", $"{count} files were extracted.");
+            text = Sentences(text, DamageText(damaged));
             if (failed > 0) text = Sentences(text, T(failed, $"{failed} resource file could not be read. See the log.", $"{failed} resource files could not be read. See the log."));
-            return Task.FromResult<ToolResult?>(new ToolResult(text) { OutputPath = output, IsWarning = failed > 0 && failed < files.Count, IsError = failed == files.Count });
+            return Task.FromResult<ToolResult?>(new ToolResult(text) { OutputPath = output, IsWarning = (failed > 0 || damaged.Count > 0) && failed < files.Count, IsError = failed == files.Count });
         });
     }
+
+    /// <summary>Names the files that are damaged, or null.</summary>
+    private static string? DamageText(List<string> names)
+        => names.Count == 0 ? null : T(names.Count, $"{names.Count} part could not be read: {FirstOf(names)}.", $"{names.Count} parts could not be read: {FirstOf(names)}.");
 }

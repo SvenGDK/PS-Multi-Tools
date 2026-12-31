@@ -39,8 +39,8 @@ public static class CardPath
 {
     public const int MaxNameLength = 31;
 
-    /// <summary>"/A//B/" becomes "A/B".</summary>
-    public static string Clean(string path) => string.Join('/', path.Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+    /// <summary>"/A//B/" becomes "A/B". Names can begin and end with a space, so spaces stay.</summary>
+    public static string Clean(string path) => string.Join('/', path.Split(['/', '\\'], StringSplitOptions.RemoveEmptyEntries));
 
     public static string Join(string folder, string name) => folder.Length == 0 ? name : $"{folder}/{name}";
 

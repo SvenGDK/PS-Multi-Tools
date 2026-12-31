@@ -54,9 +54,11 @@ internal class GamePictures(private val client: WebManClient) {
 
     private fun read(game: ConsoleGame, operation: Operation): ImageBitmap? {
         val isOnConsole = !Web.isAddress(game.picture)
-        if (isOnConsole && isDown) return null
+        // The console can come back, and the user can turn on the pictures from the internet. So these games do not count as games without a picture.
+        val isClosed = if (isOnConsole) isDown else !AppHost.settings.current.loadsCovers
+        if (isClosed) return null
         val data = try {
-            if (isOnConsole) fromConsole(game.picture, operation) else if (AppHost.settings.current.loadsCovers) Web.bytes(game.picture, operation, MOST) else null
+            if (isOnConsole) fromConsole(game.picture, operation) else Web.bytes(game.picture, operation, MOST)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {

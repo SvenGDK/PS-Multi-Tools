@@ -6,6 +6,7 @@ import com.psmultitools.core.io.UserException
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
@@ -17,6 +18,8 @@ import java.net.HttpURLConnection
 import java.net.Socket
 import java.net.URI
 import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import kotlin.concurrent.thread
 import kotlin.random.Random
 
 class PkgServerTest {
@@ -68,6 +71,18 @@ class PkgServerTest {
         // A range counts only when the file is still the same.
         assertEquals(200, range("bytes=0-99", "If-Range" to "\"other\"").responseCode)
         assertEquals(206, range("bytes=0-99", "If-Range" to open(address, method = "HEAD").getHeaderField("ETag")).responseCode)
+    }
+
+    @Test
+    fun `ignores what is no range`() {
+        fun range(text: String) = open(address, "Range" to text).let { "${it.responseCode} ${it.getHeaderField("Content-Range") ?: "-"}" }
+        val size = data.size
+        for (text in listOf("bytes", "bytes=", "bytes=-", "bytes=a-b", "bytes=a-5", "bytes=5-b", "bytes=+1-2", "bytes 0-1", "bytes=5")) assertEquals(text, "200 -", range(text))
+        for (text in listOf("bytes=-0", "bytes=5-4", "bytes=$size-${size + 1}", "bytes=99999999999999999999-")) assertEquals(text, "416 bytes */$size", range(text))
+        assertEquals("206 bytes 1-2/$size", range("BYTES= 1 - 2 "))
+        assertEquals("206 bytes 0-${size - 1}/$size", range("bytes=-99999999"))
+        assertEquals("206 bytes ${size - 1}-${size - 1}/$size", range("bytes=${size - 1}-"))
+        assertEquals("206 bytes 0-${size - 1}/$size", range("bytes=0-99999999999999999999"))
     }
 
     @Test
@@ -143,18 +158,54 @@ class PkgServerTest {
         again.waitFor(1.0)
     }
 
+    /** A drive that was unplugged. */
+    private class BrokenSource(private val read: () -> Int = { throw IOException("The drive is gone") }) : RandomSource {
+        override val size = 100L
+
+        @Volatile var isClosed = false
+
+        override fun read(position: Long, buffer: ByteArray, offset: Int, count: Int): Int = read()
+
+        override fun close() {
+            isClosed = true
+        }
+    }
+
     @Test
     fun `a file that is gone appears in the log`() {
-        val broken = object : RandomSource {
-            override val size = 100L
-
-            override fun read(position: Long, buffer: ByteArray, offset: Int, count: Int): Int = throw IOException("The drive is gone")
-
-            override fun close() = Unit
-        }
-        val item = server.share("c.pkg", broken, "c")
+        val item = server.share("c.pkg", BrokenSource(), "c")
         assertEquals(0, open(server.addressOf(item, "127.0.0.1")).inputStream.readBytes().size)
         waitUntil { log.any { "The drive is gone" in it } }
+    }
+
+    /** The drive is back, or the user has chosen the file again. */
+    @Test
+    fun `a new try reads from the new file`() {
+        val broken = BrokenSource()
+        val item = server.share("c.pkg", broken, "c")
+        assertEquals(0, open(server.addressOf(item, "127.0.0.1")).inputStream.readBytes().size)
+        val content = Random(2).nextBytes(100)
+        assertSame(item, server.share("c.pkg", MemorySource(content), "c"))
+        assertTrue(broken.isClosed)
+        assertArrayEquals(content, open(server.addressOf(item, "127.0.0.1")).inputStream.readBytes())
+
+        // A file that is being read stays open until then.
+        val isReading = CountDownLatch(1)
+        val goesOn = CountDownLatch(1)
+        val slow = BrokenSource {
+            isReading.countDown()
+            goesOn.await()
+            100
+        }
+        val other = server.share("d.pkg", slow, "d")
+        val answer = open(server.addressOf(other, "127.0.0.1"))
+        val reader = thread { assertEquals(100, answer.inputStream.readBytes().size) }
+        isReading.await()
+        server.share("d.pkg", MemorySource(content), "d")
+        assertFalse(slow.isClosed)
+        goesOn.countDown()
+        reader.join()
+        waitUntil { slow.isClosed }
     }
 
     @Test
