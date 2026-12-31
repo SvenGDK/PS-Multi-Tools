@@ -49,7 +49,8 @@ public sealed class Icon : Control
     {
         base.OnPropertyChanged(change);
         if (change.Property != DataProperty && change.Property != KeyProperty) return;
-        bool points = Data is { } data ? Directional.Any(name => ReferenceEquals(Find("Icon." + name), data)) : Key is { } key && Directional.Contains(key["Icon.".Length..]);
+        bool points = Data is { } data ? Directional.Any(name => ReferenceEquals(Find("Icon." + name), data)) :
+            Key is { Length: > 0 } key && Directional.Contains(key["Icon.".Length..]);
         if (points == isDirectional) return;
         isDirectional = points;
         InvalidateMirrorTransform();
