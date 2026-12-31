@@ -1,5 +1,6 @@
 * text=auto
 *.sh text eol=lf
+*.tsv text eol=lf
 *.exe binary
 *.dll binary
 *.zip binary
@@ -14,3 +15,7 @@ gradlew text eol=lf
 gradlew.bat text eol=crlf
 # The tests compare every byte of these files.
 PSMultiTools.Android/core/src/test/resources/** -text
+PSMultiTools.iOS/CoreTests/Files/archives/** -text
+
+PSMultiTools.iOS/Scripts/*.sh text eol=lf
+*.pbxproj text eol=lf

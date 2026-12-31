@@ -1,0 +1,6 @@
+/Generated/
+.build/
+DerivedData/
+build/
+xcuserdata/
+*.xcresult
