@@ -50,7 +50,7 @@
     <key>NSHighResolutionCapable</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright © SvenGDK 2011-2026</string>
+    <string>Copyright © SvenGDK 2011-2027</string>
     <key>NSLocalNetworkUsageDescription</key>
     <string>PS Multi Tools connects to the console in your home network.</string>
     <key>NSAppTransportSecurity</key>

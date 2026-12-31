@@ -11,7 +11,7 @@
             <TextBlock Classes="dim" Text="{lang:T 'Backup manager and toolbox for PlayStation consoles'}" TextWrapping="Wrap" />
             <TextBlock Classes="muted" Text="{Binding Version}" />
             <TextBlock Classes="muted" Text="{Binding Runtime}" TextWrapping="Wrap" />
-            <TextBlock Classes="muted" Text="{lang:T 'Copyright SvenGDK 2011-2026. Free software under the AGPL-3.0 license.'}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{lang:T 'Copyright SvenGDK 2011-2027. Free software under the AGPL-3.0 license.'}" TextWrapping="Wrap" />
           </StackPanel>
         </Grid>
       </Border>

@@ -68,7 +68,7 @@ fun AboutPage() {
                         Hint(t("Version {0}", BuildConfig.VERSION_NAME) + ", Android ${Build.VERSION.RELEASE}")
                     }
                 }
-                Hint(t("Copyright SvenGDK 2011-2026. Free software under the AGPL-3.0 license."))
+                Hint(t("Copyright SvenGDK 2011-2027. Free software under the AGPL-3.0 license."))
             }
             Section(t("Updates")) {
                 if (Updates.text.isNotEmpty()) Hint(Updates.text)

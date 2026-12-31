@@ -39,7 +39,7 @@ internal const val PROJECT = "https://github.com/SvenGDK/PS-Multi-Tools"
  */
 internal class Credit(val name: String, val by: String, val license: String, val page: String, val notice: String)
 
-internal val ownCredit = Credit("PS Multi Tools", "SvenGDK", "AGPL-3.0", PROJECT, "Copyright (C) 2011-2026 SvenGDK")
+internal val ownCredit = Credit("PS Multi Tools", "SvenGDK", "AGPL-3.0", PROJECT, "Copyright (C) 2011-2027 SvenGDK")
 
 /** Libraries, programs and pictures of other developers in the app. */
 internal val credits = listOf(
