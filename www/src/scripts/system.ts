@@ -1,6 +1,7 @@
-// The download button names the system of the visitor. iPhones and unknown systems keep the general text.
+// The download button names the system of the visitor. Unknown systems keep the general text.
 const agent = navigator.userAgent;
-const system = /Android/.test(agent) ? 'android' : /iPhone|iPad|Mobile/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? undefined
+// An iPad calls itself a Mac, but no Mac has a touch screen.
+const system = /Android/.test(agent) ? 'android' : /iPhone|iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? 'ios' : /Mobile/.test(agent) ? undefined
   : /Windows/.test(agent) ? 'windows' : /Macintosh/.test(agent) ? 'macos' : /FreeBSD/.test(agent) ? 'freebsd' : /Linux|X11/.test(agent) ? 'linux' : undefined;
 
 if (system) {

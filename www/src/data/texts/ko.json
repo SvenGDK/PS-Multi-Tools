@@ -100,6 +100,10 @@
    "PS Classics 패키지",
    "PS1, PS2, PSP 게임을 에뮬레이터와 함께 PS4 및 PS5용 패키지로 만듭니다."
   ],
+  "app-mobile": [
+   "휴대전화 및 태블릿용 앱",
+   "iPhone, iPad 또는 Android 기기에 PS Multi Tools를 설치합니다."
+  ],
   "disc-convert": [
    "BIN/CUE 변환",
    "CD 이미지를 ISO 및 WAV 파일로 변환하고, 트랙을 병합하거나 분할하며, PS4용 TOC 파일을 만듭니다."
@@ -338,6 +342,6 @@
   "ps-vita": "도구 7개",
   "ps4": "도구 19개",
   "ps5": "도구 41개",
-  "all": "도구 77개"
+  "all": "도구 78개"
  }
 }

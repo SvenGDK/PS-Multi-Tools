@@ -17,7 +17,7 @@ Extracts the files of fake packages. A retail package needs the 32 characters of
 
 | Folder layout | Result |
 | --- | --- |
-| One application folder | The files as the PS4 uses them, with `sce_sys` inside. Emulators and the library read it |
+| One folder | The files as the PS4 uses them, with `sce_sys` inside. Emulators and the library read it |
 | Image0 and Sc0 | Program files and system files in separate folders, as Sony's tool writes them |
 
 ### PS Classics packages

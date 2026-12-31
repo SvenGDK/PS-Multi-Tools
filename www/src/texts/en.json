@@ -11,7 +11,7 @@
  "close": "Close",
  "start": {
   "title": "PS Multi Tools: one toolbox for PS1 to PS5, PSP and PS Vita",
-  "description": "Free program for PS1, PS2, PSX, PS3, PS4, PS5, PSP and PS Vita. Manage backups, build and convert files and work with your console on Windows, Linux, macOS, FreeBSD and Android.",
+  "description": "Free program for PS1, PS2, PSX, PS3, PS4, PS5, PSP and PS Vita. Manage backups, build and convert files and work with your console on Windows, Linux, macOS, FreeBSD, Android and iOS.",
   "heading": "One toolbox for eight consoles",
   "text": "Manage your backups, build and convert files, and work with your console over the network. Free and open source.",
   "version": "Version",
@@ -51,7 +51,8 @@
   "linux": "64-bit PC, distribution from 2019 or later",
   "macos": "macOS 14 or later, Apple Silicon or Intel",
   "freebsd": "FreeBSD 14 or later with the Linux compatibility layer",
-  "android": "Phone, foldable or tablet with Android 8 or later"
+  "android": "Phone, foldable or tablet with Android 8 or later",
+  "ios": "iPhone or iPad with iOS 17, iPadOS 17 or later"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "How do I get new versions?",
-   "The program looks for new versions and installs them when you agree. This also works from version 16 to version 17, and your settings stay."
+   "The program finds new versions and installs them when you agree, also from version 16 to 17. The apps for Android and iOS tell you about them. You install the new file over the old app, on iOS by sideloading. Your settings stay."
   ],
   [
    "Which languages does it speak?",
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Download PS Multi Tools for Windows, Linux, macOS, FreeBSD and Android",
-  "description": "Download the newest version of PS Multi Tools for Windows, Linux, macOS, FreeBSD and Android, with instructions for the first start and SHA-256 values.",
+  "title": "Download PS Multi Tools for Windows, Linux, macOS, FreeBSD, Android and iOS",
+  "description": "Download the newest version of PS Multi Tools for Windows, Linux, macOS, FreeBSD, Android and iOS, with instructions for the first start and SHA-256 values.",
   "heading": "Download",
   "text": "PS Multi Tools is free. Choose your system.",
   "github": "Open the download page on GitHub",
@@ -170,12 +171,31 @@
    "Open it. Android asks whether your browser may install apps. Allow it.",
    "Start PS Multi Tools. When you connect to a console for the first time, allow the app to find nearby devices."
   ],
+  "iosNote": "The app is not in the App Store, and this file has no signature. You sign it with your own Apple Account when you install it. This is called sideloading.",
+  "ios": [
+   "Start PS Multi Tools on your computer and connect the device with a cable.",
+   "Press Install the app on the start page and sign in with your Apple Account. A free account is enough. Sideloadly, AltStore and SideStore can install the file, too.",
+   "On the device, open Settings > General > VPN & Device Management and trust your account. Then turn on Developer Mode under Privacy & Security.",
+   "Start PS Multi Tools and allow the app to find devices in the local network. Otherwise it cannot reach a console.",
+   "With a free account the app runs for 7 days. Then press Install again in PS Multi Tools. Your settings stay."
+  ],
   "emulatorsText": "These archives are optional. They contain emulators that play your backups on this computer. Extract the archive into the folder of PS Multi Tools. On a Mac, move the emulators into the Applications folder.",
   "check": "Check your file",
   "checkText": "These commands show the SHA-256 value of your file. It has to be the same as in the list.",
   "file": "File",
   "older": "Older versions",
   "more": "All details about the installation"
+ },
+ "docsPage": {
+  "title": "Documentation of PS Multi Tools",
+  "pageTitle": "{page} - Documentation of PS Multi Tools",
+  "description": "Installation, first steps, connecting a console and all tools of PS Multi Tools for PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 and PS5.",
+  "text": "Installation, first steps and all tools, console by console.",
+  "start": "Start",
+  "more": "More",
+  "allPages": "All pages",
+  "onThisPage": "On this page",
+  "onGitHub": "This page on GitHub"
  },
  "privacy": {
   "title": "Privacy at PS Multi Tools",

@@ -77,5 +77,5 @@ The firewall has to allow these connections. Windows asks at the first start of 
 2. Check the IP address on the console. It can have changed.
 3. Open **Port check** for the PS5, or the web interface of webMAN MOD for the PS3.
 4. Rest mode turns the network services off.
-5. On macOS allow PS Multi Tools under System Settings > Privacy and Security > Local Network.
-6. A VPN on the computer can hide the home network. Turn it off for a test.
+5. On macOS allow PS Multi Tools under System Settings > Privacy and Security > Local Network. On iPhone and iPad allow it under Settings > Privacy & Security > Local Network.
+6. A VPN on the computer, phone or tablet can hide the home network. Turn it off for a test.

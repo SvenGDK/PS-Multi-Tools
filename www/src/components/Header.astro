@@ -13,7 +13,7 @@ const t = textsOf(code);
 const links = [
   { label: t.tools, address: addressOf(code, 'tools'), isCurrent: page === 'tools' },
   { label: t.download, address: addressOf(code, 'download'), isCurrent: page === 'download' },
-  { label: t.docs, address: '/docs/', isCurrent: page.startsWith('docs') },
+  { label: t.docs, address: addressOf(code, 'docs'), isCurrent: page.startsWith('docs') },
   { label: 'GitHub', address: repository, isCurrent: false },
 ];
 ---

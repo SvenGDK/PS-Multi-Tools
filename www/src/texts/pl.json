@@ -11,7 +11,7 @@
  "close": "Zamknij",
  "start": {
   "title": "PS Multi Tools: jeden program do PS1–PS5, PSP i PS Vita",
-  "description": "Darmowy program do PS1, PS2, PSX, PS3, PS4, PS5, PSP i PS Vita. Zarządzaj kopiami gier, twórz i konwertuj pliki, obsługuj konsolę. Windows, Linux, macOS, FreeBSD, Android.",
+  "description": "Darmowy program do PS1, PS2, PSX, PS3, PS4, PS5, PSP i PS Vita. Zarządzaj kopiami gier, twórz i konwertuj pliki, obsługuj konsolę. Windows, Linux, macOS, FreeBSD, Android, iOS.",
   "heading": "Jeden program do ośmiu konsol",
   "text": "Zarządzaj kopiami gier, twórz i konwertuj pliki, obsługuj konsolę przez sieć. Program jest darmowy i ma otwarty kod źródłowy.",
   "version": "Wersja",
@@ -51,7 +51,8 @@
   "linux": "64-bitowy komputer PC, dystrybucja z 2019 roku lub nowsza",
   "macos": "macOS 14 lub nowszy, Apple Silicon lub Intel",
   "freebsd": "FreeBSD 14 lub nowszy z warstwą zgodności z Linuksem",
-  "android": "Telefon, składany smartfon lub tablet z Androidem 8 lub nowszym"
+  "android": "Telefon, składany smartfon lub tablet z Androidem 8 lub nowszym",
+  "ios": "iPhone lub iPad z iOS 17, iPadOS 17 lub nowszym"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "Jak zaktualizować program?",
-   "Program wyszukuje nowe wersje i instaluje je za twoją zgodą. Działa to także przy przejściu z wersji 16 na wersję 17, a twoje ustawienia zostają zachowane."
+   "Program wyszukuje nowe wersje i instaluje je za twoją zgodą, także z wersji 16 na 17. Aplikacje na Androida i iOS informują o nich. Nowy plik instalujesz bez usuwania starej aplikacji, w iOS przez sideloading. Twoje ustawienia zostają zachowane."
   ],
   [
    "W jakich językach działa program?",
@@ -101,7 +102,7 @@
   "downloads": "Pliki do pobrania",
   "computer": "Na komputerze",
   "connected": "W połączeniu z konsolą",
-  "docs": "Dokumentacja (po angielsku)",
+  "docs": "Dokumentacja",
   "others": "Inne konsole"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Pobierz PS Multi Tools na Windows, Linux, macOS, FreeBSD i Android",
-  "description": "Pobierz najnowszą wersję PS Multi Tools na Windows, Linux, macOS, FreeBSD i Android. Z instrukcją pierwszego uruchomienia i sumami kontrolnymi SHA-256.",
+  "title": "Pobierz PS Multi Tools na Windows, Linux, macOS, FreeBSD, Android i iOS",
+  "description": "Pobierz najnowszą wersję PS Multi Tools na Windows, Linux, macOS, FreeBSD, Android i iOS. Z instrukcją pierwszego uruchomienia i sumami kontrolnymi SHA-256.",
   "heading": "Pobierz",
   "text": "PS Multi Tools jest darmowy. Wybierz swój system.",
   "github": "Otwórz stronę pobierania na GitHubie",
@@ -170,12 +171,31 @@
    "Otwórz go. Android zapyta, czy przeglądarka może instalować aplikacje. Zezwól na to.",
    "Uruchom PS Multi Tools. Przy pierwszym połączeniu z konsolą zezwól aplikacji na znajdowanie urządzeń w pobliżu."
   ],
+  "iosNote": "Aplikacji nie ma w App Store, a ten plik nie jest podpisany. Podpisujesz go podczas instalacji własnym kontem Apple. Nazywa się to sideloading.",
+  "ios": [
+   "Uruchom PS Multi Tools na komputerze i podłącz urządzenie kablem.",
+   "Na stronie głównej programu kliknij „Zainstaluj aplikację” i zaloguj się na swoje konto Apple. Wystarczy bezpłatne konto. Plik mogą też zainstalować Sideloadly, AltStore i SideStore.",
+   "Na urządzeniu otwórz Ustawienia > Ogólne > „VPN i urządzenia zarządzane” i zaufaj swojemu kontu. Następnie włącz tryb dewelopera w sekcji „Prywatność i ochrona”.",
+   "Uruchom PS Multi Tools i pozwól aplikacji wyszukiwać urządzenia w sieci lokalnej. Bez tego nie połączy się z konsolą.",
+   "Z bezpłatnym kontem aplikacja działa 7 dni. Potem kliknij w PS Multi Tools „Zainstaluj ponownie”. Twoje ustawienia zostaną zachowane."
+  ],
   "emulatorsText": "Te archiwa są opcjonalne. Zawierają emulatory, które uruchamiają kopie gier na tym komputerze. Rozpakuj archiwum do folderu PS Multi Tools. Na Macu przenieś emulatory do folderu Aplikacje.",
   "check": "Sprawdź pobrany plik",
   "checkText": "Te polecenia pokazują sumę kontrolną SHA-256 twojego pliku. Musi być taka sama jak na liście.",
   "file": "Plik",
   "older": "Starsze wersje",
-  "more": "Wszystko o instalacji (po angielsku)"
+  "more": "Wszystko o instalacji"
+ },
+ "docsPage": {
+  "title": "Dokumentacja PS Multi Tools",
+  "pageTitle": "{page} - Dokumentacja PS Multi Tools",
+  "description": "Instalacja, pierwsze kroki, łączenie z konsolą i wszystkie narzędzia PS Multi Tools do PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 i PS5.",
+  "text": "Instalacja, pierwsze kroki i wszystkie narzędzia, konsola po konsoli.",
+  "start": "Na początek",
+  "more": "Więcej",
+  "allPages": "Wszystkie strony",
+  "onThisPage": "Na tej stronie",
+  "onGitHub": "Ta strona na GitHubie"
  },
  "privacy": {
   "title": "Prywatność w PS Multi Tools",

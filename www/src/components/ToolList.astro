@@ -25,7 +25,7 @@ const Heading = `h${level}` as const;
       <li id={isMain ? id : undefined} data-consoles={tool.consoles.join(' ')} data-words={isMain ? [...new Set([title, english.tools[id]![0], tool.keywords, ...tool.consoles])].join(' ') : undefined}>
         <Heading>{isMain ? title : <a href={`${addressOf(code, 'tools')}#${id}`}>{title}</a>}</Heading>
         <p>{text}</p>
-        {withConsoles && <p class="small">{consoles.filter((c) => tool.consoles.includes(c.id)).map((c) => c.name).join(listSignOf(code))}</p>}
+        {withConsoles && tool.consoles.length > 0 && <p class="small">{consoles.filter((c) => tool.consoles.includes(c.id)).map((c) => c.name).join(listSignOf(code))}</p>}
       </li>
     );
   })}

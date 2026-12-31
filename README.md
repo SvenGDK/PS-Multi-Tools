@@ -4,7 +4,7 @@
 
 # PS Multi Tools
 
-Backup manager and toolbox for PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP and PS Vita. It runs on Windows, Linux, macOS and FreeBSD, and as an app on Android.
+Backup manager and toolbox for PS1, PS2, PSX (DESR), PS3, PS4, PS5, PSP and PS Vita. It runs on Windows, Linux, macOS and FreeBSD, and as an app on Android, iPhone and iPad.
 
 - Lists your backups with covers, details and music
 - Converts, extracts, builds and edits the files of all these consoles
@@ -28,14 +28,21 @@ Get the newest version from the [releases page](https://github.com/SvenGDK/PS-Mu
 | macOS | macOS 14 or later, Apple Silicon or Intel |
 | FreeBSD | FreeBSD 14 or later with the Linux compatibility layer |
 | Android | Phone, foldable or tablet with Android 8 or later |
+| iPhone and iPad | iOS 17 or iPadOS 17 or later, an Apple Account and a computer for the first installation |
 
 Extract the archive and start `PSMultiTools`. On Linux and FreeBSD run the script for your system from the folder `Installers` first. On macOS allow the program once in the system settings. On Android open the `.apk` file and allow the installation. The details are in [Installation](Docs/Installation.md).
+
+The app for iPhone and iPad is not in the App Store, and its `.ipa` file has no signature. You have to sideload it with your own Apple Account. PS Multi Tools on your computer does this for you: press **Install the app** on its start page. Sideloadly, AltStore and SideStore work, too. With a free account you renew the app every 7 days. [Installation on iPhone and iPad](Docs/Installation.md#iphone-and-ipad) shows every step.
 
 To play backups on your computer, you can also load the archive with emulators for your system. See [Emulators](Docs/Installation.md#emulators).
 
 Version 16 updates itself to version 17 and keeps your settings.
 
 ## Documentation
+
+The guides are also available in your language:
+
+[Deutsch](Docs/de/README.md) · [English](https://github.com/SvenGDK/PS-Multi-Tools/blob/main/README.md) · [Español (España)](Docs/es/README.md) · [Español (Latinoamérica)](Docs/es-419/README.md) · [Français](Docs/fr/README.md) · [Italiano](Docs/it/README.md) · [Nederlands](Docs/nl/README.md) · [Polski](Docs/pl/README.md) · [Português (Brasil)](Docs/pt-BR/README.md) · [Português (Portugal)](Docs/pt-PT/README.md) · [Türkçe](Docs/tr/README.md) · [Русский](Docs/ru/README.md) · [العربية](Docs/ar/README.md) · [فارسی](Docs/fa/README.md) · [한국어](Docs/ko/README.md) · [日本語](Docs/ja/README.md) · [简体中文](Docs/zh-Hans/README.md) · [繁體中文](Docs/zh-Hant/README.md)
 
 | Page | Content |
 | --- | --- |
@@ -45,6 +52,7 @@ Version 16 updates itself to version 17 and keeps your settings.
 | [PS1](Docs/PS1.md), [PS2](Docs/PS2.md), [PSX](Docs/PSX.md), [PS3](Docs/PS3.md), [PS4](Docs/PS4.md), [PS5](Docs/PS5.md), [PSP](Docs/PSP.md), [PS Vita](Docs/PS-Vita.md) | Library and tools of each console |
 | [Tools for all consoles](Docs/Tools-for-all-consoles.md) | Packages, PARAM.SFO, FTP, finding consoles, screenshots, renaming, burning |
 | [Android](Docs/Android.md) | The app for phones, foldables and tablets |
+| [iPhone and iPad](Docs/iOS.md) | The app for iPhone, iPhone Duo and iPad |
 | [Downloads](Docs/Downloads.md) | Where the files come from |
 | [Settings](Docs/Settings.md) | All options |
 | [External programs](Docs/External-programs.md) | Programs that PS Multi Tools starts, and files you can add |
@@ -60,6 +68,7 @@ Version 16 updates itself to version 17 and keeps your settings.
 | ![PS5 library](Docs/images/ps5-library.png) | ![PS3 tools](Docs/images/ps3-tools.png) |
 | ![Package information](Docs/images/package-information.png) | ![Downloads](Docs/images/downloads.png) |
 | ![Android app on the outer display of a foldable](Docs/images/android-phone.png) | ![Android app on the inner display of a foldable](Docs/images/android-foldable.png) |
+| ![App on an iPhone](Docs/images/ios-phone.png) | ![App on the inner display of the iPhone Duo](Docs/images/ios-duo.png) |
 
 ## Credits
 
@@ -80,7 +89,6 @@ PS Multi Tools builds on the work of many people. Thank you.
 | [pkg-sender](https://github.com/Loopayeh/pkg-sender), the receiver for the PS5 | Loopayeh |
 | [pkg2zip](https://github.com/lusid1/pkg2zip) | mmozeiko, lusid1 |
 | [PPPwn](https://github.com/xfangfang/PPPwn_cpp) | TheOfficialFloW, xfangfang |
-| [ps3dec](https://github.com/Redrrx/ps3dec) | Redrrx |
 | [ps3mca-ps1](https://github.com/paolo-caroni/ps3mca-ps1) | paolo-caroni |
 | ps3mca-tool | jimmikaelkael |
 | [ps3netsrv](https://github.com/aldostools/webMAN-MOD) | Cobra team, aldostools |
@@ -91,9 +99,9 @@ PS Multi Tools builds on the work of many people. Thank you.
 | [SCEDoormat_NoME](https://github.com/ps2dev-mirror/SCEDoormat_NoME) | krHACKen |
 | [wnbd-client](https://github.com/cloudbase/wnbd) | Cloudbase Solutions |
 
-### Libraries
+### Software libraries
 
-| Library | By |
+| Software library | By |
 | --- | --- |
 | [AndroidX, Jetpack Compose](https://developer.android.com/jetpack/androidx) | The Android Open Source Project |
 | [Apache Commons Compress](https://commons.apache.org/proper/commons-compress/) | The Apache Software Foundation |
@@ -120,16 +128,19 @@ Earlier versions used most of these programs. Their work and documentation made 
 
 | Project | By | Function |
 | --- | --- | --- |
+| [android_sideloader](https://github.com/ryan-andrew/android_sideloader) | ryan-andrew | App for phone and tablet |
 | [bchunk](https://github.com/extramaster/bchunk) | Heikki Hannikainen, extramaster | BIN/CUE converter |
 | [binmerge](https://github.com/putnam/binmerge) | putnam | BIN/CUE converter |
 | [cue2toc](https://github.com/Goatman13/Cue2toc) | Goatman13, NRGDEAD | BIN/CUE converter, PS Classics packages |
 | [ESR patcher](https://www.psx-place.com/threads/esr-by-ffgriever.19136/) | ffgriever | ESR patcher |
 | [etaHEN](https://github.com/etaHEN/etaHEN), [ezRemote DPI](https://github.com/cy33hc/ps5-ezremote-dpi) | LightningMods, cy33hc | PKG sender |
+| [iPASide](https://github.com/pwnapplehat/iPASide), [Impactor](https://github.com/claration/impactor), [SideStore](https://sidestore.io) | pwnapplehat, claration, SideStore | App for phone and tablet |
 | [ISO tools for PS3](https://github.com/bucanero/ps3iso-utils) | bucanero | PS3 ISO tools |
 | [jxrlib](https://github.com/4creators/jxrlib) | Microsoft | HDR screenshots of the PS5 |
 | [KaKaRoTo's and cfwprophet's PS3 utilities](https://github.com/omgneeq/ps3utils) | KaKaRoTo, cfwprpht | TAR fixer, PS3 firmware unpacker, CoreOS tools |
 | [maxcso, mCiso](https://github.com/unknownbrackets/maxcso) | unknownbrackets, sindastra | CSO converter |
 | [pkg_merge](https://github.com/aldo-o/pkg-merge) | aldo-o, Tustin | Merge split packages |
+| [ps3dec](https://github.com/Redrrx/ps3dec) | Redrrx | PS3 ISO tools |
 | ps3mca-tool | jimmikaelkael | File system of PS2 memory cards |
 | [PSN_get_pkg_info](https://github.com/windsurfer1122/PSN_get_pkg_info) | windsurfer1122 | Package info |
 | [PS4 PUP unpacker](https://github.com/Zer0xFF/ps4-pup-unpacker) | Zer0xFF | PUP unpacker |
@@ -160,6 +171,7 @@ This repository contains over a decade of custom and specific PlayStation-relate
 - Early 2023: new start with support for PS4 and PS5. Version 13 was the first one with source code
 - Late 2025 to early 2026: change to C# and Avalonia, first versions for macOS, Linux and FreeBSD
 - Version 17: new user interface, most external programs replaced by own code
+- Version 17.1: apps for Android, iPhone and iPad
 
 Versions before 15 have broken links and should not be used any more.
 

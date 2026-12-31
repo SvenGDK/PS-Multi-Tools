@@ -11,7 +11,7 @@
  "close": "Sluiten",
  "start": {
   "title": "PS Multi Tools: één toolbox voor PS1 t/m PS5, PSP en PS Vita",
-  "description": "Gratis programma voor PS1, PS2, PSX, PS3, PS4, PS5, PSP en PS Vita. Beheer back-ups, converteer bestanden en bedien je console. Voor Windows, Linux, macOS, FreeBSD en Android.",
+  "description": "Gratis programma voor PS1, PS2, PSX, PS3, PS4, PS5, PSP en PS Vita. Beheer back-ups, converteer bestanden en bedien je console. Voor Windows, Linux, macOS, FreeBSD, Android en iOS.",
   "heading": "Eén toolbox voor acht consoles",
   "text": "Beheer je back-ups, maak en converteer bestanden en bedien je console via het netwerk. Gratis en open source.",
   "version": "Versie",
@@ -51,7 +51,8 @@
   "linux": "64-bits pc, distributie uit 2019 of later",
   "macos": "macOS 14 of nieuwer, Apple Silicon of Intel",
   "freebsd": "FreeBSD 14 of nieuwer met de Linux-compatibiliteitslaag",
-  "android": "Telefoon, vouwbaar toestel of tablet met Android 8 of nieuwer"
+  "android": "Telefoon, vouwbaar toestel of tablet met Android 8 of nieuwer",
+  "ios": "iPhone of iPad met iOS 17, iPadOS 17 of nieuwer"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "Hoe krijg ik nieuwe versies?",
-   "Het programma zoekt naar nieuwe versies en installeert ze als je dat goedkeurt. Dat werkt ook van versie 16 naar versie 17, en je instellingen blijven behouden."
+   "Het programma zoekt naar nieuwe versies en installeert ze als je dat goedkeurt, ook van versie 16 naar 17. De apps voor Android en iOS melden ze. Je installeert het nieuwe bestand over de oude app heen, op iOS door te sideloaden. Je instellingen blijven behouden."
   ],
   [
    "Welke talen spreekt het programma?",
@@ -101,7 +102,7 @@
   "downloads": "Beschikbare downloads",
   "computer": "Op je computer",
   "connected": "Verbonden met de console",
-  "docs": "Documentatie over deze console (Engels)",
+  "docs": "Documentatie over deze console",
   "others": "Andere consoles"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Tools downloaden voor Windows, Linux, macOS, FreeBSD en Android",
-  "description": "Download de nieuwste versie van PS Multi Tools voor Windows, Linux, macOS, FreeBSD en Android. Met instructies voor de eerste start en SHA-256-waarden.",
+  "title": "PS Multi Tools downloaden: Windows, Linux, macOS, FreeBSD, Android en iOS",
+  "description": "Download de nieuwste versie van PS Multi Tools voor Windows, Linux, macOS, FreeBSD, Android en iOS. Met instructies voor de eerste start en SHA-256-waarden.",
   "heading": "Downloaden",
   "text": "PS Multi Tools is gratis. Kies je systeem.",
   "github": "Downloadpagina op GitHub openen",
@@ -170,12 +171,31 @@
    "Open het. Android vraagt of je browser apps mag installeren. Sta dit toe.",
    "Start PS Multi Tools. Sta de app bij de eerste verbinding met een console toe om apparaten in de buurt te vinden."
   ],
+  "iosNote": "De app staat niet in de App Store en dit bestand is niet ondertekend. Je ondertekent het bij de installatie met je eigen Apple Account. Dat heet sideloaden.",
+  "ios": [
+   "Start PS Multi Tools op je computer en sluit het apparaat met een kabel aan.",
+   "Klik op de startpagina op “App installeren” en log in met je Apple Account. Een gratis account is genoeg. Ook Sideloadly, AltStore en SideStore kunnen het bestand installeren.",
+   "Open op het apparaat Instellingen > Algemeen > “VPN- en apparaatbeheer” en vertrouw je account. Zet daarna de ontwikkelaarsmodus aan bij “Privacy en beveiliging”.",
+   "Start PS Multi Tools en sta de app toe om apparaten in je lokale netwerk te vinden. Anders kan de app geen console bereiken.",
+   "Met een gratis account werkt de app 7 dagen. Klik daarna in PS Multi Tools op “Opnieuw installeren”. Je instellingen blijven behouden."
+  ],
   "emulatorsText": "Deze archieven zijn optioneel. Ze bevatten emulators waarmee je je back-ups op deze computer speelt. Pak het archief uit in de map van PS Multi Tools. Op een Mac verplaats je de emulators naar de map Apps.",
   "check": "Controleer je bestand",
   "checkText": "Deze opdrachten tonen de SHA-256-waarde van je bestand. Die moet gelijk zijn aan de waarde in de lijst.",
   "file": "Bestand",
   "older": "Oudere versies",
-  "more": "Alles over de installatie (Engels)"
+  "more": "Alles over de installatie"
+ },
+ "docsPage": {
+  "title": "Documentatie van PS Multi Tools",
+  "pageTitle": "{page} - Documentatie van PS Multi Tools",
+  "description": "Installatie, eerste stappen, een console verbinden en alle tools van PS Multi Tools voor PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 en PS5.",
+  "text": "Installatie, eerste stappen en alle tools, per console.",
+  "start": "Aan de slag",
+  "more": "Meer",
+  "allPages": "Alle pagina's",
+  "onThisPage": "Op deze pagina",
+  "onGitHub": "Deze pagina op GitHub"
  },
  "privacy": {
   "title": "Privacy bij PS Multi Tools",

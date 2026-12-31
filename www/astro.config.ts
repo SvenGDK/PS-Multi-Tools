@@ -22,10 +22,9 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [
     sitemap({
-      // Every page names its versions in all other languages. The documentation is only in English.
+      // Every page names its versions in all other languages.
       serialize(item) {
         const path = new URL(item.url).pathname, first = path.split('/')[1]!;
-        if (first === 'docs') return item;
         const own = program.languages.find((l) => l.code !== 'en' && l.code.toLowerCase() === first);
         const page = own ? path.slice(first.length + 1) : path;
         return { ...item, links: [...program.languages.map((l) => ({ lang: l.code, url: new URL(l.code === 'en' ? page : `/${l.code.toLowerCase()}${page}`, item.url).href })), { lang: 'x-default', url: new URL(page, item.url).href }] };

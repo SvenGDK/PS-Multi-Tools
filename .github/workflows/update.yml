@@ -1,0 +1,26 @@
+# Installed programs look for updates in LatestBuild.json on the branch main. Publishing a release writes the file of the release there, so the update goes live
+# together with its packages.
+name: Update
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  update:
+    if: ${{ !github.event.release.prerelease }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          sparse-checkout: |
+            LatestBuild.json
+            Build/Update.sh
+          sparse-checkout-cone-mode: false
+      - run: bash Build/Update.sh "$TAG"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name }}

@@ -35,8 +35,8 @@ dotnet run --project Build/Website
 
 `node scripts/pictures.mjs <folder>` makes small files of new pictures. Their names tell language and theme, for example `library.de.dark.png`.
 
-The download page shows the files of the newest release on GitHub whose names end with `win-x64.zip`, `linux-x64.zip`, `osx-arm64.zip`, `osx-x64.zip` and `android.apk`. Archives with `Emulators` in their names appear below them. A new release publishes the website again.
+The download page shows the files of the newest release on GitHub whose names end with `win-x64.zip`, `linux-x64.zip`, `osx-arm64.zip`, `osx-x64.zip`, `android.apk` and `ios.ipa`. Archives with `Emulators` in their names appear below them. A new release publishes the website again.
 
 ## Translate
 
-Change the file of your language in `src/texts`. Keep the words in braces such as `{count}`. `npm run build` stops when a text is missing. The names of the tools come from the folder `Translations`, see [Translations](../Docs/Translations.md).
+Change the file of your language in `src/texts`. Keep the words in braces such as `{count}`. `npm run build` stops when a text is missing. The names of the tools and the texts of the documentation come from the folder `Translations`, see [Translations](../Docs/Translations.md).

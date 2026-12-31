@@ -1,5 +1,5 @@
 {
- "version": "17.0.0",
+ "version": "17.1.0",
  "languages": [
   {
    "code": "de",
@@ -323,6 +323,12 @@
     "ps5"
    ],
    "keywords": "fpkg fake pkg builder emulator ps1hd psphd jak rogue multitap widescreen libcrypt guncon toc gp4 orbis-pub-cmd"
+  },
+  {
+   "id": "app-mobile",
+   "group": "Packages",
+   "consoles": [],
+   "keywords": "mobile iOS iPadOS iPhone iPad Android ipa apk sideload sideloader install QR code adb Apple"
   },
   {
    "id": "disc-convert",

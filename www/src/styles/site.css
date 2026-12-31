@@ -313,6 +313,10 @@
   .system h2[dir="ltr"] { text-align: start; }
   [dir="rtl"] .system h2 { text-align: end; }
   .system .button { display: flex; margin-top: 10px; max-width: 420px; }
+  .system .note { padding-inline-start: 14px; border-inline-start: 3px solid var(--rule); color: var(--ink); }
+  .system .more { margin-top: 8px; font-size: 1.05rem; }
+  .signers { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 4px; }
+  .signers a { display: inline-block; padding-block: 4px; font-weight: 600; }
   .system ol { counter-reset: step; display: grid; gap: 14px; align-content: start; }
   .system ol > li { position: relative; padding-inline-start: 40px; }
   .system ol > li::before { counter-increment: step; content: counter(step); position: absolute; inset-inline-start: 0; color: var(--rule); font-size: 1.5rem; font-weight: 650; line-height: 1.2; }
@@ -330,6 +334,9 @@
   .text ol { list-style: decimal; padding-inline-start: 26px; }
   .text li + li { margin-top: 6px; }
   .text code { padding: 1px 5px; background: var(--c); }
+  /* Program code is always written from left to right. */
+  .text :is(pre, code) { direction: ltr; unicode-bidi: isolate; }
+  .text pre { text-align: left; }
   .text pre { padding: 14px 18px; overflow-x: auto; border-inline-start: 3px solid var(--rule); background: var(--c) !important; color: inherit !important; }
   .text pre code { padding: 0; background: none; overflow-wrap: normal; }
   .text pre span { color: inherit !important; }
@@ -362,6 +369,10 @@
 @media (min-width: 1000px) {
   .docs .pages summary { display: none; }
   .docs .pages details::details-content { content-visibility: visible; block-size: auto; }
+  /* Six systems need two rows for their texts */
+  .systems:has(li:nth-child(6)) { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .systems:has(li:nth-child(6)) li:nth-child(4) a { border-inline-start: 0; }
+  .systems:has(li:nth-child(6)) li:nth-child(n + 4) a { border-top: 1px solid var(--rule); }
 }
 
 @media (max-width: 999px) {

@@ -5,13 +5,13 @@
  "language": "语言",
  "tools": "工具",
  "download": "下载",
- "docs": "文档（英文）",
+ "docs": "文档",
  "offer": "本页也有简体中文版。",
  "offerLink": "切换到简体中文",
  "close": "关闭",
  "start": {
   "title": "PS Multi Tools：PS1 至 PS5、PSP 和 PS Vita 工具箱",
-  "description": "适用于 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免费工具箱。在 Windows、Linux、macOS、FreeBSD 和 Android 上管理游戏备份，创建和转换文件，并操作主机。",
+  "description": "适用于 PS1、PS2、PSX、PS3、PS4、PS5、PSP 和 PS Vita 的免费工具箱。在 Windows、Linux、macOS、FreeBSD、Android 和 iOS 上管理游戏备份，创建和转换文件，并操作主机。",
   "heading": "八款主机，一个工具箱",
   "text": "管理游戏备份，创建和转换文件，还能通过网络操作主机。免费开源。",
   "version": "版本",
@@ -51,7 +51,8 @@
   "linux": "64 位电脑，2019 年或更新的发行版",
   "macos": "macOS 14 或更高版本，Apple Silicon 或 Intel 芯片",
   "freebsd": "FreeBSD 14 或更高版本，通过 Linux 兼容层运行",
-  "android": "Android 8 或更高版本的手机、折叠屏设备或平板电脑"
+  "android": "Android 8 或更高版本的手机、折叠屏设备或平板电脑",
+  "ios": "iOS 17、iPadOS 17 或更高版本的 iPhone 或 iPad"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "如何获取新版本？",
-   "程序会检查新版本，并在您同意后安装。从版本 16 更新到版本 17 也是如此，您的设置会保留。"
+   "程序会检查新版本，并在您同意后安装，从版本 16 更新到版本 17 也是如此。Android 和 iOS 应用会提示有新版本。您用新文件覆盖安装旧应用即可，在 iOS 上通过侧载进行。您的设置会保留。"
   ],
   [
    "支持哪些语言？",
@@ -101,7 +102,7 @@
   "downloads": "下载项",
   "computer": "在电脑上使用",
   "connected": "连接主机后使用",
-  "docs": "这款主机的文档（英文）",
+  "docs": "这款主机的文档",
   "others": "其他主机"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "下载 PS Multi Tools：Windows、Linux、macOS、FreeBSD、Android",
-  "description": "下载适用于 Windows、Linux、macOS、FreeBSD 和 Android 的最新版 PS Multi Tools，附首次启动说明和 SHA-256 值。",
+  "title": "下载 PS Multi Tools：Windows、Linux、macOS、FreeBSD、Android、iOS",
+  "description": "下载适用于 Windows、Linux、macOS、FreeBSD、Android 和 iOS 的最新版 PS Multi Tools，附首次启动说明和 SHA-256 值。",
   "heading": "下载",
   "text": "PS Multi Tools 是免费的。选择您的系统。",
   "github": "前往 GitHub 下载页面",
@@ -170,12 +171,31 @@
    "打开文件。Android 会询问是否允许浏览器安装应用，请允许。",
    "启动 PS Multi Tools。首次连接主机时，请允许应用查找附近的设备。"
   ],
+  "iosNote": "App Store 中没有这款应用，此文件也没有签名。安装时，您用自己的 Apple 账户为它签名。这种方式称为侧载。",
+  "ios": [
+   "在电脑上启动 PS Multi Tools，并用数据线连接设备。",
+   "在主页上点击“安装应用”，然后登录您的 Apple 账户。免费账户即可。也可以用 Sideloadly、AltStore 和 SideStore 安装该文件。",
+   "在设备上打开“设置”>“通用”>“VPN 与设备管理”，信任您的账户。然后在“隐私与安全”中打开开发者模式。",
+   "启动 PS Multi Tools，允许应用查找本地网络上的设备，否则无法连接主机。",
+   "使用免费账户时，应用可以运行 7 天。之后在 PS Multi Tools 中点击“重新安装”。您的设置会保留。"
+  ],
   "emulatorsText": "这些压缩包是可选的，其中包含可在此电脑上运行游戏备份的模拟器。将压缩包解压到 PS Multi Tools 的文件夹。在 Mac 上，请将模拟器移到“应用程序”文件夹。",
   "check": "校验文件",
   "checkText": "这些命令会显示文件的 SHA-256 值，必须与列表中的值一致。",
   "file": "文件",
   "older": "旧版本",
-  "more": "完整安装说明（英文）"
+  "more": "完整安装说明"
+ },
+ "docsPage": {
+  "title": "PS Multi Tools 文档",
+  "pageTitle": "{page} - PS Multi Tools 文档",
+  "description": "PS Multi Tools 的安装、入门、连接主机和所有工具，适用于 PS1、PS2、PSX、PSP、PS3、PS Vita、PS4 和 PS5。",
+  "text": "安装、入门，以及每款主机的所有工具。",
+  "start": "入门",
+  "more": "更多",
+  "allPages": "所有页面",
+  "onThisPage": "本页内容",
+  "onGitHub": "在 GitHub 上查看本页"
  },
  "privacy": {
   "title": "PS Multi Tools 隐私说明",

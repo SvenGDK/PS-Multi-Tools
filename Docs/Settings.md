@@ -29,20 +29,20 @@ See [Connect a console](Connect-a-console.md) for the services the console needs
 | --- | --- |
 | Download folder | Where files are saved. "Reset" goes back to the Downloads folder of the system |
 | Download server | Own address of the server for older firmware and files without an official page. Leave it empty to use the server of the build |
-| Check for new versions at the start | Shows a message when a new version is available. Nothing is installed without your confirmation |
+| Check for new versions of PS Multi Tools at startup | Shows a message when a new version is available. Nothing is installed without your confirmation |
 
 ## Libraries
 
 | Setting | Effect |
 | --- | --- |
 | Play the music of the selected game | Starts the title music when you select an entry |
-| Load missing covers from the internet | Covers come from the [cover repository](https://github.com/SvenGDK/PSMT-Covers) and are kept in the cache |
+| Download missing covers from the internet | Covers come from the [cover repository](https://github.com/SvenGDK/PSMT-Covers) and are kept in the cache |
 | Volume | For title music and sound files |
 | Load icons, load background pictures | Turn them off when a PS5 library is on a slow drive or connection. There is one pair for backups on this computer and one for the console |
 | Check which files a backup contains | Marks PS5 backups with missing files |
-| Folders at the same time | A higher number is faster on an SSD and slower on a hard disk |
+| Folders to read at the same time | A higher number is faster on an SSD and slower on a hard disk |
 | Search usb2 to usb7, ext0, ext1 | Places on the console where the library looks for backups |
 
-## Storage
+## Storage space
 
 "Delete temporary files" removes covers and other data that the program can load again. "Open settings folder" opens the folder with `settings.json` and the logs.

@@ -11,7 +11,7 @@
  "close": "Fermer",
  "start": {
   "title": "PS Multi Tools : outils pour PS1, PS2, PS3, PS4, PS5, PSP et Vita",
-  "description": "Logiciel gratuit pour PS1, PS2, PSX, PS3, PS4, PS5, PSP et PS Vita : gérez vos backups, convertissez des fichiers et accédez à la console. Windows, Linux, macOS, FreeBSD, Android.",
+  "description": "Logiciel gratuit pour PS1, PS2, PSX, PS3, PS4, PS5, PSP et PS Vita : gérez vos backups, convertissez des fichiers et accédez à la console. Windows, Linux, macOS, FreeBSD, Android, iOS.",
   "heading": "Une boîte à outils pour huit consoles",
   "text": "Gérez vos backups, créez et convertissez des fichiers, et accédez à votre console par le réseau. Gratuit et open source.",
   "version": "Version",
@@ -51,7 +51,8 @@
   "linux": "PC 64 bits, distribution de 2019 ou plus récente",
   "macos": "macOS 14 ou version ultérieure, Apple Silicon ou Intel",
   "freebsd": "FreeBSD 14 ou version ultérieure avec la couche de compatibilité Linux",
-  "android": "Téléphone, appareil pliable ou tablette sous Android 8 ou version ultérieure"
+  "android": "Téléphone, appareil pliable ou tablette sous Android 8 ou version ultérieure",
+  "ios": "iPhone ou iPad sous iOS 17, iPadOS 17 ou version ultérieure"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "Comment obtenir les nouvelles versions ?",
-   "Le programme recherche les nouvelles versions et les installe avec votre accord. Cela fonctionne aussi pour passer de la version 16 à la version 17, et vos paramètres sont conservés."
+   "Le programme recherche les nouvelles versions et les installe avec votre accord, même de la 16 à la 17. Les applications Android et iOS vous les signalent. Vous installez le nouveau fichier par-dessus l'ancienne application, par sideloading sous iOS. Vos paramètres sont conservés."
   ],
   [
    "En quelles langues le programme est-il disponible ?",
@@ -101,7 +102,7 @@
   "downloads": "Téléchargements disponibles",
   "computer": "Sur votre ordinateur",
   "connected": "Avec la console",
-  "docs": "Documentation pour cette console (en anglais)",
+  "docs": "Documentation pour cette console",
   "others": "Autres consoles"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Télécharger PS Multi Tools pour Windows, Linux, macOS, FreeBSD et Android",
-  "description": "Téléchargez la dernière version de PS Multi Tools pour Windows, Linux, macOS, FreeBSD et Android, avec les étapes du premier lancement et les sommes de contrôle SHA-256.",
+  "title": "Télécharger PS Multi Tools : Windows, Linux, macOS, FreeBSD, Android, iOS",
+  "description": "Téléchargez la dernière version de PS Multi Tools pour Windows, Linux, macOS, FreeBSD, Android et iOS, avec les étapes du premier lancement et les sommes de contrôle SHA-256.",
   "heading": "Téléchargement",
   "text": "PS Multi Tools est gratuit. Choisissez votre système.",
   "github": "Ouvrir la page de téléchargement sur GitHub",
@@ -170,12 +171,31 @@
    "Ouvrez-le. Android demande si votre navigateur peut installer des applications. Autorisez-le.",
    "Lancez PS Multi Tools. À la première connexion à une console, autorisez l’application à rechercher les appareils à proximité."
   ],
+  "iosNote": "L’application n’est pas disponible sur l’App Store et ce fichier n’est pas signé. Vous le signez avec votre propre compte Apple lors de l’installation. C’est ce qu’on appelle le sideloading.",
+  "ios": [
+   "Lancez PS Multi Tools sur votre ordinateur et branchez l’appareil avec un câble.",
+   "Cliquez sur « Installer l’application » sur la page d’accueil et connectez-vous avec votre compte Apple. Un compte gratuit suffit. Sideloadly, AltStore et SideStore peuvent aussi installer le fichier.",
+   "Sur l’appareil, ouvrez Réglages > Général > « VPN et gestion de l’appareil » et approuvez votre compte. Activez ensuite le mode développeur dans « Confidentialité et sécurité ».",
+   "Lancez PS Multi Tools et autorisez l’application à rechercher des appareils sur le réseau local. Sinon, elle ne peut pas se connecter à une console.",
+   "Avec un compte gratuit, l’application fonctionne pendant 7 jours. Cliquez ensuite sur « Réinstaller » dans PS Multi Tools. Vos paramètres sont conservés."
+  ],
   "emulatorsText": "Ces archives sont facultatives. Elles contiennent des émulateurs qui lancent vos backups sur cet ordinateur. Extrayez l'archive dans le dossier de PS Multi Tools. Sur un Mac, déplacez les émulateurs dans le dossier Applications.",
   "check": "Vérifiez votre fichier",
   "checkText": "Ces commandes affichent la somme de contrôle SHA-256 de votre fichier. Elle doit être identique à celle de la liste.",
   "file": "Fichier",
   "older": "Versions précédentes",
-  "more": "Tous les détails sur l'installation (en anglais)"
+  "more": "Tous les détails sur l'installation"
+ },
+ "docsPage": {
+  "title": "Documentation de PS Multi Tools",
+  "pageTitle": "{page} - Documentation de PS Multi Tools",
+  "description": "Installation, premiers pas, connexion d'une console et tous les outils de PS Multi Tools pour PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 et PS5.",
+  "text": "Installation, premiers pas et tous les outils, console par console.",
+  "start": "Pour commencer",
+  "more": "Autres guides",
+  "allPages": "Toutes les pages",
+  "onThisPage": "Sur cette page",
+  "onGitHub": "Cette page sur GitHub"
  },
  "privacy": {
   "title": "Politique de confidentialité de PS Multi Tools",

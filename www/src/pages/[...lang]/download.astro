@@ -1,12 +1,14 @@
 ---
 import Page from '../../layouts/Page.astro';
-import { commaOf, inAllLanguages, programTextsOf, textsOf } from '../../lib/site';
-import { filesOf, newestRelease, releasesPage, systemNames, systemsOf } from '../../lib/release';
+import { chapterOf } from '../../lib/docs';
+import { addressOf, commaOf, inAllLanguages, programTextsOf, textsOf } from '../../lib/site';
+import { filesOf, newestRelease, releasesPage, signers, systemNames, systemsOf } from '../../lib/release';
 
 export const getStaticPaths = inAllLanguages;
 
 const { code } = Astro.props;
 const t = textsOf(code), p = t.downloadPage, release = await newestRelease(), systems = systemsOf(release);
+const signing = await chapterOf(code, 'installation', 'iphone-and-ipad');
 const megabytes = new Intl.NumberFormat(code, { style: 'unit', unit: 'megabyte', numberingSystem: 'latn', maximumFractionDigits: 0 });
 const date = release.date && new Intl.DateTimeFormat(code, { dateStyle: 'long', numberingSystem: 'latn', timeZone: 'UTC' }).format(release.date);
 const scripts = {
@@ -30,6 +32,7 @@ const emulators = systems.filter((s) => s !== 'freebsd').flatMap((s) => filesOf[
       <div>
         <h2 id={`${system}-name`} dir="ltr">{systemNames[system]}</h2>
         <p>{t.requirements[system]}</p>
+        {system === 'ios' && <p class="note">{p.iosNote}</p>}
         {release.files.size > 0
           ? filesOf[system].map(({ target, label }) => {
               const file = release.files.get(target);
@@ -41,11 +44,13 @@ const emulators = systems.filter((s) => s !== 'freebsd').flatMap((s) => filesOf[
               );
             })
           : <a class="button" href={releasesPage}><span>{p.github}</span></a>}
+        {system === 'ios' && <a class="more" href={signing}>{p.more}</a>}
       </div>
       <ol>
         {p[system].map((step, i) => (
           <li>
             <p>{step}</p>
+            {i === 0 && system === 'ios' && <ul class="signers">{signers.map(([name, address]) => <li><a href={address}>{name}</a></li>)}</ul>}
             {i === 1 && system in scripts && (
               <dl class="commands">{scripts[system as keyof typeof scripts].map(([name, command]) => <div><dt>{name}</dt><dd><code dir="ltr">{command}</code></dd></div>)}</dl>
             )}
@@ -80,7 +85,7 @@ const emulators = systems.filter((s) => s !== 'freebsd').flatMap((s) => filesOf[
   )}
 
   <section class="wide more-links">
-    <a class="more" href="/docs/installation/" hreflang="en">{p.more}</a>
+    <a class="more" href={addressOf(code, 'docs/installation')}>{p.more}</a>
     <a class="more" href={releasesPage}>{p.older}</a>
   </section>
 </Page>

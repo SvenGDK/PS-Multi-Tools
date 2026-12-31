@@ -48,6 +48,21 @@ The Android app contains these libraries and programs:
 | pkg-sender, the receiver for the PS5 | 2026 Loopayeh | [MIT](MIT.txt) |
 | XZ for Java | The XZ for Java authors and contributors | [0BSD](0BSD.txt) |
 
+The app for iPhone and iPad contains these libraries and programs:
+
+| Library | Copyright | License |
+| --- | --- | --- |
+| .NET runtime, its sorting translated to Swift | .NET Foundation and contributors | [MIT](MIT.txt) |
+| DirectPackageInstaller, the program for the PS4 | Marcus André | [GPL 3.0](GPL-3.0.txt) |
+| jxrlib, model for the decoder of JPEG XR pictures | Microsoft Corp. | [BSD-2-Clause](BSD-2-Clause.txt) |
+| LibAtrac9, translated to Swift | Alex Barney | [MIT](MIT.txt) |
+| LibOrbisPkg, parts translated to Swift | Maxton, OpenOrbis | [LGPL 3.0](LGPL-3.0.txt) with [GPL 3.0](GPL-3.0.txt) |
+| LibProsperoPkg, parts translated to Swift | SvenGDK | [GPL 3.0](GPL-3.0.txt) |
+| Lucide icons | Lucide contributors, Cole Bemis (Feather) | [ISC](ISC.txt) |
+| LZRC decoder of libkirk and sign_np, translated to Swift | 2013 tpu, 2015 Hykem | [GPL 3.0](GPL-3.0.txt) |
+| ooz, its Kraken decoder translated to Swift | 2016 Powzix | [GPL 3.0](GPL-3.0.txt) |
+| pkg-sender, the receiver for the PS5 | 2026 Loopayeh | [MIT](MIT.txt) |
+
 The source code of the LGPL and GPL libraries:
 
 - DirectPackageInstaller: https://github.com/marcussacana/DirectPackageInstaller, the program for the PS4 is in the folder `Payload`

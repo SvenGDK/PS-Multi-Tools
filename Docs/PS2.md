@@ -49,7 +49,7 @@ Reads and writes PS2 memory cards. Two kinds are possible:
 
 With an open card you add files and folders, extract them, create folders, delete and format. **Card > Save card as image** keeps a backup of a real card. Do this before you change a card.
 
-**Install FreeMcBoot** copies FreeMcBoot 1.94 to the card. It takes 4 to 5 minutes. Do not disconnect the adaptor during this time.
+**Install FreeMcBoot 1.94** copies FreeMcBoot to the card. It takes 4 to 5 minutes. Do not disconnect the adaptor during this time.
 
 The adaptor needs a driver on Windows. The page offers it when it is missing. Linux needs a rule that allows the use of the adaptor, the page shows the line to copy.
 

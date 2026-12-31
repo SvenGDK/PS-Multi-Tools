@@ -16,7 +16,7 @@ const popular = ['ps5-pkg-builder', 'ps3-iso', 'fpkg-classics', 'payload-sender'
 const kinds = ['PKG', 'ISO', 'BIN/CUE', 'CSO', 'PBP', 'PARAM.SFO', 'param.json', 'RCO', 'PUP', 'ELF', 'BPS'];
 const program = {
   '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'PS Multi Tools', description: s.description, url: new URL(addressOf(code), Astro.site).href,
-  applicationCategory: 'UtilitiesApplication', operatingSystem: `Windows 10, Windows 11, Linux, macOS 14, FreeBSD 14${systems.includes('android') ? ', Android 8' : ''}`, softwareVersion: release.version, ...(release.date ? { datePublished: release.date.toISOString().slice(0, 10) } : {}),
+  applicationCategory: 'UtilitiesApplication', operatingSystem: `Windows 10, Windows 11, Linux, macOS 14, FreeBSD 14${systems.includes('android') ? ', Android 8' : ''}${systems.includes('ios') ? ', iOS 17, iPadOS 17' : ''}`, softwareVersion: release.version, ...(release.date ? { datePublished: release.date.toISOString().slice(0, 10) } : {}),
   downloadUrl: new URL(download, Astro.site).href, license: 'https://www.gnu.org/licenses/agpl-3.0.html', isAccessibleForFree: true, inLanguage: languages.map((l) => l.code), offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
   author: { '@type': 'Person', name: 'SvenGDK', url: 'https://github.com/SvenGDK' }, sameAs: [repository], image: new URL('/preview.png', Astro.site).href,
 };

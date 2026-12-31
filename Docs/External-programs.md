@@ -14,7 +14,6 @@ Most functions of PS Multi Tools are own code. For some it starts programs of ot
 | [pfsshell, pfsfuse](https://github.com/ps2homebrew/pfsshell) | ps2homebrew | Partitions and files on the drive of the PSX | all | GPL-2.0 |
 | [pkg2zip](https://github.com/lusid1/pkg2zip) | mmozeiko, lusid1 | Packages of the PS Vita | all | Unlicense |
 | [PPPwn](https://github.com/xfangfang/PPPwn_cpp) | TheOfficialFloW, xfangfang | PPPwn for the PS4 | all | GPL-3.0 |
-| [ps3dec](https://github.com/Redrrx/ps3dec) | Redrrx | Decrypting PS3 disc images | all | MIT |
 | [ps3mca-ps1](https://github.com/paolo-caroni/ps3mca-ps1) | paolo-caroni | Reading PS1 memory cards | all | GPL-3.0 |
 | ps3mca-tool | jimmikaelkael | PS2 memory cards | all | GPL-3.0 |
 | [ps3netsrv](https://github.com/aldostools/webMAN-MOD) | Cobra team, aldostools | Sharing backups with the PS3 | all | GPL-3.0 |
@@ -25,7 +24,7 @@ Most functions of PS Multi Tools are own code. For some it starts programs of ot
 | [SCEDoormat_NoME](https://github.com/ps2dev-mirror/SCEDoormat_NoME) | krHACKen | Wrapping programs for PS2 and PSX | all | Not stated |
 | [wnbd-client](https://github.com/cloudbase/wnbd) | Cloudbase Solutions | Drive of the PSX over the network | Windows | LGPL-2.1 |
 
-Two more programs run on the console. The Android app has them, too. They are inside of PS Multi Tools, and the **PKG sender** sends one of them to the console when the installation needs it:
+Two more programs run on the console. The apps for Android and iOS have them, too. They are inside of PS Multi Tools, and the **PKG sender** sends one of them to the console when the installation needs it:
 
 | Program | By | Used for | Console | License |
 | --- | --- | --- | --- | --- |
@@ -44,6 +43,16 @@ Some of these files differ from the ones of earlier versions:
 | `pkg2zip`, `rcomage` (macOS) | Built from the official source code for both processors. `rcomage` has one small correction, without which it cannot be built |
 
 The changes and the build script for the macOS programs are in the folder [Build/macOS/Tools](../Build/macOS/Tools).
+
+## Programs for the connection to phones and tablets
+
+The page [App for phone and tablet](Tools-for-all-consoles.md#app-for-phone-and-tablet) uses these programs. They are not part of PS Multi Tools:
+
+| Program | By | Used for | Where it comes from |
+| --- | --- | --- | --- |
+| [adb](https://developer.android.com/tools/releases/platform-tools) | Google | Android devices with a cable | The page loads it from Google after you agree, or uses the one on your computer |
+| [Apple Devices](https://apps.microsoft.com/detail/9np83lwlpz9k) | Apple | iPhone and iPad on Windows | Microsoft Store |
+| [usbmuxd](https://github.com/libimobiledevice/usbmuxd) | libimobiledevice | iPhone and iPad on Linux | Package of your distribution |
 
 ## Programs you add yourself
 
@@ -94,6 +103,6 @@ The complete release contains more files than an update. An update keeps the fil
 
 ## No longer included
 
-Version 17 replaces these programs with own code: 7-Zip, bchunk, binmerge, cos, cue2pops, cue2toc, dd, discore, ESR patcher, ffplay, fix_tar, hexdump, makeps3iso and the other PS3 ISO tools, maxcso, mCiso, orbis-pub-cmd for extracting, PAKerUtility, pbppack, pbpunpack, pkg_merge, PS2 pnach converter, ps5_pkg, PSN_get_pkg_info, pup_unpacker, pupunpack, sfo, sngre, stargazer, strings and zPBPTool.
+Version 17 replaces these programs with own code: 7-Zip, bchunk, binmerge, cos, cue2pops, cue2toc, dd, discore, ESR patcher, ffplay, fix_tar, hexdump, makeps3iso and the other PS3 ISO tools, maxcso, mCiso, orbis-pub-cmd for extracting, PAKerUtility, pbppack, pbpunpack, pkg_merge, PS2 pnach converter, ps3dec (since version 17.1), ps5_pkg, PSN_get_pkg_info, pup_unpacker, pupunpack, sfo, sngre, stargazer, strings and zPBPTool.
 
 Programs that no function used are removed as well, for example scetool, psxpackager, psxtract, elf2pbp, unar and klicencebruteforce.

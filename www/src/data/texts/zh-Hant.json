@@ -100,6 +100,10 @@
    "PS Classics 套件",
    "將 PS1、PS2 和 PSP 遊戲與模擬器一起打包成 PS4 和 PS5 套件。"
   ],
+  "app-mobile": [
+   "手機和平板電腦應用程式",
+   "在 iPhone、iPad 或 Android 裝置上安裝 PS Multi Tools。"
+  ],
   "disc-convert": [
    "BIN/CUE 轉換工具",
    "將 CD 映像檔轉為 ISO 和 WAV 檔案、合併或分割軌道，並建立 PS4 用的 TOC 檔。"
@@ -338,6 +342,6 @@
   "ps-vita": "7 個工具",
   "ps4": "19 個工具",
   "ps5": "41 個工具",
-  "all": "77 個工具"
+  "all": "78 個工具"
  }
 }

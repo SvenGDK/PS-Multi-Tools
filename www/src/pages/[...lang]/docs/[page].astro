@@ -1,0 +1,52 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { documentation, type DocsPage } from '../../../lib/docs';
+import { addressOf, fill, inAllLanguages, repository, textsOf } from '../../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await Promise.all(inAllLanguages().map(async (l) => {
+    const { pages, list } = await documentation(l.props.code);
+    return [...pages.values()].map((page) => ({ params: { ...l.params, page: page.id }, props: { ...l.props, page, list } }));
+  }));
+  return all.flat();
+}
+
+const { code, page, list } = Astro.props as { code: string; page: DocsPage; list: { title: string; pages: DocsPage[] }[] };
+const t = textsOf(code), p = t.docsPage, address = (id: string) => addressOf(code, `docs/${id}`);
+const all = list.flatMap((g) => g.pages), index = all.findIndex((other) => other.id === page.id), before = all[index - 1], after = all[index + 1];
+const path = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [['PS Multi Tools', addressOf(code)], [t.docs, addressOf(code, 'docs')], [page.title, address(page.id)]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item: new URL(item!, Astro.site).href })),
+};
+---
+
+<Page code={code} page={`docs/${page.id}`} title={fill(p.pageTitle, { page: page.title })} description={page.description} data={[path]}>
+  <div class="wide docs">
+    <nav class="pages" aria-label={t.docs}>
+      <details>
+        <summary>{p.allPages}</summary>
+        {list.map((group) => (
+          <Fragment>
+            <h2>{group.title}</h2>
+            <ul>{group.pages.map((other) => <li><a href={address(other.id)} aria-current={other.id === page.id ? 'page' : undefined}>{other.title}</a></li>)}</ul>
+          </Fragment>
+        ))}
+      </details>
+    </nav>
+    <article class="text">
+      <h1>{page.title}</h1>
+      <Fragment set:html={page.html} />
+      <footer class="around">
+        {before && <a href={address(before.id)} rel="prev">{before.title}</a>}
+        {after && <a href={address(after.id)} rel="next">{after.title}</a>}
+        <a class="edit" href={`${repository}/blob/main/${page.file}`}>{p.onGitHub}</a>
+      </footer>
+    </article>
+    {page.headings.length > 2 && (
+      <nav class="contents" aria-label={p.onThisPage}>
+        <h2>{p.onThisPage}</h2>
+        <ul>{page.headings.map((h) => <li class:list={{ sub: h.depth === 3 }}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+</Page>

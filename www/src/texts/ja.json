@@ -5,13 +5,13 @@
  "language": "言語",
  "tools": "ツール",
  "download": "ダウンロード",
- "docs": "ドキュメント（英語）",
+ "docs": "ドキュメント",
  "offer": "このページには日本語版があります。",
  "offerLink": "日本語で読む",
  "close": "閉じる",
  "start": {
   "title": "PS Multi Tools: PS1～PS5、PSP、PS Vita対応の無料ツール",
-  "description": "PS1、PS2、PSX、PS3、PS4、PS5、PSP、PS Vita用の無料プログラム。バックアップゲームの管理、ファイルの作成と変換、本体との連携ができます。Windows、Linux、macOS、FreeBSD、Android対応。",
+  "description": "PS1、PS2、PSX、PS3、PS4、PS5、PSP、PS Vita用の無料プログラム。バックアップゲームの管理、ファイルの作成と変換、本体との連携ができます。Windows、Linux、macOS、FreeBSD、Android、iOS対応。",
   "heading": "8機種対応のツールボックス",
   "text": "バックアップゲームの管理、ファイルの作成と変換、本体とのネットワーク連携ができます。無料のオープンソースソフトウェアです。",
   "version": "バージョン",
@@ -51,7 +51,8 @@
   "linux": "64ビットPC、2019年以降のディストリビューション",
   "macos": "macOS 14以降、AppleシリコンまたはIntel",
   "freebsd": "FreeBSD 14以降、Linux互換レイヤーを使用",
-  "android": "Android 8以降のスマートフォン、折りたたみ端末、タブレット"
+  "android": "Android 8以降のスマートフォン、折りたたみ端末、タブレット",
+  "ios": "iOS 17、iPadOS 17以降のiPhoneまたはiPad"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "新しいバージョンはどうやって入手しますか？",
-   "PS Multi Toolsが新しいバージョンを確認し、許可を得てからインストールします。バージョン16からも、設定を引き継いだままバージョン17にアップデートできます。"
+   "パソコン版は新しいバージョンを確認し、許可を得てからインストールします。バージョン16からバージョン17へのアップデートも同じです。AndroidとiOSのアプリは、新しいバージョンがあると知らせます。新しいファイルで上書きインストールしてください。iOSではサイドロードで行います。設定はそのまま残ります。"
   ],
   [
    "どの言語に対応していますか？",
@@ -101,7 +102,7 @@
   "downloads": "ダウンロード項目",
   "computer": "パソコンで使うツール",
   "connected": "本体に接続して使うツール",
-  "docs": "この機種のドキュメント（英語）",
+  "docs": "この機種のドキュメント",
   "others": "その他の機種"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Toolsのダウンロード: Windows、Linux、macOS、FreeBSD、Android",
-  "description": "PS Multi Toolsの最新バージョン（Windows、Linux、macOS、FreeBSD、Android用）をダウンロードできます。初回起動の手順とSHA-256の値も掲載しています。",
+  "title": "PS Multi Toolsのダウンロード: Windows、Linux、macOS、FreeBSD、Android、iOS",
+  "description": "PS Multi Toolsの最新バージョン（Windows、Linux、macOS、FreeBSD、Android、iOS用）をダウンロードできます。初回起動の手順とSHA-256の値も掲載しています。",
   "heading": "ダウンロード",
   "text": "PS Multi Toolsは無料です。お使いのOSを選んでください。",
   "github": "GitHubのダウンロードページを開く",
@@ -170,12 +171,31 @@
    "ファイルを開きます。ブラウザにアプリのインストールを許可するか、Androidが確認します。許可してください。",
    "PS Multi Toolsを起動します。初めて本体に接続するときに、付近のデバイスの検出をアプリに許可してください。"
   ],
+  "iosNote": "このアプリはApp Storeにはなく、このファイルには署名がありません。インストールするときに、自分のApple Accountで署名します。この方法をサイドロードと呼びます。",
+  "ios": [
+   "パソコンでPS Multi Toolsを起動し、デバイスをケーブルで接続します。",
+   "ホームで「アプリをインストール」をクリックし、Apple Accountでサインインします。無料のアカウントで十分です。Sideloadly、AltStore、SideStoreでファイルをインストールすることもできます。",
+   "デバイスで「設定」>「一般」>「VPNとデバイス管理」を開き、自分のアカウントを信頼します。次に「プライバシーとセキュリティ」でデベロッパモードをオンにします。",
+   "PS Multi Toolsを起動し、アプリがローカルネットワーク上のデバイスを検索することを許可します。許可しないと、本体に接続できません。",
+   "無料のアカウントでアプリを使えるのは7日間です。その後は、PS Multi Toolsで「再インストール」をクリックします。設定はそのまま残ります。"
+  ],
   "emulatorsText": "これらのZIPファイルは、必要な場合だけダウンロードしてください。このパソコンでバックアップゲームを起動するエミュレーターが入っています。PS Multi Toolsのフォルダーに展開します。Macでは、エミュレーターを「アプリケーション」フォルダーに移動します。",
   "check": "ファイルの確認",
   "checkText": "これらのコマンドで、ファイルのSHA-256の値を表示できます。一覧の値と一致している必要があります。",
   "file": "ファイル",
   "older": "以前のバージョン",
-  "more": "インストールの詳細（英語）"
+  "more": "インストールの詳細"
+ },
+ "docsPage": {
+  "title": "PS Multi Toolsのドキュメント",
+  "pageTitle": "{page} - PS Multi Toolsのドキュメント",
+  "description": "PS Multi Toolsのインストール、基本の使い方、本体への接続と、PS1、PS2、PSX、PSP、PS3、PS Vita、PS4、PS5用のすべてのツールについて説明しています。",
+  "text": "インストール、基本の使い方、すべてのツールの説明を機種ごとにまとめています。",
+  "start": "はじめに",
+  "more": "その他",
+  "allPages": "すべてのページ",
+  "onThisPage": "このページの内容",
+  "onGitHub": "GitHubでこのページを表示"
  },
  "privacy": {
   "title": "PS Multi Toolsのプライバシーポリシー",

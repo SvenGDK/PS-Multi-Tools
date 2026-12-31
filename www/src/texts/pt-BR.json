@@ -11,7 +11,7 @@
  "close": "Fechar",
  "start": {
   "title": "PS Multi Tools: ferramentas para PS1 a PS5, PSP e PS Vita",
-  "description": "Programa grátis para PS1, PS2, PSX, PS3, PS4, PS5, PSP e PS Vita. Gerencie backups, crie e converta arquivos e acesse o console. Para Windows, Linux, macOS, FreeBSD e Android.",
+  "description": "Programa grátis para PS1, PS2, PSX, PS3, PS4, PS5, PSP e PS Vita. Gerencie backups, crie e converta arquivos e acesse o console. Para Windows, Linux, macOS, FreeBSD, Android e iOS.",
   "heading": "Oito consoles, um só programa",
   "text": "Gerencie seus backups, crie e converta arquivos e acesse seu console pela rede. Gratuito e de código aberto.",
   "version": "Versão",
@@ -51,7 +51,8 @@
   "linux": "PC de 64 bits, distribuição de 2019 ou mais recente",
   "macos": "macOS 14 ou mais recente, Apple Silicon ou Intel",
   "freebsd": "FreeBSD 14 ou mais recente com a camada de compatibilidade Linux",
-  "android": "Celular, dobrável ou tablet com Android 8 ou mais recente"
+  "android": "Celular, dobrável ou tablet com Android 8 ou mais recente",
+  "ios": "iPhone ou iPad com iOS 17, iPadOS 17 ou mais recente"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "Como recebo as novas versões?",
-   "O programa procura novas versões e as instala com a sua permissão. Isso também funciona da versão 16 para a 17, e suas configurações são mantidas."
+   "O programa procura novas versões e as instala com a sua permissão, também da 16 para a 17. Os apps para Android e iOS avisam você. Instale o novo arquivo por cima do app antigo, no iOS por sideloading. Suas configurações são mantidas."
   ],
   [
    "Em quais idiomas ele está disponível?",
@@ -101,7 +102,7 @@
   "downloads": "Downloads disponíveis",
   "computer": "No seu computador",
   "connected": "Com o console conectado",
-  "docs": "Documentação deste console (em inglês)",
+  "docs": "Documentação deste console",
   "others": "Outros consoles"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "Baixar PS Multi Tools para Windows, Linux, macOS, FreeBSD e Android",
-  "description": "Baixe a versão mais recente do PS Multi Tools para Windows, Linux, macOS, FreeBSD e Android, com instruções para abrir o programa pela primeira vez e valores SHA-256.",
+  "title": "Baixar PS Multi Tools para Windows, Linux, macOS, FreeBSD, Android e iOS",
+  "description": "Baixe a versão mais recente do PS Multi Tools para Windows, Linux, macOS, FreeBSD, Android e iOS, com instruções para abrir o programa pela primeira vez e valores SHA-256.",
   "heading": "Baixar o PS Multi Tools",
   "text": "É gratuito. Escolha seu sistema.",
   "github": "Abrir a página de download no GitHub",
@@ -170,12 +171,31 @@
    "Abra o arquivo. O Android pergunta se o navegador pode instalar apps. Permita.",
    "Abra o PS Multi Tools. Na primeira conexão com um console, permita que o app encontre dispositivos por perto."
   ],
+  "iosNote": "O app não está na App Store, e este arquivo não tem assinatura. Você o assina com a sua própria Conta Apple ao instalar. Isso se chama sideloading.",
+  "ios": [
+   "Abra o PS Multi Tools no computador e conecte o dispositivo com um cabo.",
+   "Na página inicial, clique em “Instalar o aplicativo” e inicie a sessão com a sua Conta Apple. Uma conta gratuita é suficiente. O Sideloadly, o AltStore e o SideStore também podem instalar o arquivo.",
+   "No dispositivo, abra Ajustes > Geral > “Gestão de VPN e Dispositivo” e confie na sua conta. Depois, ative o Modo de Desenvolvimento em “Privacidade e Segurança”.",
+   "Abra o PS Multi Tools e permita que o app encontre dispositivos na rede local. Sem isso, ele não consegue acessar nenhum console.",
+   "Com uma conta gratuita, o app funciona por 7 dias. Depois, clique em “Instalar novamente” no PS Multi Tools. Suas configurações são mantidas."
+  ],
   "emulatorsText": "Estes arquivos são opcionais. Eles contêm emuladores que executam seus backups neste computador. Extraia o arquivo ZIP na pasta do PS Multi Tools. No Mac, mova os emuladores para a pasta Aplicativos.",
   "check": "Confira seu arquivo",
   "checkText": "Estes comandos mostram o valor SHA-256 do seu arquivo. Ele precisa ser igual ao da lista.",
   "file": "Arquivo",
   "older": "Versões anteriores",
-  "more": "Todos os detalhes da instalação (em inglês)"
+  "more": "Todos os detalhes da instalação"
+ },
+ "docsPage": {
+  "title": "Documentação do PS Multi Tools",
+  "pageTitle": "{page} - Documentação do PS Multi Tools",
+  "description": "Instalação, primeiros passos, conexão com um console e todas as ferramentas do PS Multi Tools para PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 e PS5.",
+  "text": "Instalação, primeiros passos e todas as ferramentas, console por console.",
+  "start": "Para começar",
+  "more": "Mais",
+  "allPages": "Todas as páginas",
+  "onThisPage": "Nesta página",
+  "onGitHub": "Esta página no GitHub"
  },
  "privacy": {
   "title": "Privacidade no PS Multi Tools",

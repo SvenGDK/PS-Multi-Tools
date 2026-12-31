@@ -100,6 +100,10 @@
    "PS Classics packages",
    "Packs PS1, PS2 and PSP games with an emulator into packages for PS4 and PS5."
   ],
+  "app-mobile": [
+   "App for phone and tablet",
+   "Installs PS Multi Tools on your iPhone, iPad or Android device."
+  ],
   "disc-convert": [
    "BIN/CUE converter",
    "Turns CD images into ISO and WAV files, merges or splits their tracks and creates TOC files for the PS4."
@@ -338,6 +342,6 @@
   "ps-vita": "7 tools",
   "ps4": "19 tools",
   "ps5": "41 tools",
-  "all": "77 tools"
+  "all": "78 tools"
  }
 }

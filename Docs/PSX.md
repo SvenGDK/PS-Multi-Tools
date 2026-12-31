@@ -52,7 +52,7 @@ Lists all partitions, the installed games and the files inside the partitions.
 - Create, rename and delete partitions. Partitions of the system are protected.
 - **Edit game** sets title, compatibility modes and transfer mode of a PS2 game.
 - **Open as drive** shows a partition in the file manager. Windows needs [Dokan](https://github.com/dokan-dev/dokany/releases) for this. Other changes to the drive wait until the partition is closed.
-- The tab for support files checks whether POPS and Open PS2 Loader have everything they need.
+- The tab **Files for POPS and OPL** checks whether POPS and Open PS2 Loader have everything they need.
 
 ## Files of the menu
 

@@ -29,8 +29,8 @@ Creates VCD files, the format of the PS1 emulator POPS on the PS2 and the PSX, a
 | Option | Use it for |
 | --- | --- |
 | Start of the tracks | Games that play music too early or too late |
-| Change the video mode | PAL games with a shifted or black picture |
-| Enable cheats | The hidden test menu in three known releases |
+| Change the video mode to NTSC and move the picture (vmode) | PAL games with a shifted or black picture |
+| Enable cheats (trainer) | The hidden test menu in three known releases |
 
 POPS on a hard disk needs the file name `IMAGE0.VCD`. POPStarter accepts any name.
 

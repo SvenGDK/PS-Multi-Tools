@@ -11,7 +11,7 @@
  "close": "Kapat",
  "start": {
   "title": "PS Multi Tools: PS1-PS5, PSP ve PS Vita için tek araç kutusu",
-  "description": "PS1, PS2, PSX, PS3, PS4, PS5, PSP ve PS Vita için ücretsiz program. Yedekleri yönetin, dosya oluşturup dönüştürün, konsola bağlanın. Windows, Linux, macOS, FreeBSD, Android.",
+  "description": "PS1, PS2, PSX, PS3, PS4, PS5, PSP ve PS Vita için ücretsiz program. Yedekleri yönetin, dosya oluşturup dönüştürün, konsola bağlanın. Windows, Linux, macOS, FreeBSD, Android, iOS.",
   "heading": "Sekiz konsol için tek araç kutusu",
   "text": "Yedeklerinizi yönetin, dosya oluşturup dönüştürün ve konsolunuza ağ üzerinden bağlanın. Ücretsiz ve açık kaynaklı.",
   "version": "Sürüm",
@@ -51,7 +51,8 @@
   "linux": "64 bit bilgisayar, 2019 veya sonrasında çıkmış bir dağıtım",
   "macos": "macOS 14 veya sonrası, Apple Silicon veya Intel",
   "freebsd": "FreeBSD 14 veya sonrası, Linux uyumluluk katmanıyla",
-  "android": "Android 8 veya sonrası yüklü telefon, katlanabilir cihaz veya tablet"
+  "android": "Android 8 veya sonrası yüklü telefon, katlanabilir cihaz veya tablet",
+  "ios": "iOS 17, iPadOS 17 veya sonrası yüklü iPhone veya iPad"
  },
  "questions": [
   [
@@ -72,7 +73,7 @@
   ],
   [
    "Yeni sürümleri nasıl alırım?",
-   "Program yeni sürümleri arar ve onayınızla kurar. Sürüm 16'dan sürüm 17'ye de bu şekilde geçebilirsiniz, ayarlarınız korunur."
+   "Program yeni sürümleri arar ve onayınızla kurar, sürüm 16'dan 17'ye geçerken de. Android ve iOS uygulamaları yeni sürümleri size bildirir. Yeni dosyayı eski uygulamanın üzerine kurarsınız, iOS'ta sideloading ile. Ayarlarınız korunur."
   ],
   [
    "Program hangi dilleri destekliyor?",
@@ -101,7 +102,7 @@
   "downloads": "Mevcut indirmeler",
   "computer": "Bilgisayarınızda",
   "connected": "Konsol bağlantısıyla",
-  "docs": "Bu konsolla ilgili belgeler (İngilizce)",
+  "docs": "Bu konsolla ilgili belgeler",
   "others": "Diğer konsollar"
  },
  "consoles": {
@@ -139,8 +140,8 @@
   ]
  },
  "downloadPage": {
-  "title": "PS Multi Tools indir: Windows, Linux, macOS, FreeBSD ve Android",
-  "description": "PS Multi Tools'un en yeni sürümünü Windows, Linux, macOS, FreeBSD ve Android için indirin. İlk başlatma adımları ve SHA-256 değerleri de bu sayfada.",
+  "title": "PS Multi Tools indir: Windows, Linux, macOS, FreeBSD, Android ve iOS",
+  "description": "PS Multi Tools'un en yeni sürümünü Windows, Linux, macOS, FreeBSD, Android ve iOS için indirin. İlk başlatma adımları ve SHA-256 değerleri de bu sayfada.",
   "heading": "İndir",
   "text": "PS Multi Tools ücretsizdir. İşletim sisteminizi seçin.",
   "github": "GitHub'daki indirme sayfasını aç",
@@ -170,12 +171,31 @@
    "Dosyayı açın. Android, tarayıcınızın uygulama yükleyip yükleyemeyeceğini sorar. İzin verin.",
    "PS Multi Tools'u başlatın. Bir konsola ilk kez bağlandığınızda uygulamanın yakındaki cihazları bulmasına izin verin."
   ],
+  "iosNote": "Uygulama App Store'da yok ve bu dosya imzalı değil. Kurarken dosyayı kendi Apple Hesabınızla imzalarsınız. Buna sideloading (yandan yükleme) denir.",
+  "ios": [
+   "PS Multi Tools'u bilgisayarınızda başlatın ve aygıtı bir kabloyla bağlayın.",
+   "Ana sayfada “Uygulamayı kur” düğmesine tıklayın ve Apple Hesabınızla giriş yapın. Ücretsiz bir hesap yeterlidir. Dosyayı Sideloadly, AltStore ve SideStore ile de kurabilirsiniz.",
+   "Aygıtta Ayarlar > Genel > “VPN ve Aygıt Yönetimi” bölümünü açın ve hesabınıza güvenin. Ardından “Gizlilik ve Güvenlik” bölümünde Geliştirici Modu'nu açın.",
+   "PS Multi Tools'u başlatın ve uygulamanın yerel ağdaki aygıtları bulmasına izin verin. Aksi halde uygulama konsola ulaşamaz.",
+   "Ücretsiz bir hesapla uygulama 7 gün çalışır. Ardından PS Multi Tools'ta “Yeniden kur” düğmesine tıklayın. Ayarlarınız korunur."
+  ],
   "emulatorsText": "Bu arşivler isteğe bağlıdır. Yedeklerinizi bu bilgisayarda çalıştıran emülatörleri içerir. Arşivi PS Multi Tools klasörüne ayıklayın. Mac'te emülatörleri Uygulamalar klasörüne taşıyın.",
   "check": "Dosyanızı kontrol edin",
   "checkText": "Bu komutlar dosyanızın SHA-256 değerini gösterir. Değer, listedekiyle aynı olmalıdır.",
   "file": "Dosya",
   "older": "Eski sürümler",
-  "more": "Kurulumla ilgili tüm ayrıntılar (İngilizce)"
+  "more": "Kurulumla ilgili tüm ayrıntılar"
+ },
+ "docsPage": {
+  "title": "PS Multi Tools belgeleri",
+  "pageTitle": "{page} - PS Multi Tools belgeleri",
+  "description": "Kurulum, ilk adımlar, konsola bağlanma ve PS1, PS2, PSX, PSP, PS3, PS Vita, PS4 ve PS5 için tüm PS Multi Tools araçları.",
+  "text": "Kurulum, ilk adımlar ve konsol konsol tüm araçlar.",
+  "start": "Başlangıç",
+  "more": "Diğer konular",
+  "allPages": "Tüm sayfalar",
+  "onThisPage": "Bu sayfada",
+  "onGitHub": "Bu sayfayı GitHub'da aç"
  },
  "privacy": {
   "title": "PS Multi Tools ve gizliliğiniz",

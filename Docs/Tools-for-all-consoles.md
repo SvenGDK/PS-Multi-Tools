@@ -1,5 +1,30 @@
 # Tools for all consoles
 
+## App for phone and tablet
+
+Installs PS Multi Tools on your [iPhone or iPad](iOS.md) or your [Android device](Android.md). The start page opens it with **Install the app**, and the search finds it.
+
+![Installing the app on a phone](images/install-app.png)
+
+| Device | What you need |
+| --- | --- |
+| iPhone and iPad | A cable and an Apple Account, a free one is enough. [Installation](Installation.md#install-with-ps-multi-tools) shows every step |
+| Android with a cable | USB debugging: open **Settings > About phone** and tap the build number seven times. Samsung devices show it under **Software information**. Then turn on **USB debugging** in the developer options, connect the device and allow this computer on it |
+| Android without a cable | The camera: scan the QR code on the page. The browser of the device loads the app from GitHub |
+
+For Android devices with a cable, PS Multi Tools uses the program `adb` of Google. When your computer does not have it, the page loads it from Google after you agree.
+
+The page always installs the newest version. **Choose a file** installs an `.ipa` or `.apk` file from your computer. Your settings stay when you install a new version over the old one.
+
+An iPhone or iPad only starts signed apps. PS Multi Tools signs the app with a certificate that Apple makes for your account. These servers take part in that:
+
+| Server | Gets |
+| --- | --- |
+| Apple | Your account, a proof that you know the password, and the identifier and name of your device. Apple creates one certificate and one app ID in your account |
+| A server run by volunteers, for example ani.iloader.app or ani.sidestore.io | A random number for this computer. The server calculates the codes that a Mac would send with the sign-in. It gets neither your account nor your password |
+
+The sign-in stays on your computer, so the next installation needs no password. **Sign out** removes it. When you want, it also deletes the certificate and the app ID from your account. The app on your devices does not start any more then.
+
 ## Package info
 
 Opens packages of PS3, PS4, PS5, PSP and PS Vita, `EBOOT.PBP`, `PARAM.SFO` and folders with games.

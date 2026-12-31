@@ -150,7 +150,7 @@ Tells what keeps the app or game in a folder from starting, before you build a p
 | eboot.bin | The program of the app is missing, or the file is something else |
 | param.json, param.sfo | The console needs `param.json`. It does not start apps with a `param.sfo` |
 
-The check cannot know your console. Compare its system software with the firmware that the page shows for the app. An older console needs a [backport](#backport).
+The check cannot know your console. Compare its system software with the firmware that the page shows for the app. A console with older system software needs a [backport](#backport).
 
 ### PS5 disc backup
 
@@ -182,7 +182,7 @@ Creates a small app for the home screen. It opens a web page, a homebrew app of 
 
 ### Merge split packages
 
-Games and updates of the store come in parts: `name_0.pkg`, `name_1.pkg` and `name_sc.pkg`. Choose the folder with all parts and press **Merge**.
+Games and updates of the store come in parts: `name_0.pkg`, `name_1.pkg` and `name_sc.pkg`. Some updates only have two files, `name.pkg` and `name_sc.pkg`. Choose the folder with all parts and press **Merge**.
 
 ## Programs and libraries
 

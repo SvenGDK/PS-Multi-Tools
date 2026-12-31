@@ -47,7 +47,7 @@ An ISO image is mounted as a drive for RPCS3, because RPCS3 reads game folders. 
 3. If no key is found, enter the 32 characters yourself or choose the key file.
 4. Press **Decrypt**. The original file stays, the new image gets another name.
 
-After decrypting, the program checks that the game files can be read. A wrong key is reported instead of leaving an unusable file.
+The program tries the key before it writes the image. When the game files stay unreadable, it reports the wrong key and writes nothing.
 
 ### PS3 and PSP package extractor
 

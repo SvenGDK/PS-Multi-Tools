@@ -100,6 +100,10 @@
    "PS Classics paketleri",
    "PS1, PS2 ve PSP oyunlarını bir emülatörle birlikte PS4 ve PS5 için paketler."
   ],
+  "app-mobile": [
+   "Telefon ve tablet uygulaması",
+   "PS Multi Tools'u iPhone'unuza, iPad'inize veya Android cihazınıza kurar."
+  ],
   "disc-convert": [
    "BIN/CUE dönüştürücü",
    "CD görüntülerini ISO ve WAV dosyalarına dönüştürür, izlerini birleştirir veya böler ve PS4 için TOC dosyaları oluşturur."
@@ -338,6 +342,6 @@
   "ps-vita": "7 araç",
   "ps4": "19 araç",
   "ps5": "41 araç",
-  "all": "77 araç"
+  "all": "78 araç"
  }
 }

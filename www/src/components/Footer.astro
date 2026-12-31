@@ -24,8 +24,8 @@ const t = textsOf(code);
       <ul>
         <li><a href={addressOf(code, 'tools')}>{t.toolsPage.heading}</a></li>
         <li><a href={addressOf(code, 'download')}>{t.download}</a></li>
-        <li><a href="/docs/">{t.docs}</a></li>
-        <li><a href="/docs/changes-in-17/">{t.footer.changes}</a></li>
+        <li><a href={addressOf(code, 'docs')}>{t.docs}</a></li>
+        <li><a href={addressOf(code, 'docs/changes-in-17')}>{t.footer.changes}</a></li>
         <li><a href={releasesPage}>{t.footer.releases}</a></li>
       </ul>
     </nav>

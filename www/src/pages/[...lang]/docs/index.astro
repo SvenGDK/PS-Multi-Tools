@@ -1,0 +1,25 @@
+---
+import Page from '../../../layouts/Page.astro';
+import { documentation } from '../../../lib/docs';
+import { addressOf, inAllLanguages, listSignOf, textsOf } from '../../../lib/site';
+
+export const getStaticPaths = () => inAllLanguages();
+
+const { code } = Astro.props;
+const { list } = await documentation(code), t = textsOf(code), p = t.docsPage;
+---
+
+<Page code={code} page="docs" title={p.title} description={p.description}>
+  <section class="wide head">
+    <h1>{t.docs}</h1>
+    <p class="lead">{p.text}</p>
+  </section>
+  <section class="wide docs-list">
+    {list.map((group) => (
+      <div>
+        <h2>{group.title}</h2>
+        <ul>{group.pages.map((page) => <li><a href={addressOf(code, `docs/${page.id}`)}>{page.title}</a><p class="small">{page.headings.filter((h) => h.depth === 2).slice(0, 5).map((h) => h.text).join(listSignOf(code))}</p></li>)}</ul>
+      </div>
+    ))}
+  </section>
+</Page>

@@ -4,11 +4,12 @@ import ConsoleRow from '../../components/ConsoleRow.astro';
 import Drawing from '../../components/Drawing.astro';
 import ToolList from '../../components/ToolList.astro';
 import { addressOf, consoleFacts, consoles, inAllLanguages, textsOf, tools } from '../../lib/site';
+import { newestRelease, systemsOf } from '../../lib/release';
 
 export const getStaticPaths = () => inAllLanguages().flatMap((l) => consoles.map((console) => ({ params: { ...l.params, console: console.id }, props: { ...l.props, console } })));
 
 const { code, console } = Astro.props;
-const t = textsOf(code), p = t.consolePage;
+const t = textsOf(code), p = t.consolePage, systems = systemsOf(await newestRelease());
 const [title, text] = t.consoles[console.id] as [string, string];
 const [year, width, height, depth] = consoleFacts[console.id];
 const number = new Intl.NumberFormat(code, { numberingSystem: 'latn' }), millimetres = new Intl.NumberFormat(code, { style: 'unit', unit: 'millimeter', numberingSystem: 'latn' });
@@ -52,8 +53,8 @@ const path = {
     </section>
   )}
   <section class="wide more-links">
-    <a class="button" href={addressOf(code, 'download')} data-system-link><span>{t.download}</span></a>
-    <a class="more" href={`/docs/${console.id}/`} hreflang="en">{p.docs}</a>
+    <a class="button" href={addressOf(code, 'download')} data-system-link data-labels={JSON.stringify(Object.fromEntries(systems.map((x) => [x, t.download])))}><span>{t.download}</span></a>
+    <a class="more" href={addressOf(code, `docs/${console.id}`)}>{p.docs}</a>
   </section>
   <section class="wide plan">
     <h2>{p.others}</h2>

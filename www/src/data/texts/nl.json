@@ -100,6 +100,10 @@
    "PS Classics-pakketten",
    "Verpakt PS1-, PS2- en PSP-games samen met een emulator in pakketten voor PS4 en PS5."
   ],
+  "app-mobile": [
+   "App voor telefoon en tablet",
+   "Installeert PS Multi Tools op je iPhone, iPad of Android-apparaat."
+  ],
   "disc-convert": [
    "BIN/CUE-converter",
    "Zet cd-images om in ISO- en WAV-bestanden, voegt tracks samen of splitst ze en maakt TOC-bestanden voor de PS4."
@@ -338,6 +342,6 @@
   "ps-vita": "7 tools",
   "ps4": "19 tools",
   "ps5": "41 tools",
-  "all": "77 tools"
+  "all": "78 tools"
  }
 }

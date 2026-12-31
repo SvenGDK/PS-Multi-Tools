@@ -11,6 +11,8 @@
   - **Guides** has links to exploits, web hosts and DNS servers.
 - **Back**: the button at the top left of a tool, or Alt+Left. A tool keeps its values until you close the program.
 
+This page describes the program for computers. The apps have their own pages: [Android](Android.md), [iPhone and iPad](iOS.md).
+
 ## Open a file
 
 Drop a file or folder anywhere on the window, or choose it on the Home page. The program recognizes it by its content and opens the matching tool. With several matching tools you choose one.
